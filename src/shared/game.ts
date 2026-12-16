@@ -898,6 +898,7 @@ function roundView(
       currentPoints: RESAN_POINTS[r.clueIndex],
       answers,
       correctAnswer: revealed ? trip.answer : undefined,
+      image: revealed ? trip.image : undefined,
     };
   }
   if (r.kind === "topp10") {

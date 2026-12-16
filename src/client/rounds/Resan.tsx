@@ -64,6 +64,18 @@ export function ResanView({ ctx, r }: { ctx: Ctx; r: R }) {
           <p className="answer-reveal">
             Vi var på väg till <strong>{r.correctAnswer}</strong>
           </p>
+          {r.image && (
+            <figure className="trip-photo">
+              <img src={r.image.url} alt={r.correctAnswer ?? ""} loading="eager" referrerPolicy="no-referrer" />
+              <figcaption>
+                Foto: {r.image.credit},{" "}
+                <a href={r.image.source} target="_blank" rel="noreferrer">
+                  {r.image.license}
+                </a>{" "}
+                (Wikimedia Commons)
+              </figcaption>
+            </figure>
+          )}
           <ul className="results">
             {view.teams.map((t) => {
               const a = r.answers[t.id];

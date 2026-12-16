@@ -61,6 +61,15 @@ export interface Trip {
   answer: string;
   accept?: string[];
   clues: string[]; // 5 ledtrådar, svårast först
+  image?: TripImage;
+}
+
+/** Fritt licensierat foto (Wikimedia Commons), visas när svaret avslöjas. */
+export interface TripImage {
+  url: string;
+  credit: string;
+  license: string;
+  source: string;
 }
 
 export interface TopList {
@@ -337,6 +346,7 @@ export type RoundView =
       currentPoints: number;
       answers: Record<string, { points: number; text?: string; verdict?: Verdict }>;
       correctAnswer?: string;
+      image?: TripImage;
     }
   | {
       kind: "topp10";

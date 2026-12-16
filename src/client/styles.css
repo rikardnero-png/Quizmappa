@@ -224,3 +224,23 @@ input[type="range"] { padding: 0; accent-color: var(--accent2); }
 .duelist.locked { opacity: 0.4; }
 .said { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.35rem; }
 .said li { border: 2px solid; border-radius: 999px; padding: 0.2em 0.7em; font-size: 0.9rem; background: var(--bg2); }
+
+.trip-photo {
+  margin: 0.5rem 0 1rem;
+}
+.trip-photo img {
+  display: block;
+  width: 100%;
+  max-height: 45vh;
+  object-fit: cover;
+  border-radius: 12px;
+  background: #00000033;
+}
+.trip-photo figcaption {
+  font-size: 0.7rem;
+  opacity: 0.7;
+  margin-top: 0.3rem;
+}
+.trip-photo figcaption a {
+  color: inherit;
+}

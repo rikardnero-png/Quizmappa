@@ -9,6 +9,7 @@ describe("frågebanken", () => {
   });
   it("varje resa har fem ledtrådar", () => {
     for (const t of bank.trips) expect(t.clues, t.id).toHaveLength(5);
+    for (const t of bank.trips) expect(t.image?.url, t.id).toMatch(/^https:\/\/[a-z.]*wikimedia\.org\//);
   });
   it("varje topplista har tio svar som inte förväxlas med varandra", () => {
     for (const l of bank.lists) {

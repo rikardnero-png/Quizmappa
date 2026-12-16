@@ -8,7 +8,13 @@
       "Stadens centrum flyttas just nu flera kilometer österut, eftersom marken under den sätter sig.",
       "Ishotellet i Jukkasjärvi ligger i samma kommun.",
       "Vi är i Sveriges nordligaste stad, känd för sin järnmalmsgruva."
-    ]
+    ],
+    "image": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Kiruna_Church.jpg/960px-Kiruna_Church.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": "Calvin84",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Kiruna_Church.jpg"
+    }
   },
   {
     "id": "resa-02",
@@ -19,7 +25,13 @@
       "Staden blev världsarv 1995.",
       "Här hålls Almedalsveckan varje sommar.",
       "Vi är i residensstaden på Sveriges största ö."
-    ]
+    ],
+    "image": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Visby_ringmur.jpg/960px-Visby_ringmur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": "Xr.Stg",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Visby_ringmur.jpg"
+    }
   },
   {
     "id": "resa-03",
@@ -30,7 +42,13 @@
       "En känd katedral här brann 2019 och öppnade igen i december 2024.",
       "Mona Lisa hänger i stadens mest kända museum.",
       "Eiffeltornet står här."
-    ]
+    ],
+    "image": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Tour_Eiffel_Wikimedia_Commons.jpg/960px-Tour_Eiffel_Wikimedia_Commons.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": "Benh LIEU SONG",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Tour_Eiffel_Wikimedia_Commons.jpg"
+    }
   },
   {
     "id": "resa-04",
@@ -44,7 +62,13 @@
     ],
     "accept": [
       "Roma"
-    ]
+    ],
+    "image": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Colosseum_in_Rome%2C_Italy_-_April_2007.jpg/960px-Colosseum_in_Rome%2C_Italy_-_April_2007.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": "Diliff",
+      "license": "CC BY-SA 2.5",
+      "source": "https://commons.wikimedia.org/wiki/File:Colosseum_in_Rome,_Italy_-_April_2007.jpg"
+    }
   },
   {
     "id": "resa-05",
@@ -60,7 +84,13 @@
       "New York City",
       "NYC",
       "Manhattan"
-    ]
+    ],
+    "image": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Lower_Manhattan_from_Jersey_City_November_2014_panorama_3.jpg/960px-Lower_Manhattan_from_Jersey_City_November_2014_panorama_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": "King of Hearts",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Lower_Manhattan_from_Jersey_City_November_2014_panorama_3.jpg"
+    }
   },
   {
     "id": "resa-06",
@@ -74,7 +104,13 @@
     ],
     "accept": [
       "Cairo"
-    ]
+    ],
+    "image": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/All_Gizah_Pyramids.jpg/960px-All_Gizah_Pyramids.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": "Ricardo Liberato",
+      "license": "CC BY-SA 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:All_Gizah_Pyramids.jpg"
+    }
   },
   {
     "id": "resa-07",
@@ -88,7 +124,13 @@
     ],
     "accept": [
       "Tokio"
-    ]
+    ],
+    "image": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Shibuya_crossing.jpg/960px-Shibuya_crossing.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": "Hide1228",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Shibuya_crossing.jpg"
+    }
   },
   {
     "id": "resa-08",
@@ -102,7 +144,13 @@
     ],
     "accept": [
       "Reykjavík"
-    ]
+    ],
+    "image": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Hallgrimskirkja_Reykjavik.jpg/960px-Hallgrimskirkja_Reykjavik.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": "Johannes Jansson",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Hallgrimskirkja_Reykjavik.jpg"
+    }
   },
   {
     "id": "resa-09",
@@ -117,7 +165,13 @@
     "accept": [
       "Gothenburg",
       "Gbg"
-    ]
+    ],
+    "image": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Poseidon_statue_in_Gothenburg_facing_towards_Kungsportsavenyn_%28cropped%29.jpg/960px-Poseidon_statue_in_Gothenburg_facing_towards_Kungsportsavenyn_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": "Crannofonix",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Poseidon_statue_in_Gothenburg_facing_towards_Kungsportsavenyn_(cropped).jpg"
+    }
   },
   {
     "id": "resa-10",
@@ -132,7 +186,13 @@
     "accept": [
       "Venezia",
       "Venice"
-    ]
+    ],
+    "image": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Canal_Grande_Chiesa_della_Salute_e_Dogana_dal_ponte_dell_Accademia.jpg/960px-Canal_Grande_Chiesa_della_Salute_e_Dogana_dal_ponte_dell_Accademia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": "Wolfgang Moroder",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Canal_Grande_Chiesa_della_Salute_e_Dogana_dal_ponte_dell_Accademia.jpg"
+    }
   },
   {
     "id": "resa-11",
@@ -143,7 +203,13 @@
       "Här hölls sommar-OS år 2000.",
       "Stadens hamnbro kallas ofta \"The Coathanger\".",
       "Det berömda operahuset ligger vid vattnet här."
-    ]
+    ],
+    "image": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Sydney_Opera_House_-_Dec_2008.jpg/960px-Sydney_Opera_House_-_Dec_2008.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": "Diliff",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Sydney_Opera_House_-_Dec_2008.jpg"
+    }
   },
   {
     "id": "resa-12",
@@ -154,7 +220,13 @@
       "Rembrandts Nattvakten hänger på Rijksmuseum här.",
       "Kanalerna går i halvcirklar och det finns fler cyklar än invånare.",
       "Vi är i Nederländernas huvudstad."
-    ]
+    ],
+    "image": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Amsterdam_Canals_-_July_2006.jpg/960px-Amsterdam_Canals_-_July_2006.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": "Diliff",
+      "license": "CC BY 2.5",
+      "source": "https://commons.wikimedia.org/wiki/File:Amsterdam_Canals_-_July_2006.jpg"
+    }
   },
   {
     "id": "resa-13",
@@ -165,7 +237,13 @@
       "Den stora basaren här är en av världens största täckta marknader.",
       "Bosporen delar staden mellan Europa och Asien.",
       "Vi är i Turkiets största stad, som inte är huvudstad."
-    ]
+    ],
+    "image": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Hagia_Sophia_Mars_2013.jpg/960px-Hagia_Sophia_Mars_2013.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": "Arild Vågen",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Hagia_Sophia_Mars_2013.jpg"
+    }
   },
   {
     "id": "resa-14",
@@ -176,7 +254,13 @@
       "Gatan La Rambla går ner mot hamnen.",
       "Arkitekten Antoni Gaudí har satt sin prägel på staden.",
       "Vi är i Kataloniens huvudstad."
-    ]
+    ],
+    "image": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Sagrada_Familia_01.jpg/960px-Sagrada_Familia_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": "Bernard Gagnon",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Sagrada_Familia_01.jpg"
+    }
   },
   {
     "id": "resa-15",
@@ -190,6 +274,12 @@
     ],
     "accept": [
       "Malmo"
-    ]
+    ],
+    "image": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Turning_Torso.jpg/960px-Turning_Torso.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": "Felivet",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Turning_Torso.jpg"
+    }
   }
 ]
