@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import QRCode from "qrcode";
-import type { Action, View } from "../shared/types";
+import type { Action, CategoryId, View } from "../shared/types";
 import { useCountdown, useGame } from "./useGame";
 import { ResanView } from "./rounds/Resan";
 import { Topp10View } from "./rounds/Topp10";
@@ -12,6 +12,7 @@ import { TrustView } from "./rounds/Litar";
 import { DuelView } from "./rounds/Duellen";
 import { PingView } from "./rounds/Pingpong";
 import { NearView } from "./rounds/Narmast";
+import { CATEGORY_ICON, RoundIntro, ScoreBox } from "./effects";
 
 export interface Props {
   code: string;
@@ -79,8 +80,13 @@ export function GameScreen(props: Props) {
           <TopBar ctx={ctx} onLeave={props.onLeave} />
           <Timer deadline={view.deadline} clockOffset={game.clockOffset} />
           <main className="stage">
-            <Phase ctx={ctx} />
+            <div className="screen-in" key={`${view.phase}-${view.roundNo}`}>
+              <Phase ctx={ctx} />
+            </div>
           </main>
+          {view.phase === "round" && view.round && (
+            <RoundIntro category={view.round.kind} roundKey={`${view.roundNo}-${view.round.kind}`} />
+          )}
           <Scoreboard ctx={ctx} />
         </>
       )}
@@ -329,10 +335,7 @@ function Scoreboard({ ctx }: { ctx: Ctx }) {
   return (
     <footer className="scoreboard">
       {ctx.view.teams.map((t) => (
-        <div key={t.id} className="score" style={{ background: t.color }}>
-          <span>{t.name}</span>
-          <strong>{t.score}</strong>
-        </div>
+        <ScoreBox key={t.id} name={t.name} score={t.score} color={t.color} />
       ))}
     </footer>
   );
@@ -344,27 +347,50 @@ function Choose({ ctx }: { ctx: Ctx }) {
   const { view, send } = ctx;
   const chooser = view.chooserTeamId!;
   const mine = ctx.amCaptainOf(chooser);
+  const [open, setOpen] = useState<CategoryId | null>(null);
+  const picked = view.categories.find((c) => c.id === open);
   return (
     <section>
       <h2 className="title">
         {mine ? "Välj kategori" : <>{ctx.teamName(chooser)} väljer kategori</>}
       </h2>
       {!mine && view.me!.teamId === chooser && <p className="hint">Prata ihop er. {ctx.captainName(chooser)} väljer.</p>}
-      <div className="categories">
-        {view.categories.map((c) => (
+      <div className="cat-grid">
+        {view.categories.map((c, i) => (
           <button
             key={c.id}
-            className="category"
-            disabled={!mine || c.usesLeft <= 0}
-            onClick={() => send({ type: "chooseCategory", category: c.id })}
+            className={`cat-card ${c.usesLeft <= 0 ? "used" : ""} ${open === c.id ? "active" : ""}`}
+            style={{ animationDelay: `${i * 45}ms` }}
+            onClick={() => setOpen(open === c.id ? null : c.id)}
           >
-            <strong>{c.name}</strong>
-            <span>{c.short}</span>
-            <em>{c.usesLeft <= 0 ? "Förbrukad" : `Kvar: ${c.usesLeft}`}</em>
+            <span className="cat-card-icon">{CATEGORY_ICON[c.id]}</span>
+            <span className="cat-card-name">{c.name}</span>
+            {c.usesLeft <= 0 && <span className="cat-card-used">Spelad</span>}
           </button>
         ))}
       </div>
-      {mine && <p className="hint">Väljer ni inte i tid slumpas en kategori.</p>}
+      {picked && (
+        <div className="modal-backdrop" onClick={() => setOpen(null)}>
+          <div className="modal cat-detail" onClick={(e) => e.stopPropagation()}>
+            <div className="cat-detail-icon">{CATEGORY_ICON[picked.id]}</div>
+            <h3>{picked.name}</h3>
+            <p>{picked.short}</p>
+            {picked.usesLeft <= 0 ? (
+              <p className="hint">Den här kategorin är redan spelad.</p>
+            ) : mine ? (
+              <button className="primary big" onClick={() => send({ type: "chooseCategory", category: picked.id })}>
+                Välj {picked.name}
+              </button>
+            ) : (
+              <p className="hint">{ctx.teamName(chooser)} väljer kategori.</p>
+            )}
+            <button className="big" onClick={() => setOpen(null)}>
+              Stäng
+            </button>
+          </div>
+        </div>
+      )}
+      <p className="hint">{mine ? "Tryck på ett kort för att läsa om kategorin. Väljer ni inte i tid slumpas en." : "Tryck på ett kort för att läsa om kategorin."}</p>
     </section>
   );
 }

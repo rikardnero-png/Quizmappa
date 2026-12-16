@@ -271,3 +271,72 @@ button.danger { background: #e5484d; color: #fff; }
 .modal-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.6); display: flex; align-items: center; justify-content: center; z-index: 50; padding: 1rem; }
 .modal { background: #1d1a33; border-radius: var(--radius); padding: 1.2rem; width: 100%; max-width: 420px; display: flex; flex-direction: column; gap: 0.7rem; }
 .modal h3 { margin: 0; text-align: center; }
+
+/* ---------- Kategorikort ---------- */
+.cat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; }
+.cat-card { aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.3rem; padding: 0.4rem; background: linear-gradient(160deg, #2c2752, #1d1a36); border: 1px solid var(--line); border-radius: 16px; position: relative; animation: card-in 0.45s backwards cubic-bezier(.2,1.4,.4,1); transition: transform 0.15s; }
+.cat-card:active { transform: scale(0.94); }
+.cat-card.active { outline: 2px solid var(--accent); }
+.cat-card-icon { font-size: 2.2rem; line-height: 1; }
+.cat-card-name { font-size: 0.78rem; font-weight: 700; text-align: center; line-height: 1.15; }
+.cat-card.used { opacity: 0.4; filter: grayscale(1); }
+.cat-card-used { position: absolute; top: 6px; right: 6px; font-size: 0.6rem; background: #000a; padding: 1px 5px; border-radius: 6px; }
+.cat-detail { text-align: center; animation: modal-in 0.3s cubic-bezier(.2,1.3,.4,1); }
+.cat-detail-icon { font-size: 3.5rem; animation: wobble 1.2s ease-in-out infinite; }
+.cat-detail p { margin: 0; }
+@keyframes card-in { from { opacity: 0; transform: translateY(14px) scale(0.85); } }
+@keyframes modal-in { from { opacity: 0; transform: scale(0.85); } }
+@keyframes wobble { 0%,100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg) scale(1.06); } }
+
+/* ---------- Animationer ---------- */
+.screen-in { animation: screen-in 0.35s ease-out; }
+@keyframes screen-in { from { opacity: 0; transform: translateY(10px); } }
+
+.round-intro { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.6rem; background: radial-gradient(circle, rgba(124,92,255,.55), rgba(14,12,30,.94) 70%); animation: intro-out 1.7s forwards; }
+.round-intro-icon { font-size: 6rem; animation: intro-icon 0.8s cubic-bezier(.2,1.6,.4,1); }
+.round-intro-name { font-size: 2rem; font-weight: 800; color: #fff; animation: intro-name 0.6s 0.15s backwards ease-out; }
+@keyframes intro-icon { from { transform: scale(0) rotate(-30deg); } }
+@keyframes intro-name { from { opacity: 0; transform: translateY(20px); } }
+@keyframes intro-out { 0%, 75% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
+
+.score { position: relative; }
+.score.bump strong { animation: bump 0.6s cubic-bezier(.2,1.8,.4,1); display: inline-block; }
+.score-delta { position: absolute; top: -6px; right: 8px; font-style: normal; font-weight: 800; color: #fff; background: #2fb171; border-radius: 999px; padding: 0 6px; font-size: 0.85rem; animation: float-up 1.8s forwards; }
+.score-delta.neg { background: #e5484d; }
+@keyframes bump { 30% { transform: scale(1.6); } }
+@keyframes float-up { 0% { opacity: 0; transform: translateY(8px); } 15% { opacity: 1; transform: translateY(0); } 80% { opacity: 1; } 100% { opacity: 0; transform: translateY(-18px); } }
+
+.feed.correct, .results span.ok, .bonus { animation: pop-in 0.45s cubic-bezier(.2,1.8,.4,1); }
+.feed.wrong, .feed.timeout, .results span.bad { animation: shake 0.45s; }
+@keyframes pop-in { from { transform: scale(0.4); opacity: 0; } }
+@keyframes shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+.results li { animation: slide-in 0.4s backwards ease-out; }
+.results li:nth-child(2) { animation-delay: 0.08s; }
+.results li:nth-child(3) { animation-delay: 0.16s; }
+.results li:nth-child(4) { animation-delay: 0.24s; }
+@keyframes slide-in { from { opacity: 0; transform: translateX(-18px); } }
+.bonus { display: inline-block; background: #f2b705; color: #1a1400; font-weight: 800; border-radius: 999px; padding: 0 8px; font-size: 0.8rem; }
+
+button { transition: transform 0.12s; }
+button:active:not(:disabled) { transform: scale(0.96); }
+.timer.urgent { animation: urgent 0.5s infinite alternate; }
+@keyframes urgent { to { box-shadow: 0 0 0 3px rgba(229,72,77,.45); } }
+
+.trophy { animation: trophy 1s cubic-bezier(.2,1.6,.4,1), float 2.5s 1s ease-in-out infinite; }
+@keyframes trophy { from { transform: scale(0) rotate(-40deg); } }
+@keyframes float { 50% { transform: translateY(-8px); } }
+.confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 40; }
+.confetti i { position: absolute; top: -20px; border-radius: 2px; animation-name: confetti-fall; animation-timing-function: linear; animation-iteration-count: 2; animation-fill-mode: backwards; }
+@keyframes confetti-fall { to { transform: translateY(110vh) rotate(720deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition: none !important; }
+  .confetti { display: none; }
+}
+.slots li.found, .slots li.missed { animation: flip-in 0.5s cubic-bezier(.2,1.4,.4,1); }
+@keyframes flip-in { from { transform: rotateX(90deg); opacity: 0; } }
+.clues li.latest { animation: slide-in 0.45s ease-out; }
+.points-now strong, .points-now { animation: pop-in 0.4s cubic-bezier(.2,1.8,.4,1); }
+.tl-card.new { animation: pop-in 0.45s cubic-bezier(.2,1.6,.4,1); }
+.trip-photo img { animation: photo-in 0.8s ease-out; }
+@keyframes photo-in { from { opacity: 0; transform: scale(1.06); } }

@@ -3,6 +3,8 @@ import { matches, normalize } from "../text";
 import type { Bank, GameState, PercentLevel, PercentPuzzle, PercentRound, PercentView } from "../types";
 
 export const PERCENT_QUESTIONS = 2;
+/** Bonus till det lag som svarar rätt snabbast på varje fråga. */
+export const PERCENT_FIRST_BONUS = 1;
 export const PERCENT_POINTS: Record<PercentLevel, number> = { 90: 1, 50: 2, 10: 4, 1: 8 };
 const LEVELS: PercentLevel[] = [90, 50, 10, 1];
 
@@ -14,7 +16,7 @@ function round(s: GameState): PercentRound {
 export function startProcenten(s: GameState, ctx: Ctx): void {
   const teams: PercentRound["teams"] = {};
   for (const id of teamIds(s)) teams[id] = { level: null, puzzleId: null, answer: null, correct: null, total: 0 };
-  s.round = { kind: "procenten", question: 0, step: "level", teams };
+  s.round = { kind: "procenten", question: 0, step: "level", teams, answerStart: null };
   s.deadline = ctx.now + ms(SECONDS.percentLevel);
 }
 
@@ -42,9 +44,12 @@ function assignPuzzles(s: GameState, r: PercentRound, ctx: Ctx): void {
     assigned.push(p.id);
     t.puzzleId = p.id;
     t.answer = null;
+    t.answeredAt = null;
     t.correct = null;
+    t.bonus = false;
   }
   r.step = "answer";
+  r.answerStart = ctx.now;
   s.deadline = ctx.now + ms(SECONDS.percentAnswer);
 }
 
@@ -66,6 +71,7 @@ export function percentAnswer(s: GameState, playerId: string, text: string, ctx:
   const clean = text.trim().slice(0, 40);
   if (!clean) fail("Skriv ert svar först.");
   t.answer = clean;
+  t.answeredAt = ctx.now;
   if (Object.values(r.teams).every((x) => x.answer !== null)) reveal(s, r, ctx);
 }
 
@@ -73,7 +79,16 @@ function reveal(s: GameState, r: PercentRound, ctx: Ctx): void {
   for (const t of Object.values(r.teams)) {
     const p = byId(ctx.bank.puzzles, t.puzzleId!);
     t.correct = t.answer !== null && isPercentCorrect(p, t.answer);
+    t.bonus = false;
     if (t.correct) t.total += PERCENT_POINTS[t.level!];
+  }
+  // Bonus till laget som svarade rätt först.
+  const firstRight = Object.values(r.teams)
+    .filter((t) => t.correct && t.answeredAt != null)
+    .sort((a, b) => a.answeredAt! - b.answeredAt!)[0];
+  if (firstRight) {
+    firstRight.bonus = true;
+    firstRight.total += PERCENT_FIRST_BONUS;
   }
   r.step = "reveal";
   s.deadline = null;
@@ -89,7 +104,9 @@ export function percentDeadline(s: GameState, r: PercentRound, ctx: Ctx): void {
       t.level = null;
       t.puzzleId = null;
       t.answer = null;
+      t.answeredAt = null;
       t.correct = null;
+      t.bonus = false;
     }
     r.step = "level";
     s.deadline = ctx.now + ms(SECONDS.percentLevel);
@@ -114,6 +131,8 @@ export function percentView(r: PercentRound, myTeam: string | null, bank: Bank):
       hasAnswered: t.answer !== null,
       correct: reveal ? t.correct : undefined,
       correctAnswer: reveal && p ? p.answer : undefined,
+      bonus: reveal ? !!t.bonus : undefined,
+      seconds: reveal && t.answeredAt != null && r.answerStart != null ? Math.round((t.answeredAt - r.answerStart) / 1000) : null,
       total: t.total,
     };
   }

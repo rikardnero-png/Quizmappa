@@ -37,6 +37,23 @@ describe("Procenten", () => {
     expect(score(h, "t1")).toBeGreaterThanOrEqual(4);
   });
 
+  it("laget som svarar rätt först får en bonuspoäng", () => {
+    const h = started();
+    h.choose("procenten");
+    h.act(h.captain("t1"), { type: "percentLevel", level: 90 });
+    h.act(h.captain("t2"), { type: "percentLevel", level: 90 });
+    const r = () => h.s.round as PercentRound;
+    const ans = (id: string) => bank.puzzles.find((p) => p.id === r().teams[id].puzzleId)!.answer;
+    h.wait(5);
+    h.act(h.captain("t2"), { type: "percentAnswer", text: ans("t2") });
+    h.wait(5);
+    h.act(h.captain("t1"), { type: "percentAnswer", text: ans("t1") });
+    expect(r().teams.t2.bonus).toBe(true);
+    expect(r().teams.t1.bonus).toBe(false);
+    expect(r().teams.t2.total).toBe(2);
+    expect(r().teams.t1.total).toBe(1);
+  });
+
   it("rättar tal snällt", () => {
     const p = bank.puzzles.find((x) => x.answer === "7,5")!;
     expect(isPercentCorrect(p, "7.5")).toBe(true);

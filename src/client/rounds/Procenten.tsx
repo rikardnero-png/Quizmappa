@@ -28,6 +28,7 @@ export function ProcentenView({ ctx, r }: { ctx: Ctx; r: PercentView }) {
         ) : captain ? (
           <>
             <p className="lead">Hur svår fråga vågar ni ta? Andelen visar hur många som brukar klara den.</p>
+            <p className="hint">⚡ Laget som svarar rätt snabbast får 1 bonuspoäng.</p>
             <div className="options">
               {LEVELS.map((l) => (
                 <button key={l.level} className="option" onClick={() => send({ type: "percentLevel", level: l.level })}>
@@ -85,6 +86,8 @@ export function ProcentenView({ ctx, r }: { ctx: Ctx; r: PercentView }) {
                     {t.name} ({x.level} %)
                   </span>
                   {x.correct ? <span className="ok">Rätt</span> : <span className="bad">Fel</span>}
+                  {x.bonus && <span className="bonus pop">⚡ Snabbast rätt +1</span>}
+                  {x.seconds != null && <span className="given">svarade efter {x.seconds} s</span>}
                   <span className="given full">{x.puzzle}</span>
                   <span className="given full">
                     Svar: {x.answer ?? "inget"} · rätt svar: <strong>{x.correctAnswer}</strong>

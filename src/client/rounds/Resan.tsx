@@ -15,7 +15,7 @@ export function ResanView({ ctx, r }: { ctx: Ctx; r: R }) {
     <section>
       <h2 className="title">Resan</h2>
       {!reveal && (
-        <div className="points-now">
+        <div className="points-now" key={r.currentPoints}>
           <strong>{r.currentPoints}</strong> poäng
         </div>
       )}

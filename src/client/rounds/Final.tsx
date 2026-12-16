@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Confetti } from "../effects";
 import { HostSkip, type Ctx } from "../GameScreen";
 import { TeamDot } from "./common";
 
@@ -158,6 +159,7 @@ export function FinishedView({ ctx }: { ctx: Ctx }) {
   const sorted = [...view.teams].sort((a, b) => b.score - a.score);
   return (
     <section className="finished">
+      <Confetti />
       <div className="trophy">🏆</div>
       <h2 className="title">
         {winners.length === 1 ? `${ctx.teamName(winners[0])} vinner!` : `Delad seger: ${winners.map(ctx.teamName).join(" och ")}`}

@@ -224,9 +224,20 @@ export interface PercentRound {
   kind: "procenten";
   question: number; // 0-baserat, vilken fråga i omgången
   step: "level" | "answer" | "reveal";
+  /** När svarstiden började (ms). */
+  answerStart?: number | null;
   teams: Record<
     string,
-    { level: PercentLevel | null; puzzleId: string | null; answer: string | null; correct: boolean | null; total: number }
+    {
+      level: PercentLevel | null;
+      puzzleId: string | null;
+      answer: string | null;
+      /** När laget svarade (ms), för bonusen till det lag som svarar rätt först. */
+      answeredAt?: number | null;
+      correct: boolean | null;
+      bonus?: boolean;
+      total: number;
+    }
   >;
 }
 
@@ -451,6 +462,10 @@ export type PercentView = {
       hasAnswered: boolean;
       correct?: boolean | null;
       correctAnswer?: string;
+      /** Laget svarade rätt först och fick bonuspoäng. */
+      bonus?: boolean;
+      /** Sekunder det tog att svara (visas efteråt). */
+      seconds?: number | null;
       total: number;
     }
   >;
