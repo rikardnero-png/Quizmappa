@@ -4,6 +4,9 @@ import { AnswerForm, TeamDot } from "./common";
 
 type R = Extract<RoundView, { kind: "resan" }>;
 
+/** Hur suddig bilden är vid varje ledtråd (px). */
+const BLUR = [28, 18, 11, 6, 3];
+
 export function ResanView({ ctx, r }: { ctx: Ctx; r: R }) {
   const { view, send } = ctx;
   const myTeam = view.me!.teamId;
@@ -17,6 +20,16 @@ export function ResanView({ ctx, r }: { ctx: Ctx; r: R }) {
       {!reveal && (
         <div className="points-now" key={r.currentPoints}>
           <strong>{r.currentPoints}</strong> poäng
+        </div>
+      )}
+      {!reveal && r.hintImage && (
+        <div className="hint-photo">
+          <img
+            src={r.hintImage}
+            alt=""
+            style={{ filter: `blur(${BLUR[Math.min(r.clues.length - 1, BLUR.length - 1)]}px) saturate(1.2)` }}
+          />
+          <span>Bilden blir skarpare för varje ledtråd</span>
         </div>
       )}
       <ol className="clues">
@@ -39,7 +52,20 @@ export function ResanView({ ctx, r }: { ctx: Ctx; r: R }) {
               {ctx.teamName(takenBy)} stoppade på {r.currentPoints} poäng. Ni kan stoppa först vid nästa ledtråd.
             </p>
           ) : ctx.amCaptainOf(myTeam) ? (
-            <AnswerForm button="Stoppa tåget!" placeholder="Vart är vi på väg?" onSubmit={(text) => send({ type: "resanAnswer", text })} />
+            <>
+              <AnswerForm button="Stoppa tåget!" placeholder="Vart är vi på väg?" onSubmit={(text) => send({ type: "resanAnswer", text })} />
+              <button
+                className="secondary big"
+                disabled={r.nextVotes.includes(myTeam)}
+                onClick={() => send({ type: "resanNext" })}
+              >
+                {r.nextVotes.includes(myTeam)
+                  ? "Väntar på att de andra lagen också går vidare…"
+                  : r.clues.length >= 5
+                    ? "Vi ger upp, visa svaret"
+                    : "Nästa nivå ⏭"}
+              </button>
+            </>
           ) : (
             <p className="hint">Viska till {ctx.captainName(myTeam)}, som stoppar tåget när ni vet.</p>
           )}

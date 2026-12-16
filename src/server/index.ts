@@ -112,8 +112,28 @@ export class Game extends Server<Env> {
   }
 }
 
+/**
+ * Resans bild under ledtrådarna hämtas via servern, så att filnamnet (som ofta
+ * innehåller resmålets namn) inte syns i mobilen.
+ */
+async function tripImage(id: string): Promise<Response> {
+  const trip = bank.trips.find((t) => t.id === id);
+  if (!trip?.image) return new Response("Hittades inte", { status: 404 });
+  const res = await fetch(trip.image.url, {
+    headers: { "User-Agent": "Quizmappa/1.0 (https://www.mediawiki.org/wiki/API:Etiquette)" },
+    cf: { cacheTtl: 60 * 60 * 24 * 7, cacheEverything: true },
+  }).catch(() => null);
+  if (!res || !res.ok) return new Response("Bilden kunde inte hämtas", { status: 502 });
+  return new Response(res.body, {
+    headers: { "Content-Type": res.headers.get("Content-Type") ?? "image/jpeg", "Cache-Control": "public, max-age=86400" },
+  });
+}
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
+    const url = new URL(request.url);
+    const m = url.pathname.match(/^\/api\/trip-image\/([a-z0-9-]+)$/);
+    if (m) return tripImage(m[1]);
     return (await routePartykitRequest(request, env)) || new Response("Hittades inte", { status: 404 });
   },
 } satisfies ExportedHandler<Env>;

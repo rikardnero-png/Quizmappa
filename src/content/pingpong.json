@@ -1167,5 +1167,1668 @@
         "text": "Åkerbär"
       }
     ]
+  },
+  {
+    "id": "amne-09",
+    "topic": "Länder i Asien",
+    "open": true,
+    "answers": [
+      {
+        "text": "Afghanistan"
+      },
+      {
+        "text": "Armenien"
+      },
+      {
+        "text": "Azerbajdzjan"
+      },
+      {
+        "text": "Bahrain"
+      },
+      {
+        "text": "Bangladesh"
+      },
+      {
+        "text": "Bhutan"
+      },
+      {
+        "text": "Brunei"
+      },
+      {
+        "text": "Filippinerna"
+      },
+      {
+        "text": "Förenade arabemiraten"
+      },
+      {
+        "text": "Georgien"
+      },
+      {
+        "text": "Indien"
+      },
+      {
+        "text": "Indonesien"
+      },
+      {
+        "text": "Irak"
+      },
+      {
+        "text": "Iran"
+      },
+      {
+        "text": "Israel"
+      },
+      {
+        "text": "Japan"
+      },
+      {
+        "text": "Jemen"
+      },
+      {
+        "text": "Jordanien"
+      },
+      {
+        "text": "Kambodja"
+      },
+      {
+        "text": "Kazakstan"
+      },
+      {
+        "text": "Kina"
+      },
+      {
+        "text": "Kirgizistan"
+      },
+      {
+        "text": "Kuwait"
+      },
+      {
+        "text": "Laos"
+      },
+      {
+        "text": "Libanon"
+      },
+      {
+        "text": "Malaysia"
+      },
+      {
+        "text": "Maldiverna"
+      },
+      {
+        "text": "Mongoliet"
+      },
+      {
+        "text": "Myanmar"
+      },
+      {
+        "text": "Nepal"
+      },
+      {
+        "text": "Nordkorea"
+      },
+      {
+        "text": "Oman"
+      },
+      {
+        "text": "Pakistan"
+      },
+      {
+        "text": "Palestina"
+      },
+      {
+        "text": "Qatar"
+      },
+      {
+        "text": "Ryssland"
+      },
+      {
+        "text": "Saudiarabien"
+      },
+      {
+        "text": "Singapore"
+      },
+      {
+        "text": "Sri Lanka"
+      },
+      {
+        "text": "Sydkorea"
+      },
+      {
+        "text": "Syrien"
+      },
+      {
+        "text": "Tadzjikistan"
+      },
+      {
+        "text": "Taiwan"
+      },
+      {
+        "text": "Thailand"
+      },
+      {
+        "text": "Turkiet"
+      },
+      {
+        "text": "Turkmenistan"
+      },
+      {
+        "text": "Uzbekistan"
+      },
+      {
+        "text": "Vietnam"
+      },
+      {
+        "text": "Östtimor"
+      },
+      {
+        "text": "Cypern"
+      }
+    ]
+  },
+  {
+    "id": "amne-10",
+    "topic": "Länder i Nord- och Sydamerika",
+    "answers": [
+      {
+        "text": "Antigua och Barbuda"
+      },
+      {
+        "text": "Argentina"
+      },
+      {
+        "text": "Bahamas"
+      },
+      {
+        "text": "Barbados"
+      },
+      {
+        "text": "Belize"
+      },
+      {
+        "text": "Bolivia"
+      },
+      {
+        "text": "Brasilien"
+      },
+      {
+        "text": "Chile"
+      },
+      {
+        "text": "Colombia"
+      },
+      {
+        "text": "Costa Rica"
+      },
+      {
+        "text": "Dominica"
+      },
+      {
+        "text": "Dominikanska republiken"
+      },
+      {
+        "text": "Ecuador"
+      },
+      {
+        "text": "El Salvador"
+      },
+      {
+        "text": "Grenada"
+      },
+      {
+        "text": "Guatemala"
+      },
+      {
+        "text": "Guyana"
+      },
+      {
+        "text": "Haiti"
+      },
+      {
+        "text": "Honduras"
+      },
+      {
+        "text": "Jamaica"
+      },
+      {
+        "text": "Kanada"
+      },
+      {
+        "text": "Kuba"
+      },
+      {
+        "text": "Mexiko"
+      },
+      {
+        "text": "Nicaragua"
+      },
+      {
+        "text": "Panama"
+      },
+      {
+        "text": "Paraguay"
+      },
+      {
+        "text": "Peru"
+      },
+      {
+        "text": "Saint Kitts och Nevis"
+      },
+      {
+        "text": "Saint Lucia"
+      },
+      {
+        "text": "Saint Vincent och Grenadinerna"
+      },
+      {
+        "text": "Surinam"
+      },
+      {
+        "text": "Trinidad och Tobago"
+      },
+      {
+        "text": "Uruguay"
+      },
+      {
+        "text": "USA"
+      },
+      {
+        "text": "Venezuela"
+      }
+    ]
+  },
+  {
+    "id": "amne-11",
+    "topic": "Grundämnen",
+    "open": true,
+    "answers": [
+      {
+        "text": "Väte"
+      },
+      {
+        "text": "Helium"
+      },
+      {
+        "text": "Litium"
+      },
+      {
+        "text": "Beryllium"
+      },
+      {
+        "text": "Bor"
+      },
+      {
+        "text": "Kol"
+      },
+      {
+        "text": "Kväve"
+      },
+      {
+        "text": "Syre"
+      },
+      {
+        "text": "Fluor"
+      },
+      {
+        "text": "Neon"
+      },
+      {
+        "text": "Natrium"
+      },
+      {
+        "text": "Magnesium"
+      },
+      {
+        "text": "Aluminium"
+      },
+      {
+        "text": "Kisel"
+      },
+      {
+        "text": "Fosfor"
+      },
+      {
+        "text": "Svavel"
+      },
+      {
+        "text": "Klor"
+      },
+      {
+        "text": "Argon"
+      },
+      {
+        "text": "Kalium"
+      },
+      {
+        "text": "Kalcium"
+      },
+      {
+        "text": "Titan"
+      },
+      {
+        "text": "Krom"
+      },
+      {
+        "text": "Mangan"
+      },
+      {
+        "text": "Järn"
+      },
+      {
+        "text": "Kobolt"
+      },
+      {
+        "text": "Nickel"
+      },
+      {
+        "text": "Koppar"
+      },
+      {
+        "text": "Zink"
+      },
+      {
+        "text": "Arsenik"
+      },
+      {
+        "text": "Selen"
+      },
+      {
+        "text": "Brom"
+      },
+      {
+        "text": "Krypton"
+      },
+      {
+        "text": "Silver"
+      },
+      {
+        "text": "Tenn"
+      },
+      {
+        "text": "Jod"
+      },
+      {
+        "text": "Xenon"
+      },
+      {
+        "text": "Platina"
+      },
+      {
+        "text": "Guld"
+      },
+      {
+        "text": "Kvicksilver"
+      },
+      {
+        "text": "Bly"
+      },
+      {
+        "text": "Radon"
+      },
+      {
+        "text": "Radium"
+      },
+      {
+        "text": "Uran"
+      },
+      {
+        "text": "Plutonium"
+      },
+      {
+        "text": "Volfram"
+      },
+      {
+        "text": "Wolfram"
+      },
+      {
+        "text": "Iridium"
+      },
+      {
+        "text": "Osmium"
+      },
+      {
+        "text": "Kadmium"
+      },
+      {
+        "text": "Strontium"
+      },
+      {
+        "text": "Barium"
+      },
+      {
+        "text": "Cesium"
+      },
+      {
+        "text": "Vismut"
+      },
+      {
+        "text": "Antimon"
+      },
+      {
+        "text": "Germanium"
+      },
+      {
+        "text": "Gallium"
+      },
+      {
+        "text": "Indium"
+      },
+      {
+        "text": "Polonium"
+      },
+      {
+        "text": "Torium"
+      },
+      {
+        "text": "Americium"
+      },
+      {
+        "text": "Einsteinium"
+      },
+      {
+        "text": "Nobelium"
+      },
+      {
+        "text": "Rubidium"
+      },
+      {
+        "text": "Zirkonium"
+      },
+      {
+        "text": "Vanadin"
+      },
+      {
+        "text": "Skandium"
+      },
+      {
+        "text": "Yttrium"
+      },
+      {
+        "text": "Ytterbium"
+      },
+      {
+        "text": "Erbium"
+      },
+      {
+        "text": "Terbium"
+      },
+      {
+        "text": "Holmium"
+      },
+      {
+        "text": "Tantal"
+      },
+      {
+        "text": "Molybden"
+      },
+      {
+        "text": "Palladium"
+      },
+      {
+        "text": "Rodium"
+      },
+      {
+        "text": "Rutenium"
+      },
+      {
+        "text": "Teknetium"
+      },
+      {
+        "text": "Neodym"
+      },
+      {
+        "text": "Lantan"
+      },
+      {
+        "text": "Cerium"
+      }
+    ]
+  },
+  {
+    "id": "amne-12",
+    "topic": "Svenska städer",
+    "open": true,
+    "answers": [
+      {
+        "text": "Stockholm"
+      },
+      {
+        "text": "Göteborg"
+      },
+      {
+        "text": "Malmö"
+      },
+      {
+        "text": "Uppsala"
+      },
+      {
+        "text": "Västerås"
+      },
+      {
+        "text": "Örebro"
+      },
+      {
+        "text": "Linköping"
+      },
+      {
+        "text": "Helsingborg"
+      },
+      {
+        "text": "Jönköping"
+      },
+      {
+        "text": "Norrköping"
+      },
+      {
+        "text": "Lund"
+      },
+      {
+        "text": "Umeå"
+      },
+      {
+        "text": "Gävle"
+      },
+      {
+        "text": "Borås"
+      },
+      {
+        "text": "Södertälje"
+      },
+      {
+        "text": "Eskilstuna"
+      },
+      {
+        "text": "Halmstad"
+      },
+      {
+        "text": "Växjö"
+      },
+      {
+        "text": "Karlstad"
+      },
+      {
+        "text": "Sundsvall"
+      },
+      {
+        "text": "Östersund"
+      },
+      {
+        "text": "Trollhättan"
+      },
+      {
+        "text": "Luleå"
+      },
+      {
+        "text": "Kalmar"
+      },
+      {
+        "text": "Kristianstad"
+      },
+      {
+        "text": "Skövde"
+      },
+      {
+        "text": "Falun"
+      },
+      {
+        "text": "Karlskrona"
+      },
+      {
+        "text": "Uddevalla"
+      },
+      {
+        "text": "Borlänge"
+      },
+      {
+        "text": "Varberg"
+      },
+      {
+        "text": "Nyköping"
+      },
+      {
+        "text": "Skellefteå"
+      },
+      {
+        "text": "Örnsköldsvik"
+      },
+      {
+        "text": "Kiruna"
+      },
+      {
+        "text": "Visby"
+      },
+      {
+        "text": "Ystad"
+      },
+      {
+        "text": "Trelleborg"
+      },
+      {
+        "text": "Landskrona"
+      },
+      {
+        "text": "Ängelholm"
+      },
+      {
+        "text": "Motala"
+      },
+      {
+        "text": "Lidköping"
+      },
+      {
+        "text": "Piteå"
+      },
+      {
+        "text": "Härnösand"
+      },
+      {
+        "text": "Kramfors"
+      },
+      {
+        "text": "Sollefteå"
+      },
+      {
+        "text": "Hudiksvall"
+      },
+      {
+        "text": "Söderhamn"
+      },
+      {
+        "text": "Sandviken"
+      },
+      {
+        "text": "Mora"
+      },
+      {
+        "text": "Ludvika"
+      },
+      {
+        "text": "Köping"
+      },
+      {
+        "text": "Arboga"
+      },
+      {
+        "text": "Enköping"
+      },
+      {
+        "text": "Norrtälje"
+      },
+      {
+        "text": "Strängnäs"
+      },
+      {
+        "text": "Katrineholm"
+      },
+      {
+        "text": "Mjölby"
+      },
+      {
+        "text": "Vimmerby"
+      },
+      {
+        "text": "Västervik"
+      },
+      {
+        "text": "Oskarshamn"
+      },
+      {
+        "text": "Ljungby"
+      },
+      {
+        "text": "Värnamo"
+      },
+      {
+        "text": "Nässjö"
+      },
+      {
+        "text": "Eksjö"
+      },
+      {
+        "text": "Tranås"
+      },
+      {
+        "text": "Alingsås"
+      },
+      {
+        "text": "Kungsbacka"
+      },
+      {
+        "text": "Kungälv"
+      },
+      {
+        "text": "Lysekil"
+      },
+      {
+        "text": "Strömstad"
+      },
+      {
+        "text": "Mariestad"
+      },
+      {
+        "text": "Falköping"
+      },
+      {
+        "text": "Vänersborg"
+      },
+      {
+        "text": "Karlshamn"
+      },
+      {
+        "text": "Ronneby"
+      },
+      {
+        "text": "Sölvesborg"
+      },
+      {
+        "text": "Hässleholm"
+      },
+      {
+        "text": "Eslöv"
+      },
+      {
+        "text": "Lomma"
+      },
+      {
+        "text": "Haparanda"
+      },
+      {
+        "text": "Gällivare"
+      },
+      {
+        "text": "Arvika"
+      },
+      {
+        "text": "Kristinehamn"
+      },
+      {
+        "text": "Säffle"
+      },
+      {
+        "text": "Hagfors"
+      },
+      {
+        "text": "Avesta"
+      },
+      {
+        "text": "Sala"
+      },
+      {
+        "text": "Fagersta"
+      },
+      {
+        "text": "Gnosjö"
+      },
+      {
+        "text": "Gislaved"
+      },
+      {
+        "text": "Simrishamn"
+      },
+      {
+        "text": "Höganäs"
+      },
+      {
+        "text": "Båstad"
+      },
+      {
+        "text": "Laholm"
+      },
+      {
+        "text": "Falkenberg"
+      },
+      {
+        "text": "Kalix"
+      },
+      {
+        "text": "Boden"
+      },
+      {
+        "text": "Lycksele"
+      },
+      {
+        "text": "Vilhelmina"
+      },
+      {
+        "text": "Sälen"
+      },
+      {
+        "text": "Åre"
+      }
+    ]
+  },
+  {
+    "id": "amne-13",
+    "topic": "Djur som lever vilt i Sverige",
+    "open": true,
+    "answers": [
+      {
+        "text": "Älg"
+      },
+      {
+        "text": "Rådjur"
+      },
+      {
+        "text": "Kronhjort"
+      },
+      {
+        "text": "Dovhjort"
+      },
+      {
+        "text": "Vildsvin"
+      },
+      {
+        "text": "Ren"
+      },
+      {
+        "text": "Varg"
+      },
+      {
+        "text": "Björn"
+      },
+      {
+        "text": "Lodjur"
+      },
+      {
+        "text": "Järv"
+      },
+      {
+        "text": "Räv"
+      },
+      {
+        "text": "Grävling"
+      },
+      {
+        "text": "Utter"
+      },
+      {
+        "text": "Mård"
+      },
+      {
+        "text": "Hermelin"
+      },
+      {
+        "text": "Vessla"
+      },
+      {
+        "text": "Mink"
+      },
+      {
+        "text": "Bäver"
+      },
+      {
+        "text": "Hare"
+      },
+      {
+        "text": "Skogshare"
+      },
+      {
+        "text": "Fälthare"
+      },
+      {
+        "text": "Ekorre"
+      },
+      {
+        "text": "Igelkott"
+      },
+      {
+        "text": "Fladdermus"
+      },
+      {
+        "text": "Mullvad"
+      },
+      {
+        "text": "Sork"
+      },
+      {
+        "text": "Lämmel"
+      },
+      {
+        "text": "Fjällräv"
+      },
+      {
+        "text": "Gråsäl"
+      },
+      {
+        "text": "Knubbsäl"
+      },
+      {
+        "text": "Vikaresäl"
+      },
+      {
+        "text": "Tumlare"
+      },
+      {
+        "text": "Huggorm"
+      },
+      {
+        "text": "Snok"
+      },
+      {
+        "text": "Kopparödla"
+      },
+      {
+        "text": "Skogsödla"
+      },
+      {
+        "text": "Groda"
+      },
+      {
+        "text": "Padda"
+      },
+      {
+        "text": "Örn"
+      },
+      {
+        "text": "Havsörn"
+      },
+      {
+        "text": "Kungsörn"
+      },
+      {
+        "text": "Uggla"
+      },
+      {
+        "text": "Berguv"
+      },
+      {
+        "text": "Hök"
+      },
+      {
+        "text": "Duvhök"
+      },
+      {
+        "text": "Ormvråk"
+      },
+      {
+        "text": "Kråka"
+      },
+      {
+        "text": "Korp"
+      },
+      {
+        "text": "Skata"
+      },
+      {
+        "text": "Kaja"
+      },
+      {
+        "text": "Trana"
+      },
+      {
+        "text": "Svan"
+      },
+      {
+        "text": "Gräsand"
+      },
+      {
+        "text": "Gås"
+      },
+      {
+        "text": "Kanadagås"
+      },
+      {
+        "text": "Måsar"
+      },
+      {
+        "text": "Fiskmås"
+      },
+      {
+        "text": "Trut"
+      },
+      {
+        "text": "Lom"
+      },
+      {
+        "text": "Storlom"
+      },
+      {
+        "text": "Lunnefågel"
+      },
+      {
+        "text": "Tjäder"
+      },
+      {
+        "text": "Orre"
+      },
+      {
+        "text": "Järpe"
+      },
+      {
+        "text": "Ripa"
+      },
+      {
+        "text": "Hackspett"
+      },
+      {
+        "text": "Gök"
+      },
+      {
+        "text": "Svala"
+      },
+      {
+        "text": "Sparv"
+      },
+      {
+        "text": "Talgoxe"
+      },
+      {
+        "text": "Blåmes"
+      },
+      {
+        "text": "Rödhake"
+      },
+      {
+        "text": "Koltrast"
+      },
+      {
+        "text": "Bofink"
+      },
+      {
+        "text": "Domherre"
+      },
+      {
+        "text": "Stare"
+      },
+      {
+        "text": "Lärka"
+      },
+      {
+        "text": "Näktergal"
+      },
+      {
+        "text": "Gädda"
+      },
+      {
+        "text": "Abborre"
+      },
+      {
+        "text": "Gös"
+      },
+      {
+        "text": "Lax"
+      },
+      {
+        "text": "Öring"
+      },
+      {
+        "text": "Sill"
+      },
+      {
+        "text": "Strömming"
+      },
+      {
+        "text": "Torsk"
+      },
+      {
+        "text": "Ål"
+      },
+      {
+        "text": "Brax"
+      },
+      {
+        "text": "Mört"
+      }
+    ]
+  },
+  {
+    "id": "amne-14",
+    "topic": "Grönsaker",
+    "open": true,
+    "answers": [
+      {
+        "text": "Morot"
+      },
+      {
+        "text": "Potatis"
+      },
+      {
+        "text": "Lök"
+      },
+      {
+        "text": "Gul lök"
+      },
+      {
+        "text": "Rödlök"
+      },
+      {
+        "text": "Purjolök"
+      },
+      {
+        "text": "Vitlök"
+      },
+      {
+        "text": "Gurka"
+      },
+      {
+        "text": "Tomat"
+      },
+      {
+        "text": "Paprika"
+      },
+      {
+        "text": "Sallad"
+      },
+      {
+        "text": "Isbergssallad"
+      },
+      {
+        "text": "Spenat"
+      },
+      {
+        "text": "Grönkål"
+      },
+      {
+        "text": "Vitkål"
+      },
+      {
+        "text": "Rödkål"
+      },
+      {
+        "text": "Blomkål"
+      },
+      {
+        "text": "Broccoli"
+      },
+      {
+        "text": "Brysselkål"
+      },
+      {
+        "text": "Kålrot"
+      },
+      {
+        "text": "Rödbeta"
+      },
+      {
+        "text": "Palsternacka"
+      },
+      {
+        "text": "Selleri"
+      },
+      {
+        "text": "Rotselleri"
+      },
+      {
+        "text": "Majs"
+      },
+      {
+        "text": "Ärta"
+      },
+      {
+        "text": "Ärter"
+      },
+      {
+        "text": "Böna"
+      },
+      {
+        "text": "Bönor"
+      },
+      {
+        "text": "Haricots verts"
+      },
+      {
+        "text": "Zucchini"
+      },
+      {
+        "text": "Squash"
+      },
+      {
+        "text": "Aubergine"
+      },
+      {
+        "text": "Pumpa"
+      },
+      {
+        "text": "Rädisa"
+      },
+      {
+        "text": "Kronärtskocka"
+      },
+      {
+        "text": "Sparris"
+      },
+      {
+        "text": "Fänkål"
+      },
+      {
+        "text": "Mangold"
+      },
+      {
+        "text": "Rucola"
+      },
+      {
+        "text": "Pak choi"
+      },
+      {
+        "text": "Sötpotatis"
+      },
+      {
+        "text": "Jordärtskocka"
+      },
+      {
+        "text": "Pepparrot"
+      },
+      {
+        "text": "Ingefära"
+      },
+      {
+        "text": "Chili"
+      },
+      {
+        "text": "Avokado"
+      },
+      {
+        "text": "Oliv"
+      },
+      {
+        "text": "Svamp"
+      },
+      {
+        "text": "Champinjon"
+      },
+      {
+        "text": "Kantarell"
+      }
+    ]
+  },
+  {
+    "id": "amne-15",
+    "topic": "Hundraser",
+    "open": true,
+    "answers": [
+      {
+        "text": "Labrador"
+      },
+      {
+        "text": "Golden retriever"
+      },
+      {
+        "text": "Schäfer"
+      },
+      {
+        "text": "Tax"
+      },
+      {
+        "text": "Pudel"
+      },
+      {
+        "text": "Chihuahua"
+      },
+      {
+        "text": "Mops"
+      },
+      {
+        "text": "Beagle"
+      },
+      {
+        "text": "Boxer"
+      },
+      {
+        "text": "Rottweiler"
+      },
+      {
+        "text": "Dobermann"
+      },
+      {
+        "text": "Husky"
+      },
+      {
+        "text": "Siberian husky"
+      },
+      {
+        "text": "Malamute"
+      },
+      {
+        "text": "Border collie"
+      },
+      {
+        "text": "Collie"
+      },
+      {
+        "text": "Shetland sheepdog"
+      },
+      {
+        "text": "Cocker spaniel"
+      },
+      {
+        "text": "Springer spaniel"
+      },
+      {
+        "text": "Cavalier King Charles spaniel"
+      },
+      {
+        "text": "Jack Russell"
+      },
+      {
+        "text": "Yorkshireterrier"
+      },
+      {
+        "text": "Bulldogg"
+      },
+      {
+        "text": "Fransk bulldogg"
+      },
+      {
+        "text": "Engelsk bulldogg"
+      },
+      {
+        "text": "Mastiff"
+      },
+      {
+        "text": "Sankt bernhardshund"
+      },
+      {
+        "text": "Grand danois"
+      },
+      {
+        "text": "Dalmatiner"
+      },
+      {
+        "text": "Basset"
+      },
+      {
+        "text": "Blodhund"
+      },
+      {
+        "text": "Greyhound"
+      },
+      {
+        "text": "Whippet"
+      },
+      {
+        "text": "Vinthund"
+      },
+      {
+        "text": "Schnauzer"
+      },
+      {
+        "text": "Dvärgschnauzer"
+      },
+      {
+        "text": "Pomeranian"
+      },
+      {
+        "text": "Shih tzu"
+      },
+      {
+        "text": "Lhasa apso"
+      },
+      {
+        "text": "Maltes"
+      },
+      {
+        "text": "Bichon frisé"
+      },
+      {
+        "text": "Papillon"
+      },
+      {
+        "text": "Samojed"
+      },
+      {
+        "text": "Akita"
+      },
+      {
+        "text": "Shiba"
+      },
+      {
+        "text": "Chow chow"
+      },
+      {
+        "text": "Shar pei"
+      },
+      {
+        "text": "Bernersennen"
+      },
+      {
+        "text": "Newfoundland"
+      },
+      {
+        "text": "Leonberger"
+      },
+      {
+        "text": "Grosspitz"
+      },
+      {
+        "text": "Jämthund"
+      },
+      {
+        "text": "Norrbottenspets"
+      },
+      {
+        "text": "Svensk lapphund"
+      },
+      {
+        "text": "Västgötaspets"
+      },
+      {
+        "text": "Drever"
+      },
+      {
+        "text": "Hamiltonstövare"
+      },
+      {
+        "text": "Smålandsstövare"
+      },
+      {
+        "text": "Irländsk setter"
+      },
+      {
+        "text": "Vorsteh"
+      },
+      {
+        "text": "Weimaraner"
+      },
+      {
+        "text": "Pointer"
+      },
+      {
+        "text": "Corgi"
+      },
+      {
+        "text": "Welsh corgi"
+      },
+      {
+        "text": "Australian shepherd"
+      },
+      {
+        "text": "Staffordshire bullterrier"
+      },
+      {
+        "text": "Bullterrier"
+      },
+      {
+        "text": "Pitbull"
+      },
+      {
+        "text": "Cane corso"
+      },
+      {
+        "text": "Rhodesian ridgeback"
+      },
+      {
+        "text": "Afghanhund"
+      },
+      {
+        "text": "Basenji"
+      },
+      {
+        "text": "Westie"
+      },
+      {
+        "text": "Cairnterrier"
+      },
+      {
+        "text": "Skotsk terrier"
+      },
+      {
+        "text": "Airedaleterrier"
+      },
+      {
+        "text": "Foxterrier"
+      },
+      {
+        "text": "Havanese"
+      },
+      {
+        "text": "Kooikerhondje"
+      },
+      {
+        "text": "Lagotto"
+      }
+    ]
+  },
+  {
+    "id": "amne-16",
+    "topic": "Huvudstäder i Asien",
+    "open": true,
+    "answers": [
+      {
+        "text": "Peking"
+      },
+      {
+        "text": "Tokyo"
+      },
+      {
+        "text": "Seoul"
+      },
+      {
+        "text": "Pyongyang"
+      },
+      {
+        "text": "Ulan Bator"
+      },
+      {
+        "text": "Taipei"
+      },
+      {
+        "text": "Hanoi"
+      },
+      {
+        "text": "Bangkok"
+      },
+      {
+        "text": "Vientiane"
+      },
+      {
+        "text": "Phnom Penh"
+      },
+      {
+        "text": "Naypyidaw"
+      },
+      {
+        "text": "Kuala Lumpur"
+      },
+      {
+        "text": "Singapore"
+      },
+      {
+        "text": "Jakarta"
+      },
+      {
+        "text": "Manila"
+      },
+      {
+        "text": "Bandar Seri Begawan"
+      },
+      {
+        "text": "Dili"
+      },
+      {
+        "text": "New Delhi"
+      },
+      {
+        "text": "Islamabad"
+      },
+      {
+        "text": "Kabul"
+      },
+      {
+        "text": "Katmandu"
+      },
+      {
+        "text": "Thimphu"
+      },
+      {
+        "text": "Dhaka"
+      },
+      {
+        "text": "Colombo"
+      },
+      {
+        "text": "Malé"
+      },
+      {
+        "text": "Teheran"
+      },
+      {
+        "text": "Bagdad"
+      },
+      {
+        "text": "Damaskus"
+      },
+      {
+        "text": "Beirut"
+      },
+      {
+        "text": "Amman"
+      },
+      {
+        "text": "Jerusalem"
+      },
+      {
+        "text": "Riyadh"
+      },
+      {
+        "text": "Sanaa"
+      },
+      {
+        "text": "Muskot"
+      },
+      {
+        "text": "Abu Dhabi"
+      },
+      {
+        "text": "Doha"
+      },
+      {
+        "text": "Manama"
+      },
+      {
+        "text": "Kuwait"
+      },
+      {
+        "text": "Ankara"
+      },
+      {
+        "text": "Jerevan"
+      },
+      {
+        "text": "Baku"
+      },
+      {
+        "text": "Tbilisi"
+      },
+      {
+        "text": "Astana"
+      },
+      {
+        "text": "Tasjkent"
+      },
+      {
+        "text": "Bisjkek"
+      },
+      {
+        "text": "Dusjanbe"
+      },
+      {
+        "text": "Asjchabad"
+      },
+      {
+        "text": "Moskva"
+      },
+      {
+        "text": "Nicosia"
+      }
+    ]
   }
 ]

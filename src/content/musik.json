@@ -1,0 +1,366 @@
+{
+  "lines": [
+    {
+      "id": "rad-01",
+      "line": "Du gamla, du fria, du fjällhöga nord",
+      "song": "Du gamla, du fria",
+      "by": "Richard Dybeck"
+    },
+    {
+      "id": "rad-02",
+      "line": "Små grodorna, små grodorna är lustiga att se",
+      "song": "Små grodorna",
+      "by": "traditionell"
+    },
+    {
+      "id": "rad-03",
+      "line": "Gubben Noak, gubben Noak var en hedersman",
+      "song": "Gubben Noak",
+      "by": "Carl Michael Bellman"
+    },
+    {
+      "id": "rad-04",
+      "line": "Nu tändas tusen juleljus på jordens mörka rund",
+      "song": "Nu tändas tusen juleljus",
+      "by": "Emmy Köhler"
+    },
+    {
+      "id": "rad-05",
+      "line": "Vintern rasat ut bland våra fjällar",
+      "song": "Vintern rasat (Längtan till landet)",
+      "by": "Herman Sätherberg"
+    },
+    {
+      "id": "rad-06",
+      "line": "Den blomstertid nu kommer med lust och fägring stor",
+      "song": "Den blomstertid nu kommer",
+      "by": "Israel Kolmodin"
+    },
+    {
+      "id": "rad-07",
+      "line": "Sov du lilla videung, än så är det vinter",
+      "song": "Videvisan",
+      "by": "Zacharias Topelius och Alice Tegnér"
+    },
+    {
+      "id": "rad-08",
+      "line": "Midnatt råder, tyst det är i husen",
+      "song": "Tomtarnas julnatt",
+      "by": "Alfred Smedberg"
+    },
+    {
+      "id": "rad-09",
+      "line": "Vi gå över daggstänkta berg, fallera",
+      "song": "Vi gå över daggstänkta berg",
+      "by": "Olof Thunman"
+    },
+    {
+      "id": "rad-10",
+      "line": "Natten går tunga fjät runt gård och stuva",
+      "song": "Sankta Lucia",
+      "by": "Sigrid Elmblad"
+    },
+    {
+      "id": "rad-11",
+      "line": "Vem kan segla förutan vind?",
+      "song": "Vem kan segla förutan vind",
+      "by": "traditionell"
+    },
+    {
+      "id": "rad-12",
+      "line": "Fjäriln vingad syns på Haga",
+      "song": "Fjäriln vingad",
+      "by": "Carl Michael Bellman"
+    },
+    {
+      "id": "rad-13",
+      "line": "Björnen sover, björnen sover i sitt lugna bo",
+      "song": "Björnen sover",
+      "by": "traditionell"
+    },
+    {
+      "id": "rad-14",
+      "line": "Prästens lilla kråka skulle ut och åka",
+      "song": "Prästens lilla kråka",
+      "by": "traditionell"
+    },
+    {
+      "id": "rad-15",
+      "line": "Uti vår hage där växa blå bär",
+      "song": "Uti vår hage",
+      "by": "traditionell"
+    },
+    {
+      "id": "rad-16",
+      "line": "Mors lilla Olle i skogen gick",
+      "song": "Mors lilla Olle",
+      "by": "Johan Nybom"
+    },
+    {
+      "id": "rad-17",
+      "line": "Härlig är jorden, härlig är Guds himmel",
+      "song": "Härlig är jorden",
+      "by": "B. S. Ingemann"
+    },
+    {
+      "id": "rad-18",
+      "line": "Sverige, Sverige, fosterland",
+      "song": "Sverige",
+      "by": "Verner von Heidenstam och Wilhelm Stenhammar"
+    },
+    {
+      "id": "rad-19",
+      "line": "Ur svenska hjärtans djup en gång",
+      "song": "Kungssången",
+      "by": "Herman Sätherberg"
+    },
+    {
+      "id": "rad-20",
+      "line": "Hej tomtegubbar, slå i glasen",
+      "song": "Hej tomtegubbar",
+      "by": "traditionell"
+    }
+  ],
+  "words": [
+    {
+      "id": "ord-01",
+      "line": "Du gamla, du fria, du fjällhöga …",
+      "options": [
+        "nord",
+        "berg",
+        "mark",
+        "fjäll",
+        "land"
+      ],
+      "correct": 0
+    },
+    {
+      "id": "ord-02",
+      "line": "Små grodorna, små grodorna är lustiga att …",
+      "options": [
+        "ha",
+        "få",
+        "ge",
+        "se",
+        "slå"
+      ],
+      "correct": 3
+    },
+    {
+      "id": "ord-03",
+      "line": "Gubben Noak, gubben Noak var en …",
+      "options": [
+        "gammal man",
+        "hedersman",
+        "timmerman",
+        "sjöman",
+        "bondeman"
+      ],
+      "correct": 1
+    },
+    {
+      "id": "ord-04",
+      "line": "Nu tändas tusen juleljus på jordens mörka …",
+      "options": [
+        "rund",
+        "mund",
+        "stund",
+        "grund",
+        "jord"
+      ],
+      "correct": 0
+    },
+    {
+      "id": "ord-05",
+      "line": "Vintern rasat ut bland våra …",
+      "options": [
+        "gårdar",
+        "skogar",
+        "fjällar",
+        "berg",
+        "dalar"
+      ],
+      "correct": 2
+    },
+    {
+      "id": "ord-06",
+      "line": "Den blomstertid nu kommer med lust och fägring …",
+      "options": [
+        "god",
+        "stor",
+        "ny",
+        "rik",
+        "skön"
+      ],
+      "correct": 1
+    },
+    {
+      "id": "ord-07",
+      "line": "Sov du lilla videung, än så är det …",
+      "options": [
+        "mörkt",
+        "tidigt",
+        "kallt",
+        "natt",
+        "vinter"
+      ],
+      "correct": 4
+    },
+    {
+      "id": "ord-08",
+      "line": "Midnatt råder, tyst det är i …",
+      "options": [
+        "natten",
+        "salen",
+        "stugan",
+        "husen",
+        "skogen"
+      ],
+      "correct": 3
+    },
+    {
+      "id": "ord-09",
+      "line": "Natten går tunga fjät runt gård och …",
+      "options": [
+        "stuva",
+        "hus",
+        "äng",
+        "skog",
+        "by"
+      ],
+      "correct": 0
+    },
+    {
+      "id": "ord-10",
+      "line": "Björnen sover, björnen sover i sitt lugna …",
+      "options": [
+        "hus",
+        "ide",
+        "bo",
+        "rum",
+        "hem"
+      ],
+      "correct": 2
+    },
+    {
+      "id": "ord-11",
+      "line": "Prästens lilla kråka skulle ut och …",
+      "options": [
+        "leka",
+        "flyga",
+        "äta",
+        "hoppa",
+        "åka"
+      ],
+      "correct": 4
+    },
+    {
+      "id": "ord-12",
+      "line": "Uti vår hage där växa blå …",
+      "options": [
+        "bär",
+        "strån",
+        "vingar",
+        "klöver",
+        "blommor"
+      ],
+      "correct": 0
+    },
+    {
+      "id": "ord-13",
+      "line": "Mors lilla Olle i skogen …",
+      "options": [
+        "gick",
+        "satt",
+        "bodde",
+        "sprang",
+        "låg"
+      ],
+      "correct": 0
+    },
+    {
+      "id": "ord-14",
+      "line": "Härlig är jorden, härlig är Guds …",
+      "options": [
+        "himmel",
+        "värld",
+        "skapelse",
+        "natur",
+        "sol"
+      ],
+      "correct": 0
+    },
+    {
+      "id": "ord-15",
+      "line": "Hej tomtegubbar, slå i …",
+      "options": [
+        "dörren",
+        "glasen",
+        "händerna",
+        "bordet",
+        "trumman"
+      ],
+      "correct": 1
+    },
+    {
+      "id": "ord-16",
+      "line": "Fjäriln vingad syns på …",
+      "options": [
+        "Haga",
+        "ängen",
+        "Solna",
+        "Djurgården",
+        "Skansen"
+      ],
+      "correct": 0
+    },
+    {
+      "id": "ord-17",
+      "line": "Vem kan segla förutan …",
+      "options": [
+        "båt",
+        "åror",
+        "segel",
+        "vind",
+        "hav"
+      ],
+      "correct": 3
+    },
+    {
+      "id": "ord-18",
+      "line": "Ja, må hon leva uti hundrade …",
+      "options": [
+        "somrar",
+        "år",
+        "dagar",
+        "vintrar",
+        "länge"
+      ],
+      "correct": 1
+    },
+    {
+      "id": "ord-19",
+      "line": "Ur svenska hjärtans djup en …",
+      "options": [
+        "gåva",
+        "dag",
+        "sång",
+        "stund",
+        "gång"
+      ],
+      "correct": 4
+    },
+    {
+      "id": "ord-20",
+      "line": "Sverige, Sverige, …",
+      "options": [
+        "hemland",
+        "mitt land",
+        "kära land",
+        "vårt land",
+        "fosterland"
+      ],
+      "correct": 4
+    }
+  ]
+}

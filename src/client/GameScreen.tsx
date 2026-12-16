@@ -12,6 +12,7 @@ import { TrustView } from "./rounds/Litar";
 import { DuelView } from "./rounds/Duellen";
 import { PingView } from "./rounds/Pingpong";
 import { NearView } from "./rounds/Narmast";
+import { MusicView } from "./rounds/Musik";
 import { CATEGORY_ICON, RoundIntro, ScoreBox } from "./effects";
 
 export interface Props {
@@ -125,6 +126,8 @@ function Phase({ ctx }: { ctx: Ctx }) {
           return <PingView ctx={ctx} r={r} />;
         case "narmast":
           return <NearView ctx={ctx} r={r} />;
+        case "musik":
+          return <MusicView ctx={ctx} r={r} />;
       }
       return null;
     }

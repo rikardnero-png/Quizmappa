@@ -3,6 +3,7 @@ import { percentAnswer, percentDeadline, percentLevel, percentView, startProcent
 import { brainAnswer, brainDeadline, brainView, startBrain } from "./categories/hjarnslappet";
 import { startTrust, trustAnswer, trustDeadline, trustGuess, trustView } from "./categories/litar";
 import { duelAnswer, duelDeadline, duelView, startDuel } from "./categories/duellen";
+import { musicBuzz, musicDeadline, musicJudge, musicView, musicWord, startMusic } from "./categories/musik";
 import { nearDeadline, nearPin, nearView, startNear } from "./categories/narmast";
 import { pingAnswer, pingDeadline, pingJudge, pingView, startPing } from "./categories/pingpong";
 import {
@@ -36,7 +37,7 @@ export const TIMELINE_EVENTS_PER_ROUND = 6;
  */
 export const SECONDS = {
   choose: 60,
-  resanClue: 45,
+  resanClue: 30,
   resanJudging: 60,
   topp10Answer: 60,
   topp10Decide: 60,
@@ -53,6 +54,9 @@ export const SECONDS = {
   pingAnswer: 60,
   pingJudge: 60,
   nearPlace: 60,
+  musicListen: 60,
+  musicJudge: 60,
+  musicWord: 60,
 };
 
 const TEAM_PRESETS = [
@@ -218,6 +222,8 @@ function handle(s: GameState, playerId: string, a: Action, ctx: Ctx): void {
       return chooseCategory(s, playerId, a.category, ctx);
     case "resanAnswer":
       return resanAnswer(s, playerId, a.text, ctx);
+    case "resanNext":
+      return resanNext(s, playerId, ctx);
     case "topp10Answer":
       return topp10Answer(s, playerId, a.text, ctx);
     case "topp10Decide":
@@ -242,6 +248,12 @@ function handle(s: GameState, playerId: string, a: Action, ctx: Ctx): void {
       return duelAnswer(s, playerId, a.option, ctx);
     case "mapPin":
       return nearPin(s, playerId, a.lat, a.lon, ctx);
+    case "musicBuzz":
+      return musicBuzz(s, playerId, ctx);
+    case "musicJudge":
+      return musicJudge(s, playerId, a.ok, ctx);
+    case "musicWord":
+      return musicWord(s, playerId, a.option, ctx);
     case "pingAnswer":
       return pingAnswer(s, playerId, a.text, ctx);
     case "pingJudge":
@@ -337,6 +349,7 @@ function startRound(s: GameState, category: CategoryId, ctx: Ctx): void {
   if (category === "duellen") return startDuel(s, ctx);
   if (category === "pingpong") return startPing(s, ctx);
   if (category === "narmast") return startNear(s, ctx);
+  if (category === "musik") return startMusic(s, ctx);
   if (category === "resan") {
     const trip = pick(ctx.bank.trips, s, ctx);
     s.round = { kind: "resan", tripId: trip.id, clueIndex: 0, step: "clues", answers: {} };
@@ -400,7 +413,24 @@ function resanAnswer(s: GameState, playerId: string, text: string, ctx: Ctx): vo
   const clean = text.trim().slice(0, 60);
   if (!clean) fail("Skriv ert svar först.");
   r.answers[teamId] = { text: clean, points, verdict: "pending" };
-  if (teamIds(s).every((id) => r.answers[id])) finishResan(s, r, ctx);
+  if (teamIds(s).every((id) => r.answers[id])) return finishResan(s, r, ctx);
+  maybeNextClue(s, r, ctx);
+}
+
+/** Lag som fortfarande gissar kan be om nästa ledtråd direkt. När alla sådana lag bett om det kommer den. */
+function resanNext(s: GameState, playerId: string, ctx: Ctx): void {
+  const r = resanRound(s);
+  if (r.step !== "clues") fail("Resan är redan slut.");
+  const teamId = captainTeam(s, playerId);
+  if (r.answers[teamId]) fail("Ni har redan stoppat tåget.");
+  r.nextVotes ??= [];
+  if (!r.nextVotes.includes(teamId)) r.nextVotes.push(teamId);
+  maybeNextClue(s, r, ctx);
+}
+
+function maybeNextClue(s: GameState, r: ResanRound, ctx: Ctx): void {
+  const waiting = teamIds(s).filter((id) => !r.answers[id]);
+  if (waiting.length && waiting.every((id) => r.nextVotes?.includes(id))) resanDeadline(s, r, ctx);
 }
 
 function finishResan(s: GameState, r: ResanRound, ctx: Ctx): void {
@@ -429,6 +459,7 @@ function judge(s: GameState, playerId: string, targetTeamId: string, ok: boolean
 
 function resanDeadline(s: GameState, r: ResanRound, ctx: Ctx): void {
   if (r.step === "clues") {
+    r.nextVotes = [];
     if (r.clueIndex < RESAN_POINTS.length - 1) {
       r.clueIndex++;
       s.deadline = ctx.now + ms(SECONDS.resanClue);
@@ -779,6 +810,8 @@ export function isSkippable(s: GameState): boolean {
     case "duellen":
     case "narmast":
       return r.step === "result" || r.step === "done";
+    case "musik":
+      return r.step === "result" || r.step === "wordResult" || r.step === "done";
     default:
       return r.step === "done";
   }
@@ -820,6 +853,8 @@ function onDeadline(s: GameState, ctx: Ctx): void {
           return pingDeadline(s, r, ctx);
         case "narmast":
           return nearDeadline(s, r, ctx);
+        case "musik":
+          return musicDeadline(s, r, ctx);
       }
       return;
     }
@@ -903,6 +938,8 @@ function roundView(
       return pingView(s, r, bank);
     case "narmast":
       return nearView(r, myTeam, bank);
+    case "musik":
+      return musicView(s, r, myTeam, bank);
   }
   if (r.kind === "resan") {
     const trip = byId(bank.trips, r.tripId);
@@ -920,6 +957,8 @@ function roundView(
       answers,
       correctAnswer: revealed ? trip.answer : undefined,
       image: revealed ? trip.image : undefined,
+      hintImage: !revealed && trip.image ? `/api/trip-image/${trip.id}` : undefined,
+      nextVotes: r.nextVotes ?? [],
     };
   }
   if (r.kind === "topp10") {

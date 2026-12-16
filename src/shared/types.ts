@@ -7,7 +7,8 @@ export type CategoryId =
   | "litar"
   | "duellen"
   | "pingpong"
-  | "narmast";
+  | "narmast"
+  | "musik";
 
 export const CATEGORY_IDS: CategoryId[] = [
   "resan",
@@ -19,6 +20,7 @@ export const CATEGORY_IDS: CategoryId[] = [
   "duellen",
   "pingpong",
   "narmast",
+  "musik",
 ];
 
 export const CATEGORY_INFO: Record<CategoryId, { name: string; short: string }> = {
@@ -57,6 +59,10 @@ export const CATEGORY_INFO: Record<CategoryId, { name: string; short: string }> 
   narmast: {
     name: "Närmast vinner",
     short: "Sätt kartnålen där platsen ligger. Närmast vinner platsen, flest vunna platser av fem ger 3 poäng.",
+  },
+  musik: {
+    name: "Musik",
+    short: "Känner ni igen textraden? Tryck Jag vet och säg låten högt: rätt +1, fel −1. Sedan gissar alla nästa ord i raden.",
   },
 };
 
@@ -139,6 +145,21 @@ export interface MapPlace {
   lon: number;
 }
 
+export interface MusicLine {
+  id: string;
+  line: string;
+  song: string;
+  by: string;
+}
+
+export interface MusicWord {
+  id: string;
+  /** Textraden med det saknade ordet som "…" på slutet. */
+  line: string;
+  options: string[];
+  correct: number;
+}
+
 export interface Bank {
   trips: Trip[];
   lists: TopList[];
@@ -150,6 +171,7 @@ export interface Bank {
   trivia: ChoiceQuestion[];
   topics: PingTopic[];
   places: MapPlace[];
+  music: { lines: MusicLine[]; words: MusicWord[] };
 }
 
 // ---------- Spelets tillstånd (bara på servern) ----------
@@ -179,6 +201,8 @@ export interface ResanRound {
   clueIndex: number;
   step: "clues" | "reveal";
   answers: Record<string, { text: string; points: number; verdict: Verdict }>;
+  /** Lag som vill gå vidare till nästa ledtråd direkt. */
+  nextVotes?: string[];
 }
 
 export interface Topp10Feed {
@@ -297,6 +321,22 @@ export interface NearRound {
   pins: Record<string, (MapPin | null)[]>;
 }
 
+export interface MusicRound {
+  kind: "musik";
+  lines: string[];
+  words: string[];
+  /** "buzz" = känn igen låten, "word" = gissa nästa ord. */
+  part: "buzz" | "word";
+  index: number;
+  step: "listen" | "judge" | "result" | "word" | "wordResult" | "done";
+  buzz: { teamId: string; playerId: string } | null;
+  votes: Record<string, boolean>;
+  /** Utfallet av "Jag vet" på den aktuella raden. */
+  verdict: boolean | null;
+  wordAnswers: Record<string, number | null>;
+  points: Record<string, number>;
+}
+
 export type RoundState =
   | ResanRound
   | Topp10Round
@@ -306,7 +346,8 @@ export type RoundState =
   | TrustRound
   | DuelRound
   | PingRound
-  | NearRound;
+  | NearRound
+  | MusicRound;
 
 export interface FinalState {
   step: "bet" | "question" | "reveal";
@@ -355,6 +396,7 @@ export type Action =
   | { type: "start" }
   | { type: "chooseCategory"; category: CategoryId }
   | { type: "resanAnswer"; text: string }
+  | { type: "resanNext" }
   | { type: "topp10Answer"; text: string }
   | { type: "topp10Decide"; cont: boolean }
   | { type: "timelinePlace"; position: number }
@@ -369,6 +411,9 @@ export type Action =
   | { type: "pingAnswer"; text: string }
   | { type: "pingJudge"; ok: boolean }
   | { type: "mapPin"; lat: number; lon: number }
+  | { type: "musicBuzz" }
+  | { type: "musicJudge"; ok: boolean }
+  | { type: "musicWord"; option: number }
   | { type: "finalBet"; amount: number }
   | { type: "finalAnswer"; option: number }
   | { type: "tiebreakAnswer"; value: number }
@@ -395,6 +440,9 @@ export type RoundView =
       answers: Record<string, { points: number; text?: string; verdict?: Verdict }>;
       correctAnswer?: string;
       image?: TripImage;
+      /** Bild under ledtrådarna (via servern, suddig i början). */
+      hintImage?: string;
+      nextVotes: string[];
     }
   | {
       kind: "topp10";
@@ -429,7 +477,30 @@ export type RoundView =
   | TrustView
   | DuelView
   | PingView
-  | NearView;
+  | NearView
+  | MusicView;
+
+export type MusicView = {
+  kind: "musik";
+  part: MusicRound["part"];
+  step: MusicRound["step"];
+  index: number;
+  total: number;
+  line: string;
+  /** Visas när någon tryckt Jag vet (eller tiden gått ut). */
+  answer?: { song: string; by: string };
+  buzz: { teamId: string; playerId: string } | null;
+  /** Lag som ska döma, och vad de röstat (syns efteråt). */
+  judges: string[];
+  voted: string[];
+  verdict: boolean | null;
+  options?: string[];
+  correct?: number;
+  answered: Record<string, boolean>;
+  myWord: number | null;
+  wordAnswers?: Record<string, number | null>;
+  points: Record<string, number>;
+};
 
 export type NearView = {
   kind: "narmast";

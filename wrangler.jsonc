@@ -4,7 +4,8 @@
   "main": "src/server/index.ts",
   "compatibility_date": "2026-11-01",
   "assets": {
-    "not_found_handling": "single-page-application"
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*", "/parties/*"]
   },
   "durable_objects": {
     "bindings": [{ "name": "Game", "class_name": "Game" }]

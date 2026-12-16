@@ -274,7 +274,7 @@ export function WorldMap({
       const c = canvasRef.current;
       const wrap = wrapRef.current;
       if (!c || !wrap) return;
-      const w = Math.min(wrap.clientWidth, window.innerHeight * 0.6);
+      const w = Math.min(wrap.clientWidth, window.innerHeight * 0.55);
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       c.width = Math.round(w * dpr);
       c.height = Math.round(w * dpr);

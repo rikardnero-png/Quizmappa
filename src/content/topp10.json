@@ -640,5 +640,334 @@
         "text": "Etiopien"
       }
     ]
+  },
+  {
+    "id": "lista-15",
+    "question": "Världens tio största öar",
+    "answers": [
+      {
+        "text": "Grönland"
+      },
+      {
+        "text": "Nya Guinea",
+        "accept": [
+          "Papua Nya Guinea"
+        ]
+      },
+      {
+        "text": "Borneo"
+      },
+      {
+        "text": "Madagaskar"
+      },
+      {
+        "text": "Baffinön",
+        "accept": [
+          "Baffin Island",
+          "Baffinland"
+        ]
+      },
+      {
+        "text": "Sumatra"
+      },
+      {
+        "text": "Honshu"
+      },
+      {
+        "text": "Victoriaön",
+        "accept": [
+          "Victoria Island"
+        ]
+      },
+      {
+        "text": "Storbritannien",
+        "accept": [
+          "Great Britain"
+        ]
+      },
+      {
+        "text": "Ellesmereön",
+        "accept": [
+          "Ellesmere Island",
+          "Ellesmere"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lista-16",
+    "question": "Världens tio längsta floder",
+    "answers": [
+      {
+        "text": "Nilen",
+        "accept": [
+          "Nile"
+        ]
+      },
+      {
+        "text": "Amazonas",
+        "accept": [
+          "Amazonfloden"
+        ]
+      },
+      {
+        "text": "Yangtze",
+        "accept": [
+          "Yangtzefloden",
+          "Chang Jiang"
+        ]
+      },
+      {
+        "text": "Mississippi",
+        "accept": [
+          "Mississippi-Missouri",
+          "Missouri"
+        ]
+      },
+      {
+        "text": "Jenisej",
+        "accept": [
+          "Yenisei"
+        ]
+      },
+      {
+        "text": "Gula floden",
+        "accept": [
+          "Huang He"
+        ]
+      },
+      {
+        "text": "Ob",
+        "accept": [
+          "Ob-Irtysj",
+          "Irtysj"
+        ]
+      },
+      {
+        "text": "Paraná",
+        "accept": [
+          "Rio de la Plata"
+        ]
+      },
+      {
+        "text": "Kongofloden",
+        "accept": [
+          "Kongo"
+        ]
+      },
+      {
+        "text": "Amur"
+      }
+    ]
+  },
+  {
+    "id": "lista-17",
+    "question": "Världens tio största sjöar till ytan",
+    "answers": [
+      {
+        "text": "Kaspiska havet"
+      },
+      {
+        "text": "Övre sjön",
+        "accept": [
+          "Lake Superior",
+          "Superior"
+        ]
+      },
+      {
+        "text": "Victoriasjön",
+        "accept": [
+          "Victoria"
+        ]
+      },
+      {
+        "text": "Huronsjön",
+        "accept": [
+          "Huron"
+        ]
+      },
+      {
+        "text": "Michigansjön",
+        "accept": [
+          "Michigan"
+        ]
+      },
+      {
+        "text": "Tanganyikasjön",
+        "accept": [
+          "Tanganyika"
+        ]
+      },
+      {
+        "text": "Bajkalsjön",
+        "accept": [
+          "Bajkal",
+          "Baikal"
+        ]
+      },
+      {
+        "text": "Stora björnsjön",
+        "accept": [
+          "Great Bear Lake"
+        ]
+      },
+      {
+        "text": "Malawisjön",
+        "accept": [
+          "Malawi",
+          "Nyasasjön"
+        ]
+      },
+      {
+        "text": "Stora slavsjön",
+        "accept": [
+          "Great Slave Lake"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lista-18",
+    "question": "Sydamerikas tio största länder till ytan",
+    "answers": [
+      {
+        "text": "Brasilien"
+      },
+      {
+        "text": "Argentina"
+      },
+      {
+        "text": "Peru"
+      },
+      {
+        "text": "Colombia"
+      },
+      {
+        "text": "Bolivia"
+      },
+      {
+        "text": "Venezuela"
+      },
+      {
+        "text": "Chile"
+      },
+      {
+        "text": "Paraguay"
+      },
+      {
+        "text": "Ecuador"
+      },
+      {
+        "text": "Guyana"
+      }
+    ]
+  },
+  {
+    "id": "lista-19",
+    "question": "De tio personer som varit USA:s president sedan 1969 (till och med 2025)",
+    "answers": [
+      {
+        "text": "Donald Trump",
+        "accept": [
+          "Trump"
+        ]
+      },
+      {
+        "text": "Joe Biden",
+        "accept": [
+          "Biden"
+        ]
+      },
+      {
+        "text": "Barack Obama",
+        "accept": [
+          "Obama"
+        ]
+      },
+      {
+        "text": "George W. Bush",
+        "accept": [
+          "W Bush",
+          "Bush junior",
+          "Bush"
+        ]
+      },
+      {
+        "text": "Bill Clinton",
+        "accept": [
+          "Clinton"
+        ]
+      },
+      {
+        "text": "George H. W. Bush",
+        "accept": [
+          "Bush senior",
+          "Bush den äldre"
+        ]
+      },
+      {
+        "text": "Ronald Reagan",
+        "accept": [
+          "Reagan"
+        ]
+      },
+      {
+        "text": "Jimmy Carter",
+        "accept": [
+          "Carter"
+        ]
+      },
+      {
+        "text": "Gerald Ford",
+        "accept": [
+          "Ford"
+        ]
+      },
+      {
+        "text": "Richard Nixon",
+        "accept": [
+          "Nixon"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lista-20",
+    "question": "De tio första staterna i USA (de som först godkände konstitutionen)",
+    "answers": [
+      {
+        "text": "Delaware"
+      },
+      {
+        "text": "Pennsylvania"
+      },
+      {
+        "text": "New Jersey"
+      },
+      {
+        "text": "Georgia"
+      },
+      {
+        "text": "Connecticut"
+      },
+      {
+        "text": "Massachusetts"
+      },
+      {
+        "text": "Maryland"
+      },
+      {
+        "text": "South Carolina",
+        "accept": [
+          "Sydkarolina"
+        ]
+      },
+      {
+        "text": "New Hampshire"
+      },
+      {
+        "text": "Virginia"
+      }
+    ]
   }
 ]

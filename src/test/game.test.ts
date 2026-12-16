@@ -335,3 +335,20 @@ describe("rättning är inte för snäll", () => {
     expect(bestMatch("butan", list.answers.map((a) => [a.text, ...(a.accept ?? [])]))).toBeNull();
   });
 });
+
+describe("Resan: nästa nivå", () => {
+  it("när alla lag som gissar trycker Nästa nivå kommer nästa ledtråd direkt", () => {
+    const h = Harness.started();
+    h.choose("resan");
+    const r = () => h.s.round as ResanRound;
+    h.act(h.captain("t1"), { type: "resanNext" });
+    expect(r().clueIndex).toBe(0);
+    h.act(h.captain("t2"), { type: "resanNext" });
+    expect(r().clueIndex).toBe(1);
+    expect(r().nextVotes).toEqual([]);
+    // Ett lag som stoppat behöver inte trycka.
+    h.act(h.captain("t1"), { type: "resanAnswer", text: "Paris" });
+    h.act(h.captain("t2"), { type: "resanNext" });
+    expect(r().clueIndex).toBe(2);
+  });
+});

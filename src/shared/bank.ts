@@ -9,6 +9,7 @@ import brain from "../content/hjarnslappet.json";
 import trivia from "../content/trivia.json";
 import topics from "../content/pingpong.json";
 import places from "../content/narmast.json";
+import music from "../content/musik.json";
 
 /** Frågebanken. Importeras bara av servern, så att svaren aldrig skickas till mobilerna. */
 export const bank: Bank = {
@@ -22,4 +23,5 @@ export const bank: Bank = {
   trivia,
   topics,
   places,
+  music,
 };

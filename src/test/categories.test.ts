@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { bank } from "../shared/bank";
 import { SECONDS, viewFor } from "../shared/game";
 import { isPercentCorrect } from "../shared/categories/procenten";
-import type { BrainRound, DuelRound, NearRound, PercentRound, PingRound, TrustRound } from "../shared/types";
+import type { MusicRound, BrainRound, DuelRound, NearRound, PercentRound, PingRound, TrustRound } from "../shared/types";
 import { distanceKm } from "../shared/categories/narmast";
 import { Harness } from "./harness";
 
@@ -207,5 +207,45 @@ describe("Närmast vinner", () => {
     h.wait(60);
     expect(r().step).toBe("result");
     expect(r().pins.t1[0]).toBeNull();
+  });
+});
+
+describe("Musik", () => {
+  it("Jag vet döms av andra laget, sedan gissar alla nästa ord", () => {
+    const h = started();
+    h.choose("musik");
+    const r = () => h.s.round as MusicRound;
+    const anyT1 = h.s.players.find((p) => p.teamId === "t1")!.id;
+    // Rad 1: lag 1 trycker, lag 2 dömer fel => −1
+    h.act(anyT1, { type: "musicBuzz" });
+    expect(() => h.act(h.captain("t2"), { type: "musicBuzz" })).toThrow();
+    expect(() => h.act(h.captain("t1"), { type: "musicJudge", ok: true })).toThrow();
+    h.act(h.captain("t2"), { type: "musicJudge", ok: false });
+    expect(r().step).toBe("result");
+    expect(r().points.t1).toBe(-1);
+    h.next();
+    // Rad 2: lag 2 trycker, lag 1 dömer rätt => +1
+    h.act(h.captain("t2"), { type: "musicBuzz" });
+    h.act(h.captain("t1"), { type: "musicJudge", ok: true });
+    expect(r().points.t2).toBe(1);
+    h.next();
+    // Rad 3–5: ingen trycker
+    for (let i = 0; i < 3; i++) {
+      h.wait(60);
+      expect(r().step).toBe("result");
+      h.next();
+    }
+    expect(r().part).toBe("word");
+    for (let i = 0; i < 5; i++) {
+      const w = bank.music.words.find((x) => x.id === r().words[i])!;
+      h.act(h.captain("t1"), { type: "musicWord", option: w.correct });
+      h.act(h.captain("t2"), { type: "musicWord", option: (w.correct + 1) % 5 });
+      expect(r().step).toBe("wordResult");
+      h.next();
+    }
+    expect(r().step).toBe("done");
+    h.next();
+    expect(score(h, "t1")).toBe(4);
+    expect(score(h, "t2")).toBe(1);
   });
 });
