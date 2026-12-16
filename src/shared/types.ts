@@ -358,7 +358,8 @@ export type Action =
   | { type: "finalAnswer"; option: number }
   | { type: "tiebreakAnswer"; value: number }
   | { type: "skip" }
-  | { type: "newGame" };
+  | { type: "newGame" }
+  | { type: "abortGame" };
 
 // ---------- Det mobilen får se ----------
 

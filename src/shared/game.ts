@@ -258,9 +258,11 @@ function handle(s: GameState, playerId: string, a: Action, ctx: Ctx): void {
       if (!isSkippable(s)) fail("Det går inte att fortsätta just nu.");
       return onDeadline(s, ctx);
     }
+    case "abortGame":
     case "newGame": {
-      if (!isHost) fail("Bara värden kan starta ett nytt spel.");
-      if (s.phase !== "finished") fail("Spelet är inte slut än.");
+      if (!isHost) fail(a.type === "abortGame" ? "Bara värden kan avbryta quizet." : "Bara värden kan starta ett nytt spel.");
+      if (a.type === "newGame" && s.phase !== "finished") fail("Spelet är inte slut än.");
+      if (s.phase === "lobby") fail("Quizet har inte startat.");
       for (const t of s.teams) t.score = 0;
       Object.assign(s, {
         phase: "lobby",

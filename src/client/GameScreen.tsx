@@ -76,7 +76,7 @@ export function GameScreen(props: Props) {
         <Lobby ctx={ctx} onLeave={props.onLeave} />
       ) : (
         <>
-          <TopBar ctx={ctx} />
+          <TopBar ctx={ctx} onLeave={props.onLeave} />
           <Timer deadline={view.deadline} clockOffset={game.clockOffset} />
           <main className="stage">
             <Phase ctx={ctx} />
@@ -254,9 +254,10 @@ function Lobby({ ctx, onLeave }: { ctx: Ctx; onLeave: () => void }) {
 
 // ---------- Ramen runt spelet ----------
 
-function TopBar({ ctx }: { ctx: Ctx }) {
+function TopBar({ ctx, onLeave }: { ctx: Ctx; onLeave: () => void }) {
   const { view } = ctx;
   const me = view.me!;
+  const [menu, setMenu] = useState(false);
   const label =
     view.phase === "final" || view.phase === "tiebreak"
       ? "Final"
@@ -265,12 +266,44 @@ function TopBar({ ctx }: { ctx: Ctx }) {
         : `Omgång ${view.roundNo} av ${view.settings.rounds}`;
   return (
     <header className="topbar">
+      <button className="back-btn" onClick={() => setMenu(true)} aria-label="Tillbaka">
+        ‹ Tillbaka
+      </button>
       <span className="round-label">{label}</span>
       {me.teamId && (
         <span className="me" style={{ background: ctx.teamColor(me.teamId) }}>
           {me.name}
           {me.isCaptain && " · kapten"}
         </span>
+      )}
+      {menu && (
+        <div className="modal-backdrop" onClick={() => setMenu(false)}>
+          <div className="modal" onClick={(e) => e.stopPropagation()}>
+            <h3>Vill ni avbryta?</h3>
+            {me.isHost ? (
+              <>
+                <p className="hint">Quizet avbryts för alla och ni kommer tillbaka till lobbyn. Poängen nollställs.</p>
+                <button
+                  className="danger big"
+                  onClick={() => {
+                    setMenu(false);
+                    ctx.send({ type: "abortGame" });
+                  }}
+                >
+                  Avbryt quizet för alla
+                </button>
+              </>
+            ) : (
+              <p className="hint">Bara värden kan avbryta quizet för alla. Du kan lämna själv och gå med igen med samma kod.</p>
+            )}
+            <button className="big" onClick={onLeave}>
+              Lämna spelet (bara jag)
+            </button>
+            <button className="primary big" onClick={() => setMenu(false)}>
+              Fortsätt spela
+            </button>
+          </div>
+        </div>
       )}
     </header>
   );

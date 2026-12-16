@@ -76,7 +76,7 @@ export function NearView({ ctx, r }: { ctx: Ctx; r: R }) {
         <>
           {iAmCaptain && !locked && (
             <>
-              <p className="hint">Nyp eller använd + för att zooma. Tryck där ni tror att platsen ligger.</p>
+              <p className="hint">Dra för att snurra jordgloben, nyp eller tryck + för att zooma. Tryck där ni tror att platsen ligger.</p>
               <button className="primary big" disabled={!draft} onClick={() => draft && send({ type: "mapPin", ...draft })}>
                 {draft ? "Lås nålen" : "Tryck på kartan först"}
               </button>

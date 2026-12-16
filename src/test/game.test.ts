@@ -299,3 +299,16 @@ describe("Fortsätt-knappen", () => {
     expect(h.s.phase).toBe("standings");
   });
 });
+
+describe("Avbryta quizet", () => {
+  it("värden kan avbryta mitt i, andra kan inte", () => {
+    const h = Harness.started();
+    h.choose("narmast");
+    const other = h.s.players.find((p) => p.id !== h.s.hostId)!.id;
+    expect(() => h.act(other, { type: "abortGame" })).toThrow();
+    h.act(h.s.hostId!, { type: "abortGame" });
+    expect(h.s.phase).toBe("lobby");
+    expect(h.s.round).toBeNull();
+    expect(h.s.teams.every((t) => t.score === 0)).toBe(true);
+  });
+});
