@@ -62,7 +62,7 @@ export const CATEGORY_INFO: Record<CategoryId, { name: string; short: string }> 
   },
   musik: {
     name: "Musik",
-    short: "Känner ni igen textraden? Tryck Jag vet och säg låten högt: rätt +1, fel −1. Sedan gissar alla nästa ord i raden.",
+    short: "Gissa poplåten från emojis. Tryck Jag vet och säg låt och artist högt inom 10 sekunder: rätt +1, fel −1. Sedan: vem sjunger?",
   },
 };
 
@@ -156,6 +156,8 @@ export interface MusicWord {
   id: string;
   /** Textraden med det saknade ordet som "…" på slutet. */
   line: string;
+  /** Låten frågan gäller, så att den inte också kommer i del 1. */
+  songId?: string;
   options: string[];
   correct: number;
 }
@@ -328,7 +330,7 @@ export interface MusicRound {
   /** "buzz" = känn igen låten, "word" = gissa nästa ord. */
   part: "buzz" | "word";
   index: number;
-  step: "listen" | "judge" | "result" | "word" | "wordResult" | "done";
+  step: "listen" | "answer" | "judge" | "result" | "word" | "wordResult" | "done";
   buzz: { teamId: string; playerId: string } | null;
   votes: Record<string, boolean>;
   /** Utfallet av "Jag vet" på den aktuella raden. */

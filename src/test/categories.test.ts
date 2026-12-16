@@ -219,6 +219,11 @@ describe("Musik", () => {
     // Rad 1: lag 1 trycker, lag 2 dömer fel => −1
     h.act(anyT1, { type: "musicBuzz" });
     expect(() => h.act(h.captain("t2"), { type: "musicBuzz" })).toThrow();
+    // 10 sekunder att säga låten, rätt svar syns inte under tiden.
+    expect(r().step).toBe("answer");
+    expect((viewFor(h.s, h.captain("t2"), bank, h.now).round as any).answer).toBeUndefined();
+    h.wait(10);
+    expect(r().step).toBe("judge");
     expect(() => h.act(h.captain("t1"), { type: "musicJudge", ok: true })).toThrow();
     h.act(h.captain("t2"), { type: "musicJudge", ok: false });
     expect(r().step).toBe("result");
@@ -226,6 +231,7 @@ describe("Musik", () => {
     h.next();
     // Rad 2: lag 2 trycker, lag 1 dömer rätt => +1
     h.act(h.captain("t2"), { type: "musicBuzz" });
+    h.wait(10);
     h.act(h.captain("t1"), { type: "musicJudge", ok: true });
     expect(r().points.t2).toBe(1);
     h.next();
@@ -236,6 +242,8 @@ describe("Musik", () => {
       h.next();
     }
     expect(r().part).toBe("word");
+    const songs = r().words.map((id) => bank.music.words.find((w) => w.id === id)!.songId);
+    expect(songs.some((id) => r().lines.includes(id!))).toBe(false);
     for (let i = 0; i < 5; i++) {
       const w = bank.music.words.find((x) => x.id === r().words[i])!;
       h.act(h.captain("t1"), { type: "musicWord", option: w.correct });

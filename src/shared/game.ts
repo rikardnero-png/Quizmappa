@@ -55,6 +55,7 @@ export const SECONDS = {
   pingJudge: 60,
   nearPlace: 60,
   musicListen: 60,
+  musicAnswer: 10,
   musicJudge: 60,
   musicWord: 60,
 };

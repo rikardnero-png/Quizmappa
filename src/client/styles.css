@@ -359,3 +359,6 @@ button:active:not(:disabled) { transform: scale(0.96); }
 .music-answer { animation: pop-in 0.45s cubic-bezier(.2,1.6,.4,1); }
 .options.five { grid-template-columns: 1fr; }
 .options.five .option { padding: 0.55rem; min-height: 0; }
+.lyric.emoji { font-size: 2.6rem; font-style: normal; text-align: center; letter-spacing: 0.1em; }
+.say-now { text-align: center; font-size: 1.4rem; font-weight: 800; color: #ffd84d; animation: pulse-btn 0.8s ease-in-out infinite; }
+.lyric .year-tag { display: block; font-size: 0.9rem; letter-spacing: 0; opacity: 0.75; margin-top: 0.3rem; }

@@ -12,7 +12,8 @@ export function startMusic(s: GameState, ctx: Ctx): void {
   const lines: string[] = [];
   const words: string[] = [];
   for (let i = 0; i < MUSIC_PER_PART; i++) lines.push(pick(ctx.bank.music.lines, s, ctx, lines).id);
-  for (let i = 0; i < MUSIC_PER_PART; i++) words.push(pick(ctx.bank.music.words, s, ctx, words).id);
+  const sameSong = ctx.bank.music.words.filter((w) => w.songId && lines.includes(w.songId)).map((w) => w.id);
+  for (let i = 0; i < MUSIC_PER_PART; i++) words.push(pick(ctx.bank.music.words, s, ctx, [...words, ...sameSong]).id);
   const points: Record<string, number> = {};
   const wordAnswers: Record<string, number | null> = {};
   for (const id of teamIds(s)) {
@@ -36,9 +37,9 @@ export function musicBuzz(s: GameState, playerId: string, ctx: Ctx): void {
   if (!teamId) fail("Du är inte med i något lag.");
   r.buzz = { teamId, playerId };
   r.votes = {};
-  if (!judgesOf(s, r).length) return settle(s, r, true);
-  r.step = "judge";
-  s.deadline = ctx.now + ms(SECONDS.musicJudge);
+  // Laget har 10 sekunder på sig att säga låten högt. Först därefter visas rätt svar.
+  r.step = "answer";
+  s.deadline = ctx.now + ms(SECONDS.musicAnswer);
 }
 
 /** Kaptenerna i de andra lagen säger om svaret som sades högt var rätt. */
@@ -93,6 +94,11 @@ export function musicDeadline(s: GameState, r: MusicRound, ctx: Ctx): void {
       r.step = "result";
       s.deadline = null;
       return;
+    case "answer":
+      if (!judgesOf(s, r).length) return settle(s, r, true);
+      r.step = "judge";
+      s.deadline = ctx.now + ms(SECONDS.musicJudge);
+      return;
     case "judge":
       return decide(s, r);
     case "word":
@@ -132,7 +138,7 @@ export function musicView(s: GameState, r: MusicRound, myTeam: string | null, ba
   const isWord = r.part === "word";
   const line = isWord ? byId(bank.music.words, r.words[r.index]) : null;
   const song = !isWord ? byId(bank.music.lines, r.lines[r.index]) : null;
-  const showAnswer = !isWord && r.step !== "listen";
+  const showAnswer = !isWord && r.step !== "listen" && r.step !== "answer";
   const showWord = r.step === "wordResult";
   const answered: Record<string, boolean> = {};
   for (const [id, a] of Object.entries(r.wordAnswers)) answered[id] = a !== null && a !== undefined;

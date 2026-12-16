@@ -32,10 +32,18 @@ export function MusicView({ ctx, r }: { ctx: Ctx; r: R }) {
     <>
       <h2 className="title">Musik</h2>
       <p className="hint">
-        {r.part === "buzz" ? "Känn igen låten" : "Vilket ord kommer sedan?"} · {r.index + 1} av {r.total}
+        {r.part === "buzz" ? "Vilken poplåt?" : "Vem sjunger?"} · {r.index + 1} av {r.total}
       </p>
-      <blockquote className="lyric" key={`${r.part}-${r.index}`}>
-        <span className="note">♪</span> {r.line}
+      <blockquote className={`lyric ${r.part === "buzz" ? "emoji" : ""}`} key={`${r.part}-${r.index}`}>
+        {r.part === "word" && <span className="note">♪ </span>}
+        {r.part === "buzz" ? (
+          <>
+            {r.line.replace(/\s*\(\d{4}\)$/, "")}
+            <small className="year-tag">{r.line.match(/\((\d{4})\)$/)?.[1]}</small>
+          </>
+        ) : (
+          r.line
+        )}
       </blockquote>
     </>
   );
@@ -53,14 +61,16 @@ export function MusicView({ ctx, r }: { ctx: Ctx; r: R }) {
                 Jag vet!
               </button>
             ) : null}
-            <p className="hint">Den som trycker först säger låtens namn (och gärna artisten) högt.</p>
+            <p className="hint">Den som trycker först har 10 sekunder på sig att säga låt och artist högt.</p>
           </>
         )}
         {r.buzz && (
           <p className="feed duplicate">
             <TeamDot color={ctx.teamColor(buzzTeam!)} /> {ctx.playerName(r.buzz.playerId)} ({ctx.teamName(buzzTeam!)}) tryckte först!
-            {r.step === "judge" && " Säg låten högt."}
           </p>
+        )}
+        {r.step === "answer" && (
+          <p className="say-now">{myTeam === buzzTeam ? "Säg låt och artist högt nu!" : "Lyssna! Rätt svar visas om en stund."}</p>
         )}
         {r.answer && (
           <div className="event-card music-answer">
@@ -128,7 +138,7 @@ export function MusicView({ ctx, r }: { ctx: Ctx; r: R }) {
           );
         })}
       </div>
-      {r.step === "word" && !captain && myTeam && <p className="hint">Sjung tyst för er själva. {ctx.captainName(myTeam)} trycker.</p>}
+      {r.step === "word" && !captain && myTeam && <p className="hint">Prata ihop er. {ctx.captainName(myTeam)} trycker.</p>}
       {r.step === "word" && answered && <p className="hint">Svarat. Väntar på de andra lagen…</p>}
       {r.step === "wordResult" && (
         <>
