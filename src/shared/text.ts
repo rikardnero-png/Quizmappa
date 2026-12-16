@@ -65,10 +65,12 @@ export function matchDistance(guess: string, accepted: string[]): number | null 
     if (!n) continue;
     let dist: number;
     if (n === g || n.replace(/ /g, "") === gNoSpace) dist = 0;
-    else if (g.split(" ").includes(n) || gNoSpace.includes(n.replace(/ /g, ""))) dist = 0.5; // t.ex. "Paris i Frankrike"
+    else if (n.length >= 4 && ` ${g} `.includes(` ${n} `)) dist = 0.5; // hela ord, t.ex. "Paris i Frankrike"
     else {
       const ln = loose(n).replace(/ /g, "");
       const lg = loose(g).replace(/ /g, "");
+      // Korta svar (t.ex. kemiska tecken) måste stämma exakt.
+      if (n.replace(/ /g, "").length < 4) continue;
       dist = ln === lg ? 0.25 : Math.min(editDistance(n, g), editDistance(ln, lg));
       if (dist > tolerance(ln.length)) continue;
     }

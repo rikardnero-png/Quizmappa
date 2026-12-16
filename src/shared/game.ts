@@ -36,7 +36,7 @@ export const TIMELINE_EVENTS_PER_ROUND = 6;
  */
 export const SECONDS = {
   choose: 60,
-  resanClue: 60,
+  resanClue: 45,
   resanJudging: 60,
   topp10Answer: 60,
   topp10Decide: 60,
@@ -483,6 +483,12 @@ function topp10NextTurn(s: GameState, r: Topp10Round, ctx: Ctx): void {
   const next = nextActiveTeam(s, r, r.turnTeamId);
   if (!next) return topp10Done(s, r, ctx);
   r.turnTeamId = next;
+  // Har laget poäng i potten får det först välja: chansa vidare eller stanna och spara potten.
+  if (r.teams[next].pot > 0) {
+    r.step = "decide";
+    s.deadline = ctx.now + ms(SECONDS.topp10Decide);
+    return;
+  }
   r.step = "answer";
   s.deadline = ctx.now + ms(SECONDS.topp10Answer);
 }
@@ -519,8 +525,7 @@ function topp10Answer(s: GameState, playerId: string, text: string, ctx: Ctx): v
     for (const t of Object.values(r.teams)) if (t.status === "active") t.status = "stopped";
     return topp10Done(s, r, ctx);
   }
-  r.step = "decide";
-  s.deadline = ctx.now + ms(SECONDS.topp10Decide);
+  topp10NextTurn(s, r, ctx);
 }
 
 function topp10Decide(s: GameState, playerId: string, cont: boolean, ctx: Ctx): void {
@@ -528,8 +533,12 @@ function topp10Decide(s: GameState, playerId: string, cont: boolean, ctx: Ctx): 
   if (r.step !== "decide") fail("Det finns inget att välja just nu.");
   const teamId = captainTeam(s, playerId);
   if (teamId !== r.turnTeamId) fail("Det är inte ert lag som väljer.");
-  if (!cont) r.teams[teamId].status = "stopped";
-  topp10NextTurn(s, r, ctx);
+  if (!cont) {
+    r.teams[teamId].status = "stopped";
+    return topp10NextTurn(s, r, ctx);
+  }
+  r.step = "answer";
+  s.deadline = ctx.now + ms(SECONDS.topp10Answer);
 }
 
 function topp10Deadline(s: GameState, r: Topp10Round, ctx: Ctx): void {

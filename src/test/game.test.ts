@@ -103,25 +103,34 @@ describe("Topp 10", () => {
   const round = (h: Harness) => h.s.round as Topp10Round;
   const score = (h: Harness, id: string) => h.s.teams.find((t) => t.id === id)!.score;
 
-  it("laget som valde börjar och sedan svarar lagen varannan gång", () => {
+  it("laget som valde börjar, sedan svarar lagen varannan gång och väljer innan de gissar", () => {
     const { h, list, first, second } = setup();
     h.act(h.captain(first), { type: "topp10Answer", text: list.answers[0].text });
-    expect(() => h.act(h.captain(second), { type: "topp10Answer", text: list.answers[1].text })).toThrow();
-    h.act(h.captain(first), { type: "topp10Decide", cont: true });
+    // Inget att förlora ännu: andra laget gissar direkt.
     expect(round(h).turnTeamId).toBe(second);
+    expect(round(h).step).toBe("answer");
+    expect(() => h.act(h.captain(first), { type: "topp10Answer", text: list.answers[1].text })).toThrow();
     h.act(h.captain(second), { type: "topp10Answer", text: list.answers[1].text });
-    h.act(h.captain(second), { type: "topp10Decide", cont: true });
+    // Första laget har 1 i potten och väljer först.
     expect(round(h).turnTeamId).toBe(first);
+    expect(round(h).step).toBe("decide");
+    expect(() => h.act(h.captain(first), { type: "topp10Answer", text: list.answers[2].text })).toThrow();
+    h.act(h.captain(first), { type: "topp10Decide", cont: true });
+    expect(round(h).step).toBe("answer");
+    h.act(h.captain(first), { type: "topp10Answer", text: list.answers[2].text });
+    expect(round(h).turnTeamId).toBe(second);
+    expect(round(h).step).toBe("decide");
   });
 
   it("när ett lag stannat kör det andra vidare själv", () => {
     const { h, list, first, second } = setup();
     h.act(h.captain(first), { type: "topp10Answer", text: list.answers[0].text });
-    h.act(h.captain(first), { type: "topp10Decide", cont: false });
     h.act(h.captain(second), { type: "topp10Answer", text: list.answers[1].text });
-    h.act(h.captain(second), { type: "topp10Decide", cont: true });
+    h.act(h.captain(first), { type: "topp10Decide", cont: false });
     expect(round(h).turnTeamId).toBe(second);
+    h.act(h.captain(second), { type: "topp10Decide", cont: true });
     h.act(h.captain(second), { type: "topp10Answer", text: list.answers[2].text });
+    expect(round(h).turnTeamId).toBe(second);
     h.act(h.captain(second), { type: "topp10Decide", cont: false });
     expect(round(h).step).toBe("done");
     h.next();
@@ -132,12 +141,12 @@ describe("Topp 10", () => {
   it("fel svar tömmer lagets pott och laget är ute", () => {
     const { h, list, first, second } = setup();
     h.act(h.captain(first), { type: "topp10Answer", text: list.answers[0].text });
-    h.act(h.captain(first), { type: "topp10Decide", cont: true });
     h.act(h.captain(second), { type: "topp10Answer", text: list.answers[1].text });
-    h.act(h.captain(second), { type: "topp10Decide", cont: true });
+    h.act(h.captain(first), { type: "topp10Decide", cont: true });
     h.act(h.captain(first), { type: "topp10Answer", text: "zzzz" });
     expect(round(h).teams[first]).toEqual({ pot: 0, status: "busted" });
     expect(round(h).turnTeamId).toBe(second);
+    h.act(h.captain(second), { type: "topp10Decide", cont: true });
     h.act(h.captain(second), { type: "topp10Answer", text: list.answers[2].text });
     h.act(h.captain(second), { type: "topp10Decide", cont: false });
     h.next();
@@ -148,7 +157,6 @@ describe("Topp 10", () => {
   it("samma svar två gånger straffas inte", () => {
     const { h, list, first, second } = setup();
     h.act(h.captain(first), { type: "topp10Answer", text: list.answers[0].text });
-    h.act(h.captain(first), { type: "topp10Decide", cont: true });
     h.act(h.captain(second), { type: "topp10Answer", text: list.answers[0].text });
     expect(round(h).step).toBe("answer");
     expect(round(h).turnTeamId).toBe(second);
@@ -310,5 +318,20 @@ describe("Avbryta quizet", () => {
     expect(h.s.phase).toBe("lobby");
     expect(h.s.round).toBeNull();
     expect(h.s.teams.every((t) => t.score === 0)).toBe(true);
+  });
+});
+
+describe("rättning är inte för snäll", () => {
+  it("korta godkända svar (kemiska tecken) måste stämma exakt", async () => {
+    const { matches, bestMatch } = await import("../shared/text");
+    expect(matches("butan", ["Bor", "B"])).toBe(false);
+    expect(matches("Bor", ["Bor", "B"])).toBe(true);
+    expect(matches("b", ["Bor", "B"])).toBe(true);
+    expect(matches("Kol", ["Kol", "C"])).toBe(true);
+    expect(matches("koks", ["Kol", "C"])).toBe(false);
+    expect(matches("Paris i Frankrike", ["Paris"])).toBe(true);
+    expect(matches("Götebrog", ["Göteborg"])).toBe(true);
+    const list = bank.lists.find((l) => l.question.includes("grundämnen"))!;
+    expect(bestMatch("butan", list.answers.map((a) => [a.text, ...(a.accept ?? [])]))).toBeNull();
   });
 });
