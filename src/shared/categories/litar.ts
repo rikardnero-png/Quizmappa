@@ -1,4 +1,5 @@
 import { byId, captainOf, endRound, fail, ms, player, SECONDS, teamIds, teamMembers, type Ctx } from "../game";
+import { teamSize } from "./flocken";
 import type { Bank, GameState, TrustRound, TrustView } from "../types";
 
 function round(s: GameState): TrustRound {
@@ -8,6 +9,7 @@ function round(s: GameState): TrustRound {
 
 /**
  * Den som svarar är nästa person i laget efter kaptenen, så att kaptenen kan gissa.
+ * Ett lag som delar en telefon skickar den till svararen och sedan tillbaka till laget.
  * Ett lag med bara en spelare svarar själv och får poäng för rätt svar.
  */
 export function startTrust(s: GameState, ctx: Ctx): void {
@@ -17,15 +19,16 @@ export function startTrust(s: GameState, ctx: Ctx): void {
     const members = teamMembers(s, id);
     const captain = captainOf(s, id)!;
     const ci = members.findIndex((m) => m.id === captain);
-    const solo = members.length < 2;
-    const answerer = solo ? captain : members[(ci + 1) % members.length].id;
+    const shared = members.length < 2 && teamSize(s, id) > 1;
+    const solo = members.length < 2 && !shared;
+    const answerer = members.length < 2 ? captain : members[(ci + 1) % members.length].id;
     const pool = ctx.bank.trivia.filter((q) => !taken.includes(q.id));
     const fresh = pool.filter((q) => !s.used.includes(q.id));
     const choices = fresh.length ? fresh : pool;
     const q = choices[Math.floor(ctx.rand() * choices.length)];
     s.used.push(q.id);
     taken.push(q.id);
-    teams[id] = { answererId: answerer, questionId: q.id, answer: null, guess: null, solo };
+    teams[id] = { answererId: answerer, questionId: q.id, answer: null, guess: null, solo, ...(shared ? { shared } : {}) };
   }
   s.round = { kind: "litar", step: "answer", teams };
   s.deadline = ctx.now + ms(SECONDS.trustAnswer);
@@ -54,7 +57,9 @@ export function trustGuess(s: GameState, playerId: string, guess: "right" | "wro
   const me = player(s, playerId);
   const t = me.teamId ? r.teams[me.teamId] : undefined;
   if (!t || t.solo) fail("Ert lag gissar inte den här gången.");
-  if (t.answererId === playerId) fail("Du som svarar får inte gissa.");
+  if (t.shared) {
+    if (t.answer === null) fail("Låt svararen svara först.");
+  } else if (t.answererId === playerId) fail("Du som svarar får inte gissa.");
   if (captainOf(s, me.teamId!) !== playerId) fail("Bara kaptenen skickar in lagets gissning.");
   t.guess = guess;
   if (Object.values(r.teams).every(teamDone)) reveal(s, r);
@@ -90,9 +95,10 @@ export function trustView(r: TrustRound, myTeam: string | null, playerId: string
     teams[id] = {
       answererId: t.answererId,
       solo: t.solo,
+      shared: t.shared,
       question: mine || reveal ? q.question : undefined,
       options: mine || reveal ? q.options : undefined,
-      answer: reveal || playerId === t.answererId ? t.answer : undefined,
+      answer: reveal || (playerId === t.answererId && !t.shared) ? t.answer : undefined,
       hasAnswered: t.answer !== null,
       guess: reveal || mine ? t.guess : undefined,
       hasGuessed: t.guess !== null,

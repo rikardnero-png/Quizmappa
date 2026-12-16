@@ -316,7 +316,15 @@ export interface TrustRound {
   step: "answer" | "reveal";
   teams: Record<
     string,
-    { answererId: string; questionId: string; answer: number | null; guess: "right" | "wrong" | null; solo: boolean }
+    {
+      answererId: string;
+      questionId: string;
+      answer: number | null;
+      guess: "right" | "wrong" | null;
+      solo: boolean;
+      /** Laget har en telefon men flera spelare: den skickas till svararen och sedan tillbaka. */
+      shared?: boolean;
+    }
   >;
 }
 
@@ -673,6 +681,7 @@ export type TrustView = {
     {
       answererId: string;
       solo: boolean;
+      shared?: boolean;
       question?: string;
       options?: string[];
       answer?: number | null;

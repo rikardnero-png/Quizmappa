@@ -113,6 +113,38 @@ describe("Litar ni på mig?", () => {
   });
 });
 
+describe("Litar ni på mig? med delad telefon", () => {
+  it("telefonen skickas till svararen och tillbaka, laget gissar på samma telefon", () => {
+    const h = new Harness();
+    h.act("a1", { type: "join", name: "Anna", create: true });
+    h.act("b1", { type: "join", name: "Bertil" });
+    h.act("a2", { type: "join", name: "Alva" });
+    h.act("a2", { type: "setTeam", teamId: "t1" });
+    h.act("b1", { type: "setTeamSize", teamId: "t2", size: 3 });
+    h.act("a1", { type: "start" });
+    h.choose("litar");
+    const r = () => h.s.round as TrustRound;
+    const t2 = r().teams.t2;
+    expect(t2.solo).toBe(false);
+    expect(t2.shared).toBe(true);
+    expect(t2.answererId).toBe("b1");
+    expect(() => h.act("b1", { type: "trustGuess", guess: "right" })).toThrow();
+    const q2 = bank.trivia.find((q) => q.id === t2.questionId)!;
+    h.act("b1", { type: "trustAnswer", option: (q2.correct + 1) % q2.options.length });
+    const v = viewFor(h.s, "b1", bank, h.now).round as any;
+    expect(v.teams.t2.answer).toBeUndefined();
+    h.act("b1", { type: "trustGuess", guess: "wrong" });
+    const t1 = r().teams.t1;
+    const q1 = bank.trivia.find((q) => q.id === t1.questionId)!;
+    h.act(t1.answererId, { type: "trustAnswer", option: q1.correct });
+    h.act(h.captain("t1"), { type: "trustGuess", guess: "wrong" });
+    expect(r().step).toBe("reveal");
+    h.next();
+    expect(score(h, "t2")).toBe(2);
+    expect(score(h, "t1")).toBe(0);
+  });
+});
+
 describe("Duellen", () => {
   it("snabbast rätt vinner frågan, fel låser ute, först till tre vinner", () => {
     const h = started();

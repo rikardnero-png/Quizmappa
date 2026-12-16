@@ -1,3 +1,4 @@
+import { useState } from "react";
 import type { TrustView as R } from "../../shared/types";
 import { HostSkip, type Ctx } from "../GameScreen";
 import { TeamDot } from "./common";
@@ -9,6 +10,7 @@ export function TrustView({ ctx, r }: { ctx: Ctx; r: R }) {
   const t = myTeam ? r.teams[myTeam] : undefined;
   const iAnswer = t?.answererId === me.id;
   const iGuess = !!t && !t.solo && !iAnswer && ctx.amCaptainOf(myTeam!);
+  const [phoneWithAnswerer, setPhoneWithAnswerer] = useState(false);
 
   if (r.step === "reveal") {
     return (
@@ -24,7 +26,7 @@ export function TrustView({ ctx, r }: { ctx: Ctx; r: R }) {
                 <strong>+{x.points}</strong>
                 <span className="given full">{x.question}</span>
                 <span className="given full">
-                  {ctx.playerName(x.answererId)} svarade{" "}
+                  {x.shared ? "Svararen" : ctx.playerName(x.answererId)} svarade{" "}
                   <strong>{x.answer === null || x.answer === undefined ? "inget" : x.options![x.answer]}</strong>{" "}
                   {right ? <span className="ok">rätt</span> : <span className="bad">fel</span>}
                   {!right && <> (rätt: {x.options![x.correct!]})</>}
@@ -39,6 +41,64 @@ export function TrustView({ ctx, r }: { ctx: Ctx; r: R }) {
           })}
         </ul>
         <HostSkip ctx={ctx} />
+      </section>
+    );
+  }
+
+  if (t?.shared && iAnswer) {
+    return (
+      <section>
+        <h2 className="title">Litar ni på mig?</h2>
+        {!t.hasAnswered && !phoneWithAnswerer && (
+          <div className="pass-phone">
+            <p className="lead">📱 Välj vem i laget som ska svara och ge telefonen till hen. Ni andra tittar bort!</p>
+            <button className="primary" onClick={() => setPhoneWithAnswerer(true)}>
+              Jag har telefonen: visa frågan
+            </button>
+          </div>
+        )}
+        {!t.hasAnswered && phoneWithAnswerer && (
+          <>
+            <p className="lead">Svara i hemlighet. Bluffa gärna med minen!</p>
+            <p className="question">{t.question}</p>
+            <div className="options">
+              {t.options!.map((o, i) => (
+                <button key={i} className="option" onClick={() => send({ type: "trustAnswer", option: i })}>
+                  {o}
+                </button>
+              ))}
+            </div>
+          </>
+        )}
+        {t.hasAnswered && (
+          <>
+            <p className="lead">📱 Svarat! Ge tillbaka telefonen till laget.</p>
+            <p className="question">{t.question}</p>
+            <ul className="status-list">
+              {t.options!.map((o, i) => (
+                <li key={i}>{o}</li>
+              ))}
+            </ul>
+            <div className="trust-guess">
+              <p className="hint">
+                Laget gissar: svarade hen rätt eller fel? Rätt gissning ger 2 poäng, och 1 bonuspoäng om svaret var rätt och ni
+                litade på det.
+              </p>
+              {t.hasGuessed ? (
+                <p className="locked">Ni tror att svaret är {t.guess === "right" ? "rätt" : "fel"}.</p>
+              ) : (
+                <div className="choice">
+                  <button className="ok" onClick={() => send({ type: "trustGuess", guess: "right" })}>
+                    Vi litar på det: rätt
+                  </button>
+                  <button className="bad" onClick={() => send({ type: "trustGuess", guess: "wrong" })}>
+                    Det blir fel
+                  </button>
+                </div>
+              )}
+            </div>
+          </>
+        )}
       </section>
     );
   }
