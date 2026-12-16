@@ -67,11 +67,12 @@ describe("Procenten", () => {
 });
 
 describe("Hjärnsläppet", () => {
-  it("+1 för rätt, −1 för fel, 0 utan svar, och nästa fråga kommer direkt", () => {
+  it("+1 för rätt, +2 inom 5 sekunder, −1 för fel, 0 utan svar, och nästa fråga kommer direkt", () => {
     const h = started();
     h.choose("hjarnslappet");
     const r = () => h.s.round as BrainRound;
     const q = (i: number) => bank.brain.find((b) => b.id === r().questions[i])!;
+    h.wait(6);
     h.act(h.captain("t1"), { type: "brainAnswer", option: q(0).correct });
     h.act(h.captain("t2"), { type: "brainAnswer", option: 1 - q(0).correct });
     expect(r().index).toBe(1);
@@ -82,7 +83,8 @@ describe("Hjärnsläppet", () => {
     h.wait(SECONDS.brainQuestion);
     expect(r().step).toBe("reveal");
     h.next();
-    expect(score(h, "t1")).toBe(2);
+    // Fråga 1: rätt men långsamt (+1). Fråga 2: rätt direkt (+2).
+    expect(score(h, "t1")).toBe(3);
     expect(score(h, "t2")).toBe(-1);
   });
 });

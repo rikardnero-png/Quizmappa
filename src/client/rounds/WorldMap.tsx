@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { geoDistance, geoGraticule10, geoOrthographic, geoPath, type GeoPermissibleObjects } from "d3-geo";
+import { geoDistance, geoOrthographic, geoPath, type GeoPermissibleObjects } from "d3-geo";
 import { feature, mesh } from "topojson-client";
 import type { Topology } from "topojson-specification";
 import type { MapPin } from "../../shared/types";
@@ -21,6 +21,66 @@ function loadShapes(detail: "110m" | "50m"): Promise<Shapes> {
     };
   });
   return cache[detail];
+}
+
+/** Satellitbild (NASA Blue Marble, public domain) med terrängskuggning, 2048×1024 pixlar. */
+type Texture = { w: number; h: number; data: Uint8ClampedArray };
+let textureCache: Promise<Texture> | null = null;
+function loadTexture(): Promise<Texture> {
+  textureCache ??= new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => {
+      const c = document.createElement("canvas");
+      c.width = img.naturalWidth;
+      c.height = img.naturalHeight;
+      const ctx = c.getContext("2d")!;
+      ctx.drawImage(img, 0, 0);
+      resolve({ w: c.width, h: c.height, data: ctx.getImageData(0, 0, c.width, c.height).data });
+    };
+    img.onerror = reject;
+    img.src = "/earth.jpg";
+  });
+  return textureCache;
+}
+
+/** Ritar den texturerade jordgloben pixel för pixel (ortografisk projektion baklänges). */
+function renderGlobe(tex: Texture, size: number, v: ViewState, out: ImageData) {
+  const { w: tw, h: th, data: td } = tex;
+  const od = out.data;
+  const R = (size / 2) * 0.96 * v.zoom;
+  const cx = size / 2;
+  const cy = size / 2;
+  const lat0 = v.lat / DEG;
+  const sin0 = Math.sin(lat0);
+  const cos0 = Math.cos(lat0);
+  const lon0 = v.lon / DEG;
+  for (let py = 0; py < size; py++) {
+    const y = (cy - py - 0.5) / R;
+    for (let px = 0; px < size; px++) {
+      const x = (px + 0.5 - cx) / R;
+      const rho2 = x * x + y * y;
+      const o = (py * size + px) * 4;
+      if (rho2 > 1) {
+        od[o + 3] = 0;
+        continue;
+      }
+      const z = Math.sqrt(1 - rho2);
+      const lat = Math.asin(z * sin0 + y * cos0);
+      let lon = lon0 + Math.atan2(x, z * cos0 - y * sin0);
+      lon = lon - 2 * Math.PI * Math.floor((lon + Math.PI) / (2 * Math.PI));
+      let tx = ((lon + Math.PI) / (2 * Math.PI)) * tw;
+      let ty = ((Math.PI / 2 - lat) / Math.PI) * th;
+      tx = tx < 0 ? 0 : tx >= tw ? tw - 1 : tx;
+      ty = ty < 0 ? 0 : ty >= th ? th - 1 : ty;
+      const t = ((ty | 0) * tw + (tx | 0)) * 4;
+      // Lite mörkare mot kanten ger en känsla av klot.
+      const light = 0.62 + 0.38 * z;
+      od[o] = td[t] * light;
+      od[o + 1] = td[t + 1] * light;
+      od[o + 2] = td[t + 2] * light;
+      od[o + 3] = 255;
+    }
+  }
 }
 
 export interface MapMarker {
@@ -55,6 +115,10 @@ export function WorldMap({
   const view = useRef<ViewState>({ lon: 15, lat: 35, zoom: 1 });
   const [coarse, setCoarse] = useState<Shapes | null>(null);
   const [fine, setFine] = useState<Shapes | null>(null);
+  const [texture, setTexture] = useState<Texture | null>(null);
+  const textureRef = useRef<Texture | null>(null);
+  textureRef.current = texture;
+  const buffer = useRef<{ canvas: HTMLCanvasElement; image: ImageData | null }>({ canvas: document.createElement("canvas"), image: null });
   const moving = useRef(false);
   const frame = useRef(0);
   const markersRef = useRef(markers);
@@ -68,6 +132,7 @@ export function WorldMap({
     let alive = true;
     loadShapes("110m").then((s) => alive && setCoarse(s));
     loadShapes("50m").then((s) => alive && setFine(s));
+    loadTexture().then((t) => alive && setTexture(t)).catch(() => undefined);
     return () => {
       alive = false;
     };
@@ -97,19 +162,35 @@ export function WorldMap({
     const shapes = (moving.current ? cs : fs) ?? cs ?? fs;
 
     ctx.clearRect(0, 0, c.width, c.height);
-    ctx.beginPath();
-    path({ type: "Sphere" });
-    ctx.fillStyle = "#16324f";
-    ctx.fill();
-    ctx.beginPath();
-    path(geoGraticule10());
-    ctx.strokeStyle = "rgba(255,255,255,0.08)";
-    ctx.lineWidth = 1 * dpr;
-    ctx.stroke();
-    if (shapes) {
+    const tex = textureRef.current;
+    if (tex) {
+      // Rita i lägre upplösning medan globen snurrar, så att det går mjukt på mobilen.
+      const size = Math.max(64, Math.round(moving.current ? c.width / 2 : c.width));
+      const b = buffer.current;
+      if (!b.image || b.image.width !== size) {
+        b.canvas.width = size;
+        b.canvas.height = size;
+        b.image = b.canvas.getContext("2d")!.createImageData(size, size);
+      }
+      renderGlobe(tex, size, v, b.image);
+      b.canvas.getContext("2d")!.putImageData(b.image, 0, 0);
+      ctx.imageSmoothingEnabled = true;
+      ctx.drawImage(b.canvas, 0, 0, c.width, c.height);
+      if (shapes) {
+        ctx.beginPath();
+        path(shapes.borders);
+        ctx.strokeStyle = "rgba(255,255,255,0.35)";
+        ctx.lineWidth = 0.6 * dpr;
+        ctx.stroke();
+      }
+    } else if (shapes) {
+      ctx.beginPath();
+      path({ type: "Sphere" });
+      ctx.fillStyle = "#2f6fb5";
+      ctx.fill();
       ctx.beginPath();
       path(shapes.land);
-      ctx.fillStyle = "#c9b98f";
+      ctx.fillStyle = "#8fae6b";
       ctx.fill();
       ctx.beginPath();
       path(shapes.borders);
@@ -124,7 +205,7 @@ export function WorldMap({
     }
     ctx.beginPath();
     path({ type: "Sphere" });
-    ctx.strokeStyle = "rgba(255,255,255,0.35)";
+    ctx.strokeStyle = "rgba(255,255,255,0.25)";
     ctx.lineWidth = 1.5 * dpr;
     ctx.stroke();
 
@@ -207,7 +288,7 @@ export function WorldMap({
     return () => ro.disconnect();
   }, [requestDraw]);
 
-  useEffect(requestDraw, [coarse, fine, markers, requestDraw]);
+  useEffect(requestDraw, [coarse, fine, texture, markers, requestDraw]);
 
   // Mjuk övergång till ett nytt läge.
   const animateTo = useCallback(

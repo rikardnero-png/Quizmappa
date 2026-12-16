@@ -1,123 +1,357 @@
 [
   {
-    "id": "enkel-01",
-    "question": "Vilken färg har snö?",
+    "id": "brain-01",
+    "question": "Hur många djur av varje sort tog Mose med sig på arken?",
+    "options": [
+      "Två",
+      "Inga"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "brain-02",
+    "question": "Vad blir 3 + 3 × 3?",
+    "options": [
+      "12",
+      "18"
+    ],
+    "correct": 0
+  },
+  {
+    "id": "brain-03",
+    "question": "Hur många gånger kan man dra 5 från 25?",
+    "options": [
+      "Fem gånger",
+      "En gång"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "brain-04",
+    "question": "Vad är Australiens huvudstad?",
+    "options": [
+      "Canberra",
+      "Sydney"
+    ],
+    "correct": 0
+  },
+  {
+    "id": "brain-05",
+    "question": "Vad är Kanadas huvudstad?",
+    "options": [
+      "Ottawa",
+      "Toronto"
+    ],
+    "correct": 0
+  },
+  {
+    "id": "brain-06",
+    "question": "Vilket av djuren är inte ett däggdjur?",
+    "options": [
+      "Pingvinen",
+      "Delfinen"
+    ],
+    "correct": 0
+  },
+  {
+    "id": "brain-07",
+    "question": "Hur många ben har en spindel?",
+    "options": [
+      "Sex",
+      "Åtta"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "brain-08",
+    "question": "Hur många minuter är två och en halv timme?",
+    "options": [
+      "150",
+      "250"
+    ],
+    "correct": 0
+  },
+  {
+    "id": "brain-09",
+    "question": "Vilket land har flest invånare?",
+    "options": [
+      "Indien",
+      "Kina"
+    ],
+    "correct": 0
+  },
+  {
+    "id": "brain-10",
+    "question": "Vad är 15 % av 200?",
+    "options": [
+      "30",
+      "15"
+    ],
+    "correct": 0
+  },
+  {
+    "id": "brain-11",
+    "question": "Vilken planet ligger närmast solen?",
+    "options": [
+      "Merkurius",
+      "Venus"
+    ],
+    "correct": 0
+  },
+  {
+    "id": "brain-12",
+    "question": "Vilken är solsystemets största planet?",
+    "options": [
+      "Saturnus",
+      "Jupiter"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "brain-13",
+    "question": "Du har tre äpplen och tar två av dem. Hur många har du?",
+    "options": [
+      "Ett",
+      "Två"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "brain-14",
+    "question": "Vilket tal är störst?",
+    "options": [
+      "0,1",
+      "0,099"
+    ],
+    "correct": 0
+  },
+  {
+    "id": "brain-15",
+    "question": "Ett slagträ och en boll kostar 110 kr. Slagträt kostar 100 kr mer än bollen. Vad kostar bollen?",
+    "options": [
+      "5 kr",
+      "10 kr"
+    ],
+    "correct": 0
+  },
+  {
+    "id": "brain-16",
+    "question": "Fem maskiner gör fem prylar på fem minuter. Hur lång tid tar det för 100 maskiner att göra 100 prylar?",
+    "options": [
+      "5 minuter",
+      "100 minuter"
+    ],
+    "correct": 0
+  },
+  {
+    "id": "brain-17",
+    "question": "Vilken färg har ett flygplans svarta låda?",
+    "options": [
+      "Svart",
+      "Orange"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "brain-18",
+    "question": "Vilket är Sveriges största landskap?",
+    "options": [
+      "Lappland",
+      "Norrbotten"
+    ],
+    "correct": 0
+  },
+  {
+    "id": "brain-19",
+    "question": "Vad blir 1 + 1 × 0?",
+    "options": [
+      "1",
+      "0"
+    ],
+    "correct": 0
+  },
+  {
+    "id": "brain-20",
+    "question": "En tegelsten väger 1 kg plus en halv tegelsten. Vad väger den?",
+    "options": [
+      "2 kg",
+      "1,5 kg"
+    ],
+    "correct": 0
+  },
+  {
+    "id": "brain-21",
+    "question": "Hur många av årets månader har 31 dagar?",
+    "options": [
+      "Sju",
+      "Sex"
+    ],
+    "correct": 0
+  },
+  {
+    "id": "brain-22",
+    "question": "I vilken stad står Frihetsgudinnan?",
+    "options": [
+      "Washington",
+      "New York"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "brain-23",
+    "question": "Hur många hjärtan har en bläckfisk?",
+    "options": [
+      "Tre",
+      "Ett"
+    ],
+    "correct": 0
+  },
+  {
+    "id": "brain-24",
+    "question": "Vilket är minst?",
+    "options": [
+      "Ett milligram",
+      "Ett gram"
+    ],
+    "correct": 0
+  },
+  {
+    "id": "brain-25",
+    "question": "Vad kallas en vuxen hästhona?",
+    "options": [
+      "Sto",
+      "Valack"
+    ],
+    "correct": 0
+  },
+  {
+    "id": "brain-26",
+    "question": "Vilket av talen är inte ett primtal?",
+    "options": [
+      "9",
+      "7"
+    ],
+    "correct": 0
+  },
+  {
+    "id": "brain-27",
+    "question": "Hur många sekunder är det på en timme?",
+    "options": [
+      "360",
+      "3 600"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "brain-28",
+    "question": "Vilken färg har en isbjörns hud?",
     "options": [
       "Vit",
       "Svart"
     ],
+    "correct": 1
+  },
+  {
+    "id": "brain-29",
+    "question": "Vad heter Turkiets huvudstad?",
+    "options": [
+      "Ankara",
+      "Istanbul"
+    ],
     "correct": 0
   },
   {
-    "id": "enkel-02",
-    "question": "Hur många ben har en hund?",
+    "id": "brain-30",
+    "question": "Vilket djur är snabbast?",
     "options": [
-      "Tre",
-      "Fyra"
+      "Pilgrimsfalken",
+      "Geparden"
+    ],
+    "correct": 0
+  },
+  {
+    "id": "brain-31",
+    "question": "Hur många tänder har en vuxen människa normalt?",
+    "options": [
+      "28",
+      "32"
     ],
     "correct": 1
   },
   {
-    "id": "enkel-03",
-    "question": "Vad heter Sveriges huvudstad?",
+    "id": "brain-32",
+    "question": "Vad heter Schweiz huvudstad?",
     "options": [
-      "Stockholm",
-      "Göteborg"
+      "Bern",
+      "Zürich"
     ],
     "correct": 0
   },
   {
-    "id": "enkel-04",
-    "question": "Vilket djur är störst?",
+    "id": "brain-33",
+    "question": "Vilket av haven är saltast?",
     "options": [
-      "Musen",
-      "Elefanten"
+      "Medelhavet",
+      "Östersjön"
+    ],
+    "correct": 0
+  },
+  {
+    "id": "brain-34",
+    "question": "Hur många nollor har en miljard?",
+    "options": [
+      "Nio",
+      "Tolv"
+    ],
+    "correct": 0
+  },
+  {
+    "id": "brain-35",
+    "question": "Vilket år började andra världskriget?",
+    "options": [
+      "1941",
+      "1939"
     ],
     "correct": 1
   },
   {
-    "id": "enkel-05",
-    "question": "Vad är 2 + 2?",
+    "id": "brain-36",
+    "question": "Vad är fruset koldioxid?",
     "options": [
-      "4",
-      "5"
+      "Torris",
+      "Kolsnö"
     ],
     "correct": 0
   },
   {
-    "id": "enkel-06",
-    "question": "Vilken dag kommer efter måndag?",
+    "id": "brain-37",
+    "question": "Hur många kilo är ett ton?",
     "options": [
-      "Onsdag",
-      "Tisdag"
-    ],
-    "correct": 1
-  },
-  {
-    "id": "enkel-07",
-    "question": "Vilket djur säger mu?",
-    "options": [
-      "Kon",
-      "Katten"
+      "1 000",
+      "100"
     ],
     "correct": 0
   },
   {
-    "id": "enkel-08",
-    "question": "Vad dricker en ko?",
+    "id": "brain-38",
+    "question": "Vilken är Europas längsta flod?",
     "options": [
-      "Mjölk",
-      "Vatten"
-    ],
-    "correct": 1
-  },
-  {
-    "id": "enkel-09",
-    "question": "Hur många månader har 28 dagar?",
-    "options": [
-      "Alla tolv",
-      "En"
+      "Volga",
+      "Donau"
     ],
     "correct": 0
   },
   {
-    "id": "enkel-10",
+    "id": "brain-39",
     "question": "Du kör om den som ligger tvåa i ett lopp. Vilken plats har du nu?",
     "options": [
-      "Etta",
-      "Tvåa"
-    ],
-    "correct": 1
-  },
-  {
-    "id": "enkel-11",
-    "question": "Vad är fruset vatten?",
-    "options": [
-      "Is",
-      "Ånga"
+      "Tvåa",
+      "Etta"
     ],
     "correct": 0
   },
   {
-    "id": "enkel-12",
-    "question": "Hur många hörn har en triangel?",
-    "options": [
-      "Fyra",
-      "Tre"
-    ],
-    "correct": 1
-  },
-  {
-    "id": "enkel-13",
-    "question": "Vad är motsatsen till upp?",
-    "options": [
-      "Ner",
-      "Fram"
-    ],
-    "correct": 0
-  },
-  {
-    "id": "enkel-14",
+    "id": "brain-40",
     "question": "Vad väger mest: ett kilo fjädrar eller ett kilo sten?",
     "options": [
       "Stenen",
@@ -126,106 +360,7 @@
     "correct": 1
   },
   {
-    "id": "enkel-15",
-    "question": "Vilken bokstav kommer efter A?",
-    "options": [
-      "B",
-      "C"
-    ],
-    "correct": 0
-  },
-  {
-    "id": "enkel-16",
-    "question": "Vilken av dessa är en frukt?",
-    "options": [
-      "Morot",
-      "Äpple"
-    ],
-    "correct": 1
-  },
-  {
-    "id": "enkel-17",
-    "question": "Vad heter Kalle Ankas flickvän?",
-    "options": [
-      "Kajsa",
-      "Mimmi"
-    ],
-    "correct": 0
-  },
-  {
-    "id": "enkel-18",
-    "question": "I vilket land ligger Paris?",
-    "options": [
-      "Italien",
-      "Frankrike"
-    ],
-    "correct": 1
-  },
-  {
-    "id": "enkel-19",
-    "question": "Hur många timmar har ett dygn?",
-    "options": [
-      "24",
-      "12"
-    ],
-    "correct": 0
-  },
-  {
-    "id": "enkel-20",
-    "question": "Vilket djur har snabel?",
-    "options": [
-      "Giraffen",
-      "Elefanten"
-    ],
-    "correct": 1
-  },
-  {
-    "id": "enkel-21",
-    "question": "Vilken årstid kommer efter vintern?",
-    "options": [
-      "Våren",
-      "Hösten"
-    ],
-    "correct": 0
-  },
-  {
-    "id": "enkel-22",
-    "question": "Vad är 10 − 3?",
-    "options": [
-      "6",
-      "7"
-    ],
-    "correct": 1
-  },
-  {
-    "id": "enkel-23",
-    "question": "Vad heter Bamses fru?",
-    "options": [
-      "Brummelisa",
-      "Skalman"
-    ],
-    "correct": 0
-  },
-  {
-    "id": "enkel-24",
-    "question": "Vilken färg blir det om man blandar blått och gult?",
-    "options": [
-      "Lila",
-      "Grönt"
-    ],
-    "correct": 1
-  },
-  {
-    "id": "enkel-25",
-    "question": "Vad lägger en höna?",
-    "options": [
-      "Ägg",
-      "Mjölk"
-    ],
-    "correct": 0
-  },
-  {
-    "id": "enkel-26",
+    "id": "brain-41",
     "question": "En bonde har 15 får. Alla utom 8 dör. Hur många får har han kvar?",
     "options": [
       "7",
@@ -234,84 +369,30 @@
     "correct": 1
   },
   {
-    "id": "enkel-27",
-    "question": "Hur många sidor har en kvadrat?",
+    "id": "brain-42",
+    "question": "Hur många av årets månader har 28 dagar?",
     "options": [
-      "Fyra",
-      "Fem"
-    ],
-    "correct": 0
-  },
-  {
-    "id": "enkel-28",
-    "question": "I vilket hav ligger Gotland?",
-    "options": [
-      "Medelhavet",
-      "Östersjön"
+      "En",
+      "Alla tolv"
     ],
     "correct": 1
   },
   {
-    "id": "enkel-29",
-    "question": "I vilken månad är det julafton?",
+    "id": "brain-43",
+    "question": "Vilket är längst?",
     "options": [
-      "December",
-      "November"
-    ],
-    "correct": 0
-  },
-  {
-    "id": "enkel-30",
-    "question": "Vilket ord rimmar på katt?",
-    "options": [
-      "Hund",
-      "Hatt"
+      "En engelsk mile",
+      "En mil"
     ],
     "correct": 1
   },
   {
-    "id": "enkel-31",
-    "question": "Vad heter planeten vi bor på?",
+    "id": "brain-44",
+    "question": "Vilket grundämne har kemiska tecknet Fe?",
     "options": [
-      "Jorden",
-      "Mars"
-    ],
-    "correct": 0
-  },
-  {
-    "id": "enkel-32",
-    "question": "Vad är hälften av 10?",
-    "options": [
-      "4",
-      "5"
+      "Fluor",
+      "Järn"
     ],
     "correct": 1
-  },
-  {
-    "id": "enkel-33",
-    "question": "Vilken färg har en mogen banan?",
-    "options": [
-      "Gul",
-      "Blå"
-    ],
-    "correct": 0
-  },
-  {
-    "id": "enkel-34",
-    "question": "Hur många hjul har en cykel?",
-    "options": [
-      "Tre",
-      "Två"
-    ],
-    "correct": 1
-  },
-  {
-    "id": "enkel-35",
-    "question": "Vad brukar man ha på fötterna?",
-    "options": [
-      "Skor",
-      "Vantar"
-    ],
-    "correct": 0
   }
 ]

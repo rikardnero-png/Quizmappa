@@ -11,7 +11,8 @@ export function BrainView({ ctx, r }: { ctx: Ctx; r: R }) {
     const total = (teamId: string) =>
       r.summary!.reduce((sum, q) => {
         const a = q.answers[teamId];
-        return a === null || a === undefined ? sum : sum + (a === q.correct ? 1 : -1);
+        if (a === null || a === undefined) return sum;
+        return sum + (a === q.correct ? (q.fast.includes(teamId) ? 2 : 1) : -1);
       }, 0);
     return (
       <section>
@@ -24,9 +25,10 @@ export function BrainView({ ctx, r }: { ctx: Ctx; r: R }) {
               <div className="brain-teams">
                 {view.teams.map((t) => {
                   const a = q.answers[t.id];
-                  const mark = a === null || a === undefined ? "–" : a === q.correct ? "+1" : "−1";
+                  const fast = q.fast.includes(t.id);
+                  const mark = a === null || a === undefined ? "–" : a === q.correct ? (fast ? "⚡+2" : "+1") : "−1";
                   return (
-                    <span key={t.id} className={`chip ${mark === "+1" ? "plus" : mark === "−1" ? "minus" : ""}`}>
+                    <span key={t.id} className={`chip ${a === q.correct ? "plus" : mark === "−1" ? "minus" : ""}`}>
                       <TeamDot color={t.color} /> {mark}
                     </span>
                   );
@@ -58,6 +60,12 @@ export function BrainView({ ctx, r }: { ctx: Ctx; r: R }) {
       <p className="hint">
         Fråga {r.index + 1} av {r.total} · rätt +1, fel −1
       </p>
+      {!answered && (
+        <div className="fast-bonus" key={r.index}>
+          <div className="fast-bonus-bar" />
+          <span>⚡ Svara rätt inom 5 sekunder: +1 bonus</span>
+        </div>
+      )}
       <p className="question big-q">{r.current!.question}</p>
       <div className="options two">
         {r.current!.options.map((o, i) => (

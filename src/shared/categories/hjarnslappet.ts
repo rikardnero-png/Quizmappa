@@ -2,6 +2,8 @@ import { byId, captainTeam, endRound, fail, ms, pick, SECONDS, teamIds, type Ctx
 import type { Bank, BrainRound, BrainView, GameState } from "../types";
 
 export const BRAIN_QUESTIONS = 5;
+/** Rätt svar inom så här många sekunder ger en bonuspoäng. */
+export const BRAIN_FAST_SECONDS = 5;
 
 function round(s: GameState): BrainRound {
   if (s.phase !== "round" || s.round?.kind !== "hjarnslappet") fail("Det är inget Hjärnsläpp just nu.");
@@ -12,8 +14,12 @@ export function startBrain(s: GameState, ctx: Ctx): void {
   const questions: string[] = [];
   for (let i = 0; i < BRAIN_QUESTIONS; i++) questions.push(pick(ctx.bank.brain, s, ctx, questions).id);
   const answers: BrainRound["answers"] = {};
-  for (const id of teamIds(s)) answers[id] = questions.map(() => null);
-  s.round = { kind: "hjarnslappet", questions, index: 0, step: "question", answers };
+  const times: NonNullable<BrainRound["times"]> = {};
+  for (const id of teamIds(s)) {
+    answers[id] = questions.map(() => null);
+    times[id] = questions.map(() => null);
+  }
+  s.round = { kind: "hjarnslappet", questions, index: 0, step: "question", answers, times, questionStart: ctx.now };
   s.deadline = ctx.now + ms(SECONDS.brainQuestion);
 }
 
@@ -25,6 +31,9 @@ export function brainAnswer(s: GameState, playerId: string, option: number, ctx:
   const q = byId(ctx.bank.brain, r.questions[r.index]);
   if (!Number.isInteger(option) || option < 0 || option >= q.options.length) fail("Ogiltigt svar.");
   r.answers[teamId][r.index] = option;
+  r.times ??= {};
+  r.times[teamId] ??= r.questions.map(() => null);
+  r.times[teamId][r.index] = ctx.now - (r.questionStart ?? ctx.now);
   if (Object.values(r.answers).every((a) => a[r.index] !== null)) next(s, r, ctx);
 }
 
@@ -32,6 +41,7 @@ export function brainAnswer(s: GameState, playerId: string, option: number, ctx:
 function next(s: GameState, r: BrainRound, ctx: Ctx): void {
   if (r.index + 1 < r.questions.length) {
     r.index++;
+    r.questionStart = ctx.now;
     s.deadline = ctx.now + ms(SECONDS.brainQuestion);
   } else {
     r.step = "reveal";
@@ -39,12 +49,20 @@ function next(s: GameState, r: BrainRound, ctx: Ctx): void {
   }
 }
 
+/** Rätt och inom fem sekunder. */
+export function isFast(r: BrainRound, teamId: string, i: number, bank: Bank): boolean {
+  const a = r.answers[teamId]?.[i];
+  const t = r.times?.[teamId]?.[i];
+  return a !== null && a !== undefined && t !== null && t !== undefined && t <= BRAIN_FAST_SECONDS * 1000 && a === byId(bank.brain, r.questions[i]).correct;
+}
+
 export function brainScore(r: BrainRound, bank: Bank): Record<string, number> {
   const deltas: Record<string, number> = {};
   for (const [id, answers] of Object.entries(r.answers)) {
     deltas[id] = answers.reduce<number>((sum, a, i) => {
       if (a === null) return sum;
-      return sum + (a === byId(bank.brain, r.questions[i]).correct ? 1 : -1);
+      if (a !== byId(bank.brain, r.questions[i]).correct) return sum - 1;
+      return sum + 1 + (isFast(r, id, i, bank) ? 1 : 0);
     }, 0);
   }
   return deltas;
@@ -73,7 +91,8 @@ export function brainView(r: BrainRound, myTeam: string | null, bank: Bank): Bra
             const x = byId(bank.brain, qid);
             const answers: Record<string, number | null> = {};
             for (const [id, a] of Object.entries(r.answers)) answers[id] = a[i];
-            return { question: x.question, options: x.options, correct: x.correct, answers };
+            const fast = Object.keys(r.answers).filter((id) => isFast(r, id, i, bank));
+            return { question: x.question, options: x.options, correct: x.correct, answers, fast };
           })
         : undefined,
   };

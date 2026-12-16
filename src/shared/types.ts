@@ -40,7 +40,7 @@ export const CATEGORY_INFO: Record<CategoryId, { name: string; short: string }> 
   },
   hjarnslappet: {
     name: "Hjärnsläppet",
-    short: "Fem löjligt enkla frågor. Rätt ger +1, fel ger −1. Det ska svida att missa!",
+    short: "Fem luriga frågor med två svar. Rätt ger +1, rätt inom 5 sekunder +2, fel −1.",
   },
   litar: {
     name: "Litar ni på mig?",
@@ -247,6 +247,10 @@ export interface BrainRound {
   index: number;
   step: "question" | "reveal";
   answers: Record<string, (number | null)[]>;
+  /** När frågan visades (ms). */
+  questionStart?: number;
+  /** Hur många ms det tog för laget att svara, per fråga. */
+  times?: Record<string, (number | null)[]>;
 }
 
 export interface TrustRound {
@@ -479,7 +483,14 @@ export type BrainView = {
   current?: { question: string; options: string[] };
   answered: Record<string, boolean>;
   myAnswer?: number | null;
-  summary?: { question: string; options: string[]; correct: number; answers: Record<string, number | null> }[];
+  summary?: {
+    question: string;
+    options: string[];
+    correct: number;
+    answers: Record<string, number | null>;
+    /** Lag som svarade rätt inom 5 sekunder och fick bonus. */
+    fast: string[];
+  }[];
 };
 
 export type TrustView = {

@@ -340,3 +340,9 @@ button:active:not(:disabled) { transform: scale(0.96); }
 .tl-card.new { animation: pop-in 0.45s cubic-bezier(.2,1.6,.4,1); }
 .trip-photo img { animation: photo-in 0.8s ease-out; }
 @keyframes photo-in { from { opacity: 0; transform: scale(1.06); } }
+.fast-bonus { position: relative; height: 26px; border-radius: 999px; background: rgba(242, 183, 5, 0.15); overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.fast-bonus span { position: relative; font-size: 0.8rem; font-weight: 700; color: #ffd84d; }
+.fast-bonus-bar { position: absolute; inset: 0; background: rgba(242, 183, 5, 0.45); transform-origin: left; animation: fast-shrink 5s linear forwards; }
+@keyframes fast-shrink { to { transform: scaleX(0); } }
+.fast-bonus:has(.fast-bonus-bar) { animation: fast-fade 0.3s 5s forwards; }
+@keyframes fast-fade { to { opacity: 0.25; } }

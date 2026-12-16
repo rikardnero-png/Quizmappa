@@ -71,3 +71,5 @@ Publiceringen sker automatiskt från GitHub när koden hamnar på `main`, så fo
 - `CLOUDFLARE_API_TOKEN` (en token med mallen "Edit Cloudflare Workers")
 
 Spelet hamnar då på `https://quizmappa.<ditt-konto>.workers.dev`. Gratisnivån räcker gott för att spela med vänner.
+
+Jordglobens bild (public/earth.jpg) bygger på NASA Blue Marble (public domain) med terrängskuggning och kustlinjer från Natural Earth (public domain).
