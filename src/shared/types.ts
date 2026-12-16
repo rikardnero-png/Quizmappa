@@ -66,8 +66,9 @@ export const CATEGORY_INFO: Record<CategoryId, { name: string; short: string }> 
   },
   musik: {
     name: "Musik",
-    short: "Gissa poplåten från emojis. Tryck Jag vet och säg låt och artist högt inom 10 sekunder: rätt +1, fel −1. Sedan: vem sjunger?",
-  },  flocken: {
+    short: "Del 1: låten från emojis. Del 2: vad handlar låten om? Tryck Jag vet och säg låt och artist inom 10 sekunder: rätt +1, fel −1.",
+  },
+  flocken: {
     name: "Flocken",
     short: "Frågor utan rätt svar. Alla svarar i hemlighet, och den som tänker som flest får poäng.",
   },
@@ -166,14 +167,12 @@ export interface MusicLine {
   by: string;
 }
 
-export interface MusicWord {
+/** Del 2 i Musik: en textrad eller en beskrivning av låten. Laget säger låt och artist högt. */
+export interface MusicClue {
   id: string;
-  /** Textraden med det saknade ordet som "…" på slutet. */
-  line: string;
-  /** Låten frågan gäller, så att den inte också kommer i del 1. */
-  songId?: string;
-  options: string[];
-  correct: number;
+  text: string;
+  song: string;
+  by: string;
 }
 
 export interface FlockQuestion {
@@ -203,7 +202,7 @@ export interface Bank {
   trivia: ChoiceQuestion[];
   topics: PingTopic[];
   places: MapPlace[];
-  music: { lines: MusicLine[]; words: MusicWord[] };
+  music: { lines: MusicLine[]; about: MusicClue[] };
   flock: FlockQuestion[];
   challenges: Challenge[];
 }
@@ -372,16 +371,16 @@ export interface NearRound {
 export interface MusicRound {
   kind: "musik";
   lines: string[];
-  words: string[];
-  /** "buzz" = känn igen låten, "word" = gissa nästa ord. */
-  part: "buzz" | "word";
+  /** Del 2: textrader (värdens egna) eller beskrivningar, kopierade in i omgången. */
+  clues: { text: string; song: string; by: string; own?: boolean }[];
+  /** "buzz" = emojigåtan, "lyric" = textraden / vad låten handlar om. */
+  part: "buzz" | "lyric";
   index: number;
-  step: "listen" | "answer" | "judge" | "result" | "word" | "wordResult" | "done";
+  step: "listen" | "answer" | "judge" | "result" | "done";
   buzz: { teamId: string; playerId: string } | null;
   votes: Record<string, boolean>;
   /** Utfallet av "Jag vet" på den aktuella raden. */
   verdict: boolean | null;
-  wordAnswers: Record<string, number | null>;
   points: Record<string, number>;
 }
 
@@ -460,6 +459,8 @@ export interface GameState {
   winners: string[] | null;
   nextOrder: number;
   updatedAt: number;
+  /** Värdens egna textrader till Musik (visas aldrig för spelarna i förväg). */
+  customLyrics?: { text: string; song: string; by: string }[];
 }
 
 // ---------- Meddelanden från mobilen ----------
@@ -490,7 +491,7 @@ export type Action =
   | { type: "mapPin"; lat: number; lon: number }
   | { type: "musicBuzz" }
   | { type: "musicJudge"; ok: boolean }
-  | { type: "musicWord"; option: number }
+  | { type: "setCustomLyrics"; text: string }
   | { type: "setTeamSize"; teamId: string; size: number }
   | { type: "flockAnswer"; option: number }
   | { type: "challengeStart" }
@@ -609,11 +610,8 @@ export type MusicView = {
   judges: string[];
   voted: string[];
   verdict: boolean | null;
-  options?: string[];
-  correct?: number;
-  answered: Record<string, boolean>;
-  myWord: number | null;
-  wordAnswers?: Record<string, number | null>;
+  /** Del 2: raden är värdens egen textrad (annars en beskrivning). */
+  own?: boolean;
   points: Record<string, number>;
 };
 
@@ -739,6 +737,8 @@ export interface View {
   players: { id: string; name: string; teamId: string | null; connected: boolean }[];
   teams: (Team & { captainId: string | null })[];
   settings: { rounds: number };
+  /** Bara för värden: hur många egna textrader som är sparade till Musik. */
+  customLyrics?: number;
   roundNo: number;
   chooserTeamId: string | null;
   categories: { id: CategoryId; name: string; short: string; usesLeft: number }[];

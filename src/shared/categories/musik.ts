@@ -8,19 +8,40 @@ function round(s: GameState): MusicRound {
   return s.round;
 }
 
+/** Tolka värdens egna rader: "textrad | låt | artist", en per rad. */
+export function parseCustomLyrics(text: string): { text: string; song: string; by: string }[] {
+  const out: { text: string; song: string; by: string }[] = [];
+  for (const raw of text.split(/\r?\n/)) {
+    const [line, song, by] = raw.split("|").map((x) => x.trim());
+    if (!line || !song) continue;
+    out.push({ text: line.slice(0, 200), song: song.slice(0, 80), by: (by ?? "").slice(0, 80) });
+    if (out.length >= 40) break;
+  }
+  return out;
+}
+
 export function startMusic(s: GameState, ctx: Ctx): void {
   const lines: string[] = [];
-  const words: string[] = [];
   for (let i = 0; i < MUSIC_PER_PART; i++) lines.push(pick(ctx.bank.music.lines, s, ctx, lines).id);
-  const sameSong = ctx.bank.music.words.filter((w) => w.songId && lines.includes(w.songId)).map((w) => w.id);
-  for (let i = 0; i < MUSIC_PER_PART; i++) words.push(pick(ctx.bank.music.words, s, ctx, [...words, ...sameSong]).id);
-  const points: Record<string, number> = {};
-  const wordAnswers: Record<string, number | null> = {};
-  for (const id of teamIds(s)) {
-    points[id] = 0;
-    wordAnswers[id] = null;
+  const clues: MusicRound["clues"] = [];
+  // Värdens egna textrader först, i slumpad ordning och utan upprepning mellan omgångar.
+  const own = (s.customLyrics ?? []).map((c, i) => ({ ...c, id: `egen-${i}-${c.song}` })).filter((c) => !s.used.includes(c.id));
+  while (own.length && clues.length < MUSIC_PER_PART) {
+    const c = own.splice(Math.floor(ctx.rand() * own.length), 1)[0];
+    s.used.push(c.id);
+    clues.push({ text: c.text, song: c.song, by: c.by, own: true });
   }
-  s.round = { kind: "musik", lines, words, part: "buzz", index: 0, step: "listen", buzz: null, votes: {}, verdict: null, wordAnswers, points };
+  const songsInPart1 = lines.map((id) => byId(ctx.bank.music.lines, id).song);
+  const skip = ctx.bank.music.about.filter((c) => songsInPart1.includes(c.song) || clues.some((x) => x.song === c.song)).map((c) => c.id);
+  const picked: string[] = [];
+  while (clues.length < MUSIC_PER_PART) {
+    const c = pick(ctx.bank.music.about, s, ctx, [...picked, ...skip]);
+    picked.push(c.id);
+    clues.push({ text: c.text, song: c.song, by: c.by });
+  }
+  const points: Record<string, number> = {};
+  for (const id of teamIds(s)) points[id] = 0;
+  s.round = { kind: "musik", lines, clues, part: "buzz", index: 0, step: "listen", buzz: null, votes: {}, verdict: null, points };
   s.deadline = ctx.now + ms(SECONDS.musicListen);
 }
 
@@ -67,24 +88,6 @@ function settle(s: GameState, r: MusicRound, ok: boolean): void {
   s.deadline = null;
 }
 
-export function musicWord(s: GameState, playerId: string, option: number, ctx: Ctx): void {
-  const r = round(s);
-  if (r.step !== "word") fail("Det är inte dags att svara.");
-  const teamId = captainTeam(s, playerId);
-  if (r.wordAnswers[teamId] !== null && r.wordAnswers[teamId] !== undefined) fail("Ni har redan svarat.");
-  const w = byId(ctx.bank.music.words, r.words[r.index]);
-  if (!Number.isInteger(option) || option < 0 || option >= w.options.length) fail("Ogiltigt svar.");
-  r.wordAnswers[teamId] = option;
-  if (teamIds(s).every((id) => r.wordAnswers[id] !== null && r.wordAnswers[id] !== undefined)) wordResult(s, r, ctx);
-}
-
-function wordResult(s: GameState, r: MusicRound, ctx: Ctx): void {
-  const w = byId(ctx.bank.music.words, r.words[r.index]);
-  for (const [id, a] of Object.entries(r.wordAnswers)) if (a === w.correct) r.points[id] = (r.points[id] ?? 0) + 1;
-  r.step = "wordResult";
-  s.deadline = null;
-}
-
 export function musicDeadline(s: GameState, r: MusicRound, ctx: Ctx): void {
   switch (r.step) {
     case "listen":
@@ -101,29 +104,21 @@ export function musicDeadline(s: GameState, r: MusicRound, ctx: Ctx): void {
       return;
     case "judge":
       return decide(s, r);
-    case "word":
-      return wordResult(s, r, ctx);
     case "result":
       r.buzz = null;
       r.votes = {};
       r.verdict = null;
-      if (r.index + 1 < r.lines.length) {
+      if (r.index + 1 < (r.part === "buzz" ? r.lines.length : r.clues.length)) {
         r.index++;
         r.step = "listen";
         s.deadline = ctx.now + ms(SECONDS.musicListen);
         return;
       }
-      r.part = "word";
-      r.index = 0;
-      r.step = "word";
-      s.deadline = ctx.now + ms(SECONDS.musicWord);
-      return;
-    case "wordResult":
-      for (const id of Object.keys(r.wordAnswers)) r.wordAnswers[id] = null;
-      if (r.index + 1 < r.words.length) {
-        r.index++;
-        r.step = "word";
-        s.deadline = ctx.now + ms(SECONDS.musicWord);
+      if (r.part === "buzz" && r.clues.length) {
+        r.part = "lyric";
+        r.index = 0;
+        r.step = "listen";
+        s.deadline = ctx.now + ms(SECONDS.musicListen);
         return;
       }
       r.step = "done";
@@ -134,31 +129,24 @@ export function musicDeadline(s: GameState, r: MusicRound, ctx: Ctx): void {
   }
 }
 
-export function musicView(s: GameState, r: MusicRound, myTeam: string | null, bank: Bank): MusicView {
-  const isWord = r.part === "word";
-  const line = isWord ? byId(bank.music.words, r.words[r.index]) : null;
-  const song = !isWord ? byId(bank.music.lines, r.lines[r.index]) : null;
-  const showAnswer = !isWord && r.step !== "listen" && r.step !== "answer";
-  const showWord = r.step === "wordResult";
-  const answered: Record<string, boolean> = {};
-  for (const [id, a] of Object.entries(r.wordAnswers)) answered[id] = a !== null && a !== undefined;
+export function musicView(s: GameState, r: MusicRound, bank: Bank): MusicView {
+  const isLyric = r.part === "lyric";
+  const item = isLyric ? r.clues[r.index] : byId(bank.music.lines, r.lines[r.index]);
+  const line = isLyric ? r.clues[r.index].text : byId(bank.music.lines, r.lines[r.index]).line;
+  const showAnswer = r.step === "judge" || r.step === "result";
   return {
     kind: "musik",
     part: r.part,
     step: r.step,
     index: r.index,
-    total: isWord ? r.words.length : r.lines.length,
-    line: line ? line.line : song!.line,
-    answer: showAnswer && song ? { song: song.song, by: song.by } : undefined,
+    total: isLyric ? r.clues.length : r.lines.length,
+    line,
+    own: isLyric ? !!r.clues[r.index].own : undefined,
+    answer: showAnswer ? { song: item.song, by: item.by } : undefined,
     buzz: r.buzz,
     judges: judgesOf(s, r),
     voted: Object.keys(r.votes),
     verdict: r.verdict,
-    options: line?.options,
-    correct: showWord && line ? line.correct : undefined,
-    answered,
-    myWord: myTeam ? (r.wordAnswers[myTeam] ?? null) : null,
-    wordAnswers: showWord ? { ...r.wordAnswers } : undefined,
     points: r.points,
   };
 }

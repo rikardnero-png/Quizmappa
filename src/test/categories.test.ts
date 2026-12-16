@@ -254,7 +254,7 @@ describe("Närmast vinner", () => {
 });
 
 describe("Musik", () => {
-  it("Jag vet döms av andra laget, sedan gissar alla nästa ord", () => {
+  it("Jag vet döms av andra laget i båda delarna", () => {
     const h = started();
     h.choose("musik");
     const r = () => h.s.round as MusicRound;
@@ -284,20 +284,35 @@ describe("Musik", () => {
       expect(r().step).toBe("result");
       h.next();
     }
-    expect(r().part).toBe("word");
-    const songs = r().words.map((id) => bank.music.words.find((w) => w.id === id)!.songId);
-    expect(songs.some((id) => r().lines.includes(id!))).toBe(false);
+    // Del 2: vad låten handlar om, samma Jag vet-flöde utan alternativ.
+    expect(r().part).toBe("lyric");
+    expect(r().clues).toHaveLength(5);
+    const part1 = r().lines.map((id) => bank.music.lines.find((l) => l.id === id)!.song);
+    expect(r().clues.some((c) => part1.includes(c.song))).toBe(false);
+    expect((viewFor(h.s, "b1", bank, h.now).round as any).answer).toBeUndefined();
     for (let i = 0; i < 5; i++) {
-      const w = bank.music.words.find((x) => x.id === r().words[i])!;
-      h.act(h.captain("t1"), { type: "musicWord", option: w.correct });
-      h.act(h.captain("t2"), { type: "musicWord", option: (w.correct + 1) % 5 });
-      expect(r().step).toBe("wordResult");
+      h.act(h.captain("t1"), { type: "musicBuzz" });
+      h.wait(10);
+      h.act(h.captain("t2"), { type: "musicJudge", ok: true });
       h.next();
     }
     expect(r().step).toBe("done");
     h.next();
     expect(score(h, "t1")).toBe(4);
     expect(score(h, "t2")).toBe(1);
+  });
+
+  it("värdens egna textrader används först och syns inte för spelarna", () => {
+    const h = started();
+    h.act("a1", { type: "setCustomLyrics", text: "En egen rad | Min låt | Min artist\nfel format\nRad två | Låt två |" });
+    expect(h.s.customLyrics).toHaveLength(2);
+    expect(viewFor(h.s, "b1", bank, h.now).customLyrics).toBeUndefined();
+    expect(viewFor(h.s, "a1", bank, h.now).customLyrics).toBe(2);
+    expect(() => h.act("b1", { type: "setCustomLyrics", text: "x | y | z" })).toThrow();
+    h.choose("musik");
+    const r = h.s.round as MusicRound;
+    expect(r.clues.filter((c) => c.own).map((c) => c.song).sort()).toEqual(["Låt två", "Min låt"]);
+    expect(r.clues).toHaveLength(5);
   });
 });
 

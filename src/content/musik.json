@@ -151,12 +151,6 @@
       "by": "Maroon 5"
     },
     {
-      "id": "pop-26",
-      "line": "👤🔙🤷   (2011)",
-      "song": "Somebody That I Used to Know",
-      "by": "Gotye"
-    },
-    {
       "id": "pop-27",
       "line": "☕   (2024)",
       "song": "Espresso",
@@ -179,398 +173,284 @@
       "line": "🟡⭐   (2000)",
       "song": "Yellow",
       "by": "Coldplay"
+    },
+    {
+      "id": "pop-31",
+      "line": "🟣🌧️   (1984)",
+      "song": "Purple Rain",
+      "by": "Prince"
+    },
+    {
+      "id": "pop-32",
+      "line": "👥🪨🫵   (1977)",
+      "song": "We Will Rock You",
+      "by": "Queen"
+    },
+    {
+      "id": "pop-33",
+      "line": "🙏   (1989)",
+      "song": "Like a Prayer",
+      "by": "Madonna"
+    },
+    {
+      "id": "pop-34",
+      "line": "🍭👩   (1969)",
+      "song": "Sweet Caroline",
+      "by": "Neil Diamond"
+    },
+    {
+      "id": "pop-35",
+      "line": "👩‍👧😮   (1975)",
+      "song": "Mamma Mia",
+      "by": "ABBA"
+    },
+    {
+      "id": "pop-36",
+      "line": "👁️🐯   (1982)",
+      "song": "Eye of the Tiger",
+      "by": "Survivor"
+    },
+    {
+      "id": "pop-37",
+      "line": "👧👧🎉   (1983)",
+      "song": "Girls Just Want to Have Fun",
+      "by": "Cyndi Lauper"
+    },
+    {
+      "id": "pop-38",
+      "line": "😲🧱   (1995)",
+      "song": "Wonderwall",
+      "by": "Oasis"
+    },
+    {
+      "id": "pop-39",
+      "line": "👟✨🥇   (1984)",
+      "song": "Diggi-Loo Diggi-Ley",
+      "by": "Herreys"
+    },
+    {
+      "id": "pop-40",
+      "line": "😇🎉   (2012)",
+      "song": "Euphoria",
+      "by": "Loreen"
+    },
+    {
+      "id": "pop-41",
+      "line": "🪤🌪️   (1991)",
+      "song": "Fångad av en stormvind",
+      "by": "Carola"
+    },
+    {
+      "id": "pop-42",
+      "line": "❤️💭❓   (1990)",
+      "song": "It Must Have Been Love",
+      "by": "Roxette"
+    },
+    {
+      "id": "pop-43",
+      "line": "🪧   (1993)",
+      "song": "The Sign",
+      "by": "Ace of Base"
+    },
+    {
+      "id": "pop-44",
+      "line": "👱‍♀️🎀👧   (1997)",
+      "song": "Barbie Girl",
+      "by": "Aqua"
+    },
+    {
+      "id": "pop-45",
+      "line": "👶1️⃣➕   (1998)",
+      "song": "…Baby One More Time",
+      "by": "Britney Spears"
+    },
+    {
+      "id": "pop-46",
+      "line": "🕺❤️‍🩹   (1977)",
+      "song": "Stayin' Alive",
+      "by": "Bee Gees"
+    },
+    {
+      "id": "pop-47",
+      "line": "🛣️🔥😈   (1979)",
+      "song": "Highway to Hell",
+      "by": "AC/DC"
+    },
+    {
+      "id": "pop-48",
+      "line": "💪❤️‍🩹   (1978)",
+      "song": "I Will Survive",
+      "by": "Gloria Gaynor"
+    },
+    {
+      "id": "pop-49",
+      "line": "🙏🙏🙏👨🌙   (1979)",
+      "song": "Gimme! Gimme! Gimme!",
+      "by": "ABBA"
+    },
+    {
+      "id": "pop-50",
+      "line": "🟤👁️👧   (1967)",
+      "song": "Brown Eyed Girl",
+      "by": "Van Morrison"
     }
   ],
-  "words": [
+  "about": [
     {
-      "id": "vem-01",
-      "songId": "pop-01",
-      "line": "\"Umbrella\" (2007)",
-      "options": [
-        "The Weeknd",
-        "Miley Cyrus",
-        "Mark Ronson och Bruno Mars",
-        "Måns Zelmerlöw",
-        "Rihanna"
-      ],
-      "correct": 4
+      "id": "om-01",
+      "text": "Någon har gjort sitt allra bästa men ändå misslyckats, och sångaren lovar att lysa vägen hem och laga det som gått sönder.",
+      "song": "Fix You",
+      "by": "Coldplay"
     },
     {
-      "id": "vem-02",
-      "songId": "pop-02",
-      "line": "\"Shape of You\" (2017)",
-      "options": [
-        "Rema och Selena Gomez",
-        "Ed Sheeran",
-        "Rihanna",
-        "Coldplay",
-        "Billie Eilish"
-      ],
-      "correct": 1
+      "id": "om-02",
+      "text": "En 17-åring på dansgolvet en fredagskväll är kvällens självklara drottning.",
+      "song": "Dancing Queen",
+      "by": "ABBA"
     },
     {
-      "id": "vem-03",
-      "songId": "pop-03",
-      "line": "\"Bad Guy\" (2019)",
-      "options": [
-        "Rihanna",
-        "PSY",
-        "Sabrina Carpenter",
-        "Avicii",
-        "Billie Eilish"
-      ],
-      "correct": 4
+      "id": "om-03",
+      "text": "En trött bilist stannar för natten på ett lyxigt ställe i öknen och upptäcker att man kan checka ut men aldrig lämna det.",
+      "song": "Hotel California",
+      "by": "Eagles"
     },
     {
-      "id": "vem-04",
-      "songId": "pop-04",
-      "line": "\"Blinding Lights\" (2019)",
-      "options": [
-        "Adele",
-        "Miley Cyrus",
-        "Beyoncé",
-        "The Weeknd",
-        "Pharrell Williams"
-      ],
-      "correct": 3
+      "id": "om-04",
+      "text": "En ung man erkänner för sin mamma att han har dödat en man. Sedan övergår låten i opera och hårdrock.",
+      "song": "Bohemian Rhapsody",
+      "by": "Queen"
     },
     {
-      "id": "vem-05",
-      "songId": "pop-05",
-      "line": "\"Flowers\" (2023)",
-      "options": [
-        "Adele",
-        "Rema och Selena Gomez",
-        "Miley Cyrus",
-        "Mark Ronson och Bruno Mars",
-        "The Weeknd"
-      ],
-      "correct": 2
+      "id": "om-05",
+      "text": "En sjöman berättar om livet under havet, där alla vännerna bor tillsammans i en båt med en speciell färg.",
+      "song": "Yellow Submarine",
+      "by": "The Beatles"
     },
     {
-      "id": "vem-06",
-      "songId": "pop-06",
-      "line": "\"Hello\" (2015)",
-      "options": [
-        "Harry Styles",
-        "Adele",
-        "Rihanna",
-        "Måns Zelmerlöw",
-        "Katy Perry"
-      ],
-      "correct": 1
+      "id": "om-06",
+      "text": "Sångaren peppar en kille att inte vara rädd utan våga släppa in kärleken. Låten skrevs till en bandkamrats son.",
+      "song": "Hey Jude",
+      "by": "The Beatles"
     },
     {
-      "id": "vem-07",
-      "songId": "pop-07",
-      "line": "\"Happy\" (2013)",
-      "options": [
-        "Luis Fonsi",
-        "Rihanna",
-        "Harry Styles",
-        "Mark Ronson och Bruno Mars",
-        "Pharrell Williams"
-      ],
-      "correct": 4
+      "id": "om-07",
+      "text": "Sångerskan jämför att ge upp för kärleken med en berömd fältherres nederlag 1815.",
+      "song": "Waterloo",
+      "by": "ABBA"
     },
     {
-      "id": "vem-08",
-      "songId": "pop-08",
-      "line": "\"Let It Go\" (2013)",
-      "options": [
-        "The Weeknd",
-        "Idina Menzel",
-        "Måns Zelmerlöw",
-        "Lady Gaga",
-        "Gotye"
-      ],
-      "correct": 1
+      "id": "om-08",
+      "text": "Ett gäng ska lämna jorden och flyga mot Venus, och ingen vet om de kommer tillbaka.",
+      "song": "The Final Countdown",
+      "by": "Europe"
     },
     {
-      "id": "vem-09",
-      "songId": "pop-09",
-      "line": "\"Watermelon Sugar\" (2019)",
-      "options": [
-        "Billie Eilish",
-        "Katy Perry",
-        "Beyoncé",
-        "Harry Styles",
-        "Luis Fonsi"
-      ],
-      "correct": 3
+      "id": "om-09",
+      "text": "Det är nära midnatt, något ondskefullt lurar i mörkret och de döda reser sig ur sina gravar.",
+      "song": "Thriller",
+      "by": "Michael Jackson"
     },
     {
-      "id": "vem-10",
-      "songId": "pop-10",
-      "line": "\"Firework\" (2010)",
-      "options": [
-        "Miley Cyrus",
-        "Luis Fonsi",
-        "Avicii",
-        "Katy Perry",
-        "Sabrina Carpenter"
-      ],
-      "correct": 3
+      "id": "om-10",
+      "text": "Tänk dig en värld utan länder, religioner och ägodelar, där alla lever i fred.",
+      "song": "Imagine",
+      "by": "John Lennon"
     },
     {
-      "id": "vem-11",
-      "songId": "pop-11",
-      "line": "\"Diamonds\" (2012)",
-      "options": [
-        "Katy Perry",
-        "Rihanna",
-        "Robyn",
-        "Harry Styles",
-        "The Weeknd"
-      ],
-      "correct": 1
+      "id": "om-11",
+      "text": "Efter ett uppbrott behandlar exet sångaren som en främling, och båda tycker att den andra bär skulden.",
+      "song": "Somebody That I Used to Know",
+      "by": "Gotye"
     },
     {
-      "id": "vem-12",
-      "songId": "pop-12",
-      "line": "\"Toxic\" (2003)",
-      "options": [
-        "Britney Spears",
-        "Billie Eilish",
-        "Coldplay",
-        "Mark Ronson och Bruno Mars",
-        "The Weeknd"
-      ],
-      "correct": 0
+      "id": "om-12",
+      "text": "En sviken kvinna säger att de kunde ha haft allt, och att exet kommer att ångra sig.",
+      "song": "Rolling in the Deep",
+      "by": "Adele"
     },
     {
-      "id": "vem-13",
-      "songId": "pop-13",
-      "line": "\"Poker Face\" (2008)",
-      "options": [
-        "Coldplay",
-        "Maroon 5",
-        "Robyn",
-        "Miley Cyrus",
-        "Lady Gaga"
-      ],
-      "correct": 4
+      "id": "om-13",
+      "text": "En kvinna ber en vacker rödhårig rival att inte ta hennes man, bara för att hon kan.",
+      "song": "Jolene",
+      "by": "Dolly Parton"
     },
     {
-      "id": "vem-14",
-      "songId": "pop-14",
-      "line": "\"Wake Me Up\" (2013)",
-      "options": [
-        "Avicii",
-        "Coldplay",
-        "The Weeknd",
-        "Taylor Swift",
-        "Mark Ronson och Bruno Mars"
-      ],
-      "correct": 0
+      "id": "om-14",
+      "text": "En kung som en gång härskade över världen sopar nu gatorna han ägde.",
+      "song": "Viva la Vida",
+      "by": "Coldplay"
     },
     {
-      "id": "vem-15",
-      "songId": "pop-15",
-      "line": "\"Heroes\" (2015)",
-      "options": [
-        "Adele",
-        "Måns Zelmerlöw",
-        "Pharrell Williams",
-        "Ed Sheeran",
-        "Harry Styles"
-      ],
-      "correct": 1
+      "id": "om-15",
+      "text": "En hemlig ackordföljd som kung David spelade för att behaga Herren.",
+      "song": "Hallelujah",
+      "by": "Leonard Cohen"
     },
     {
-      "id": "vem-16",
-      "songId": "pop-16",
-      "line": "\"Tattoo\" (2023)",
-      "options": [
-        "Rema och Selena Gomez",
-        "Rihanna",
-        "Pharrell Williams",
-        "Loreen",
-        "Luis Fonsi"
-      ],
-      "correct": 3
+      "id": "om-16",
+      "text": "Sångaren ber om förlåtelse, för hans hjärta har gått sönder i småbitar.",
+      "song": "Tusen bitar",
+      "by": "Björn Afzelius"
     },
     {
-      "id": "vem-17",
-      "songId": "pop-17",
-      "line": "\"Dancing On My Own\" (2010)",
-      "options": [
-        "Mark Ronson och Bruno Mars",
-        "The Weeknd",
-        "Harry Styles",
-        "Adele",
-        "Robyn"
-      ],
-      "correct": 4
+      "id": "om-17",
+      "text": "Två personer lämnar det grunda vattnet och dyker ner i det djupa, i en duett från en film om en sångerska som slår igenom.",
+      "song": "Shallow",
+      "by": "Lady Gaga och Bradley Cooper"
     },
     {
-      "id": "vem-18",
-      "songId": "pop-18",
-      "line": "\"Despacito\" (2017)",
-      "options": [
-        "Rihanna",
-        "Luis Fonsi",
-        "Pharrell Williams",
-        "Beyoncé",
-        "Ed Sheeran"
-      ],
-      "correct": 1
+      "id": "om-18",
+      "text": "Någon väntar på ett nattflyg, och sångaren välsignar regnen på en annan kontinent.",
+      "song": "Africa",
+      "by": "Toto"
     },
     {
-      "id": "vem-19",
-      "songId": "pop-19",
-      "line": "\"Uptown Funk\" (2014)",
-      "options": [
-        "Rema och Selena Gomez",
-        "Lady Gaga",
-        "Maroon 5",
-        "Britney Spears",
-        "Mark Ronson och Bruno Mars"
-      ],
-      "correct": 4
+      "id": "om-19",
+      "text": "Sångaren ber någon att ta en chans på honom, för han är borta om en dag eller två. Musikvideon är tecknad.",
+      "song": "Take On Me",
+      "by": "a-ha"
     },
     {
-      "id": "vem-20",
-      "songId": "pop-20",
-      "line": "\"Gangnam Style\" (2012)",
-      "options": [
-        "Britney Spears",
-        "Loreen",
-        "PSY",
-        "Coldplay",
-        "Rihanna"
-      ],
-      "correct": 2
+      "id": "om-20",
+      "text": "Sångerskan erkänner att problemet är hon själv, och drömmer om att svärdottern tar livet av henne för pengarnas skull.",
+      "song": "Anti-Hero",
+      "by": "Taylor Swift"
     },
     {
-      "id": "vem-21",
-      "songId": "pop-21",
-      "line": "\"Roar\" (2013)",
-      "options": [
-        "Taylor Swift",
-        "Rihanna",
-        "Coldplay",
-        "Ed Sheeran",
-        "Katy Perry"
-      ],
-      "correct": 4
+      "id": "om-21",
+      "text": "Hon får höra att exet har gift sig och hittat lyckan, och lovar att hitta någon som liknar honom.",
+      "song": "Someone Like You",
+      "by": "Adele"
     },
     {
-      "id": "vem-22",
-      "songId": "pop-22",
-      "line": "\"Bad Romance\" (2009)",
-      "options": [
-        "Rema och Selena Gomez",
-        "Beyoncé",
-        "Mark Ronson och Bruno Mars",
-        "Lady Gaga",
-        "Miley Cyrus"
-      ],
-      "correct": 3
+      "id": "om-22",
+      "text": "Sångaren plågas av svartsjuka och föreställer sig vad hans tjej gör med en annan man.",
+      "song": "Mr. Brightside",
+      "by": "The Killers"
     },
     {
-      "id": "vem-23",
-      "songId": "pop-23",
-      "line": "\"Shake It Off\" (2014)",
-      "options": [
-        "Miley Cyrus",
-        "Taylor Swift",
-        "Harry Styles",
-        "Gotye",
-        "Sabrina Carpenter"
-      ],
-      "correct": 1
+      "id": "om-23",
+      "text": "En gammal nalle sitter på en hylla och minns pojken han en gång var bästa vän med.",
+      "song": "Teddybjörnen Fredriksson",
+      "by": "Lasse Berghagen"
     },
     {
-      "id": "vem-24",
-      "songId": "pop-24",
-      "line": "\"Halo\" (2008)",
-      "options": [
-        "Ed Sheeran",
-        "Taylor Swift",
-        "Beyoncé",
-        "Måns Zelmerlöw",
-        "Katy Perry"
-      ],
-      "correct": 2
+      "id": "om-24",
+      "text": "En man ser tillbaka på sitt liv när slutet närmar sig och konstaterar att han gjorde allt på sitt eget sätt.",
+      "song": "My Way",
+      "by": "Frank Sinatra"
     },
     {
-      "id": "vem-25",
-      "songId": "pop-25",
-      "line": "\"Moves Like Jagger\" (2011)",
-      "options": [
-        "Beyoncé",
-        "Maroon 5",
-        "PSY",
-        "Rihanna",
-        "Rema och Selena Gomez"
-      ],
-      "correct": 1
+      "id": "om-25",
+      "text": "En rappare får en enda chans att ta det han vill ha, med svettiga handflator och darriga knän.",
+      "song": "Lose Yourself",
+      "by": "Eminem"
     },
     {
-      "id": "vem-26",
-      "songId": "pop-26",
-      "line": "\"Somebody That I Used to Know\" (2011)",
-      "options": [
-        "Gotye",
-        "Mark Ronson och Bruno Mars",
-        "Maroon 5",
-        "Beyoncé",
-        "Idina Menzel"
-      ],
-      "correct": 0
-    },
-    {
-      "id": "vem-27",
-      "songId": "pop-27",
-      "line": "\"Espresso\" (2024)",
-      "options": [
-        "Miley Cyrus",
-        "PSY",
-        "Sabrina Carpenter",
-        "Idina Menzel",
-        "Lady Gaga"
-      ],
-      "correct": 2
-    },
-    {
-      "id": "vem-28",
-      "songId": "pop-28",
-      "line": "\"Thinking Out Loud\" (2014)",
-      "options": [
-        "Taylor Swift",
-        "Maroon 5",
-        "Robyn",
-        "Lady Gaga",
-        "Ed Sheeran"
-      ],
-      "correct": 4
-    },
-    {
-      "id": "vem-29",
-      "songId": "pop-29",
-      "line": "\"Calm Down\" (2022)",
-      "options": [
-        "Maroon 5",
-        "Rema och Selena Gomez",
-        "Sabrina Carpenter",
-        "Adele",
-        "Lady Gaga"
-      ],
-      "correct": 1
-    },
-    {
-      "id": "vem-30",
-      "songId": "pop-30",
-      "line": "\"Yellow\" (2000)",
-      "options": [
-        "Katy Perry",
-        "Coldplay",
-        "Miley Cyrus",
-        "Beyoncé",
-        "Taylor Swift"
-      ],
-      "correct": 1
+      "id": "om-26",
+      "text": "En ung tjej ser en okänd person och känner direkt att hon vill följa med, vart som helst. Vann Melodifestivalen 1983.",
+      "song": "Främling",
+      "by": "Carola"
     }
   ]
 }

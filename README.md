@@ -18,7 +18,7 @@ Regelutkastet finns i projektets SPELREGLER.md. Den här versionen är den förs
   - **Litar ni på mig?**: en spelare i varje lag svarar i hemlighet, kaptenen gissar om svaret är rätt. Rätt gissning 2 poäng, plus 1 om svaret var rätt och laget litade på det. Ett lag med en spelare får 2 poäng för rätt svar.
   - **Duellen**: lagens kaptener möts. Snabbast rätt vinner frågan, fel svar låser ute. Bäst av fem, vinnaren får 3 poäng.
   - **Ping-pong**: lagen turas om att ge svar inom ett ämne. Fel, upprepning eller tiden ute = ute. Svar appen inte känner igen döms av nästa lag (odömt godkänns). Sista laget kvar får 3 poäng plus 1 per fem giltiga svar.
-  - **Musik**: gissa modern poplåt från emojis och årtal (inga låttexter av upphovsrättsskäl). Den som trycker "Jag vet" har 10 s att säga låt och artist, andra lagens kaptener dömer: rätt +1, fel −1. Sedan fem "Vem sjunger?" med fem artister.
+  - **Musik**: del 1 är fem låtar från 60-tal till i dag som emojis och årtal, del 2 fem beskrivningar av vad en låt handlar om. Den som trycker "Jag vet" har 10 s att säga låt och artist, andra lagens kaptener dömer: rätt +1, fel −1. Värden kan i lobbyn lägga in egna textrader ("textrad | låt | artist") som används först i del 2. Appen innehåller inga låttexter av upphovsrättsskäl.
   - **Flocken**: frågor utan rätt svar, fem alternativ. Alla spelare svarar (lag med en telefon skickar runt den). Flest lika svar är flocken; varje svar i flocken ger lagets 1 poäng.
   - **Utmaning**: tre fysiska utmaningar. Tidsutmaningar mäts av appen (närmast målet vinner), övriga avgörs av lagens röster (inte på sig själv). Vinnaren av varje utmaning +1.
   - **Antal spelare per lag** anges i lobbyn; lag kan dela en telefon.

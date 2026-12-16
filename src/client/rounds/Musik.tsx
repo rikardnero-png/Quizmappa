@@ -28,27 +28,30 @@ export function MusicView({ ctx, r }: { ctx: Ctx; r: R }) {
     );
   }
 
+  const isLyric = r.part === "lyric";
   const header = (
     <>
       <h2 className="title">Musik</h2>
       <p className="hint">
-        {r.part === "buzz" ? "Vilken poplåt?" : "Vem sjunger?"} · {r.index + 1} av {r.total}
+        {isLyric ? (r.own ? "Vilken låt kommer textraden från?" : "Vilken låt handlar om det här?") : "Vilken låt?"} · del{" "}
+        {isLyric ? 2 : 1} · {r.index + 1} av {r.total}
       </p>
-      <blockquote className={`lyric ${r.part === "buzz" ? "emoji" : ""}`} key={`${r.part}-${r.index}`}>
-        {r.part === "word" && <span className="note">♪ </span>}
-        {r.part === "buzz" ? (
+      <blockquote className={`lyric ${isLyric ? "" : "emoji"}`} key={`${r.part}-${r.index}`}>
+        {isLyric ? (
+          <>
+            <span className="note">♪ </span>
+            {r.own ? `”${r.line}”` : r.line}
+          </>
+        ) : (
           <>
             {r.line.replace(/\s*\(\d{4}\)$/, "")}
             <small className="year-tag">{r.line.match(/\((\d{4})\)$/)?.[1]}</small>
           </>
-        ) : (
-          r.line
         )}
       </blockquote>
     </>
   );
 
-  if (r.part === "buzz") {
     const buzzTeam = r.buzz?.teamId;
     const iJudge = !!myTeam && captain && r.judges.includes(myTeam) && !r.voted.includes(myTeam);
     return (
@@ -61,7 +64,7 @@ export function MusicView({ ctx, r }: { ctx: Ctx; r: R }) {
                 Jag vet!
               </button>
             ) : null}
-            <p className="hint">Den som trycker först har 10 sekunder på sig att säga låt och artist högt.</p>
+            <p className="hint">Den som trycker först har 10 sekunder på sig att säga låt och artist högt. De andra lagen dömer.</p>
           </>
         )}
         {r.buzz && (
@@ -107,45 +110,9 @@ export function MusicView({ ctx, r }: { ctx: Ctx; r: R }) {
                   : `Fel! ${ctx.teamName(buzzTeam!)} får −1`}
             </p>
             {pointsRow}
-            <HostSkip ctx={ctx} label="Nästa textrad" />
+            <HostSkip ctx={ctx} label={r.index + 1 < r.total || !isLyric ? "Nästa låt" : "Fortsätt"} />
           </>
         )}
       </section>
     );
-  }
-
-  const answered = myTeam ? r.answered[myTeam] : false;
-  return (
-    <section>
-      {header}
-      <div className="options five">
-        {r.options!.map((o, i) => {
-          const picked = r.myWord === i;
-          const right = r.correct === i;
-          return (
-            <button
-              key={i}
-              className={`option ${picked ? "picked" : ""} ${right ? "correct" : ""}`}
-              disabled={!captain || answered || r.step !== "word"}
-              onClick={() => send({ type: "musicWord", option: i })}
-            >
-              {o}
-              {r.wordAnswers &&
-                view.teams
-                  .filter((t) => r.wordAnswers![t.id] === i)
-                  .map((t) => <TeamDot key={t.id} color={t.color} />)}
-            </button>
-          );
-        })}
-      </div>
-      {r.step === "word" && !captain && myTeam && <p className="hint">Prata ihop er. {ctx.captainName(myTeam)} trycker.</p>}
-      {r.step === "word" && answered && <p className="hint">Svarat. Väntar på de andra lagen…</p>}
-      {r.step === "wordResult" && (
-        <>
-          {pointsRow}
-          <HostSkip ctx={ctx} label={r.index + 1 < r.total ? "Nästa textrad" : "Fortsätt"} />
-        </>
-      )}
-    </section>
-  );
 }

@@ -5,7 +5,7 @@ import { startTrust, trustAnswer, trustDeadline, trustGuess, trustView } from ".
 import { duelAnswer, duelDeadline, duelView, startDuel } from "./categories/duellen";
 import { flockAnswer, flockDeadline, flockView, startFlock } from "./categories/flocken";
 import { challengeDeadline, challengeStart, challengeStop, challengeView, challengeVote, startChallenge } from "./categories/utmaning";
-import { musicBuzz, musicDeadline, musicJudge, musicView, musicWord, startMusic } from "./categories/musik";
+import { musicBuzz, musicDeadline, musicJudge, musicView, parseCustomLyrics, startMusic } from "./categories/musik";
 import { nearDeadline, nearPin, nearView, startNear } from "./categories/narmast";
 import { pingAnswer, pingDeadline, pingJudge, pingView, startPing } from "./categories/pingpong";
 import {
@@ -59,7 +59,6 @@ export const SECONDS = {
   musicListen: 60,
   musicAnswer: 10,
   musicJudge: 60,
-  musicWord: 60,
   flockAnswer: 90,
   challengeVote: 60,
 };
@@ -274,8 +273,10 @@ function handle(s: GameState, playerId: string, a: Action, ctx: Ctx): void {
       return musicBuzz(s, playerId, ctx);
     case "musicJudge":
       return musicJudge(s, playerId, a.ok, ctx);
-    case "musicWord":
-      return musicWord(s, playerId, a.option, ctx);
+    case "setCustomLyrics":
+      if (!isHost) fail("Bara värden kan lägga in egna textrader.");
+      s.customLyrics = parseCustomLyrics(String(a.text ?? ""));
+      return;
     case "pingAnswer":
       return pingAnswer(s, playerId, a.text, ctx);
     case "pingJudge":
@@ -837,7 +838,7 @@ export function isSkippable(s: GameState): boolean {
     case "narmast":
       return r.step === "result" || r.step === "done";
     case "musik":
-      return r.step === "result" || r.step === "wordResult" || r.step === "done";
+      return r.step === "result" || r.step === "done";
     case "flocken":
       return r.step === "result" || r.step === "done";
     case "utmaning":
@@ -936,6 +937,7 @@ export function viewFor(s: GameState, playerId: string | null, bank: Bank, now: 
     players: s.players.map(({ id, name, teamId, connected }) => ({ id, name, teamId, connected })),
     teams: s.teams.map((t) => ({ ...t, captainId: captainOf(s, t.id) })),
     settings: s.settings,
+    customLyrics: me && s.hostId === me.id ? (s.customLyrics?.length ?? 0) : undefined,
     roundNo: s.roundNo,
     chooserTeamId: s.phase === "lobby" ? null : chooserTeamId(s),
     categories: CATEGORY_IDS.map((id) => ({
@@ -973,7 +975,7 @@ function roundView(
     case "narmast":
       return nearView(r, myTeam, bank);
     case "musik":
-      return musicView(s, r, myTeam, bank);
+      return musicView(s, r, bank);
     case "flocken":
       return flockView(s, r, playerId, bank);
     case "utmaning":

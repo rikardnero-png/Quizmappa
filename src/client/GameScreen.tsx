@@ -273,6 +273,7 @@ function Lobby({ ctx, onLeave }: { ctx: Ctx; onLeave: () => void }) {
               </button>
             ))}
           </div>
+          <CustomLyrics count={view.customLyrics ?? 0} onSave={(text) => send({ type: "setCustomLyrics", text })} />
           <button className="primary big" disabled={filledTeams < 2} onClick={() => send({ type: "start" })}>
             Starta spelet
           </button>
@@ -477,4 +478,44 @@ export function HostSkip({ ctx, label = "Fortsätt" }: { ctx: Ctx; label?: strin
 
 export function formatYear(year: number): string {
   return year < 0 ? `${-year} f.Kr.` : String(year);
+}
+
+/** Värden kan lägga in egna textrader till Musik. De syns aldrig för de andra i förväg. */
+function CustomLyrics({ count, onSave }: { count: number; onSave: (text: string) => void }) {
+  const [open, setOpen] = useState(false);
+  const [text, setText] = useState("");
+  if (!open)
+    return (
+      <button className="link" onClick={() => setOpen(true)}>
+        🎵 Egna textrader till Musik{count ? ` (${count} sparade)` : ""}
+      </button>
+    );
+  return (
+    <div className="custom-lyrics">
+      <p className="hint">
+        En rad per låt: <strong>textrad | låt | artist</strong>. Raderna används först i Musik del 2, och bara du ser dem.
+      </p>
+      <textarea
+        rows={5}
+        value={text}
+        placeholder="textrad | låt | artist"
+        onChange={(e) => setText(e.target.value)}
+      />
+      <div className="choice">
+        <button
+          className="primary"
+          onClick={() => {
+            onSave(text);
+            setOpen(false);
+          }}
+        >
+          Spara
+        </button>
+        <button className="secondary" onClick={() => setOpen(false)}>
+          Stäng
+        </button>
+      </div>
+      {count > 0 && <p className="hint">{count} rader sparade. Spara en tom ruta för att ta bort dem.</p>}
+    </div>
+  );
 }

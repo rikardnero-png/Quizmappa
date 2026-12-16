@@ -391,3 +391,5 @@ button:active:not(:disabled) { transform: scale(0.96); }
 .cat-card-icon { font-size: min(7vw, 4.2vh); }
 .cat-card-name { font-size: 0.7rem; }
 .continue-trip { margin-top: 0.8rem; }
+.custom-lyrics { display: grid; gap: 0.5rem; }
+.custom-lyrics textarea { width: 100%; box-sizing: border-box; border-radius: var(--radius); padding: 0.6rem; font: inherit; background: rgba(255,255,255,.08); color: inherit; border: 1px solid rgba(255,255,255,.2); }
