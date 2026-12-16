@@ -1,0 +1,92 @@
+import { useState } from "react";
+import { GameScreen } from "./GameScreen";
+import { newCode } from "./useGame";
+
+const NAME_KEY = "quizmappa-namn";
+
+interface Session {
+  code: string;
+  name: string;
+  create: boolean;
+}
+
+function codeFromUrl(): string {
+  return (new URLSearchParams(location.search).get("kod") ?? "").toUpperCase().slice(0, 4);
+}
+
+export function App() {
+  const [session, setSession] = useState<Session | null>(null);
+
+  if (session) {
+    return (
+      <GameScreen
+        key={session.code}
+        {...session}
+        onLeave={() => {
+          history.replaceState(null, "", "/");
+          setSession(null);
+        }}
+        onCodeTaken={() => setSession({ ...session, code: newCode() })}
+      />
+    );
+  }
+  return <Home onStart={setSession} />;
+}
+
+function Home({ onStart }: { onStart: (s: Session) => void }) {
+  const [name, setName] = useState(() => localStorage.getItem(NAME_KEY) ?? "");
+  const [code, setCode] = useState(codeFromUrl);
+  const cleanName = name.trim();
+
+  function go(create: boolean) {
+    if (!cleanName) return;
+    localStorage.setItem(NAME_KEY, cleanName);
+    const c = create ? newCode() : code.trim().toUpperCase();
+    history.replaceState(null, "", `/?kod=${c}`);
+    onStart({ code: c, name: cleanName, create });
+  }
+
+  return (
+    <main className="home">
+      <div className="logo">?</div>
+      <h1>Quizmappa</h1>
+      <p className="lead">Quiz för hela sällskapet. Alla spelar på sin egen mobil.</p>
+
+      <label className="field">
+        <span>Ditt namn</span>
+        <input
+          value={name}
+          maxLength={20}
+          autoComplete="nickname"
+          placeholder="Till exempel Anna"
+          onChange={(e) => setName(e.target.value)}
+          autoFocus={!!code}
+        />
+      </label>
+
+      <section className="card">
+        <h2>Gå med i ett spel</h2>
+        <div className="row">
+          <input
+            className="code-input"
+            value={code}
+            maxLength={4}
+            placeholder="KOD"
+            autoCapitalize="characters"
+            onChange={(e) => setCode(e.target.value.toUpperCase().replace(/[^A-Z]/g, ""))}
+          />
+          <button className="primary" disabled={!cleanName || code.length !== 4} onClick={() => go(false)}>
+            Gå med
+          </button>
+        </div>
+      </section>
+
+      <div className="or">eller</div>
+
+      <button className="secondary big" disabled={!cleanName} onClick={() => go(true)}>
+        Skapa ett nytt spel
+      </button>
+      {!cleanName && <p className="hint">Skriv ditt namn först.</p>}
+    </main>
+  );
+}

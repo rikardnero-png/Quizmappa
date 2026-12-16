@@ -1,0 +1,644 @@
+[
+  {
+    "id": "lista-01",
+    "question": "Götalands tio landskap",
+    "answers": [
+      {
+        "text": "Skåne"
+      },
+      {
+        "text": "Blekinge"
+      },
+      {
+        "text": "Halland"
+      },
+      {
+        "text": "Småland"
+      },
+      {
+        "text": "Öland"
+      },
+      {
+        "text": "Gotland"
+      },
+      {
+        "text": "Östergötland"
+      },
+      {
+        "text": "Västergötland"
+      },
+      {
+        "text": "Bohuslän"
+      },
+      {
+        "text": "Dalsland"
+      }
+    ]
+  },
+  {
+    "id": "lista-02",
+    "question": "Kanadas tio provinser",
+    "answers": [
+      {
+        "text": "Ontario"
+      },
+      {
+        "text": "Québec",
+        "accept": [
+          "Quebec"
+        ]
+      },
+      {
+        "text": "British Columbia",
+        "accept": [
+          "BC"
+        ]
+      },
+      {
+        "text": "Alberta"
+      },
+      {
+        "text": "Manitoba"
+      },
+      {
+        "text": "Saskatchewan"
+      },
+      {
+        "text": "Nova Scotia"
+      },
+      {
+        "text": "New Brunswick"
+      },
+      {
+        "text": "Newfoundland och Labrador",
+        "accept": [
+          "Newfoundland",
+          "Newfoundland and Labrador",
+          "Labrador"
+        ]
+      },
+      {
+        "text": "Prince Edward Island",
+        "accept": [
+          "PEI"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lista-03",
+    "question": "De tio första grundämnena i periodiska systemet",
+    "answers": [
+      {
+        "text": "Väte",
+        "accept": [
+          "H",
+          "Vätgas"
+        ]
+      },
+      {
+        "text": "Helium",
+        "accept": [
+          "He"
+        ]
+      },
+      {
+        "text": "Litium",
+        "accept": [
+          "Li"
+        ]
+      },
+      {
+        "text": "Beryllium",
+        "accept": [
+          "Be"
+        ]
+      },
+      {
+        "text": "Bor",
+        "accept": [
+          "B"
+        ]
+      },
+      {
+        "text": "Kol",
+        "accept": [
+          "C"
+        ]
+      },
+      {
+        "text": "Kväve",
+        "accept": [
+          "N"
+        ]
+      },
+      {
+        "text": "Syre",
+        "accept": [
+          "O"
+        ]
+      },
+      {
+        "text": "Fluor",
+        "accept": [
+          "F"
+        ]
+      },
+      {
+        "text": "Neon",
+        "accept": [
+          "Ne"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lista-04",
+    "question": "Sveriges tio vanligaste efternamn",
+    "answers": [
+      {
+        "text": "Andersson"
+      },
+      {
+        "text": "Johansson"
+      },
+      {
+        "text": "Karlsson",
+        "accept": [
+          "Carlsson"
+        ]
+      },
+      {
+        "text": "Nilsson"
+      },
+      {
+        "text": "Eriksson",
+        "accept": [
+          "Ericsson"
+        ]
+      },
+      {
+        "text": "Larsson"
+      },
+      {
+        "text": "Olsson"
+      },
+      {
+        "text": "Persson"
+      },
+      {
+        "text": "Svensson"
+      },
+      {
+        "text": "Gustafsson"
+      }
+    ]
+  },
+  {
+    "id": "lista-05",
+    "question": "Världens tio största länder till ytan",
+    "answers": [
+      {
+        "text": "Ryssland"
+      },
+      {
+        "text": "Kanada"
+      },
+      {
+        "text": "USA",
+        "accept": [
+          "Förenta staterna",
+          "Amerika"
+        ]
+      },
+      {
+        "text": "Kina"
+      },
+      {
+        "text": "Brasilien"
+      },
+      {
+        "text": "Australien"
+      },
+      {
+        "text": "Indien"
+      },
+      {
+        "text": "Argentina"
+      },
+      {
+        "text": "Kazakstan",
+        "accept": [
+          "Kazakhstan"
+        ]
+      },
+      {
+        "text": "Algeriet"
+      }
+    ]
+  },
+  {
+    "id": "lista-06",
+    "question": "Europas tio största länder till ytan, om man inte räknar Ryssland, Turkiet och Kazakstan",
+    "answers": [
+      {
+        "text": "Ukraina"
+      },
+      {
+        "text": "Frankrike"
+      },
+      {
+        "text": "Spanien"
+      },
+      {
+        "text": "Sverige"
+      },
+      {
+        "text": "Tyskland"
+      },
+      {
+        "text": "Finland"
+      },
+      {
+        "text": "Norge"
+      },
+      {
+        "text": "Polen"
+      },
+      {
+        "text": "Italien"
+      },
+      {
+        "text": "Storbritannien",
+        "accept": [
+          "England",
+          "UK",
+          "Förenade kungariket"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lista-07",
+    "question": "De tio personer som blev Sveriges statsminister mellan 1969 och 2022",
+    "answers": [
+      {
+        "text": "Olof Palme",
+        "accept": [
+          "Palme"
+        ]
+      },
+      {
+        "text": "Thorbjörn Fälldin",
+        "accept": [
+          "Fälldin"
+        ]
+      },
+      {
+        "text": "Ola Ullsten",
+        "accept": [
+          "Ullsten"
+        ]
+      },
+      {
+        "text": "Ingvar Carlsson",
+        "accept": [
+          "Carlsson"
+        ]
+      },
+      {
+        "text": "Carl Bildt",
+        "accept": [
+          "Bildt"
+        ]
+      },
+      {
+        "text": "Göran Persson",
+        "accept": [
+          "Persson"
+        ]
+      },
+      {
+        "text": "Fredrik Reinfeldt",
+        "accept": [
+          "Reinfeldt"
+        ]
+      },
+      {
+        "text": "Stefan Löfven",
+        "accept": [
+          "Löfven"
+        ]
+      },
+      {
+        "text": "Magdalena Andersson",
+        "accept": [
+          "Andersson"
+        ]
+      },
+      {
+        "text": "Ulf Kristersson",
+        "accept": [
+          "Kristersson"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lista-08",
+    "question": "De tio länder som har vunnit herrarnas fotbolls-EM (till och med 2024)",
+    "answers": [
+      {
+        "text": "Spanien"
+      },
+      {
+        "text": "Tyskland",
+        "accept": [
+          "Västtyskland"
+        ]
+      },
+      {
+        "text": "Italien"
+      },
+      {
+        "text": "Frankrike"
+      },
+      {
+        "text": "Sovjetunionen",
+        "accept": [
+          "Sovjet",
+          "Ryssland"
+        ]
+      },
+      {
+        "text": "Tjeckoslovakien"
+      },
+      {
+        "text": "Nederländerna",
+        "accept": [
+          "Holland"
+        ]
+      },
+      {
+        "text": "Danmark"
+      },
+      {
+        "text": "Grekland"
+      },
+      {
+        "text": "Portugal"
+      }
+    ]
+  },
+  {
+    "id": "lista-09",
+    "question": "Världens tio högsta berg",
+    "answers": [
+      {
+        "text": "Mount Everest",
+        "accept": [
+          "Everest"
+        ]
+      },
+      {
+        "text": "K2"
+      },
+      {
+        "text": "Kangchenjunga",
+        "accept": [
+          "Kanchenjunga"
+        ]
+      },
+      {
+        "text": "Lhotse"
+      },
+      {
+        "text": "Makalu"
+      },
+      {
+        "text": "Cho Oyu"
+      },
+      {
+        "text": "Dhaulagiri"
+      },
+      {
+        "text": "Manaslu"
+      },
+      {
+        "text": "Nanga Parbat"
+      },
+      {
+        "text": "Annapurna"
+      }
+    ]
+  },
+  {
+    "id": "lista-10",
+    "question": "USA:s tio folkrikaste delstater",
+    "answers": [
+      {
+        "text": "Kalifornien",
+        "accept": [
+          "California"
+        ]
+      },
+      {
+        "text": "Texas"
+      },
+      {
+        "text": "Florida"
+      },
+      {
+        "text": "New York"
+      },
+      {
+        "text": "Pennsylvania"
+      },
+      {
+        "text": "Illinois"
+      },
+      {
+        "text": "Ohio"
+      },
+      {
+        "text": "Georgia"
+      },
+      {
+        "text": "North Carolina",
+        "accept": [
+          "Nordkarolina",
+          "Norra Carolina"
+        ]
+      },
+      {
+        "text": "Michigan"
+      }
+    ]
+  },
+  {
+    "id": "lista-11",
+    "question": "Sveriges tio folkrikaste kommuner",
+    "answers": [
+      {
+        "text": "Stockholm"
+      },
+      {
+        "text": "Göteborg"
+      },
+      {
+        "text": "Malmö"
+      },
+      {
+        "text": "Uppsala"
+      },
+      {
+        "text": "Linköping"
+      },
+      {
+        "text": "Örebro"
+      },
+      {
+        "text": "Västerås"
+      },
+      {
+        "text": "Helsingborg"
+      },
+      {
+        "text": "Norrköping"
+      },
+      {
+        "text": "Jönköping"
+      }
+    ]
+  },
+  {
+    "id": "lista-12",
+    "question": "Brasiliens tio grannländer (Franska Guyana räknas som ett)",
+    "answers": [
+      {
+        "text": "Argentina"
+      },
+      {
+        "text": "Uruguay"
+      },
+      {
+        "text": "Paraguay"
+      },
+      {
+        "text": "Bolivia"
+      },
+      {
+        "text": "Peru"
+      },
+      {
+        "text": "Colombia"
+      },
+      {
+        "text": "Venezuela"
+      },
+      {
+        "text": "Guyana"
+      },
+      {
+        "text": "Surinam",
+        "accept": [
+          "Suriname"
+        ]
+      },
+      {
+        "text": "Franska Guyana",
+        "accept": [
+          "Frankrike",
+          "French Guiana"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lista-13",
+    "question": "Länderna som höll de tio senaste sommar-OS (till och med 2024)",
+    "answers": [
+      {
+        "text": "Frankrike"
+      },
+      {
+        "text": "Japan"
+      },
+      {
+        "text": "Brasilien"
+      },
+      {
+        "text": "Storbritannien",
+        "accept": [
+          "England",
+          "UK"
+        ]
+      },
+      {
+        "text": "Kina"
+      },
+      {
+        "text": "Grekland"
+      },
+      {
+        "text": "Australien"
+      },
+      {
+        "text": "USA",
+        "accept": [
+          "Förenta staterna"
+        ]
+      },
+      {
+        "text": "Spanien"
+      },
+      {
+        "text": "Sydkorea",
+        "accept": [
+          "Korea"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lista-14",
+    "question": "Afrikas tio största länder till ytan",
+    "answers": [
+      {
+        "text": "Algeriet"
+      },
+      {
+        "text": "Kongo-Kinshasa",
+        "accept": [
+          "Demokratiska republiken Kongo",
+          "DR Kongo",
+          "Kongo"
+        ]
+      },
+      {
+        "text": "Sudan"
+      },
+      {
+        "text": "Libyen"
+      },
+      {
+        "text": "Tchad"
+      },
+      {
+        "text": "Niger"
+      },
+      {
+        "text": "Angola"
+      },
+      {
+        "text": "Mali"
+      },
+      {
+        "text": "Sydafrika"
+      },
+      {
+        "text": "Etiopien"
+      }
+    ]
+  }
+]

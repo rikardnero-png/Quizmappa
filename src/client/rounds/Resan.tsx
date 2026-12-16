@@ -1,0 +1,105 @@
+import type { RoundView } from "../../shared/types";
+import { HostSkip, type Ctx } from "../GameScreen";
+import { AnswerForm, TeamDot } from "./common";
+
+type R = Extract<RoundView, { kind: "resan" }>;
+
+export function ResanView({ ctx, r }: { ctx: Ctx; r: R }) {
+  const { view, send } = ctx;
+  const myTeam = view.me!.teamId;
+  const mine = myTeam ? r.answers[myTeam] : undefined;
+  const reveal = r.step === "reveal";
+
+  return (
+    <section>
+      <h2 className="title">Resan</h2>
+      {!reveal && (
+        <div className="points-now">
+          <strong>{r.currentPoints}</strong> poäng
+        </div>
+      )}
+      <ol className="clues">
+        {r.clues.map((c, i) => (
+          <li key={i} className={i === r.clues.length - 1 && !reveal ? "latest" : ""}>
+            <span className="clue-points">{[10, 8, 6, 4, 2][i]}</span>
+            {c}
+          </li>
+        ))}
+      </ol>
+
+      {!reveal && myTeam && (
+        <div className="action">
+          {mine ? (
+            <p className="locked">
+              Ni stoppade tåget på {mine.points} poäng: <strong>{mine.text}</strong>
+            </p>
+          ) : ctx.amCaptainOf(myTeam) ? (
+            <AnswerForm button="Stoppa tåget!" placeholder="Vart är vi på väg?" onSubmit={(text) => send({ type: "resanAnswer", text })} />
+          ) : (
+            <p className="hint">Viska till {ctx.captainName(myTeam)}, som stoppar tåget när ni vet.</p>
+          )}
+        </div>
+      )}
+
+      {!reveal && (
+        <ul className="status-list">
+          {view.teams
+            .filter((t) => t.id !== myTeam)
+            .map((t) => (
+              <li key={t.id}>
+                <TeamDot color={t.color} /> {t.name}:{" "}
+                {r.answers[t.id] ? <strong>stoppade på {r.answers[t.id].points} p</strong> : "åker vidare"}
+              </li>
+            ))}
+        </ul>
+      )}
+
+      {reveal && (
+        <div className="reveal">
+          <p className="answer-reveal">
+            Vi var på väg till <strong>{r.correctAnswer}</strong>
+          </p>
+          <ul className="results">
+            {view.teams.map((t) => {
+              const a = r.answers[t.id];
+              return (
+                <li key={t.id} style={{ borderColor: t.color }}>
+                  <span className="name">{t.name}</span>
+                  {a ? (
+                    <>
+                      <span className="given">
+                        "{a.text}" ({a.points} p)
+                      </span>
+                      {a.verdict === "correct" && <span className="ok">Rätt</span>}
+                      {a.verdict === "wrong" && <span className="bad">Fel</span>}
+                      {a.verdict === "pending" &&
+                        (myTeam && myTeam !== t.id ? (
+                          <span className="judge">
+                            <button className="ok" onClick={() => send({ type: "judge", teamId: t.id, ok: true })}>
+                              Godkänn
+                            </button>
+                            <button className="bad" onClick={() => send({ type: "judge", teamId: t.id, ok: false })}>
+                              Underkänn
+                            </button>
+                          </span>
+                        ) : (
+                          <span className="muted">De andra lagen dömer…</span>
+                        ))}
+                    </>
+                  ) : (
+                    <span className="muted">Inget svar</span>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+          {Object.values(r.answers).some((a) => a.verdict === "pending") ? (
+            <p className="hint">Appen var osäker på något svar. Ett annat lag avgör. Odömda svar räknas som fel.</p>
+          ) : (
+            <HostSkip ctx={ctx} />
+          )}
+        </div>
+      )}
+    </section>
+  );
+}

@@ -1,0 +1,63 @@
+# Quizmappa
+
+Ett quizspel för sällskap där alla spelar på sin egen mobil. En spelare skapar spelet och får en kod och QR-kod, de andra går med från sina mobiler. Lagen turas om att välja kategori, och spelet avslutas med finalen Allt eller inget.
+
+Regelutkastet finns i projektets SPELREGLER.md. Den här versionen är den första spelbara versionen enligt planen från 2026-12-16.
+
+## Vad som finns med
+
+- Lobby med spelkod, QR-kod och 2–4 lag med 1–4 spelare per lag. Värden spelar också.
+- Lagkapten som roterar varje omgång. Alla i laget ser frågan, kaptenen svarar.
+- Kort spel (5 omgångar) eller standard (6 omgångar). Varje kategori kan väljas högst två gånger.
+- Tre kategorier (arbetsnamn):
+  - **Resan**: ledtrådar om en plats på 10, 8, 6, 4 och 2 poäng. Alla lag spelar samtidigt och stoppar tåget när de vet. Svaren visas för alla på en gång. Är appen osäker på ett svar dömer ett annat lag.
+  - **Topp 10**: laget som valde kategorin svarar ett i taget, chansar vidare eller stannar. Fel svar tömmer potten och nästa lag får ta över med ett svar (rätt ger den förlorade potten + 1).
+  - **Tidslinjen**: alla lag placerar samma händelser på sina egna tidslinjer. Rätt = kortet stannar (1 poäng), sedan ta ett kort till eller stanna. Fel tömmer omgångens kort. Högst 6 händelser per omgång.
+- Finalen Allt eller inget med hemliga satsningar och en flervalsfråga, och utslagsfråga (närmast vinner) vid oavgjort.
+- Återanslutning: tappar en mobil nätet kommer spelaren tillbaka till sin plats automatiskt.
+
+Inte med än: boosters, musik, Duellen och övriga kategorier, tv-läge, engelska.
+
+## Tolkningar av regelutkastet
+
+- Resan och Tidslinjen spelas av alla lag samtidigt. Topp 10 spelas av laget som valde kategorin.
+- I Topp 10 ger ett rätt svar vid övertagandet den förlorade potten + 1 poäng.
+- Svar som inte döms i tid räknas som fel.
+- Väljer laget inte kategori inom 30 sekunder slumpas en.
+
+## Frågebanken
+
+Frågorna ligger i `src/content/` som JSON-filer:
+
+| Fil | Innehåll |
+| --- | --- |
+| `resan.json` | Resor: svar, godkända stavningar och fem ledtrådar (svårast först) |
+| `topp10.json` | Listor med exakt tio svar och godkända stavningar |
+| `tidslinjen.json` | Händelser med årtal (negativt år = före Kristus) |
+| `final.json` | Flervalsfrågor till finalen (`correct` räknas från 0) |
+| `utslag.json` | Utslagsfrågor där svaret är ett tal |
+
+Svaren skickas aldrig till mobilerna i förväg: bara spelservern läser frågebanken.
+
+## Teknik
+
+- Webbapp i React + TypeScript, byggd med Vite.
+- Spelserver på Cloudflare Workers med Durable Objects (biblioteket PartyServer). Ett spelrum per spelkod äger spelets tillstånd, timers och hemliga svar.
+- Spelreglerna ligger i `src/shared/game.ts` och testas i `src/test/`.
+
+## Köra lokalt
+
+```sh
+npm install
+npm run dev      # öppna adressen som visas, gärna från flera mobiler på samma wifi
+npm test         # spelreglerna och frågebanken
+```
+
+## Publicera
+
+Publiceringen sker automatiskt från GitHub när koden hamnar på `main`, så fort två hemligheter finns i förrådet (Settings → Secrets and variables → Actions):
+
+- `CLOUDFLARE_ACCOUNT_ID`
+- `CLOUDFLARE_API_TOKEN` (en token med mallen "Edit Cloudflare Workers")
+
+Spelet hamnar då på `https://quizmappa.<ditt-konto>.workers.dev`. Gratisnivån räcker gott för att spela med vänner.

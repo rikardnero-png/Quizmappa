@@ -1,0 +1,914 @@
+import { bestMatch, matches } from "./text";
+import {
+  CATEGORY_IDS,
+  CATEGORY_INFO,
+  type Action,
+  type Bank,
+  type CategoryId,
+  type GameState,
+  type Player,
+  type ResanRound,
+  type RoundView,
+  type Team,
+  type TimelineRound,
+  type Topp10Round,
+  type View,
+} from "./types";
+
+// ---------- Inställningar ----------
+
+export const MAX_TEAMS = 4;
+export const MAX_PLAYERS_PER_TEAM = 4;
+export const MAX_USES_PER_CATEGORY = 2;
+export const ROUND_OPTIONS = [5, 6];
+export const RESAN_POINTS = [10, 8, 6, 4, 2];
+export const TIMELINE_EVENTS_PER_ROUND = 6;
+
+export const SECONDS = {
+  choose: 30,
+  resanClue: 25,
+  resanReveal: 20,
+  resanRevealNoJudging: 10,
+  afterJudging: 5,
+  topp10Answer: 30,
+  topp10Decide: 15,
+  topp10Done: 12,
+  timelinePlace: 45,
+  timelineDecide: 15,
+  timelineDone: 12,
+  standings: 12,
+  finalBet: 45,
+  finalQuestion: 45,
+  finalReveal: 15,
+  tiebreakQuestion: 30,
+  tiebreakReveal: 12,
+};
+
+const TEAM_PRESETS = [
+  { name: "Röda laget", color: "#e5484d" },
+  { name: "Blå laget", color: "#3e7bfa" },
+  { name: "Gröna laget", color: "#2fb171" },
+  { name: "Gula laget", color: "#f2b705" },
+];
+
+export interface Ctx {
+  now: number;
+  rand: () => number;
+  bank: Bank;
+}
+
+export class GameError extends Error {}
+
+function fail(message: string): never {
+  throw new GameError(message);
+}
+
+const ms = (seconds: number) => seconds * 1000;
+
+// ---------- Skapa spel ----------
+
+export function createGame(code: string, now: number): GameState {
+  return {
+    code,
+    hostId: null,
+    players: [],
+    teams: TEAM_PRESETS.slice(0, 2).map((t, i) => ({ id: `t${i + 1}`, ...t, score: 0 })),
+    settings: { rounds: 5 },
+    phase: "lobby",
+    roundNo: 0,
+    chooserIndex: 0,
+    categoryUses: { resan: 0, topp10: 0, tidslinjen: 0 },
+    used: [],
+    deadline: null,
+    round: null,
+    lastRoundResult: null,
+    final: null,
+    tiebreak: null,
+    winners: null,
+    nextOrder: 1,
+    updatedAt: now,
+  };
+}
+
+// ---------- Hjälpfunktioner ----------
+
+export function teamMembers(s: GameState, teamId: string): Player[] {
+  return s.players.filter((p) => p.teamId === teamId).sort((a, b) => a.order - b.order);
+}
+
+/** Kaptenen roterar varje omgång. Är kaptenen frånkopplad tar nästa i laget över. */
+export function captainOf(s: GameState, teamId: string): string | null {
+  const members = teamMembers(s, teamId);
+  if (!members.length) return null;
+  const start = (Math.max(s.roundNo, 1) - 1) % members.length;
+  for (let i = 0; i < members.length; i++) {
+    const p = members[(start + i) % members.length];
+    if (p.connected) return p.id;
+  }
+  return members[start].id;
+}
+
+function team(s: GameState, teamId: string): Team {
+  return s.teams.find((t) => t.id === teamId) ?? fail("Laget finns inte.");
+}
+
+function player(s: GameState, playerId: string): Player {
+  return s.players.find((p) => p.id === playerId) ?? fail("Gå med i spelet först.");
+}
+
+/** Spelarens lag, och kontroll att spelaren är kapten. */
+function captainTeam(s: GameState, playerId: string): string {
+  const p = player(s, playerId);
+  if (!p.teamId) fail("Du är inte med i något lag.");
+  if (captainOf(s, p.teamId) !== playerId) fail("Bara lagets kapten kan svara.");
+  return p.teamId;
+}
+
+function pick<T extends { id: string }>(items: T[], s: GameState, ctx: Ctx, exclude: string[] = []): T {
+  const avoid = new Set([...s.used, ...exclude]);
+  let pool = items.filter((i) => !avoid.has(i.id));
+  if (!pool.length) pool = items.filter((i) => !exclude.includes(i.id));
+  if (!pool.length) fail("Frågebanken är tom.");
+  const item = pool[Math.floor(ctx.rand() * pool.length)];
+  s.used.push(item.id);
+  return item;
+}
+
+function byId<T extends { id: string }>(items: T[], id: string): T {
+  return items.find((i) => i.id === id) ?? fail(`Hittar inte fråga ${id}.`);
+}
+
+function teamIds(s: GameState): string[] {
+  return s.teams.map((t) => t.id);
+}
+
+function chooserTeamId(s: GameState): string | null {
+  if (!s.teams.length) return null;
+  return s.teams[s.chooserIndex % s.teams.length].id;
+}
+
+function availableCategories(s: GameState): CategoryId[] {
+  return CATEGORY_IDS.filter((c) => s.categoryUses[c] < MAX_USES_PER_CATEGORY);
+}
+
+// ---------- Åtgärder från spelarna ----------
+
+export function applyAction(state: GameState, playerId: string, action: Action, ctx: Ctx): GameState {
+  const s = structuredClone(state);
+  handle(s, playerId, action, ctx);
+  s.updatedAt = ctx.now;
+  return tick(s, ctx);
+}
+
+function handle(s: GameState, playerId: string, a: Action, ctx: Ctx): void {
+  if (a.type === "join") return join(s, playerId, a.name, ctx);
+
+  const me = player(s, playerId);
+  const isHost = s.hostId === playerId;
+
+  switch (a.type) {
+    case "setTeam": {
+      if (s.phase !== "lobby" && me.teamId) fail("Du kan bara byta lag innan spelet startar.");
+      team(s, a.teamId);
+      if (teamMembers(s, a.teamId).length >= MAX_PLAYERS_PER_TEAM) fail("Laget är fullt.");
+      me.teamId = a.teamId;
+      return;
+    }
+    case "addTeam": {
+      if (s.phase !== "lobby") fail("Spelet har redan startat.");
+      if (s.teams.length >= MAX_TEAMS) fail(`Högst ${MAX_TEAMS} lag.`);
+      const preset = TEAM_PRESETS.find((p) => !s.teams.some((t) => t.color === p.color))!;
+      const id = `t${Math.max(0, ...s.teams.map((t) => Number(t.id.slice(1)))) + 1}`;
+      s.teams.push({ id, ...preset, score: 0 });
+      return;
+    }
+    case "renameTeam": {
+      if (s.phase !== "lobby") fail("Lagnamn kan bara ändras innan spelet startar.");
+      if (me.teamId !== a.teamId && !isHost) fail("Du kan bara byta namn på ditt eget lag.");
+      const name = a.name.trim().slice(0, 24);
+      if (!name) fail("Skriv ett namn.");
+      team(s, a.teamId).name = name;
+      return;
+    }
+    case "setRounds": {
+      if (!isHost) fail("Bara värden kan ändra det.");
+      if (s.phase !== "lobby") fail("Spelet har redan startat.");
+      if (!ROUND_OPTIONS.includes(a.rounds)) fail("Ogiltigt antal omgångar.");
+      s.settings.rounds = a.rounds;
+      return;
+    }
+    case "start":
+      return start(s, isHost, ctx);
+    case "chooseCategory":
+      return chooseCategory(s, playerId, a.category, ctx);
+    case "resanAnswer":
+      return resanAnswer(s, playerId, a.text, ctx);
+    case "topp10Answer":
+      return topp10Answer(s, playerId, a.text, ctx);
+    case "topp10Decide":
+      return topp10Decide(s, playerId, a.cont, ctx);
+    case "timelinePlace":
+      return timelinePlace(s, playerId, a.position, ctx);
+    case "timelineDecide":
+      return timelineDecide(s, playerId, a.cont, ctx);
+    case "judge":
+      return judge(s, playerId, a.teamId, a.ok, ctx);
+    case "finalBet":
+      return finalBet(s, playerId, a.amount, ctx);
+    case "finalAnswer":
+      return finalAnswer(s, playerId, a.option, ctx);
+    case "tiebreakAnswer":
+      return tiebreakAnswer(s, playerId, a.value, ctx);
+    case "skip": {
+      if (!isHost) fail("Bara värden kan hoppa fram.");
+      if (!isSkippable(s)) fail("Det går inte att hoppa fram just nu.");
+      s.deadline = ctx.now;
+      return;
+    }
+    case "newGame": {
+      if (!isHost) fail("Bara värden kan starta ett nytt spel.");
+      if (s.phase !== "finished") fail("Spelet är inte slut än.");
+      for (const t of s.teams) t.score = 0;
+      Object.assign(s, {
+        phase: "lobby",
+        roundNo: 0,
+        chooserIndex: 0,
+        categoryUses: { resan: 0, topp10: 0, tidslinjen: 0 },
+        deadline: null,
+        round: null,
+        lastRoundResult: null,
+        final: null,
+        tiebreak: null,
+        winners: null,
+      } satisfies Partial<GameState>);
+      return;
+    }
+  }
+}
+
+function join(s: GameState, playerId: string, rawName: string, ctx: Ctx): void {
+  const name = rawName.trim().slice(0, 20);
+  if (!name) fail("Skriv ditt namn.");
+  const existing = s.players.find((p) => p.id === playerId);
+  if (existing) {
+    existing.name = name;
+    existing.connected = true;
+    return;
+  }
+  if (s.players.length >= MAX_TEAMS * MAX_PLAYERS_PER_TEAM) fail("Spelet är fullt.");
+  const p: Player = { id: playerId, name, teamId: null, order: s.nextOrder++, connected: true };
+  // Lägg nya spelare i det minsta laget som har plats, så att det går fort att komma igång.
+  const open = s.teams
+    .filter((t) => teamMembers(s, t.id).length < MAX_PLAYERS_PER_TEAM)
+    .sort((a, b) => teamMembers(s, a.id).length - teamMembers(s, b.id).length);
+  if (s.phase === "lobby" && open.length) p.teamId = open[0].id;
+  s.players.push(p);
+  if (!s.hostId) s.hostId = playerId;
+  void ctx;
+}
+
+function start(s: GameState, isHost: boolean, ctx: Ctx): void {
+  if (!isHost) fail("Bara värden kan starta spelet.");
+  if (s.phase !== "lobby") fail("Spelet har redan startat.");
+  const filled = s.teams.filter((t) => teamMembers(s, t.id).length > 0);
+  if (filled.length < 2) fail("Det behövs minst två lag med spelare.");
+  for (const p of s.players) if (!p.teamId) p.teamId = filled[0].id;
+  s.teams = filled;
+  s.roundNo = 1;
+  s.chooserIndex = Math.floor(ctx.rand() * s.teams.length);
+  beginChoose(s, ctx);
+}
+
+function beginChoose(s: GameState, ctx: Ctx): void {
+  s.phase = "choose";
+  s.round = null;
+  s.deadline = ctx.now + ms(SECONDS.choose);
+}
+
+function chooseCategory(s: GameState, playerId: string, category: CategoryId, ctx: Ctx): void {
+  if (s.phase !== "choose") fail("Det är inte dags att välja kategori.");
+  const teamId = captainTeam(s, playerId);
+  if (teamId !== chooserTeamId(s)) fail("Det är inte ert lag som väljer.");
+  if (!availableCategories(s).includes(category)) fail("Den kategorin är redan förbrukad.");
+  startRound(s, category, ctx);
+}
+
+function startRound(s: GameState, category: CategoryId, ctx: Ctx): void {
+  s.categoryUses[category]++;
+  s.phase = "round";
+  if (category === "resan") {
+    const trip = pick(ctx.bank.trips, s, ctx);
+    s.round = { kind: "resan", tripId: trip.id, clueIndex: 0, step: "clues", answers: {} };
+    s.deadline = ctx.now + ms(SECONDS.resanClue);
+  } else if (category === "topp10") {
+    const list = pick(ctx.bank.lists, s, ctx);
+    s.round = {
+      kind: "topp10",
+      listId: list.id,
+      activeTeamId: chooserTeamId(s)!,
+      stealTeamId: null,
+      found: list.answers.map(() => null),
+      pot: 0,
+      lostPot: 0,
+      step: "answer",
+      feed: [],
+      deltas: {},
+    };
+    s.deadline = ctx.now + ms(SECONDS.topp10Answer);
+  } else {
+    const startEvent = pick(ctx.bank.events, s, ctx);
+    const events: string[] = [];
+    for (let i = 0; i < TIMELINE_EVENTS_PER_ROUND; i++) {
+      const candidates = ctx.bank.events.filter(
+        (e) => e.year !== startEvent.year && !events.includes(e.id) && e.id !== startEvent.id,
+      );
+      events.push(pick(candidates, s, ctx, [startEvent.id, ...events]).id);
+    }
+    const teams: TimelineRound["teams"] = {};
+    for (const id of teamIds(s)) {
+      teams[id] = { timeline: [startEvent.id], roundCards: [], status: "active", placement: null, last: null, decided: false };
+    }
+    s.round = { kind: "tidslinjen", startId: startEvent.id, events, index: 0, step: "place", teams };
+    s.deadline = ctx.now + ms(SECONDS.timelinePlace);
+  }
+}
+
+function endRound(s: GameState, category: CategoryId, deltas: Record<string, number>, ctx: Ctx): void {
+  for (const t of s.teams) t.score += deltas[t.id] ?? 0;
+  s.lastRoundResult = { category, deltas };
+  s.round = null;
+  s.phase = "standings";
+  s.deadline = ctx.now + ms(SECONDS.standings);
+}
+
+// ---------- Resan ----------
+
+function resanRound(s: GameState): ResanRound {
+  if (s.phase !== "round" || s.round?.kind !== "resan") fail("Det är ingen resa just nu.");
+  return s.round;
+}
+
+function resanAnswer(s: GameState, playerId: string, text: string, ctx: Ctx): void {
+  const r = resanRound(s);
+  if (r.step !== "clues") fail("Resan är redan slut.");
+  const teamId = captainTeam(s, playerId);
+  if (r.answers[teamId]) fail("Ni har redan stoppat tåget.");
+  const clean = text.trim().slice(0, 60);
+  if (!clean) fail("Skriv ert svar först.");
+  r.answers[teamId] = { text: clean, points: RESAN_POINTS[r.clueIndex], verdict: "pending" };
+  if (teamIds(s).every((id) => r.answers[id])) finishResan(s, r, ctx);
+}
+
+function finishResan(s: GameState, r: ResanRound, ctx: Ctx): void {
+  const trip = byId(ctx.bank.trips, r.tripId);
+  for (const a of Object.values(r.answers)) {
+    a.verdict = matches(a.text, [trip.answer, ...(trip.accept ?? [])]) ? "correct" : "pending";
+  }
+  r.step = "reveal";
+  const anyPending = Object.values(r.answers).some((a) => a.verdict === "pending");
+  s.deadline = ctx.now + ms(anyPending ? SECONDS.resanReveal : SECONDS.resanRevealNoJudging);
+}
+
+function judge(s: GameState, playerId: string, targetTeamId: string, ok: boolean, ctx: Ctx): void {
+  const r = resanRound(s);
+  if (r.step !== "reveal") fail("Det finns inget att döma just nu.");
+  const me = player(s, playerId);
+  if (!me.teamId) fail("Du är inte med i något lag.");
+  if (me.teamId === targetTeamId) fail("Ett annat lag dömer ert svar.");
+  const a = r.answers[targetTeamId];
+  if (!a || a.verdict !== "pending") fail("Svaret är redan dömt.");
+  a.verdict = ok ? "correct" : "wrong";
+  if (!Object.values(r.answers).some((x) => x.verdict === "pending")) {
+    s.deadline = Math.min(s.deadline ?? Infinity, ctx.now + ms(SECONDS.afterJudging));
+  }
+}
+
+function resanDeadline(s: GameState, r: ResanRound, ctx: Ctx): void {
+  if (r.step === "clues") {
+    if (r.clueIndex < RESAN_POINTS.length - 1) {
+      r.clueIndex++;
+      s.deadline = ctx.now + ms(SECONDS.resanClue);
+    } else {
+      finishResan(s, r, ctx);
+    }
+    return;
+  }
+  const deltas: Record<string, number> = {};
+  for (const [teamId, a] of Object.entries(r.answers)) {
+    if (a.verdict === "pending") a.verdict = "wrong";
+    deltas[teamId] = a.verdict === "correct" ? a.points : 0;
+  }
+  endRound(s, "resan", deltas, ctx);
+}
+
+// ---------- Topp 10 ----------
+
+function topp10Round(s: GameState): Topp10Round {
+  if (s.phase !== "round" || s.round?.kind !== "topp10") fail("Det är ingen Topp 10 just nu.");
+  return s.round;
+}
+
+function matchSlot(r: Topp10Round, text: string, ctx: Ctx): { slot: number; duplicate: boolean } | null {
+  const list = byId(ctx.bank.lists, r.listId);
+  const slot = bestMatch(text, list.answers.map((a) => [a.text, ...(a.accept ?? [])]));
+  return slot === null ? null : { slot, duplicate: r.found[slot] !== null };
+}
+
+function nextTeamAfter(s: GameState, teamId: string): string | null {
+  if (s.teams.length < 2) return null;
+  const i = s.teams.findIndex((t) => t.id === teamId);
+  return s.teams[(i + 1) % s.teams.length].id;
+}
+
+function topp10Done(s: GameState, r: Topp10Round, ctx: Ctx): void {
+  r.step = "done";
+  s.deadline = ctx.now + ms(SECONDS.topp10Done);
+}
+
+function topp10Lose(s: GameState, r: Topp10Round, ctx: Ctx): void {
+  r.lostPot = r.pot;
+  r.pot = 0;
+  r.stealTeamId = nextTeamAfter(s, r.activeTeamId);
+  if (r.stealTeamId) {
+    r.step = "steal";
+    s.deadline = ctx.now + ms(SECONDS.topp10Answer);
+  } else {
+    topp10Done(s, r, ctx);
+  }
+}
+
+function topp10Answer(s: GameState, playerId: string, text: string, ctx: Ctx): void {
+  const r = topp10Round(s);
+  const teamId = captainTeam(s, playerId);
+  const clean = text.trim().slice(0, 60);
+  if (!clean) fail("Skriv ett svar först.");
+
+  if (r.step === "answer") {
+    if (teamId !== r.activeTeamId) fail("Det är inte ert lag som svarar.");
+    const m = matchSlot(r, clean, ctx);
+    if (m?.duplicate) {
+      r.feed.push({ teamId, text: clean, result: "duplicate" });
+      return;
+    }
+    if (!m) {
+      r.feed.push({ teamId, text: clean, result: "wrong" });
+      return topp10Lose(s, r, ctx);
+    }
+    r.found[m.slot] = teamId;
+    r.pot++;
+    r.feed.push({ teamId, text: clean, result: "correct" });
+    if (r.found.every((f) => f !== null)) {
+      r.deltas[teamId] = r.pot;
+      return topp10Done(s, r, ctx);
+    }
+    r.step = "decide";
+    s.deadline = ctx.now + ms(SECONDS.topp10Decide);
+    return;
+  }
+
+  if (r.step === "steal") {
+    if (teamId !== r.stealTeamId) fail("Det är inte ert lag som får ta över.");
+    const m = matchSlot(r, clean, ctx);
+    if (m?.duplicate) {
+      r.feed.push({ teamId, text: clean, result: "duplicate" });
+      return;
+    }
+    if (m) {
+      r.found[m.slot] = teamId;
+      r.deltas[teamId] = r.lostPot + 1;
+      r.feed.push({ teamId, text: clean, result: "correct" });
+    } else {
+      r.feed.push({ teamId, text: clean, result: "wrong" });
+    }
+    return topp10Done(s, r, ctx);
+  }
+
+  fail("Det är inte dags att svara just nu.");
+}
+
+function topp10Decide(s: GameState, playerId: string, cont: boolean, ctx: Ctx): void {
+  const r = topp10Round(s);
+  if (r.step !== "decide") fail("Det finns inget att välja just nu.");
+  const teamId = captainTeam(s, playerId);
+  if (teamId !== r.activeTeamId) fail("Det är inte ert lag som väljer.");
+  if (cont) {
+    r.step = "answer";
+    s.deadline = ctx.now + ms(SECONDS.topp10Answer);
+  } else {
+    r.deltas[teamId] = r.pot;
+    topp10Done(s, r, ctx);
+  }
+}
+
+function topp10Deadline(s: GameState, r: Topp10Round, ctx: Ctx): void {
+  switch (r.step) {
+    case "answer":
+      r.feed.push({ teamId: r.activeTeamId, text: "", result: "timeout" });
+      return topp10Lose(s, r, ctx);
+    case "decide":
+      r.deltas[r.activeTeamId] = r.pot;
+      return topp10Done(s, r, ctx);
+    case "steal":
+      r.feed.push({ teamId: r.stealTeamId!, text: "", result: "timeout" });
+      return topp10Done(s, r, ctx);
+    case "done":
+      return endRound(s, "topp10", r.deltas, ctx);
+  }
+}
+
+// ---------- Tidslinjen ----------
+
+function timelineRound(s: GameState): TimelineRound {
+  if (s.phase !== "round" || s.round?.kind !== "tidslinjen") fail("Det är ingen tidslinje just nu.");
+  return s.round;
+}
+
+function yearOf(ctx: Ctx, id: string): number {
+  return byId(ctx.bank.events, id).year;
+}
+
+/** Rätt placering = händelsens år ligger mellan grannarnas år (samma år räknas som rätt). */
+export function isCorrectPlacement(years: number[], position: number, year: number): boolean {
+  const before = position > 0 ? years[position - 1] : -Infinity;
+  const after = position < years.length ? years[position] : Infinity;
+  return before <= year && year <= after;
+}
+
+function activeTeams(r: TimelineRound): string[] {
+  return Object.keys(r.teams).filter((id) => r.teams[id].status === "active");
+}
+
+function timelinePlace(s: GameState, playerId: string, position: number, ctx: Ctx): void {
+  const r = timelineRound(s);
+  if (r.step !== "place") fail("Det är inte dags att placera nu.");
+  const teamId = captainTeam(s, playerId);
+  const t = r.teams[teamId];
+  if (!t || t.status !== "active") fail("Ert lag är klart i den här omgången.");
+  if (!Number.isInteger(position) || position < 0 || position > t.timeline.length) fail("Ogiltig plats.");
+  t.placement = position;
+  if (activeTeams(r).every((id) => r.teams[id].placement !== null)) evaluateTimeline(s, r, ctx);
+}
+
+function evaluateTimeline(s: GameState, r: TimelineRound, ctx: Ctx): void {
+  const eventId = r.events[r.index];
+  const year = yearOf(ctx, eventId);
+  for (const id of activeTeams(r)) {
+    const t = r.teams[id];
+    const years = t.timeline.map((e) => yearOf(ctx, e));
+    if (t.placement !== null && isCorrectPlacement(years, t.placement, year)) {
+      t.timeline.splice(t.placement, 0, eventId);
+      t.roundCards.push(eventId);
+      t.last = "correct";
+    } else {
+      t.timeline = t.timeline.filter((e) => !t.roundCards.includes(e));
+      t.roundCards = [];
+      t.status = "busted";
+      t.last = "wrong";
+    }
+    t.decided = false;
+  }
+  const stillActive = activeTeams(r);
+  if (!stillActive.length) return timelineDone(s, r, ctx);
+  if (r.index + 1 >= r.events.length) {
+    for (const id of stillActive) r.teams[id].status = "finished";
+    return timelineDone(s, r, ctx);
+  }
+  r.step = "decide";
+  s.deadline = ctx.now + ms(SECONDS.timelineDecide);
+}
+
+function timelineDecide(s: GameState, playerId: string, cont: boolean, ctx: Ctx): void {
+  const r = timelineRound(s);
+  if (r.step !== "decide") fail("Det finns inget att välja just nu.");
+  const teamId = captainTeam(s, playerId);
+  const t = r.teams[teamId];
+  if (!t || t.status !== "active" || t.decided) fail("Ert lag har redan valt.");
+  if (cont) t.decided = true;
+  else t.status = "stopped";
+  if (activeTeams(r).every((id) => r.teams[id].decided)) advanceTimeline(s, r, ctx);
+}
+
+function advanceTimeline(s: GameState, r: TimelineRound, ctx: Ctx): void {
+  const active = activeTeams(r);
+  if (!active.length) return timelineDone(s, r, ctx);
+  r.index++;
+  for (const id of active) {
+    r.teams[id].placement = null;
+    r.teams[id].decided = false;
+  }
+  r.step = "place";
+  s.deadline = ctx.now + ms(SECONDS.timelinePlace);
+}
+
+function timelineDone(s: GameState, r: TimelineRound, ctx: Ctx): void {
+  r.step = "done";
+  s.deadline = ctx.now + ms(SECONDS.timelineDone);
+}
+
+function timelineDeadline(s: GameState, r: TimelineRound, ctx: Ctx): void {
+  switch (r.step) {
+    case "place":
+      return evaluateTimeline(s, r, ctx);
+    case "decide":
+      for (const id of activeTeams(r)) if (!r.teams[id].decided) r.teams[id].status = "stopped";
+      return advanceTimeline(s, r, ctx);
+    case "done": {
+      const deltas: Record<string, number> = {};
+      for (const [id, t] of Object.entries(r.teams)) deltas[id] = t.roundCards.length;
+      return endRound(s, "tidslinjen", deltas, ctx);
+    }
+  }
+}
+
+// ---------- Final: Allt eller inget ----------
+
+function startFinal(s: GameState, ctx: Ctx): void {
+  const q = pick(ctx.bank.finals, s, ctx);
+  s.phase = "final";
+  s.roundNo = s.settings.rounds + 1;
+  s.final = { step: "bet", questionId: q.id, bets: {}, answers: {}, deltas: {} };
+  s.deadline = ctx.now + ms(SECONDS.finalBet);
+}
+
+function finalBet(s: GameState, playerId: string, amount: number, ctx: Ctx): void {
+  const f = s.final;
+  if (s.phase !== "final" || !f || f.step !== "bet") fail("Det är inte dags att satsa.");
+  const teamId = captainTeam(s, playerId);
+  const max = Math.max(0, team(s, teamId).score);
+  if (!Number.isInteger(amount) || amount < 0 || amount > max) fail(`Satsa mellan 0 och ${max} poäng.`);
+  f.bets[teamId] = amount;
+  if (teamIds(s).every((id) => id in f.bets)) finalQuestion(s, ctx);
+}
+
+function finalQuestion(s: GameState, ctx: Ctx): void {
+  const f = s.final!;
+  for (const id of teamIds(s)) if (!(id in f.bets)) f.bets[id] = 0;
+  f.step = "question";
+  s.deadline = ctx.now + ms(SECONDS.finalQuestion);
+}
+
+function finalAnswer(s: GameState, playerId: string, option: number, ctx: Ctx): void {
+  const f = s.final;
+  if (s.phase !== "final" || !f || f.step !== "question") fail("Det är inte dags att svara.");
+  const teamId = captainTeam(s, playerId);
+  if (teamId in f.answers) fail("Ni har redan svarat.");
+  const q = byId(ctx.bank.finals, f.questionId);
+  if (!Number.isInteger(option) || option < 0 || option >= q.options.length) fail("Ogiltigt svar.");
+  f.answers[teamId] = option;
+  if (teamIds(s).every((id) => id in f.answers)) finalReveal(s, ctx);
+}
+
+function finalReveal(s: GameState, ctx: Ctx): void {
+  const f = s.final!;
+  const q = byId(ctx.bank.finals, f.questionId);
+  for (const t of s.teams) {
+    const bet = f.bets[t.id] ?? 0;
+    const delta = f.answers[t.id] === q.correct ? bet : -bet;
+    f.deltas[t.id] = delta;
+    t.score += delta;
+  }
+  f.step = "reveal";
+  s.deadline = ctx.now + ms(SECONDS.finalReveal);
+}
+
+function leaders(s: GameState): string[] {
+  const best = Math.max(...s.teams.map((t) => t.score));
+  return s.teams.filter((t) => t.score === best).map((t) => t.id);
+}
+
+function afterFinal(s: GameState, ctx: Ctx): void {
+  const top = leaders(s);
+  if (top.length > 1) {
+    const q = pick(ctx.bank.tiebreaks, s, ctx);
+    s.phase = "tiebreak";
+    s.tiebreak = { step: "question", questionId: q.id, teamIds: top, answers: {} };
+    s.deadline = ctx.now + ms(SECONDS.tiebreakQuestion);
+  } else {
+    finish(s, top);
+  }
+}
+
+function finish(s: GameState, winners: string[]): void {
+  s.phase = "finished";
+  s.winners = winners;
+  s.deadline = null;
+}
+
+function tiebreakAnswer(s: GameState, playerId: string, value: number, ctx: Ctx): void {
+  const tb = s.tiebreak;
+  if (s.phase !== "tiebreak" || !tb || tb.step !== "question") fail("Det är ingen utslagsfråga just nu.");
+  const teamId = captainTeam(s, playerId);
+  if (!tb.teamIds.includes(teamId)) fail("Ert lag är inte med i utslagsfrågan.");
+  if (teamId in tb.answers) fail("Ni har redan svarat.");
+  if (!Number.isFinite(value)) fail("Skriv ett tal.");
+  tb.answers[teamId] = value;
+  if (tb.teamIds.every((id) => id in tb.answers)) tiebreakReveal(s, ctx);
+}
+
+function tiebreakReveal(s: GameState, ctx: Ctx): void {
+  const tb = s.tiebreak!;
+  const q = byId(ctx.bank.tiebreaks, tb.questionId);
+  const answered = tb.teamIds.filter((id) => id in tb.answers);
+  let winners = tb.teamIds;
+  if (answered.length) {
+    const dist = (id: string) => Math.abs(tb.answers[id] - q.answer);
+    const best = Math.min(...answered.map(dist));
+    winners = answered.filter((id) => dist(id) === best);
+  }
+  s.winners = winners;
+  tb.step = "reveal";
+  s.deadline = ctx.now + ms(SECONDS.tiebreakReveal);
+}
+
+// ---------- Tid ----------
+
+export function isSkippable(s: GameState): boolean {
+  if (s.phase === "standings") return true;
+  if (s.phase === "final") return s.final?.step === "reveal";
+  if (s.phase === "tiebreak") return s.tiebreak?.step === "reveal";
+  if (s.phase !== "round" || !s.round) return false;
+  const r = s.round;
+  if (r.kind === "resan") return r.step === "reveal" && !Object.values(r.answers).some((a) => a.verdict === "pending");
+  return r.step === "done";
+}
+
+/** Kör allt som ska hända när en tidsgräns gått ut. */
+export function tick(state: GameState, ctx: Ctx): GameState {
+  const s = state;
+  for (let guard = 0; guard < 50 && s.deadline !== null && ctx.now >= s.deadline; guard++) {
+    onDeadline(s, ctx);
+  }
+  return s;
+}
+
+function onDeadline(s: GameState, ctx: Ctx): void {
+  switch (s.phase) {
+    case "choose": {
+      const options = availableCategories(s);
+      return startRound(s, options[Math.floor(ctx.rand() * options.length)], ctx);
+    }
+    case "round": {
+      const r = s.round!;
+      if (r.kind === "resan") return resanDeadline(s, r, ctx);
+      if (r.kind === "topp10") return topp10Deadline(s, r, ctx);
+      return timelineDeadline(s, r, ctx);
+    }
+    case "standings":
+      if (s.roundNo >= s.settings.rounds) return startFinal(s, ctx);
+      s.roundNo++;
+      s.chooserIndex++;
+      return beginChoose(s, ctx);
+    case "final": {
+      const f = s.final!;
+      if (f.step === "bet") return finalQuestion(s, ctx);
+      if (f.step === "question") return finalReveal(s, ctx);
+      return afterFinal(s, ctx);
+    }
+    case "tiebreak": {
+      const tb = s.tiebreak!;
+      if (tb.step === "question") return tiebreakReveal(s, ctx);
+      return finish(s, s.winners ?? tb.teamIds);
+    }
+    default:
+      s.deadline = null;
+  }
+}
+
+// ---------- Vad varje mobil får se ----------
+
+export function viewFor(s: GameState, playerId: string | null, bank: Bank, now: number): View {
+  const me = playerId ? s.players.find((p) => p.id === playerId) : undefined;
+  const myTeam = me?.teamId ?? null;
+  return {
+    code: s.code,
+    phase: s.phase,
+    serverNow: now,
+    deadline: s.deadline,
+    me: me
+      ? {
+          id: me.id,
+          name: me.name,
+          teamId: myTeam,
+          isHost: s.hostId === me.id,
+          isCaptain: !!myTeam && captainOf(s, myTeam) === me.id,
+        }
+      : null,
+    hostId: s.hostId,
+    players: s.players.map(({ id, name, teamId, connected }) => ({ id, name, teamId, connected })),
+    teams: s.teams.map((t) => ({ ...t, captainId: captainOf(s, t.id) })),
+    settings: s.settings,
+    roundNo: s.roundNo,
+    chooserTeamId: s.phase === "lobby" ? null : chooserTeamId(s),
+    categories: CATEGORY_IDS.map((id) => ({
+      id,
+      ...CATEGORY_INFO[id],
+      usesLeft: MAX_USES_PER_CATEGORY - s.categoryUses[id],
+    })),
+    currentCategory: s.round?.kind ?? null,
+    round: s.round ? roundView(s, s.round, myTeam, bank) : null,
+    lastRoundResult: s.lastRoundResult,
+    final: finalView(s, myTeam, bank),
+    tiebreak: tiebreakView(s, myTeam, bank),
+    winners: s.winners,
+  };
+}
+
+function roundView(s: GameState, r: GameState["round"] & {}, myTeam: string | null, bank: Bank): RoundView {
+  if (r.kind === "resan") {
+    const trip = byId(bank.trips, r.tripId);
+    const revealed = r.step === "reveal";
+    const answers: Extract<RoundView, { kind: "resan" }>["answers"] = {};
+    for (const [id, a] of Object.entries(r.answers)) {
+      answers[id] = revealed || id === myTeam ? { points: a.points, text: a.text, verdict: revealed ? a.verdict : undefined } : { points: a.points };
+    }
+    return {
+      kind: "resan",
+      step: r.step,
+      clues: trip.clues.slice(0, revealed ? trip.clues.length : r.clueIndex + 1),
+      clueIndex: r.clueIndex,
+      currentPoints: RESAN_POINTS[r.clueIndex],
+      answers,
+      correctAnswer: revealed ? trip.answer : undefined,
+    };
+  }
+  if (r.kind === "topp10") {
+    const list = byId(bank.lists, r.listId);
+    return {
+      kind: "topp10",
+      step: r.step,
+      question: list.question,
+      activeTeamId: r.activeTeamId,
+      stealTeamId: r.stealTeamId,
+      slots: list.answers.map((a, i) =>
+        r.found[i] !== null || r.step === "done" ? { text: a.text, teamId: r.found[i] } : null,
+      ),
+      pot: r.pot,
+      lostPot: r.lostPot,
+      feed: r.feed,
+      deltas: r.deltas,
+    };
+  }
+  const current = byId(bank.events, r.events[r.index]);
+  const placing = r.step === "place";
+  const teams: Extract<RoundView, { kind: "tidslinjen" }>["teams"] = {};
+  for (const [id, t] of Object.entries(r.teams)) {
+    teams[id] = {
+      timeline: t.timeline.map((e) => {
+        const ev = byId(bank.events, e);
+        return { id: ev.id, text: ev.text, year: ev.year, isNew: t.roundCards.includes(e) };
+      }),
+      status: t.status,
+      placed: t.placement !== null,
+      placement: !placing || id === myTeam ? t.placement : null,
+      last: t.last,
+      decided: t.decided,
+      roundCards: t.roundCards.length,
+    };
+  }
+  void s;
+  return {
+    kind: "tidslinjen",
+    step: r.step,
+    index: r.index,
+    total: r.events.length,
+    current: { text: current.text, year: placing ? undefined : current.year },
+    teams,
+  };
+}
+
+function finalView(s: GameState, myTeam: string | null, bank: Bank): View["final"] {
+  const f = s.final;
+  if (!f || s.phase !== "final") return null;
+  const q = byId(bank.finals, f.questionId);
+  const reveal = f.step === "reveal";
+  const teams: NonNullable<View["final"]>["teams"] = {};
+  for (const t of s.teams) {
+    const mine = t.id === myTeam;
+    teams[t.id] = {
+      hasBet: t.id in f.bets,
+      bet: reveal || mine ? f.bets[t.id] : undefined,
+      hasAnswered: t.id in f.answers,
+      answer: reveal || mine ? f.answers[t.id] : undefined,
+      delta: reveal ? f.deltas[t.id] : undefined,
+    };
+  }
+  return {
+    step: f.step,
+    question: f.step === "bet" ? undefined : q.question,
+    options: f.step === "bet" ? undefined : q.options,
+    correct: reveal ? q.correct : undefined,
+    teams,
+  };
+}
+
+function tiebreakView(s: GameState, myTeam: string | null, bank: Bank): View["tiebreak"] {
+  const tb = s.tiebreak;
+  if (!tb || s.phase !== "tiebreak") return null;
+  const q = byId(bank.tiebreaks, tb.questionId);
+  const reveal = tb.step === "reveal";
+  const answers: NonNullable<View["tiebreak"]>["answers"] = {};
+  for (const id of tb.teamIds) {
+    answers[id] = { hasAnswered: id in tb.answers, value: reveal || id === myTeam ? tb.answers[id] : undefined };
+  }
+  return { step: tb.step, question: q.question, unit: q.unit, answer: reveal ? q.answer : undefined, teamIds: tb.teamIds, answers };
+}

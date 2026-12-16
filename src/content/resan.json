@@ -1,0 +1,195 @@
+[
+  {
+    "id": "resa-01",
+    "answer": "Kiruna",
+    "clues": [
+      "Ortens namn sägs komma från samiskans ord för ripa.",
+      "Kyrkan här invigdes 1912 och har röstats fram som Sveriges vackraste byggnad.",
+      "Stadens centrum flyttas just nu flera kilometer österut, eftersom marken under den sätter sig.",
+      "Ishotellet i Jukkasjärvi ligger i samma kommun.",
+      "Vi är i Sveriges nordligaste stad, känd för sin järnmalmsgruva."
+    ]
+  },
+  {
+    "id": "resa-02",
+    "answer": "Visby",
+    "clues": [
+      "Under medeltiden var staden en viktig handelsplats i Hansan.",
+      "Ringmuren runt innerstaden är över tre kilometer lång.",
+      "Staden blev världsarv 1995.",
+      "Här hålls Almedalsveckan varje sommar.",
+      "Vi är i residensstaden på Sveriges största ö."
+    ]
+  },
+  {
+    "id": "resa-03",
+    "answer": "Paris",
+    "clues": [
+      "Under romartiden hette staden Lutetia.",
+      "Här ligger både Jim Morrison och Édith Piaf begravda, på samma kyrkogård.",
+      "En känd katedral här brann 2019 och öppnade igen i december 2024.",
+      "Mona Lisa hänger i stadens mest kända museum.",
+      "Eiffeltornet står här."
+    ]
+  },
+  {
+    "id": "resa-04",
+    "answer": "Rom",
+    "clues": [
+      "Enligt legenden grundades staden år 753 före Kristus.",
+      "Inne i staden ligger världens minsta självständiga stat.",
+      "Floden Tibern rinner genom staden.",
+      "Den som kastar ett mynt i Fontana di Trevi sägs komma tillbaka hit.",
+      "Colosseum ligger här, i Italiens huvudstad."
+    ],
+    "accept": [
+      "Roma"
+    ]
+  },
+  {
+    "id": "resa-05",
+    "answer": "New York",
+    "clues": [
+      "Staden hette en gång Nya Amsterdam.",
+      "Staden består av fem stadsdelar som kallas boroughs.",
+      "FN har sitt högkvarter här.",
+      "Här finns Central Park och Times Square.",
+      "Frihetsgudinnan välkomnar alla som kommer hit med båt."
+    ],
+    "accept": [
+      "New York City",
+      "NYC",
+      "Manhattan"
+    ]
+  },
+  {
+    "id": "resa-06",
+    "answer": "Kairo",
+    "clues": [
+      "Stadens namn betyder ungefär \"den segerrika\".",
+      "Basaren Khan el-Khalili är en av Mellanösterns mest kända marknader.",
+      "Staden ligger strax söder om platsen där Nilen delar sig i sitt delta.",
+      "Pyramiderna i Giza ligger i stadens utkant.",
+      "Vi är i Egyptens huvudstad."
+    ],
+    "accept": [
+      "Cairo"
+    ]
+  },
+  {
+    "id": "resa-07",
+    "answer": "Tokyo",
+    "clues": [
+      "Fram till 1868 hette staden Edo.",
+      "Här finns Shinjuku, världens mest trafikerade järnvägsstation.",
+      "Staden har haft sommar-OS två gånger, 1964 och 2021.",
+      "Korsningen i Shibuya är en av världens mest fotograferade.",
+      "Vi är i Japans huvudstad."
+    ],
+    "accept": [
+      "Tokio"
+    ]
+  },
+  {
+    "id": "resa-08",
+    "answer": "Reykjavik",
+    "clues": [
+      "Stadens namn betyder ungefär \"rökviken\".",
+      "Här möttes Reagan och Gorbatjov till ett toppmöte 1986.",
+      "1972 spelades ett berömt schack-VM här mellan Fischer och Spasskij.",
+      "Kyrkan Hallgrímskirkja syns från hela staden.",
+      "Vi är i världens nordligaste huvudstad."
+    ],
+    "accept": [
+      "Reykjavík"
+    ]
+  },
+  {
+    "id": "resa-09",
+    "answer": "Göteborg",
+    "clues": [
+      "Staden grundades 1621 av Gustav II Adolf.",
+      "Stadsplanen med kanaler ritades med hjälp av nederländare.",
+      "Volvo har sitt huvudkontor här.",
+      "Nöjesparken Liseberg ligger här.",
+      "Vi är i Sveriges näst största stad."
+    ],
+    "accept": [
+      "Gothenburg",
+      "Gbg"
+    ]
+  },
+  {
+    "id": "resa-10",
+    "answer": "Venedig",
+    "clues": [
+      "Staden är byggd på mer än hundra små öar.",
+      "Både Marco Polo och Antonio Vivaldi föddes här.",
+      "Här hålls varje år en av världens äldsta filmfestivaler.",
+      "Rialtobron och Markusplatsen är stadens mest kända platser.",
+      "Gondoler tar turister genom stadens kanaler."
+    ],
+    "accept": [
+      "Venezia",
+      "Venice"
+    ]
+  },
+  {
+    "id": "resa-11",
+    "answer": "Sydney",
+    "clues": [
+      "Staden grundades 1788 som en straffkoloni.",
+      "Det är huvudstad i delstaten New South Wales.",
+      "Här hölls sommar-OS år 2000.",
+      "Stadens hamnbro kallas ofta \"The Coathanger\".",
+      "Det berömda operahuset ligger vid vattnet här."
+    ]
+  },
+  {
+    "id": "resa-12",
+    "answer": "Amsterdam",
+    "clues": [
+      "Staden har fått sitt namn efter en damm i floden Amstel.",
+      "Här gömde sig Anne Frank under andra världskriget.",
+      "Rembrandts Nattvakten hänger på Rijksmuseum här.",
+      "Kanalerna går i halvcirklar och det finns fler cyklar än invånare.",
+      "Vi är i Nederländernas huvudstad."
+    ]
+  },
+  {
+    "id": "resa-13",
+    "answer": "Istanbul",
+    "clues": [
+      "Staden har tidigare hetat både Bysantion och Konstantinopel.",
+      "Hagia Sofia har varit både kyrka, moské och museum.",
+      "Den stora basaren här är en av världens största täckta marknader.",
+      "Bosporen delar staden mellan Europa och Asien.",
+      "Vi är i Turkiets största stad, som inte är huvudstad."
+    ]
+  },
+  {
+    "id": "resa-14",
+    "answer": "Barcelona",
+    "clues": [
+      "Staden var värd för sommar-OS 1992.",
+      "En kyrka här har byggts sedan 1882 och är fortfarande inte helt klar.",
+      "Gatan La Rambla går ner mot hamnen.",
+      "Arkitekten Antoni Gaudí har satt sin prägel på staden.",
+      "Vi är i Kataloniens huvudstad."
+    ]
+  },
+  {
+    "id": "resa-15",
+    "answer": "Malmö",
+    "clues": [
+      "Staden var dansk fram till freden i Roskilde 1658.",
+      "Malmöhus slott ligger här.",
+      "Skyskrapan Turning Torso vrider sig 90 grader från botten till toppen.",
+      "Härifrån går en bro till Köpenhamn.",
+      "Vi är i Sveriges tredje största stad."
+    ],
+    "accept": [
+      "Malmo"
+    ]
+  }
+]

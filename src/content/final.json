@@ -1,0 +1,167 @@
+[
+  {
+    "id": "final-01",
+    "question": "Vilket grundämne har det kemiska tecknet W?",
+    "options": [
+      "Vanadin",
+      "Volfram",
+      "Vismut",
+      "Xenon"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "final-02",
+    "question": "Vilket land har flest tidszoner om man räknar med alla dess territorier?",
+    "options": [
+      "Ryssland",
+      "USA",
+      "Frankrike",
+      "Storbritannien"
+    ],
+    "correct": 2
+  },
+  {
+    "id": "final-03",
+    "question": "Vilken stad är Australiens huvudstad?",
+    "options": [
+      "Sydney",
+      "Melbourne",
+      "Canberra",
+      "Perth"
+    ],
+    "correct": 2
+  },
+  {
+    "id": "final-04",
+    "question": "Vilket år sjönk regalskeppet Vasa?",
+    "options": [
+      "1611",
+      "1628",
+      "1658",
+      "1676"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "final-05",
+    "question": "Vilken planet har flest kända månar?",
+    "options": [
+      "Jupiter",
+      "Saturnus",
+      "Uranus",
+      "Neptunus"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "final-06",
+    "question": "Vem skrev Hundraåringen som klev ut genom fönstret och försvann?",
+    "options": [
+      "Fredrik Backman",
+      "Jonas Jonasson",
+      "Jan Guillou",
+      "Henning Mankell"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "final-07",
+    "question": "Hur många landskap har Sverige?",
+    "options": [
+      "21",
+      "24",
+      "25",
+      "29"
+    ],
+    "correct": 2
+  },
+  {
+    "id": "final-08",
+    "question": "Vilken blodgrupp kan ges till nästan alla, som universell givare?",
+    "options": [
+      "A positiv",
+      "AB negativ",
+      "O negativ",
+      "B positiv"
+    ],
+    "correct": 2
+  },
+  {
+    "id": "final-09",
+    "question": "Vilket år blev Sverige medlem i FN?",
+    "options": [
+      "1945",
+      "1946",
+      "1950",
+      "1955"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "final-10",
+    "question": "Vilket land har flest invånare i Afrika?",
+    "options": [
+      "Egypten",
+      "Etiopien",
+      "Nigeria",
+      "Sydafrika"
+    ],
+    "correct": 2
+  },
+  {
+    "id": "final-11",
+    "question": "Vad heter människokroppens minsta ben?",
+    "options": [
+      "Hammaren",
+      "Städet",
+      "Stigbygeln",
+      "Svanskotan"
+    ],
+    "correct": 2
+  },
+  {
+    "id": "final-12",
+    "question": "Vilken svensk uppfann skiftnyckeln?",
+    "options": [
+      "Johan Petter Johansson",
+      "Gustaf de Laval",
+      "Lars Magnus Ericsson",
+      "Alfred Nobel"
+    ],
+    "correct": 0
+  },
+  {
+    "id": "final-13",
+    "question": "Hur många hjärtan har en bläckfisk?",
+    "options": [
+      "Ett",
+      "Två",
+      "Tre",
+      "Fyra"
+    ],
+    "correct": 2
+  },
+  {
+    "id": "final-14",
+    "question": "Vilket år arrangerades Eurovision senast i Malmö?",
+    "options": [
+      "2013",
+      "2016",
+      "2020",
+      "2024"
+    ],
+    "correct": 3
+  },
+  {
+    "id": "final-15",
+    "question": "Vilket år erövrade osmanerna Konstantinopel?",
+    "options": [
+      "1066",
+      "1453",
+      "1492",
+      "1517"
+    ],
+    "correct": 1
+  }
+]

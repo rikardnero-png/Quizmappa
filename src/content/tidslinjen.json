@@ -1,0 +1,757 @@
+[
+ {
+  "id": "h-001",
+  "text": "Julius Caesar mördas i Rom",
+  "year": -44
+ },
+ {
+  "id": "h-002",
+  "text": "Vulkanen Vesuvius begraver Pompeji",
+  "year": 79
+ },
+ {
+  "id": "h-003",
+  "text": "Västromerska riket faller",
+  "year": 476
+ },
+ {
+  "id": "h-004",
+  "text": "Vikingar plundrar klostret Lindisfarne i England",
+  "year": 793
+ },
+ {
+  "id": "h-005",
+  "text": "Slaget vid Hastings",
+  "year": 1066
+ },
+ {
+  "id": "h-006",
+  "text": "Magna Carta skrivs under i England",
+  "year": 1215
+ },
+ {
+  "id": "h-007",
+  "text": "Stockholm nämns för första gången i ett skriftligt dokument",
+  "year": 1252
+ },
+ {
+  "id": "h-008",
+  "text": "Digerdöden når Sverige",
+  "year": 1350
+ },
+ {
+  "id": "h-009",
+  "text": "Kalmarunionen bildas",
+  "year": 1397
+ },
+ {
+  "id": "h-010",
+  "text": "Osmanerna erövrar Konstantinopel",
+  "year": 1453
+ },
+ {
+  "id": "h-011",
+  "text": "Uppsala universitet grundas",
+  "year": 1477
+ },
+ {
+  "id": "h-012",
+  "text": "Columbus når Amerika",
+  "year": 1492
+ },
+ {
+  "id": "h-013",
+  "text": "Martin Luther spikar upp sina 95 teser",
+  "year": 1517
+ },
+ {
+  "id": "h-014",
+  "text": "Stockholms blodbad",
+  "year": 1520
+ },
+ {
+  "id": "h-015",
+  "text": "Gustav Vasa väljs till kung",
+  "year": 1523
+ },
+ {
+  "id": "h-016",
+  "text": "William Shakespeare dör",
+  "year": 1616
+ },
+ {
+  "id": "h-017",
+  "text": "Regalskeppet Vasa sjunker på sin första resa",
+  "year": 1628
+ },
+ {
+  "id": "h-018",
+  "text": "Gustav II Adolf stupar vid Lützen",
+  "year": 1632
+ },
+ {
+  "id": "h-019",
+  "text": "Drottning Kristina abdikerar",
+  "year": 1654
+ },
+ {
+  "id": "h-020",
+  "text": "Freden i Roskilde, Skåne blir svenskt",
+  "year": 1658
+ },
+ {
+  "id": "h-021",
+  "text": "Isaac Newton ger ut Principia med gravitationslagen",
+  "year": 1687
+ },
+ {
+  "id": "h-022",
+  "text": "Karl XII dör vid Fredriksten",
+  "year": 1718
+ },
+ {
+  "id": "h-023",
+  "text": "Carl von Linné ger ut Systema Naturae",
+  "year": 1735
+ },
+ {
+  "id": "h-024",
+  "text": "Anders Celsius presenterar sin temperaturskala",
+  "year": 1742
+ },
+ {
+  "id": "h-025",
+  "text": "Sverige går över till den gregorianska kalendern",
+  "year": 1753
+ },
+ {
+  "id": "h-026",
+  "text": "USA:s självständighetsförklaring",
+  "year": 1776
+ },
+ {
+  "id": "h-027",
+  "text": "Stormningen av Bastiljen i Paris",
+  "year": 1789
+ },
+ {
+  "id": "h-028",
+  "text": "Gustav III skjuts på en maskeradbal",
+  "year": 1792
+ },
+ {
+  "id": "h-029",
+  "text": "Napoleon kröns till kejsare",
+  "year": 1804
+ },
+ {
+  "id": "h-030",
+  "text": "Sverige förlorar Finland till Ryssland",
+  "year": 1809
+ },
+ {
+  "id": "h-031",
+  "text": "Slaget vid Waterloo",
+  "year": 1815
+ },
+ {
+  "id": "h-032",
+  "text": "Karl XIV Johan, den förste Bernadotte, blir kung",
+  "year": 1818
+ },
+ {
+  "id": "h-033",
+  "text": "Världens första allmänna järnväg med ånglok öppnar i England",
+  "year": 1825
+ },
+ {
+  "id": "h-034",
+  "text": "Göta kanal invigs",
+  "year": 1832
+ },
+ {
+  "id": "h-035",
+  "text": "Darwin ger ut Om arternas uppkomst",
+  "year": 1859
+ },
+ {
+  "id": "h-036",
+  "text": "Amerikanska inbördeskriget börjar",
+  "year": 1861
+ },
+ {
+  "id": "h-037",
+  "text": "Abraham Lincoln mördas",
+  "year": 1865
+ },
+ {
+  "id": "h-038",
+  "text": "Alfred Nobel patenterar dynamiten",
+  "year": 1867
+ },
+ {
+  "id": "h-039",
+  "text": "Suezkanalen öppnar",
+  "year": 1869
+ },
+ {
+  "id": "h-040",
+  "text": "Alexander Graham Bell patenterar telefonen",
+  "year": 1876
+ },
+ {
+  "id": "h-041",
+  "text": "Edison visar upp sin glödlampa",
+  "year": 1879
+ },
+ {
+  "id": "h-042",
+  "text": "Coca-Cola blandas för första gången",
+  "year": 1886
+ },
+ {
+  "id": "h-043",
+  "text": "Eiffeltornet står klart",
+  "year": 1889
+ },
+ {
+  "id": "h-044",
+  "text": "De första moderna olympiska spelen hålls i Aten",
+  "year": 1896
+ },
+ {
+  "id": "h-045",
+  "text": "Andrées ballongfärd mot Nordpolen lyfter",
+  "year": 1897
+ },
+ {
+  "id": "h-046",
+  "text": "Nobelpriset delas ut för första gången",
+  "year": 1901
+ },
+ {
+  "id": "h-047",
+  "text": "Bröderna Wright gör den första motorflygningen",
+  "year": 1903
+ },
+ {
+  "id": "h-048",
+  "text": "Einstein publicerar den speciella relativitetsteorin",
+  "year": 1905
+ },
+ {
+  "id": "h-049",
+  "text": "Selma Lagerlöf får Nobelpriset i litteratur",
+  "year": 1909
+ },
+ {
+  "id": "h-050",
+  "text": "Sveriges sista avrättning",
+  "year": 1910
+ },
+ {
+  "id": "h-051",
+  "text": "Roald Amundsen når Sydpolen",
+  "year": 1911
+ },
+ {
+  "id": "h-052",
+  "text": "Titanic sjunker",
+  "year": 1912
+ },
+ {
+  "id": "h-053",
+  "text": "Första världskriget börjar",
+  "year": 1914
+ },
+ {
+  "id": "h-054",
+  "text": "Oktoberrevolutionen i Ryssland",
+  "year": 1917
+ },
+ {
+  "id": "h-055",
+  "text": "Kvinnor röstar för första gången i ett svenskt riksdagsval",
+  "year": 1921
+ },
+ {
+  "id": "h-056",
+  "text": "Vasaloppet åks för första gången",
+  "year": 1922
+ },
+ {
+  "id": "h-057",
+  "text": "Den första Volvobilen rullar ut från fabriken",
+  "year": 1927
+ },
+ {
+  "id": "h-058",
+  "text": "Alexander Fleming upptäcker penicillinet",
+  "year": 1928
+ },
+ {
+  "id": "h-059",
+  "text": "Börskraschen på Wall Street",
+  "year": 1929
+ },
+ {
+  "id": "h-060",
+  "text": "Empire State Building står klart",
+  "year": 1931
+ },
+ {
+  "id": "h-061",
+  "text": "Hitler kommer till makten i Tyskland",
+  "year": 1933
+ },
+ {
+  "id": "h-062",
+  "text": "Disneys Snövit och de sju dvärgarna har premiär",
+  "year": 1937
+ },
+ {
+  "id": "h-063",
+  "text": "Japan anfaller Pearl Harbor",
+  "year": 1941
+ },
+ {
+  "id": "h-064",
+  "text": "IKEA grundas",
+  "year": 1943
+ },
+ {
+  "id": "h-065",
+  "text": "De allierade landstiger i Normandie",
+  "year": 1944
+ },
+ {
+  "id": "h-066",
+  "text": "Pippi Långstrump ges ut för första gången",
+  "year": 1945
+ },
+ {
+  "id": "h-067",
+  "text": "Indien blir självständigt",
+  "year": 1947
+ },
+ {
+  "id": "h-068",
+  "text": "Staten Israel utropas",
+  "year": 1948
+ },
+ {
+  "id": "h-069",
+  "text": "Folkrepubliken Kina utropas",
+  "year": 1949
+ },
+ {
+  "id": "h-070",
+  "text": "Stockholms tunnelbana öppnar",
+  "year": 1950
+ },
+ {
+  "id": "h-071",
+  "text": "Mount Everest bestigs för första gången",
+  "year": 1953
+ },
+ {
+  "id": "h-072",
+  "text": "Systembolaget blir ett rikstäckande bolag och motboken avskaffas",
+  "year": 1955
+ },
+ {
+  "id": "h-073",
+  "text": "Svensk tv börjar sända reguljärt",
+  "year": 1956
+ },
+ {
+  "id": "h-074",
+  "text": "Sovjetunionen skjuter upp satelliten Sputnik",
+  "year": 1957
+ },
+ {
+  "id": "h-075",
+  "text": "Fotbolls-VM spelas i Sverige",
+  "year": 1958
+ },
+ {
+  "id": "h-076",
+  "text": "Kalle Anka och hans vänner önskar god jul sänds för första gången",
+  "year": 1960
+ },
+ {
+  "id": "h-077",
+  "text": "Jurij Gagarin blir första människan i rymden",
+  "year": 1961
+ },
+ {
+  "id": "h-078",
+  "text": "Beatles släpper sin första singel, Love Me Do",
+  "year": 1962
+ },
+ {
+  "id": "h-079",
+  "text": "John F. Kennedy mördas",
+  "year": 1963
+ },
+ {
+  "id": "h-080",
+  "text": "Sverige går över till högertrafik",
+  "year": 1967
+ },
+ {
+  "id": "h-081",
+  "text": "Den första månlandningen",
+  "year": 1969
+ },
+ {
+  "id": "h-082",
+  "text": "Färg-tv börjar sändas i Sverige",
+  "year": 1970
+ },
+ {
+  "id": "h-083",
+  "text": "Ölandsbron invigs",
+  "year": 1972
+ },
+ {
+  "id": "h-084",
+  "text": "Carl XVI Gustaf blir kung",
+  "year": 1973
+ },
+ {
+  "id": "h-085",
+  "text": "ABBA vinner Eurovision med Waterloo",
+  "year": 1974
+ },
+ {
+  "id": "h-086",
+  "text": "Saigon faller och Vietnamkriget tar slut",
+  "year": 1975
+ },
+ {
+  "id": "h-087",
+  "text": "Björn Borg vinner Wimbledon för första gången",
+  "year": 1976
+ },
+ {
+  "id": "h-088",
+  "text": "Den första Star Wars-filmen har premiär",
+  "year": 1977
+ },
+ {
+  "id": "h-089",
+  "text": "Sverige förbjuder aga som första land i världen",
+  "year": 1979
+ },
+ {
+  "id": "h-090",
+  "text": "Pac-Man släpps",
+  "year": 1980
+ },
+ {
+  "id": "h-091",
+  "text": "Michael Jackson släpper Thriller",
+  "year": 1982
+ },
+ {
+  "id": "h-092",
+  "text": "Tetris skapas",
+  "year": 1984
+ },
+ {
+  "id": "h-093",
+  "text": "Tv-spelet Super Mario Bros släpps",
+  "year": 1985
+ },
+ {
+  "id": "h-094",
+  "text": "Olof Palme mördas",
+  "year": 1986
+ },
+ {
+  "id": "h-095",
+  "text": "Berlinmuren faller",
+  "year": 1989
+ },
+ {
+  "id": "h-096",
+  "text": "Rymdteleskopet Hubble skjuts upp",
+  "year": 1990
+ },
+ {
+  "id": "h-097",
+  "text": "Carola vinner Eurovision med Fångad av en stormvind",
+  "year": 1991
+ },
+ {
+  "id": "h-098",
+  "text": "Det första sms:et skickas",
+  "year": 1992
+ },
+ {
+  "id": "h-099",
+  "text": "M/S Estonia förliser",
+  "year": 1994
+ },
+ {
+  "id": "h-100",
+  "text": "Sverige går med i EU",
+  "year": 1995
+ },
+ {
+  "id": "h-101",
+  "text": "Fåret Dolly, det första klonade däggdjuret, föds",
+  "year": 1996
+ },
+ {
+  "id": "h-102",
+  "text": "Den första Harry Potter-boken ges ut",
+  "year": 1997
+ },
+ {
+  "id": "h-103",
+  "text": "Google grundas",
+  "year": 1998
+ },
+ {
+  "id": "h-104",
+  "text": "Öresundsbron öppnar",
+  "year": 2000
+ },
+ {
+  "id": "h-105",
+  "text": "Wikipedia startar",
+  "year": 2001
+ },
+ {
+  "id": "h-106",
+  "text": "Euron börjar användas som kontanter",
+  "year": 2002
+ },
+ {
+  "id": "h-107",
+  "text": "Kartläggningen av människans arvsmassa blir klar",
+  "year": 2003
+ },
+ {
+  "id": "h-108",
+  "text": "Facebook grundas",
+  "year": 2004
+ },
+ {
+  "id": "h-109",
+  "text": "Youtube grundas",
+  "year": 2005
+ },
+ {
+  "id": "h-110",
+  "text": "Christer Fuglesang blir den första svensken i rymden",
+  "year": 2006
+ },
+ {
+  "id": "h-111",
+  "text": "Den första iPhonen lanseras",
+  "year": 2007
+ },
+ {
+  "id": "h-112",
+  "text": "Spotify lanseras",
+  "year": 2008
+ },
+ {
+  "id": "h-113",
+  "text": "Usain Bolt springer 100 meter på 9,58",
+  "year": 2009
+ },
+ {
+  "id": "h-114",
+  "text": "Kronprinsessan Victoria och Daniel Westling gifter sig",
+  "year": 2010
+ },
+ {
+  "id": "h-115",
+  "text": "Avicii släpper Levels",
+  "year": 2011
+ },
+ {
+  "id": "h-116",
+  "text": "Loreen vinner Eurovision med Euphoria",
+  "year": 2012
+ },
+ {
+  "id": "h-117",
+  "text": "Måns Zelmerlöw vinner Eurovision med Heroes",
+  "year": 2015
+ },
+ {
+  "id": "h-118",
+  "text": "Greta Thunberg börjar skolstrejka för klimatet",
+  "year": 2018
+ },
+ {
+  "id": "h-119",
+  "text": "Katedralen Notre-Dame i Paris brinner",
+  "year": 2019
+ },
+ {
+  "id": "h-120",
+  "text": "WHO förklarar covid-19 som en pandemi",
+  "year": 2020
+ },
+ {
+  "id": "h-121",
+  "text": "ChatGPT lanseras",
+  "year": 2022
+ },
+ {
+  "id": "h-122",
+  "text": "Loreen vinner Eurovision med Tattoo",
+  "year": 2023
+ },
+ {
+  "id": "h-123",
+  "text": "Sverige blir medlem i Nato",
+  "year": 2024
+ },
+ {
+  "id": "h-124",
+  "text": "Watson och Crick beskriver DNA-molekylens struktur",
+  "year": 1953
+ },
+ {
+  "id": "h-125",
+  "text": "Berlinmuren byggs",
+  "year": 1961
+ },
+ {
+  "id": "h-126",
+  "text": "Tyskland återförenas",
+  "year": 1990
+ },
+ {
+  "id": "h-127",
+  "text": "Sovjetunionen upplöses",
+  "year": 1991
+ },
+ {
+  "id": "h-128",
+  "text": "Terrorattackerna mot World Trade Center i New York",
+  "year": 2001
+ },
+ {
+  "id": "h-129",
+  "text": "Tsunamin i Indiska oceanen på annandag jul",
+  "year": 2004
+ },
+ {
+  "id": "h-130",
+  "text": "Ryssland inleder en fullskalig invasion av Ukraina",
+  "year": 2022
+ },
+ {
+  "id": "h-131",
+  "text": "Howard Carter hittar Tutankhamons grav",
+  "year": 1922
+ },
+ {
+  "id": "h-132",
+  "text": "Mona Lisa stjäls från Louvren",
+  "year": 1911
+ },
+ {
+  "id": "h-133",
+  "text": "Golden Gate-bron öppnar",
+  "year": 1937
+ },
+ {
+  "id": "h-134",
+  "text": "Operahuset i Sydney invigs",
+  "year": 1973
+ },
+ {
+  "id": "h-135",
+  "text": "Globen i Stockholm invigs",
+  "year": 1989
+ },
+ {
+  "id": "h-136",
+  "text": "H&M öppnar sin första butik",
+  "year": 1947
+ },
+ {
+  "id": "h-137",
+  "text": "Den moderna legobiten patenteras",
+  "year": 1958
+ },
+ {
+  "id": "h-138",
+  "text": "Rubiks kub uppfinns",
+  "year": 1974
+ },
+ {
+  "id": "h-139",
+  "text": "Nelson Mandela blir Sydafrikas president",
+  "year": 1994
+ },
+ {
+  "id": "h-140",
+  "text": "Pluto räknas inte längre som planet",
+  "year": 2006
+ },
+ {
+  "id": "h-141",
+  "text": "Barack Obama blir USA:s president",
+  "year": 2009
+ },
+ {
+  "id": "h-142",
+  "text": "Kungen och Silvia Sommerlath gifter sig",
+  "year": 1976
+ },
+ {
+  "id": "h-143",
+  "text": "Ingmar Bergmans Det sjunde inseglet har premiär",
+  "year": 1957
+ },
+ {
+  "id": "h-144",
+  "text": "Strindberg ger ut romanen Röda rummet",
+  "year": 1879
+ },
+ {
+  "id": "h-145",
+  "text": "Musse Pigg gör debut i Steamboat Willie",
+  "year": 1928
+ },
+ {
+  "id": "h-146",
+  "text": "Den första svenska Melodifestivalen avgörs",
+  "year": 1959
+ },
+ {
+  "id": "h-147",
+  "text": "Rökförbud införs på svenska restauranger och barer",
+  "year": 2005
+ },
+ {
+  "id": "h-148",
+  "text": "Game Boy lanseras",
+  "year": 1989
+ },
+ {
+  "id": "h-149",
+  "text": "Minecraft släpps i fullversion",
+  "year": 2011
+ },
+ {
+  "id": "h-150",
+  "text": "Storbritannien lämnar EU",
+  "year": 2020
+ },
+ {
+  "id": "h-151",
+  "text": "Drottning Elizabeth II dör",
+  "year": 2022
+ }
+]

@@ -1,0 +1,47 @@
+import { describe, expect, it } from "vitest";
+import { bank } from "../shared/bank";
+import { bestMatch, matches, normalize } from "../shared/text";
+
+describe("frågebanken", () => {
+  it("har unika id:n", () => {
+    const ids = [...bank.trips, ...bank.lists, ...bank.events, ...bank.finals, ...bank.tiebreaks].map((x) => x.id);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+  it("varje resa har fem ledtrådar", () => {
+    for (const t of bank.trips) expect(t.clues, t.id).toHaveLength(5);
+  });
+  it("varje topplista har tio svar som inte förväxlas med varandra", () => {
+    for (const l of bank.lists) {
+      expect(l.answers, l.id).toHaveLength(10);
+      const candidates = l.answers.map((a) => [a.text, ...(a.accept ?? [])]);
+      candidates.forEach((variants, i) => {
+        for (const v of variants) expect(bestMatch(v, candidates), `${l.id}: ${v}`).toBe(i);
+      });
+    }
+  });
+  it("finalfrågor har ett giltigt rätt svar", () => {
+    for (const f of bank.finals) expect(f.options[f.correct], f.id).toBeDefined();
+  });
+  it("tidslinjen räcker till två omgångar", () => {
+    expect(bank.events.length).toBeGreaterThanOrEqual(20);
+  });
+});
+
+describe("textmatchning", () => {
+  it("tål versaler, accenter och små stavfel", () => {
+    expect(normalize("  Québec! ")).toBe("quebec");
+    expect(matches("göteborg", ["Göteborg"])).toBe(true);
+    expect(matches("Goteborg", ["Göteborg"])).toBe(true);
+    expect(matches("Götebrog", ["Göteborg"])).toBe(true);
+    expect(matches("Saskatchewan", ["Saskatchewan"])).toBe(true);
+    expect(matches("Saskachewan", ["Saskatchewan"])).toBe(true);
+  });
+  it("korta svar måste vara exakta", () => {
+    expect(matches("Rom", ["Rom"])).toBe(true);
+    expect(matches("Ron", ["Rom"])).toBe(false);
+    expect(matches("Mali", ["Bali"])).toBe(false);
+  });
+  it("godkänner inte tomma svar", () => {
+    expect(matches("   ", ["Rom"])).toBe(false);
+  });
+});

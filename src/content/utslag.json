@@ -1,0 +1,87 @@
+[
+  {
+    "id": "utslag-01",
+    "question": "Hur många ben har en vuxen människa?",
+    "answer": 206,
+    "unit": "ben"
+  },
+  {
+    "id": "utslag-02",
+    "question": "Vilket år invigdes Öresundsbron?",
+    "answer": 2000
+  },
+  {
+    "id": "utslag-03",
+    "question": "Hur långt är Vasaloppet?",
+    "answer": 90,
+    "unit": "km"
+  },
+  {
+    "id": "utslag-04",
+    "question": "Vilket år nämns Stockholm för första gången i skrift?",
+    "answer": 1252
+  },
+  {
+    "id": "utslag-05",
+    "question": "Vilket år rullade den första Volvobilen ut från fabriken?",
+    "answer": 1927
+  },
+  {
+    "id": "utslag-06",
+    "question": "Hur stor är Vänern?",
+    "answer": 5650,
+    "unit": "km²"
+  },
+  {
+    "id": "utslag-07",
+    "question": "Hur många länder är medlemmar i FN?",
+    "answer": 193,
+    "unit": "länder"
+  },
+  {
+    "id": "utslag-08",
+    "question": "Vilket år föddes Astrid Lindgren?",
+    "answer": 1907
+  },
+  {
+    "id": "utslag-09",
+    "question": "Hur många tangenter har ett vanligt piano?",
+    "answer": 88,
+    "unit": "tangenter"
+  },
+  {
+    "id": "utslag-10",
+    "question": "Hur långt är ett maraton?",
+    "answer": 42195,
+    "unit": "meter"
+  },
+  {
+    "id": "utslag-11",
+    "question": "Hur många ledamöter har Sveriges riksdag?",
+    "answer": 349,
+    "unit": "ledamöter"
+  },
+  {
+    "id": "utslag-12",
+    "question": "Hur högt är Eiffeltornet i dag, med antenner?",
+    "answer": 330,
+    "unit": "meter"
+  },
+  {
+    "id": "utslag-13",
+    "question": "Vilket år kom den första Harry Potter-boken?",
+    "answer": 1997
+  },
+  {
+    "id": "utslag-14",
+    "question": "Hur många rutor har ett schackbräde?",
+    "answer": 64,
+    "unit": "rutor"
+  },
+  {
+    "id": "utslag-15",
+    "question": "Hur lång är jordens omkrets vid ekvatorn?",
+    "answer": 40075,
+    "unit": "km"
+  }
+]

@@ -1,0 +1,119 @@
+import { routePartykitRequest, Server, type Connection } from "partyserver";
+import { bank } from "../shared/bank";
+import { applyAction, createGame, GameError, tick, viewFor, type Ctx } from "../shared/game";
+import type { Action, GameState, ServerMessage } from "../shared/types";
+
+interface Env {
+  Game: DurableObjectNamespace<Game>;
+}
+
+const STORAGE_KEY = "game";
+/** Spel som inte rörts på ett dygn rensas bort. */
+const IDLE_CLEANUP_MS = 24 * 60 * 60 * 1000;
+
+/** Ett spelrum per spelkod. Rummet äger hela spelets tillstånd, timers och hemliga svar. */
+export class Game extends Server<Env> {
+  state: GameState | null = null;
+
+  async onStart() {
+    this.state = (await this.ctx.storage.get<GameState>(STORAGE_KEY)) ?? null;
+  }
+
+  private ctxNow(): Ctx {
+    return { now: Date.now(), rand: Math.random, bank };
+  }
+
+  private send(conn: Connection, msg: ServerMessage) {
+    conn.send(JSON.stringify(msg));
+  }
+
+  private broadcastState() {
+    if (!this.state) return;
+    const now = Date.now();
+    for (const conn of this.getConnections()) {
+      this.send(conn, { type: "state", view: viewFor(this.state, conn.id, bank, now) });
+    }
+  }
+
+  private async save() {
+    if (!this.state) return;
+    await this.ctx.storage.put(STORAGE_KEY, this.state);
+    const next = this.state.deadline ?? this.state.updatedAt + IDLE_CLEANUP_MS;
+    await this.ctx.storage.setAlarm(next);
+  }
+
+  private setConnected(playerId: string, connected: boolean) {
+    const p = this.state?.players.find((x) => x.id === playerId);
+    if (!p || p.connected === connected) return false;
+    p.connected = connected;
+    return true;
+  }
+
+  async onConnect(conn: Connection) {
+    if (!this.state) return this.send(conn, { type: "notFound" });
+    if (this.setConnected(conn.id, true)) {
+      await this.save();
+      this.broadcastState();
+    } else {
+      this.send(conn, { type: "state", view: viewFor(this.state, conn.id, bank, Date.now()) });
+    }
+  }
+
+  async onMessage(conn: Connection, raw: string | ArrayBuffer | ArrayBufferView) {
+    let action: Action;
+    try {
+      action = JSON.parse(typeof raw === "string" ? raw : new TextDecoder().decode(raw as ArrayBuffer));
+    } catch {
+      return this.send(conn, { type: "error", message: "Felaktigt meddelande." });
+    }
+    const ctx = this.ctxNow();
+
+    if (action.type === "join") {
+      if (!this.state) {
+        if (!action.create) return this.send(conn, { type: "notFound" });
+        this.state = createGame(this.name, ctx.now);
+      } else if (action.create && !this.state.players.some((p) => p.id === conn.id)) {
+        // Koden används redan av ett annat spel.
+        return this.send(conn, { type: "error", message: "CODE_TAKEN" });
+      }
+    }
+    if (!this.state) return this.send(conn, { type: "notFound" });
+
+    try {
+      this.state = applyAction(this.state, conn.id, action, ctx);
+    } catch (e) {
+      if (e instanceof GameError) return this.send(conn, { type: "error", message: e.message });
+      throw e;
+    }
+    await this.save();
+    this.broadcastState();
+  }
+
+  async onClose(conn: Connection) {
+    const stillHere = [...this.getConnections()].some((c) => c.id === conn.id && c !== conn);
+    if (!stillHere && this.setConnected(conn.id, false)) {
+      await this.save();
+      this.broadcastState();
+    }
+  }
+
+  async onAlarm() {
+    if (!this.state) this.state = (await this.ctx.storage.get<GameState>(STORAGE_KEY)) ?? null;
+    if (!this.state) return;
+    const now = Date.now();
+    if (this.state.deadline === null && now - this.state.updatedAt >= IDLE_CLEANUP_MS) {
+      await this.ctx.storage.deleteAll();
+      this.state = null;
+      return;
+    }
+    this.state = tick(this.state, this.ctxNow());
+    await this.save();
+    this.broadcastState();
+  }
+}
+
+export default {
+  async fetch(request: Request, env: Env): Promise<Response> {
+    return (await routePartykitRequest(request, env)) || new Response("Hittades inte", { status: 404 });
+  },
+} satisfies ExportedHandler<Env>;
