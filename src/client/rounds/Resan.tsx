@@ -9,6 +9,7 @@ export function ResanView({ ctx, r }: { ctx: Ctx; r: R }) {
   const myTeam = view.me!.teamId;
   const mine = myTeam ? r.answers[myTeam] : undefined;
   const reveal = r.step === "reveal";
+  const takenBy = Object.keys(r.answers).find((id) => r.answers[id].points === r.currentPoints);
 
   return (
     <section>
@@ -32,6 +33,10 @@ export function ResanView({ ctx, r }: { ctx: Ctx; r: R }) {
           {mine ? (
             <p className="locked">
               Ni stoppade tåget på {mine.points} poäng: <strong>{mine.text}</strong>
+            </p>
+          ) : takenBy ? (
+            <p className="locked">
+              {ctx.teamName(takenBy)} stoppade på {r.currentPoints} poäng. Ni kan stoppa först vid nästa ledtråd.
             </p>
           ) : ctx.amCaptainOf(myTeam) ? (
             <AnswerForm button="Stoppa tåget!" placeholder="Vart är vi på väg?" onSubmit={(text) => send({ type: "resanAnswer", text })} />

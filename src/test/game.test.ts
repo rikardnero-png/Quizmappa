@@ -123,6 +123,16 @@ describe("Resan", () => {
     expect(h.s.teams.find((t) => t.id === "t2")!.score).toBe(0);
   });
 
+  it("ett lag kan inte stoppa på samma poäng som ett annat lag", () => {
+    const h = Harness.started();
+    h.choose("resan");
+    h.act(h.captain("t1"), { type: "resanAnswer", text: "Paris" });
+    expect(() => h.act(h.captain("t2"), { type: "resanAnswer", text: "Rom" })).toThrow(/10 poäng/);
+    h.wait(SECONDS.resanClue);
+    h.act(h.captain("t2"), { type: "resanAnswer", text: "Rom" });
+    expect((h.s.round as ResanRound).answers.t2.points).toBe(8);
+  });
+
   it("utan svar går resan igenom alla ledtrådar", () => {
     const h = Harness.started();
     h.choose("resan");
@@ -331,6 +341,7 @@ describe("Fortsätt-knappen", () => {
     const h = Harness.started();
     h.choose("resan");
     h.act(h.captain("t1"), { type: "resanAnswer", text: "Ingenstans" });
+    h.wait(SECONDS.resanClue);
     h.act(h.captain("t2"), { type: "resanAnswer", text: "Ingenstans" });
     expect(() => h.next()).toThrow();
     h.wait(SECONDS.resanJudging);

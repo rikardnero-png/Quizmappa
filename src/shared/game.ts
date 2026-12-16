@@ -349,9 +349,13 @@ function resanAnswer(s: GameState, playerId: string, text: string, ctx: Ctx): vo
   if (r.step !== "clues") fail("Resan är redan slut.");
   const teamId = captainTeam(s, playerId);
   if (r.answers[teamId]) fail("Ni har redan stoppat tåget.");
+  const points = RESAN_POINTS[r.clueIndex];
+  if (Object.values(r.answers).some((x) => x.points === points)) {
+    fail(`Ett annat lag har redan stoppat på ${points} poäng. Vänta på nästa ledtråd.`);
+  }
   const clean = text.trim().slice(0, 60);
   if (!clean) fail("Skriv ert svar först.");
-  r.answers[teamId] = { text: clean, points: RESAN_POINTS[r.clueIndex], verdict: "pending" };
+  r.answers[teamId] = { text: clean, points, verdict: "pending" };
   if (teamIds(s).every((id) => r.answers[id])) finishResan(s, r, ctx);
 }
 

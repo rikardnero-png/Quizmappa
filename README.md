@@ -10,7 +10,7 @@ Regelutkastet finns i projektets SPELREGLER.md. Den här versionen är den förs
 - Lagkapten som roterar varje omgång. Alla i laget ser frågan, kaptenen svarar.
 - Kort spel (5 omgångar) eller standard (6 omgångar). Varje kategori kan väljas högst två gånger.
 - Tre kategorier (arbetsnamn):
-  - **Resan**: ledtrådar om en plats på 10, 8, 6, 4 och 2 poäng. Alla lag spelar samtidigt och stoppar tåget när de vet. Svaren visas för alla på en gång. Är appen osäker på ett svar dömer ett annat lag.
+  - **Resan**: ledtrådar om en plats på 10, 8, 6, 4 och 2 poäng. Alla lag spelar samtidigt och stoppar tåget när de vet, men bara ett lag per poängnivå: har ett lag stoppat får de andra vänta på nästa ledtråd. Svaren visas för alla på en gång. Är appen osäker på ett svar dömer ett annat lag.
   - **Topp 10**: laget som valde kategorin börjar, sedan svarar lagen varannan gång med var sin pott. Efter varje rätt svar väljer laget att chansa vidare eller stanna. Fel svar tömmer lagets pott och laget är ute. Lag som stannat är klara och de andra kör vidare.
   - **Tidslinjen**: alla lag placerar samma händelser på sina egna tidslinjer. Rätt = kortet stannar (1 poäng), sedan ta ett kort till eller stanna. Fel tömmer omgångens kort. Högst 6 händelser per omgång.
 - Finalen Allt eller inget med hemliga satsningar och en flervalsfråga, och utslagsfråga (närmast vinner) vid oavgjort.
