@@ -13,10 +13,23 @@ function round(s: GameState): PercentRound {
   return s.round;
 }
 
+/** Lagen turas om att välja svårighet: varje lag väljer minst en gång (2–4 frågor). */
+export function percentQuestions(teamCount: number): number {
+  return Math.min(4, Math.max(2, teamCount));
+}
+
+export function percentChooser(r: PercentRound): string {
+  const order = r.order ?? Object.keys(r.teams);
+  return order[r.question % order.length];
+}
+
 export function startProcenten(s: GameState, ctx: Ctx): void {
   const teams: PercentRound["teams"] = {};
-  for (const id of teamIds(s)) teams[id] = { level: null, puzzleId: null, answer: null, correct: null, total: 0 };
-  s.round = { kind: "procenten", question: 0, step: "level", teams, answerStart: null };
+  const ids = teamIds(s);
+  for (const id of ids) teams[id] = { level: null, puzzleId: null, answer: null, correct: null, total: 0 };
+  const shift = Math.floor(ctx.rand() * ids.length);
+  const order = [...ids.slice(shift), ...ids.slice(0, shift)];
+  s.round = { kind: "procenten", question: 0, step: "level", teams, answerStart: null, questions: percentQuestions(ids.length), order };
   s.deadline = ctx.now + ms(SECONDS.percentLevel);
 }
 
@@ -25,23 +38,20 @@ export function percentLevel(s: GameState, playerId: string, level: PercentLevel
   if (r.step !== "level") fail("Det är inte dags att välja svårighet.");
   if (!LEVELS.includes(level)) fail("Ogiltig svårighet.");
   const teamId = captainTeam(s, playerId);
-  r.teams[teamId].level = level;
-  if (Object.values(r.teams).every((t) => t.level !== null)) assignPuzzles(s, r, ctx);
+  if (teamId !== percentChooser(r)) fail("Det är ett annat lag som väljer svårighet den här gången.");
+  assignPuzzle(s, r, level, ctx);
 }
 
-/** Varje lag får en egen fråga på den nivå de valt. */
-function assignPuzzles(s: GameState, r: PercentRound, ctx: Ctx): void {
-  const assigned: string[] = [];
+/** Alla lag får samma fråga på den nivå som valdes. */
+function assignPuzzle(s: GameState, r: PercentRound, level: PercentLevel, ctx: Ctx): void {
+  const pool = ctx.bank.puzzles.filter((p) => p.level === level);
+  const fresh = pool.filter((p) => !s.used.includes(p.id));
+  const choices = fresh.length ? fresh : pool;
+  if (!choices.length) fail("Frågebanken är tom.");
+  const p = choices[Math.floor(ctx.rand() * choices.length)];
+  s.used.push(p.id);
   for (const t of Object.values(r.teams)) {
-    if (t.level === null) t.level = 90;
-    const level = t.level;
-    const pool = ctx.bank.puzzles.filter((p) => p.level === level && !assigned.includes(p.id));
-    const fresh = pool.filter((p) => !s.used.includes(p.id));
-    const choices = fresh.length ? fresh : pool;
-    if (!choices.length) fail("Frågebanken är tom.");
-    const p = choices[Math.floor(ctx.rand() * choices.length)];
-    s.used.push(p.id);
-    assigned.push(p.id);
+    t.level = level;
     t.puzzleId = p.id;
     t.answer = null;
     t.answeredAt = null;
@@ -59,6 +69,7 @@ export function isPercentCorrect(p: PercentPuzzle, guess: string): boolean {
   const a = num(p.answer);
   if (Number.isFinite(a) && /\d/.test(guess) && Number.isFinite(g)) return g === a;
   const accepted = [p.answer, ...(p.accept ?? [])];
+  if (p.exact) return accepted.some((x) => normalize(x).replace(/ /g, "") === normalize(guess).replace(/ /g, ""));
   return accepted.some((x) => normalize(x).replace(/ /g, "") === normalize(guess).replace(/ /g, "")) || matches(guess, accepted.filter((x) => !/\d/.test(x)));
 }
 
@@ -95,10 +106,10 @@ function reveal(s: GameState, r: PercentRound, ctx: Ctx): void {
 }
 
 export function percentDeadline(s: GameState, r: PercentRound, ctx: Ctx): void {
-  if (r.step === "level") return assignPuzzles(s, r, ctx);
+  if (r.step === "level") return assignPuzzle(s, r, 90, ctx);
   if (r.step === "answer") return reveal(s, r, ctx);
   // Fortsätt efter att svaren visats.
-  if (r.question + 1 < PERCENT_QUESTIONS) {
+  if (r.question + 1 < (r.questions ?? PERCENT_QUESTIONS)) {
     r.question++;
     for (const t of Object.values(r.teams)) {
       t.level = null;
@@ -124,9 +135,9 @@ export function percentView(r: PercentRound, myTeam: string | null, bank: Bank):
     const mine = id === myTeam;
     const p = t.puzzleId ? byId(bank.puzzles, t.puzzleId) : null;
     teams[id] = {
-      level: mine || r.step !== "level" ? t.level : null,
+      level: t.level,
       hasLevel: t.level !== null,
-      puzzle: p && (mine || reveal) ? p.question : undefined,
+      puzzle: p ? p.question : undefined,
       answer: mine || reveal ? t.answer : undefined,
       hasAnswered: t.answer !== null,
       correct: reveal ? t.correct : undefined,
@@ -136,5 +147,5 @@ export function percentView(r: PercentRound, myTeam: string | null, bank: Bank):
       total: t.total,
     };
   }
-  return { kind: "procenten", step: r.step, question: r.question, total: PERCENT_QUESTIONS, teams };
+  return { kind: "procenten", step: r.step, question: r.question, total: r.questions ?? PERCENT_QUESTIONS, chooser: percentChooser(r), teams };
 }

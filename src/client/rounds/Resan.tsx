@@ -5,7 +5,7 @@ import { AnswerForm, TeamDot } from "./common";
 type R = Extract<RoundView, { kind: "resan" }>;
 
 /** Hur suddig bilden är vid varje ledtråd (px). */
-const BLUR = [28, 18, 11, 6, 3];
+const BLUR = [36, 24, 15, 9, 4];
 
 export function ResanView({ ctx, r }: { ctx: Ctx; r: R }) {
   const { view, send } = ctx;
@@ -51,23 +51,28 @@ export function ResanView({ ctx, r }: { ctx: Ctx; r: R }) {
             <p className="locked">
               {ctx.teamName(takenBy)} stoppade på {r.currentPoints} poäng. Ni kan stoppa först vid nästa ledtråd.
             </p>
-          ) : ctx.amCaptainOf(myTeam) ? (
+          ) : (
             <>
-              <AnswerForm button="Stoppa tåget!" placeholder="Vart är vi på väg?" onSubmit={(text) => send({ type: "resanAnswer", text })} />
+              {ctx.amCaptainOf(myTeam) ? (
+                <AnswerForm button="Stoppa tåget!" placeholder="Vart är vi på väg?" onSubmit={(text) => send({ type: "resanAnswer", text })} />
+              ) : (
+                <p className="hint">Viska till {ctx.captainName(myTeam)}, som stoppar tåget när ni vet.</p>
+              )}
               <button
-                className="secondary big"
+                className="primary big continue-trip"
                 disabled={r.nextVotes.includes(myTeam)}
                 onClick={() => send({ type: "resanNext" })}
               >
                 {r.nextVotes.includes(myTeam)
-                  ? "Väntar på att de andra lagen också går vidare…"
+                  ? "Väntar på att de andra lagen också trycker…"
                   : r.clues.length >= 5
                     ? "Vi ger upp, visa svaret"
-                    : "Nästa nivå ⏭"}
+                    : "Fortsätt resan ⏭"}
               </button>
+              {!r.nextVotes.includes(myTeam) && r.clues.length < 5 && (
+                <p className="hint">När alla lag tryckt kommer nästa ledtråd direkt.</p>
+              )}
             </>
-          ) : (
-            <p className="hint">Viska till {ctx.captainName(myTeam)}, som stoppar tåget när ni vet.</p>
           )}
         </div>
       )}

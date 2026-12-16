@@ -14,44 +14,55 @@ function started() {
 }
 
 describe("Procenten", () => {
-  it("svårare nivå ger fler poäng, och andras frågor syns inte", () => {
+  it("ett lag väljer svårighet och alla lag får samma fråga, lagen turas om", () => {
     const h = started();
     h.choose("procenten");
-    h.act(h.captain("t1"), { type: "percentLevel", level: 10 });
-    h.act(h.captain("t2"), { type: "percentLevel", level: 90 });
-    const r = h.s.round as PercentRound;
-    expect(r.step).toBe("answer");
+    const r = () => h.s.round as PercentRound;
+    const first = r().order![0];
+    const other = first === "t1" ? "t2" : "t1";
+    expect(() => h.act(h.captain(other), { type: "percentLevel", level: 10 })).toThrow();
+    h.act(h.captain(first), { type: "percentLevel", level: 10 });
+    expect(r().step).toBe("answer");
+    expect(r().teams.t1.puzzleId).toBe(r().teams.t2.puzzleId);
     const v = viewFor(h.s, "b1", bank, h.now).round as any;
-    expect(v.teams.t1.puzzle).toBeUndefined();
-    expect(v.teams.t2.puzzle).toBeDefined();
-    const p1 = bank.puzzles.find((p) => p.id === r.teams.t1.puzzleId)!;
-    h.act(h.captain("t1"), { type: "percentAnswer", text: p1.answer });
+    expect(v.teams.t1.puzzle).toBe(v.teams.t2.puzzle);
+    expect(v.teams.t1.answer).toBeUndefined();
+    const p = bank.puzzles.find((x) => x.id === r().teams.t1.puzzleId)!;
+    expect(p.level).toBe(10);
+    h.act(h.captain("t1"), { type: "percentAnswer", text: p.answer });
     h.act(h.captain("t2"), { type: "percentAnswer", text: "nej" });
-    expect((h.s.round as PercentRound).step).toBe("reveal");
+    expect(r().step).toBe("reveal");
+    expect(r().teams.t1.total).toBe(5);
     h.next();
-    expect((h.s.round as PercentRound).step).toBe("level");
+    expect(r().step).toBe("level");
+    expect((viewFor(h.s, "b1", bank, h.now).round as any).chooser).toBe(other);
     h.wait(SECONDS.percentLevel);
     h.wait(SECONDS.percentAnswer);
     h.next();
     expect(h.s.phase).toBe("standings");
-    expect(score(h, "t1")).toBeGreaterThanOrEqual(4);
+    expect(score(h, "t1")).toBe(5);
   });
 
   it("laget som svarar rätt först får en bonuspoäng", () => {
     const h = started();
     h.choose("procenten");
-    h.act(h.captain("t1"), { type: "percentLevel", level: 90 });
-    h.act(h.captain("t2"), { type: "percentLevel", level: 90 });
     const r = () => h.s.round as PercentRound;
-    const ans = (id: string) => bank.puzzles.find((p) => p.id === r().teams[id].puzzleId)!.answer;
+    h.act(h.captain(r().order![0]), { type: "percentLevel", level: 90 });
+    const ans = bank.puzzles.find((p) => p.id === r().teams.t1.puzzleId)!.answer;
     h.wait(5);
-    h.act(h.captain("t2"), { type: "percentAnswer", text: ans("t2") });
+    h.act(h.captain("t2"), { type: "percentAnswer", text: ans });
     h.wait(5);
-    h.act(h.captain("t1"), { type: "percentAnswer", text: ans("t1") });
+    h.act(h.captain("t1"), { type: "percentAnswer", text: ans });
     expect(r().teams.t2.bonus).toBe(true);
     expect(r().teams.t1.bonus).toBe(false);
     expect(r().teams.t2.total).toBe(2);
     expect(r().teams.t1.total).toBe(1);
+  });
+
+  it("koder måste stämma exakt", () => {
+    const p = bank.puzzles.find((x) => x.answer === "IVOE")!;
+    expect(isPercentCorrect(p, "ivoe")).toBe(true);
+    expect(isPercentCorrect(p, "IVOF")).toBe(false);
   });
 
   it("rättar tal snällt", () => {
@@ -61,8 +72,8 @@ describe("Procenten", () => {
     const t = bank.puzzles.find((x) => x.answer === "11:25")!;
     expect(isPercentCorrect(t, "11.25")).toBe(true);
     expect(isPercentCorrect(t, "11:25")).toBe(true);
-    const n = bank.puzzles.find((x) => x.answer === "3600")!;
-    expect(isPercentCorrect(n, "3 600")).toBe(true);
+    const n = bank.puzzles.find((x) => x.answer === "312211")!;
+    expect(isPercentCorrect(n, "312 211")).toBe(true);
   });
 });
 

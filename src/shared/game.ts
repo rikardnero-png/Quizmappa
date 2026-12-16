@@ -428,7 +428,8 @@ function resanRound(s: GameState): ResanRound {
 function resanAnswer(s: GameState, playerId: string, text: string, ctx: Ctx): void {
   const r = resanRound(s);
   if (r.step !== "clues") fail("Resan är redan slut.");
-  const teamId = captainTeam(s, playerId);
+  const teamId = player(s, playerId).teamId;
+  if (!teamId) fail("Du är inte med i något lag.");
   if (r.answers[teamId]) fail("Ni har redan stoppat tåget.");
   const points = RESAN_POINTS[r.clueIndex];
   if (Object.values(r.answers).some((x) => x.points === points)) {
@@ -445,7 +446,8 @@ function resanAnswer(s: GameState, playerId: string, text: string, ctx: Ctx): vo
 function resanNext(s: GameState, playerId: string, ctx: Ctx): void {
   const r = resanRound(s);
   if (r.step !== "clues") fail("Resan är redan slut.");
-  const teamId = captainTeam(s, playerId);
+  const teamId = player(s, playerId).teamId;
+  if (!teamId) fail("Du är inte med i något lag.");
   if (r.answers[teamId]) fail("Ni har redan stoppat tåget.");
   r.nextVotes ??= [];
   if (!r.nextVotes.includes(teamId)) r.nextVotes.push(teamId);

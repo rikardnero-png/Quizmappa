@@ -42,7 +42,7 @@ export const CATEGORY_INFO: Record<CategoryId, { name: string; short: string }> 
   },
   procenten: {
     name: "Procenten",
-    short: "Logik och matte. Välj själva hur svårt: ju färre som klarar den, desto fler poäng.",
+    short: "Logiska gåtor. Ett lag i taget väljer hur svårt, sedan får alla lag samma fråga.",
   },
   hjarnslappet: {
     name: "Hjärnsläppet",
@@ -138,6 +138,8 @@ export interface PercentPuzzle {
   question: string;
   answer: string;
   accept?: string[];
+  /** Svaret måste stämma bokstav för bokstav (t.ex. koder). */
+  exact?: boolean;
 }
 
 export interface PingTopic {
@@ -282,6 +284,10 @@ export interface PercentRound {
   kind: "procenten";
   question: number; // 0-baserat, vilken fråga i omgången
   step: "level" | "answer" | "reveal";
+  /** Antal frågor i omgången (ett lag väljer svårighet per fråga, i tur och ordning). */
+  questions?: number;
+  /** Lagen i den ordning de väljer svårighet. */
+  order?: string[];
   /** När svarstiden började (ms). */
   answerStart?: number | null;
   teams: Record<
@@ -636,6 +642,8 @@ export type PercentView = {
   step: PercentRound["step"];
   question: number;
   total: number;
+  /** Laget som väljer svårighet på den här frågan. */
+  chooser: string;
   teams: Record<
     string,
     {

@@ -3,11 +3,11 @@
     "id": "resa-01",
     "answer": "Kiruna",
     "clues": [
+      "Här går solen inte ner på nästan 50 dagar på sommaren, och det har varit −40 grader på vintern.",
       "Ortens namn sägs komma från samiskans ord för ripa.",
-      "Kyrkan här invigdes 1912 och har röstats fram som Sveriges vackraste byggnad.",
-      "Stadens centrum flyttas just nu flera kilometer österut, eftersom marken under den sätter sig.",
-      "Ishotellet i Jukkasjärvi ligger i samma kommun.",
-      "Vi är i Sveriges nordligaste stad, känd för sin järnmalmsgruva."
+      "Rymdbasen Esrange ligger i kommunen.",
+      "Stadens centrum flyttas flera kilometer österut, eftersom marken under den sätter sig.",
+      "Järnmalmsgruvan här är världens största underjordiska."
     ],
     "image": {
       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Kiruna_Church.jpg/960px-Kiruna_Church.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -20,11 +20,11 @@
     "id": "resa-02",
     "answer": "Visby",
     "clues": [
-      "Under medeltiden var staden en viktig handelsplats i Hansan.",
-      "Ringmuren runt innerstaden är över tre kilometer lång.",
+      "Innanför samma mur ligger ruinerna av ett tiotal medeltida kyrkor.",
+      "Staden var en viktig handelsplats i Hansan och kallas rosornas och ruinernas stad.",
       "Staden blev världsarv 1995.",
-      "Här hålls Almedalsveckan varje sommar.",
-      "Vi är i residensstaden på Sveriges största ö."
+      "Varje sommar kommer politiker hit för en vecka med tal i en park.",
+      "Ringmuren är över tre kilometer lång, och vi är på Sveriges största ö."
     ],
     "image": {
       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Visby_ringmur.jpg/960px-Visby_ringmur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -38,10 +38,10 @@
     "answer": "Paris",
     "clues": [
       "Under romartiden hette staden Lutetia.",
-      "Här ligger både Jim Morrison och Édith Piaf begravda, på samma kyrkogård.",
-      "En känd katedral här brann 2019 och öppnade igen i december 2024.",
-      "Mona Lisa hänger i stadens mest kända museum.",
-      "Eiffeltornet står här."
+      "På en kyrkogård här ligger både Jim Morrison och Chopin begravda.",
+      "Tunnelbanan öppnade år 1900, samma år som en världsutställning hölls här.",
+      "En katedral här brann 2019 och öppnade igen i december 2024.",
+      "Ett järntorn byggt till världsutställningen 1889 är stadens symbol."
     ],
     "image": {
       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Tour_Eiffel_Wikimedia_Commons.jpg/960px-Tour_Eiffel_Wikimedia_Commons.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -54,11 +54,11 @@
     "id": "resa-04",
     "answer": "Rom",
     "clues": [
+      "Staden sägs vara byggd på sju kullar.",
       "Enligt legenden grundades staden år 753 före Kristus.",
       "Inne i staden ligger världens minsta självständiga stat.",
-      "Floden Tibern rinner genom staden.",
-      "Den som kastar ett mynt i Fontana di Trevi sägs komma tillbaka hit.",
-      "Colosseum ligger här, i Italiens huvudstad."
+      "Den som kastar ett mynt i en berömd fontän här sägs komma tillbaka.",
+      "En amfiteater för 50 000 åskådare har stått mitt i staden sedan år 80."
     ],
     "accept": [
       "Roma"
@@ -74,11 +74,11 @@
     "id": "resa-05",
     "answer": "New York",
     "clues": [
+      "Enligt legenden köptes en ö här av urinvånarna för varor värda 60 gulden.",
       "Staden hette en gång Nya Amsterdam.",
-      "Staden består av fem stadsdelar som kallas boroughs.",
-      "FN har sitt högkvarter här.",
-      "Här finns Central Park och Times Square.",
-      "Frihetsgudinnan välkomnar alla som kommer hit med båt."
+      "Staden består av fem stadsdelar, och FN har sitt högkvarter här.",
+      "Här finns Broadway, Wall Street och en stor park mitt i stan.",
+      "En staty som var en gåva från Frankrike välkomnar alla som kommer hit med båt."
     ],
     "accept": [
       "New York City",
@@ -96,11 +96,11 @@
     "id": "resa-06",
     "answer": "Kairo",
     "clues": [
-      "Stadens namn betyder ungefär \"den segerrika\".",
+      "Al-Azhar, ett av världens äldsta universitet, grundades här på 970-talet.",
+      "Stadens namn betyder ungefär ”den segerrika”.",
       "Basaren Khan el-Khalili är en av Mellanösterns mest kända marknader.",
-      "Staden ligger strax söder om platsen där Nilen delar sig i sitt delta.",
-      "Pyramiderna i Giza ligger i stadens utkant.",
-      "Vi är i Egyptens huvudstad."
+      "Staden ligger vid en lång flod, strax söder om dess delta.",
+      "Tre berömda pyramider ligger i stadens utkant."
     ],
     "accept": [
       "Cairo"
@@ -117,10 +117,10 @@
     "answer": "Tokyo",
     "clues": [
       "Fram till 1868 hette staden Edo.",
-      "Här finns Shinjuku, världens mest trafikerade järnvägsstation.",
       "Staden har haft sommar-OS två gånger, 1964 och 2021.",
-      "Korsningen i Shibuya är en av världens mest fotograferade.",
-      "Vi är i Japans huvudstad."
+      "Här finns Shinjuku, världens mest trafikerade järnvägsstation.",
+      "Kejsaren bor i ett palats mitt i staden.",
+      "Vi är i huvudstaden i den uppgående solens land."
     ],
     "accept": [
       "Tokio"
@@ -136,10 +136,10 @@
     "id": "resa-08",
     "answer": "Reykjavik",
     "clues": [
-      "Stadens namn betyder ungefär \"rökviken\".",
-      "Här möttes Reagan och Gorbatjov till ett toppmöte 1986.",
       "1972 spelades ett berömt schack-VM här mellan Fischer och Spasskij.",
-      "Kyrkan Hallgrímskirkja syns från hela staden.",
+      "Här möttes Reagan och Gorbatjov till ett toppmöte 1986.",
+      "Stadens namn betyder ungefär ”rökviken”.",
+      "Husen värms med varmt vatten direkt ur marken, och Blå lagunen ligger inte långt bort.",
       "Vi är i världens nordligaste huvudstad."
     ],
     "accept": [
@@ -156,11 +156,11 @@
     "id": "resa-09",
     "answer": "Göteborg",
     "clues": [
+      "Svenska Ostindiska Kompaniet grundades här 1731.",
       "Staden grundades 1621 av Gustav II Adolf.",
-      "Stadsplanen med kanaler ritades med hjälp av nederländare.",
-      "Volvo har sitt huvudkontor här.",
-      "Nöjesparken Liseberg ligger här.",
-      "Vi är i Sveriges näst största stad."
+      "Stadens kanaler ritades med hjälp av nederländare.",
+      "Volvo har sitt huvudkontor här, och nöjesparken Liseberg ligger här.",
+      "Vi är i Sveriges näst största stad, vid Göta älvs mynning."
     ],
     "accept": [
       "Gothenburg",
@@ -177,9 +177,9 @@
     "id": "resa-10",
     "answer": "Venedig",
     "clues": [
-      "Staden är byggd på mer än hundra små öar.",
       "Både Marco Polo och Antonio Vivaldi föddes här.",
       "Här hålls varje år en av världens äldsta filmfestivaler.",
+      "Staden är byggd på mer än hundra små öar.",
       "Rialtobron och Markusplatsen är stadens mest kända platser.",
       "Gondoler tar turister genom stadens kanaler."
     ],
@@ -199,10 +199,10 @@
     "answer": "Sydney",
     "clues": [
       "Staden grundades 1788 som en straffkoloni.",
-      "Det är huvudstad i delstaten New South Wales.",
+      "Staden är huvudstad i delstaten New South Wales, men inte landets huvudstad.",
       "Här hölls sommar-OS år 2000.",
-      "Stadens hamnbro kallas ofta \"The Coathanger\".",
-      "Det berömda operahuset ligger vid vattnet här."
+      "Hamnbron kallas ”The Coathanger”, och stranden Bondi ligger här.",
+      "Ett operahus med tak som liknar segel ligger vid vattnet."
     ],
     "image": {
       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Sydney_Opera_House_-_Dec_2008.jpg/960px-Sydney_Opera_House_-_Dec_2008.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -215,11 +215,11 @@
     "id": "resa-12",
     "answer": "Amsterdam",
     "clues": [
-      "Staden har fått sitt namn efter en damm i floden Amstel.",
+      "Stadens namn kommer från en damm i en flod.",
+      "Världens första börsaktier, i ett ostindiskt kompani, handlades här 1602.",
       "Här gömde sig Anne Frank under andra världskriget.",
       "Rembrandts Nattvakten hänger på Rijksmuseum här.",
-      "Kanalerna går i halvcirklar och det finns fler cyklar än invånare.",
-      "Vi är i Nederländernas huvudstad."
+      "Kanaler i halvcirklar och fler cyklar än invånare i Nederländernas huvudstad."
     ],
     "image": {
       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Amsterdam_Canals_-_July_2006.jpg/960px-Amsterdam_Canals_-_July_2006.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -232,11 +232,11 @@
     "id": "resa-13",
     "answer": "Istanbul",
     "clues": [
-      "Staden har tidigare hetat både Bysantion och Konstantinopel.",
+      "Orientexpressen hade sin slutstation här.",
       "Hagia Sofia har varit både kyrka, moské och museum.",
+      "Staden har tidigare hetat både Bysantion och Konstantinopel.",
       "Den stora basaren här är en av världens största täckta marknader.",
-      "Bosporen delar staden mellan Europa och Asien.",
-      "Vi är i Turkiets största stad, som inte är huvudstad."
+      "Bosporen delar staden mellan Europa och Asien."
     ],
     "image": {
       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Hagia_Sophia_Mars_2013.jpg/960px-Hagia_Sophia_Mars_2013.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -250,10 +250,10 @@
     "answer": "Barcelona",
     "clues": [
       "Staden var värd för sommar-OS 1992.",
-      "En kyrka här har byggts sedan 1882 och är fortfarande inte helt klar.",
+      "Fotbollsarenan här är Europas största.",
       "Gatan La Rambla går ner mot hamnen.",
-      "Arkitekten Antoni Gaudí har satt sin prägel på staden.",
-      "Vi är i Kataloniens huvudstad."
+      "En kyrka här har byggts sedan 1882 och är fortfarande inte helt klar.",
+      "Arkitekten Antoni Gaudí har satt sin prägel på Kataloniens huvudstad."
     ],
     "image": {
       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Sagrada_Familia_01.jpg/960px-Sagrada_Familia_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -267,10 +267,10 @@
     "answer": "Malmö",
     "clues": [
       "Staden var dansk fram till freden i Roskilde 1658.",
+      "Eurovision Song Contest har hållits här tre gånger: 1992, 2013 och 2024.",
       "Malmöhus slott ligger här.",
       "Skyskrapan Turning Torso vrider sig 90 grader från botten till toppen.",
-      "Härifrån går en bro till Köpenhamn.",
-      "Vi är i Sveriges tredje största stad."
+      "Härifrån går en bro till Köpenhamn."
     ],
     "accept": [
       "Malmo"

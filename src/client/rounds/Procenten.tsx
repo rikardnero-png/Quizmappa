@@ -1,3 +1,4 @@
+import { PERCENT_POINTS } from "../../shared/categories/procenten";
 import type { PercentLevel, PercentView } from "../../shared/types";
 import { HostSkip, type Ctx } from "../GameScreen";
 import { AnswerForm, TeamDot } from "./common";
@@ -22,31 +23,39 @@ export function ProcentenView({ ctx, r }: { ctx: Ctx; r: PercentView }) {
         Fråga {r.question + 1} av {r.total}
       </p>
 
-      {r.step === "level" &&
-        (mine?.hasLevel ? (
-          <p className="locked">Ni valde {mine.level} %-nivån. Väntar på de andra lagen…</p>
-        ) : captain ? (
-          <>
-            <p className="lead">Hur svår fråga vågar ni ta? Andelen visar hur många som brukar klara den.</p>
-            <p className="hint">⚡ Laget som svarar rätt snabbast får 1 bonuspoäng.</p>
-            <div className="options">
-              {LEVELS.map((l) => (
-                <button key={l.level} className="option" onClick={() => send({ type: "percentLevel", level: l.level })}>
-                  <strong>{l.level} %</strong>
-                  <br />
-                  {l.points} {l.points === 1 ? "poäng" : "poäng"}
-                </button>
-              ))}
-            </div>
-          </>
-        ) : (
-          <p className="hint">Prata ihop er. {myTeam && ctx.captainName(myTeam)} väljer svårighet.</p>
-        ))}
+      {r.step === "level" && (() => {
+        const chooserTeam = view.teams.find((t) => t.id === r.chooser);
+        const iChoose = captain && myTeam === r.chooser;
+        if (iChoose)
+          return (
+            <>
+              <p className="lead">Ni väljer svårighet. Alla lag får samma fråga! Andelen visar hur många som brukar klara den.</p>
+              <p className="hint">⚡ Laget som svarar rätt snabbast får 1 bonuspoäng.</p>
+              <div className="options">
+                {LEVELS.map((l) => (
+                  <button key={l.level} className="option" onClick={() => send({ type: "percentLevel", level: l.level })}>
+                    <strong>{l.level} %</strong>
+                    <br />
+                    {l.points} poäng
+                  </button>
+                ))}
+              </div>
+            </>
+          );
+        return (
+          <p className="lead">
+            {chooserTeam && <TeamDot color={chooserTeam.color} />} <strong>{chooserTeam?.name}</strong>{" "}
+            {myTeam === r.chooser ? `väljer svårighet. ${ctx.captainName(myTeam)} trycker.` : "väljer svårighet på frågan som alla lag får…"}
+          </p>
+        );
+      })()}
 
       {r.step === "answer" && mine && (
         <>
           <div className="event-card">
-            <span className="muted">{mine.level} %-frågan</span>
+            <span className="muted">
+              {mine.level} %-frågan · {PERCENT_POINTS[mine.level!]} poäng
+            </span>
             <strong>{mine.puzzle}</strong>
           </div>
           {mine.hasAnswered ? (
@@ -54,7 +63,7 @@ export function ProcentenView({ ctx, r }: { ctx: Ctx; r: PercentView }) {
           ) : captain ? (
             <AnswerForm button="Svara" placeholder="Ert svar" onSubmit={(text) => send({ type: "percentAnswer", text })} />
           ) : (
-            <p className="hint">Räkna tillsammans. {ctx.captainName(myTeam!)} skriver in svaret.</p>
+            <p className="hint">Klura tillsammans. {ctx.captainName(myTeam!)} skriver in svaret.</p>
           )}
         </>
       )}
@@ -68,7 +77,7 @@ export function ProcentenView({ ctx, r }: { ctx: Ctx; r: PercentView }) {
               return (
                 <li key={t.id}>
                   <TeamDot color={t.color} /> {t.name}:{" "}
-                  {r.step === "level" ? (x.hasLevel ? "har valt" : "funderar…") : `${x.level} %, ${x.hasAnswered ? "har svarat" : "räknar…"}`}
+                  {r.step === "level" ? (t.id === r.chooser ? "väljer…" : "väntar") : x.hasAnswered ? "har svarat" : "klurar…"}
                 </li>
               );
             })}
@@ -77,20 +86,26 @@ export function ProcentenView({ ctx, r }: { ctx: Ctx; r: PercentView }) {
 
       {r.step === "reveal" && (
         <div className="reveal">
+          <div className="event-card">
+            <span className="muted">{r.teams[r.chooser]?.level} %-frågan</span>
+            <strong>{r.teams[r.chooser]?.puzzle}</strong>
+            <span>
+              Rätt svar: <strong>{r.teams[r.chooser]?.correctAnswer}</strong>
+            </span>
+          </div>
           <ul className="results">
             {view.teams.map((t) => {
               const x = r.teams[t.id];
               return (
                 <li key={t.id} style={{ borderColor: t.color }}>
                   <span className="name">
-                    {t.name} ({x.level} %)
+                    {t.name}
                   </span>
                   {x.correct ? <span className="ok">Rätt</span> : <span className="bad">Fel</span>}
                   {x.bonus && <span className="bonus pop">⚡ Snabbast rätt +1</span>}
                   {x.seconds != null && <span className="given">svarade efter {x.seconds} s</span>}
-                  <span className="given full">{x.puzzle}</span>
                   <span className="given full">
-                    Svar: {x.answer ?? "inget"} · rätt svar: <strong>{x.correctAnswer}</strong>
+                    Svar: {x.answer ?? "inget"}
                   </span>
                 </li>
               );

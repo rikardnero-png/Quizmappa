@@ -1,60 +1,138 @@
 [
   {
-    "id": "gata-90-01",
+    "id": "logik-90-01",
     "level": 90,
-    "question": "Vad är 15 + 27?",
-    "answer": "42"
+    "question": "Vilken bokstav kommer härnäst: A, C, E, G, …?",
+    "answer": "I"
   },
   {
-    "id": "gata-90-02",
+    "id": "logik-90-02",
     "level": 90,
-    "question": "Hur många minuter är två och en halv timme?",
-    "answer": "150"
+    "question": "Om det var måndag i går, vilken veckodag är det i övermorgon?",
+    "answer": "Torsdag"
   },
   {
-    "id": "gata-90-03",
+    "id": "logik-90-03",
     "level": 90,
-    "question": "Vilket tal kommer härnäst: 2, 4, 6, 8, …?",
-    "answer": "10"
+    "question": "Vilket ord passar inte in: äpple, päron, morot, banan, plommon?",
+    "answer": "Morot"
   },
   {
-    "id": "gata-90-04",
+    "id": "logik-90-04",
     "level": 90,
-    "question": "En tröja kostar 200 kr och säljs till halva priset. Vad kostar den nu, i kronor?",
-    "answer": "100"
+    "question": "Anna är längre än Bo. Bo är längre än Cilla. Vem är kortast?",
+    "answer": "Cilla"
   },
   {
-    "id": "gata-90-05",
+    "id": "logik-90-05",
     "level": 90,
-    "question": "Hur många ben har tre spindlar tillsammans?",
-    "answer": "24"
+    "question": "Vilken månad är det tre månader efter november?",
+    "answer": "Februari"
   },
   {
-    "id": "gata-90-06",
+    "id": "logik-90-06",
     "level": 90,
-    "question": "Vad är 9 × 7?",
-    "answer": "63"
+    "question": "Det tar 5 minuter att koka ett ägg. Hur många minuter tar det att koka 3 ägg samtidigt i samma kastrull?",
+    "answer": "5"
   },
   {
-    "id": "gata-90-07",
+    "id": "logik-90-07",
     "level": 90,
     "question": "Vilket tal kommer härnäst: 5, 10, 20, 40, …?",
     "answer": "80"
   },
   {
-    "id": "gata-90-08",
+    "id": "logik-90-08",
     "level": 90,
-    "question": "Anna är 12 år. Hennes pappa är tre gånger så gammal. Hur gammal är pappan?",
-    "answer": "36"
+    "question": "Hur många ben har tre spindlar tillsammans?",
+    "answer": "24"
   },
   {
-    "id": "gata-50-01",
+    "id": "logik-90-09",
+    "level": 90,
+    "question": "Vilket ord passar inte in: stol, bord, soffa, gaffel, säng?",
+    "answer": "Gaffel"
+  },
+  {
+    "id": "logik-90-10",
+    "level": 90,
+    "question": "Om du står i kö och är femte från början och femte från slutet, hur många står i kön?",
+    "answer": "9"
+  },
+  {
+    "id": "logik-90-11",
+    "level": 90,
+    "question": "En tröja kostar 200 kr och säljs till halva priset. Vad kostar den nu, i kronor?",
+    "answer": "100"
+  },
+  {
+    "id": "logik-50-01",
+    "level": 50,
+    "question": "Vilken bokstav kommer härnäst: M, T, O, T, F, L, …?",
+    "answer": "S",
+    "accept": [
+      "söndag"
+    ]
+  },
+  {
+    "id": "logik-50-02",
+    "level": 50,
+    "question": "Vilken bokstav kommer härnäst: J, F, M, A, M, J, …?",
+    "answer": "J",
+    "accept": [
+      "juli"
+    ]
+  },
+  {
+    "id": "logik-50-03",
+    "level": 50,
+    "question": "En bonde har 17 får. Alla utom 9 dör. Hur många får har han kvar?",
+    "answer": "9"
+  },
+  {
+    "id": "logik-50-04",
+    "level": 50,
+    "question": "Saras pappa har tre döttrar: Ada, Bea och …?",
+    "answer": "Sara"
+  },
+  {
+    "id": "logik-50-05",
+    "level": 50,
+    "question": "En kvinna har fem döttrar och varje dotter har en bror. Hur många barn har kvinnan?",
+    "answer": "6"
+  },
+  {
+    "id": "logik-50-06",
+    "level": 50,
+    "question": "Vilket tal står på motsatt sida mot 2 på en vanlig tärning?",
+    "answer": "5"
+  },
+  {
+    "id": "logik-50-07",
+    "level": 50,
+    "question": "Kalle är 10 år och hans syster är hälften så gammal. Hur gammal är systern när Kalle fyller 20?",
+    "answer": "15"
+  },
+  {
+    "id": "logik-50-08",
+    "level": 50,
+    "question": "Vilket tal kommer härnäst: 1, 2, 4, 7, 11, …?",
+    "answer": "16"
+  },
+  {
+    "id": "logik-50-09",
+    "level": 50,
+    "question": "Tre katter fångar tre möss på tre minuter. Hur många minuter tar det för 100 katter att fånga 100 möss?",
+    "answer": "3"
+  },
+  {
+    "id": "logik-50-10",
     "level": 50,
     "question": "Vilket tal kommer härnäst: 1, 1, 2, 3, 5, 8, …?",
     "answer": "13"
   },
   {
-    "id": "gata-50-02",
+    "id": "logik-50-11",
     "level": 50,
     "question": "Ett tåg går 09:47 och resan tar 1 timme och 38 minuter. När kommer det fram? Svara som klockslag, t.ex. 12:30.",
     "answer": "11:25",
@@ -64,109 +142,111 @@
     ]
   },
   {
-    "id": "gata-50-03",
+    "id": "logik-50-12",
     "level": 50,
-    "question": "Vad är 25 procent av 80?",
-    "answer": "20"
+    "question": "Om KATT skrivs LBUU i en hemlig kod, hur skrivs HUND?",
+    "answer": "IVOE",
+    "exact": true
   },
   {
-    "id": "gata-50-04",
-    "level": 50,
-    "question": "Vilket tal kommer härnäst: 1, 4, 9, 16, 25, …?",
-    "answer": "36"
+    "id": "logik-10-01",
+    "level": 10,
+    "question": "Vilken bokstav kommer härnäst: E, T, T, F, F, S, S, …?",
+    "answer": "Å",
+    "accept": [
+      "åtta"
+    ]
   },
   {
-    "id": "gata-50-05",
-    "level": 50,
-    "question": "Ett rep är 12 meter långt. Du klipper det i bitar som är 1,5 meter. Hur många bitar blir det?",
-    "answer": "8"
+    "id": "logik-10-02",
+    "level": 10,
+    "question": "Vilket svenskt ord blir kortare när man lägger till två bokstäver?",
+    "answer": "Kort"
   },
   {
-    "id": "gata-50-06",
-    "level": 50,
-    "question": "Tre katter fångar tre möss på tre minuter. Hur många minuter tar det för 100 katter att fånga 100 möss?",
+    "id": "logik-10-03",
+    "level": 10,
+    "question": "Två mammor och två döttrar går på bio men behöver bara tre biljetter. Hur många personer är de?",
     "answer": "3"
   },
   {
-    "id": "gata-50-07",
-    "level": 50,
-    "question": "Vad är 13 × 13?",
-    "answer": "169"
+    "id": "logik-10-04",
+    "level": 10,
+    "question": "I en mörk låda ligger 10 svarta och 10 vita strumpor. Hur många måste du minst ta upp för att säkert få ett par i samma färg?",
+    "answer": "3"
   },
   {
-    "id": "gata-50-08",
-    "level": 50,
-    "question": "Hur många sekunder är det på en timme?",
-    "answer": "3600"
-  },
-  {
-    "id": "gata-50-09",
-    "level": 50,
-    "question": "Vilket tal kommer härnäst: 1, 3, 6, 10, 15, …?",
-    "answer": "21"
-  },
-  {
-    "id": "gata-10-01",
+    "id": "logik-10-05",
     "level": 10,
     "question": "Ett slagträ och en boll kostar 110 kr tillsammans. Slagträet kostar 100 kr mer än bollen. Vad kostar bollen, i kronor?",
     "answer": "5"
   },
   {
-    "id": "gata-10-02",
-    "level": 10,
-    "question": "Vilket tal kommer härnäst: 2, 3, 5, 7, 11, 13, …?",
-    "answer": "17"
-  },
-  {
-    "id": "gata-10-03",
+    "id": "logik-10-06",
     "level": 10,
     "question": "En näckros fördubblar sin yta varje dag och täcker hela dammen efter 48 dagar. Efter hur många dagar täckte den halva dammen?",
     "answer": "47"
   },
   {
-    "id": "gata-10-04",
-    "level": 10,
-    "question": "Hur många gånger finns siffran 9 med när man skriver alla tal från 1 till 100?",
-    "answer": "20"
-  },
-  {
-    "id": "gata-10-05",
-    "level": 10,
-    "question": "Vad blir summan av alla heltal från 1 till 100?",
-    "answer": "5050"
-  },
-  {
-    "id": "gata-10-06",
-    "level": 10,
-    "question": "Vilket tal kommer härnäst: 3, 6, 11, 18, 27, …?",
-    "answer": "38"
-  },
-  {
-    "id": "gata-10-07",
-    "level": 10,
-    "question": "Ett pris höjs med 10 procent och sänks sedan med 10 procent. Hur många procent lägre än från början är priset nu?",
-    "answer": "1"
-  },
-  {
-    "id": "gata-10-08",
+    "id": "logik-10-07",
     "level": 10,
     "question": "Lisa har lika många bröder som systrar. Hennes bror har dubbelt så många systrar som bröder. Hur många barn finns i familjen?",
     "answer": "7"
   },
   {
-    "id": "gata-10-09",
+    "id": "logik-10-08",
     "level": 10,
-    "question": "Vilket tal kommer härnäst: 1, 2, 6, 24, 120, …?",
-    "answer": "720"
+    "question": "I ett lopp går du om den som ligger tvåa. Vilken plats har du nu?",
+    "answer": "2",
+    "accept": [
+      "tvåa",
+      "andra"
+    ]
   },
   {
-    "id": "gata-1-01",
+    "id": "logik-10-09",
+    "level": 10,
+    "question": "Om A = 1, B = 2, C = 3 och så vidare, vilket tal blir ordet BAD om man lägger ihop bokstäverna?",
+    "answer": "7"
+  },
+  {
+    "id": "logik-10-10",
+    "level": 10,
+    "question": "Ett pris höjs med 10 procent och sänks sedan med 10 procent. Hur många procent lägre än från början är priset nu?",
+    "answer": "1"
+  },
+  {
+    "id": "logik-10-11",
+    "level": 10,
+    "question": "Vilket tal kommer härnäst: 3, 6, 11, 18, 27, …?",
+    "answer": "38"
+  },
+  {
+    "id": "logik-1-01",
+    "level": 1,
+    "question": "Tre lådor är alla felmärkta: ”Äpplen”, ”Päron” och ”Blandat”. Du får ta upp en frukt ur en låda. Ur vilken låda ska du ta den för att kunna rätta alla etiketter?",
+    "answer": "Blandat"
+  },
+  {
+    "id": "logik-1-02",
+    "level": 1,
+    "question": "En man tittar på ett porträtt och säger: ”Syskon har jag inga, men den mannens far är min fars son.” Vem är på porträttet?",
+    "answer": "Hans son",
+    "accept": [
+      "sonen",
+      "son",
+      "min son",
+      "mannens son"
+    ]
+  },
+  {
+    "id": "logik-1-03",
     "level": 1,
     "question": "Vilket tal kommer härnäst: 1, 11, 21, 1211, 111221, …?",
     "answer": "312211"
   },
   {
-    "id": "gata-1-02",
+    "id": "logik-1-04",
     "level": 1,
     "question": "En klocka visar 3:15. Hur många grader är det mellan tim- och minutvisaren?",
     "answer": "7,5",
@@ -175,39 +255,40 @@
     ]
   },
   {
-    "id": "gata-1-03",
-    "level": 1,
-    "question": "Hur många nollor slutar talet 100! (100-fakultet) på?",
-    "answer": "24"
-  },
-  {
-    "id": "gata-1-04",
-    "level": 1,
-    "question": "Hur många kvadrater, av alla storlekar, finns det på ett schackbräde?",
-    "answer": "204"
-  },
-  {
-    "id": "gata-1-05",
+    "id": "logik-1-05",
     "level": 1,
     "question": "En snigel ska upp ur en 10 meter djup brunn. Varje dag kryper den 3 meter upp och varje natt glider den 2 meter ner. På vilken dag når den upp?",
     "answer": "8"
   },
   {
-    "id": "gata-1-06",
+    "id": "logik-1-06",
     "level": 1,
     "question": "Hur många gånger per dygn står tim- och minutvisaren exakt över varandra?",
     "answer": "22"
   },
   {
-    "id": "gata-1-07",
+    "id": "logik-1-07",
     "level": 1,
-    "question": "Vilket är det minsta positiva heltal som går att dela jämnt med alla tal från 1 till 10?",
-    "answer": "2520"
+    "question": "Hur många kvadrater, av alla storlekar, finns det på ett schackbräde?",
+    "answer": "204"
   },
   {
-    "id": "gata-1-08",
+    "id": "logik-1-08",
+    "level": 1,
+    "question": "Om ROS skrivs SPT och HUS skrivs IVT, vad betyder koden CPMM?",
+    "answer": "Boll",
+    "exact": true
+  },
+  {
+    "id": "logik-1-09",
     "level": 1,
     "question": "En klocka slår lika många slag som timmen visar, från 1 till 12, varje hel timme. Hur många slag blir det på ett dygn?",
     "answer": "156"
+  },
+  {
+    "id": "logik-1-10",
+    "level": 1,
+    "question": "Fyra personer ska över en bro i mörker med en ficklampa. De går på 1, 2, 5 och 10 minuter, högst två åt gången, och ficklampan måste bäras fram och tillbaka. Hur många minuter tar det som snabbast?",
+    "answer": "17"
   }
 ]
