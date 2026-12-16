@@ -1,4 +1,4 @@
-import type { Bank, PercentPuzzle } from "./types";
+import type { Bank, Challenge, PercentPuzzle } from "./types";
 import trips from "../content/resan.json";
 import lists from "../content/topp10.json";
 import events from "../content/tidslinjen.json";
@@ -10,6 +10,8 @@ import trivia from "../content/trivia.json";
 import topics from "../content/pingpong.json";
 import places from "../content/narmast.json";
 import music from "../content/musik.json";
+import flock from "../content/flocken.json";
+import challenges from "../content/utmaning.json";
 
 /** Frågebanken. Importeras bara av servern, så att svaren aldrig skickas till mobilerna. */
 export const bank: Bank = {
@@ -24,4 +26,6 @@ export const bank: Bank = {
   topics,
   places,
   music,
+  flock,
+  challenges: challenges as Challenge[],
 };

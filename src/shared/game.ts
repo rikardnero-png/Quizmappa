@@ -3,6 +3,8 @@ import { percentAnswer, percentDeadline, percentLevel, percentView, startProcent
 import { brainAnswer, brainDeadline, brainView, startBrain } from "./categories/hjarnslappet";
 import { startTrust, trustAnswer, trustDeadline, trustGuess, trustView } from "./categories/litar";
 import { duelAnswer, duelDeadline, duelView, startDuel } from "./categories/duellen";
+import { flockAnswer, flockDeadline, flockView, startFlock } from "./categories/flocken";
+import { challengeDeadline, challengeStart, challengeStop, challengeView, challengeVote, startChallenge } from "./categories/utmaning";
 import { musicBuzz, musicDeadline, musicJudge, musicView, musicWord, startMusic } from "./categories/musik";
 import { nearDeadline, nearPin, nearView, startNear } from "./categories/narmast";
 import { pingAnswer, pingDeadline, pingJudge, pingView, startPing } from "./categories/pingpong";
@@ -58,6 +60,8 @@ export const SECONDS = {
   musicAnswer: 10,
   musicJudge: 60,
   musicWord: 60,
+  flockAnswer: 90,
+  challengeVote: 60,
 };
 
 const TEAM_PRESETS = [
@@ -249,6 +253,23 @@ function handle(s: GameState, playerId: string, a: Action, ctx: Ctx): void {
       return duelAnswer(s, playerId, a.option, ctx);
     case "mapPin":
       return nearPin(s, playerId, a.lat, a.lon, ctx);
+    case "setTeamSize": {
+      if (s.phase !== "lobby") fail("Antal spelare kan bara ändras innan spelet startar.");
+      if (me.teamId !== a.teamId && !isHost) fail("Du kan bara ändra ditt eget lag.");
+      if (!Number.isInteger(a.size) || a.size < 1 || a.size > 12) fail("Ogiltigt antal.");
+      team(s, a.teamId).size = a.size;
+      return;
+    }
+    case "flockAnswer":
+      return flockAnswer(s, playerId, a.option, ctx);
+    case "challengeStart": {
+      const host = s.players.find((p) => p.id === s.hostId);
+      return challengeStart(s, isHost || !host?.connected, ctx);
+    }
+    case "challengeStop":
+      return challengeStop(s, playerId, ctx);
+    case "challengeVote":
+      return challengeVote(s, playerId, a.teamId, ctx);
     case "musicBuzz":
       return musicBuzz(s, playerId, ctx);
     case "musicJudge":
@@ -351,6 +372,8 @@ function startRound(s: GameState, category: CategoryId, ctx: Ctx): void {
   if (category === "pingpong") return startPing(s, ctx);
   if (category === "narmast") return startNear(s, ctx);
   if (category === "musik") return startMusic(s, ctx);
+  if (category === "flocken") return startFlock(s, ctx);
+  if (category === "utmaning") return startChallenge(s, ctx);
   if (category === "resan") {
     const trip = pick(ctx.bank.trips, s, ctx);
     s.round = { kind: "resan", tripId: trip.id, clueIndex: 0, step: "clues", answers: {} };
@@ -813,6 +836,10 @@ export function isSkippable(s: GameState): boolean {
       return r.step === "result" || r.step === "done";
     case "musik":
       return r.step === "result" || r.step === "wordResult" || r.step === "done";
+    case "flocken":
+      return r.step === "result" || r.step === "done";
+    case "utmaning":
+      return r.step === "ready" || r.step === "result" || r.step === "done" || (r.step === "go" && r.mode === "vote");
     default:
       return r.step === "done";
   }
@@ -856,6 +883,10 @@ function onDeadline(s: GameState, ctx: Ctx): void {
           return nearDeadline(s, r, ctx);
         case "musik":
           return musicDeadline(s, r, ctx);
+        case "flocken":
+          return flockDeadline(s, r, ctx);
+        case "utmaning":
+          return challengeDeadline(s, r, ctx);
       }
       return;
     }
@@ -941,6 +972,10 @@ function roundView(
       return nearView(r, myTeam, bank);
     case "musik":
       return musicView(s, r, myTeam, bank);
+    case "flocken":
+      return flockView(s, r, playerId, bank);
+    case "utmaning":
+      return challengeView(r, bank);
   }
   if (r.kind === "resan") {
     const trip = byId(bank.trips, r.tripId);

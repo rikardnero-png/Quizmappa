@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { bank } from "../shared/bank";
 import { SECONDS, viewFor } from "../shared/game";
 import { isPercentCorrect } from "../shared/categories/procenten";
-import type { MusicRound, BrainRound, DuelRound, NearRound, PercentRound, PingRound, TrustRound } from "../shared/types";
+import type { ChallengeRound, FlockRound, MusicRound, BrainRound, DuelRound, NearRound, PercentRound, PingRound, TrustRound } from "../shared/types";
 import { distanceKm } from "../shared/categories/narmast";
 import { Harness } from "./harness";
 
@@ -255,5 +255,83 @@ describe("Musik", () => {
     h.next();
     expect(score(h, "t1")).toBe(4);
     expect(score(h, "t2")).toBe(1);
+  });
+});
+
+describe("Flocken", () => {
+  it("lag som delar telefon svarar en gång per spelare, flest lika svar ger poäng", () => {
+    const h = new Harness();
+    h.act("a1", { type: "join", name: "Anna", create: true });
+    h.act("b1", { type: "join", name: "Bertil" });
+    h.act("a2", { type: "join", name: "Alva" });
+    h.act("a2", { type: "setTeam", teamId: "t1" });
+    // Bertil har en telefon för tre spelare.
+    h.act("b1", { type: "setTeamSize", teamId: "t2", size: 3 });
+    h.act("a1", { type: "start" });
+    h.choose("flocken");
+    const r = () => h.s.round as FlockRound;
+    // Lag 1 har två telefoner: en gång per person.
+    h.act("a1", { type: "flockAnswer", option: 0 });
+    expect(() => h.act("a1", { type: "flockAnswer", option: 0 })).toThrow();
+    h.act("a2", { type: "flockAnswer", option: 1 });
+    // Lag 2 skickar runt telefonen tre gånger.
+    h.act("b1", { type: "flockAnswer", option: 0 });
+    h.act("b1", { type: "flockAnswer", option: 0 });
+    expect(r().step).toBe("answer");
+    h.act("b1", { type: "flockAnswer", option: 2 });
+    expect(r().step).toBe("result");
+    // Alternativ 0 valdes av tre (flocken): lag 1 får 1, lag 2 får 2.
+    expect(r().points).toEqual({ t1: 1, t2: 2 });
+  });
+
+  it("ingen flock om alla svarar olika", () => {
+    const h = Harness.started();
+    h.choose("flocken");
+    const r = () => h.s.round as FlockRound;
+    h.act("a1", { type: "flockAnswer", option: 0 });
+    h.act("a2", { type: "flockAnswer", option: 1 });
+    h.act("b1", { type: "flockAnswer", option: 2 });
+    expect(r().points).toEqual({ t1: 0, t2: 0 });
+  });
+});
+
+describe("Utmaning", () => {
+  it("tidsutmaning: närmast målet vinner, röstutmaning: lagen röstar", () => {
+    const h = Harness.started();
+    h.choose("utmaning");
+    const r = () => h.s.round as ChallengeRound;
+    const c = () => bank.challenges.find((x) => x.id === r().challenges[r().index])!;
+    expect(c().kind).toBe("timer");
+    expect(() => h.act("b1", { type: "challengeStart" })).toThrow();
+    h.act(h.s.hostId!, { type: "challengeStart" });
+    h.wait(c().seconds! - 4);
+    h.act(h.captain("t1"), { type: "challengeStop" });
+    h.wait(3);
+    h.act(h.captain("t2"), { type: "challengeStop" });
+    expect(r().step).toBe("result");
+    expect(r().winners).toEqual(["t2"]);
+    h.next();
+    // Resten: kör igenom och rösta på lag 1 om det är en röstutmaning.
+    for (let i = 1; i < 3; i++) {
+      h.act(h.s.hostId!, { type: "challengeStart" });
+      if (c().kind === "timer") {
+        h.act(h.captain("t1"), { type: "challengeStop" });
+        h.act(h.captain("t2"), { type: "challengeStop" });
+      } else {
+        if (r().step === "go") {
+          if (c().seconds) h.wait(c().seconds!);
+          else h.next();
+        }
+        expect(r().step).toBe("vote");
+        expect(() => h.act(h.captain("t1"), { type: "challengeVote", teamId: "t1" })).toThrow();
+        h.act(h.captain("t1"), { type: "challengeVote", teamId: "t2" });
+        h.act(h.captain("t2"), { type: "challengeVote", teamId: "t1" });
+        expect(r().winners.sort()).toEqual(["t1", "t2"]);
+      }
+      h.next();
+    }
+    expect(r().step).toBe("done");
+    h.next();
+    expect(h.s.phase).toBe("standings");
   });
 });

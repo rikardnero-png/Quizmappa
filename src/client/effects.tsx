@@ -14,6 +14,8 @@ export const CATEGORY_ICON: Record<CategoryId, string> = {
   pingpong: "🏓",
   narmast: "🌍",
   musik: "🎵",
+  flocken: "🐑",
+  utmaning: "🏋️",
 };
 
 /** Kort intro när en ny omgång börjar: stor symbol och kategorinamn. */

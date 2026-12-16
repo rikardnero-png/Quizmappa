@@ -75,6 +75,12 @@ export function useGame(code: string, name: string, create: boolean, onCodeTaken
     socketRef.current?.send(JSON.stringify(a));
   }, []);
 
+  // Felmeddelanden försvinner av sig själva efter en stund.
+  useEffect(() => {
+    if (!error) return;
+    const t = setTimeout(() => setError(null), 3500);
+    return () => clearTimeout(t);
+  }, [error]);
   return { view, status, error, clockOffset, send, clearError: () => setError(null) };
 }
 

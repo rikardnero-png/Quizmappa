@@ -18,7 +18,10 @@ Regelutkastet finns i projektets SPELREGLER.md. Den här versionen är den förs
   - **Litar ni på mig?**: en spelare i varje lag svarar i hemlighet, kaptenen gissar om svaret är rätt. Rätt gissning 2 poäng, plus 1 om svaret var rätt och laget litade på det. Ett lag med en spelare får 2 poäng för rätt svar.
   - **Duellen**: lagens kaptener möts. Snabbast rätt vinner frågan, fel svar låser ute. Bäst av fem, vinnaren får 3 poäng.
   - **Ping-pong**: lagen turas om att ge svar inom ett ämne. Fel, upprepning eller tiden ute = ute. Svar appen inte känner igen döms av nästa lag (odömt godkänns). Sista laget kvar får 3 poäng plus 1 per fem giltiga svar.
-  - **Musik**: fem textrader ur fria (upphovsrättsfria) visor och sånger. Den som trycker "Jag vet" först säger låten högt, de andra lagens kaptener dömer: rätt +1, fel −1. Sedan fem rader där lagen väljer nästa ord bland fem (+1 för rätt).
+  - **Musik**: gissa modern poplåt från emojis och årtal (inga låttexter av upphovsrättsskäl). Den som trycker "Jag vet" har 10 s att säga låt och artist, andra lagens kaptener dömer: rätt +1, fel −1. Sedan fem "Vem sjunger?" med fem artister.
+  - **Flocken**: frågor utan rätt svar, fem alternativ. Alla spelare svarar (lag med en telefon skickar runt den). Flest lika svar är flocken; varje svar i flocken ger lagets 1 poäng.
+  - **Utmaning**: tre fysiska utmaningar. Tidsutmaningar mäts av appen (närmast målet vinner), övriga avgörs av lagens röster (inte på sig själv). Vinnaren av varje utmaning +1.
+  - **Antal spelare per lag** anges i lobbyn; lag kan dela en telefon.
   - **Närmast vinner**: fem platser per omgång. Kaptenen snurrar en jordglob och sätter lagets nål (60 s per plats). Närmast vinner platsen; laget med flest vunna platser får 3 poäng (delas vid lika).
 - Finalen Allt eller inget med hemliga satsningar och en flervalsfråga, och utslagsfråga (närmast vinner) vid oavgjort.
 - Återanslutning: tappar en mobil nätet kommer spelaren tillbaka till sin plats automatiskt.

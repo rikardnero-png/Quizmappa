@@ -13,6 +13,8 @@ import { DuelView } from "./rounds/Duellen";
 import { PingView } from "./rounds/Pingpong";
 import { NearView } from "./rounds/Narmast";
 import { MusicView } from "./rounds/Musik";
+import { FlockView } from "./rounds/Flocken";
+import { ChallengeView } from "./rounds/Utmaning";
 import { CATEGORY_ICON, RoundIntro, ScoreBox } from "./effects";
 
 export interface Props {
@@ -128,6 +130,10 @@ function Phase({ ctx }: { ctx: Ctx }) {
           return <NearView ctx={ctx} r={r} />;
         case "musik":
           return <MusicView ctx={ctx} r={r} />;
+        case "flocken":
+          return <FlockView ctx={ctx} r={r} />;
+        case "utmaning":
+          return <ChallengeView ctx={ctx} r={r} />;
       }
       return null;
     }
@@ -216,6 +222,28 @@ function Lobby({ ctx, onLeave }: { ctx: Ctx; onLeave: () => void }) {
                 ))}
                 {!members.length && <li className="muted">Ingen ännu</li>}
               </ul>
+              {(mine || me.isHost) && (
+                <div className="team-size">
+                  <span>Antal spelare</span>
+                  <button
+                    className="tiny"
+                    disabled={Math.max(t.size ?? 1, members.length) <= Math.max(1, members.length)}
+                    onClick={() => send({ type: "setTeamSize", teamId: t.id, size: Math.max(t.size ?? 1, members.length) - 1 })}
+                  >
+                    −
+                  </button>
+                  <strong>{Math.max(t.size ?? 1, members.length, 1)}</strong>
+                  <button
+                    className="tiny"
+                    onClick={() => send({ type: "setTeamSize", teamId: t.id, size: Math.max(t.size ?? 1, members.length, 1) + 1 })}
+                  >
+                    +
+                  </button>
+                </div>
+              )}
+              {members.length > 0 && members.length < Math.max(t.size ?? 1, 1) && (
+                <p className="hint small">Laget delar telefon</p>
+              )}
               {!mine && members.length < 4 && (
                 <button className="secondary small" onClick={() => send({ type: "setTeam", teamId: t.id })}>
                   Byt till det här laget
@@ -393,7 +421,7 @@ function Choose({ ctx }: { ctx: Ctx }) {
           </div>
         </div>
       )}
-      <p className="hint">{mine ? "Tryck på ett kort för att läsa om kategorin. Väljer ni inte i tid slumpas en." : "Tryck på ett kort för att läsa om kategorin."}</p>
+      <p className="hint small">{mine ? "Tryck på ett kort för att läsa mer. Väljer ni inte i tid slumpas en." : "Tryck på ett kort för att läsa mer."}</p>
     </section>
   );
 }

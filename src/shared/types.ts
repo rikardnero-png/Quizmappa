@@ -8,7 +8,9 @@ export type CategoryId =
   | "duellen"
   | "pingpong"
   | "narmast"
-  | "musik";
+  | "musik"
+  | "flocken"
+  | "utmaning";
 
 export const CATEGORY_IDS: CategoryId[] = [
   "resan",
@@ -21,6 +23,8 @@ export const CATEGORY_IDS: CategoryId[] = [
   "pingpong",
   "narmast",
   "musik",
+  "flocken",
+  "utmaning",
 ];
 
 export const CATEGORY_INFO: Record<CategoryId, { name: string; short: string }> = {
@@ -63,7 +67,15 @@ export const CATEGORY_INFO: Record<CategoryId, { name: string; short: string }> 
   musik: {
     name: "Musik",
     short: "Gissa poplåten från emojis. Tryck Jag vet och säg låt och artist högt inom 10 sekunder: rätt +1, fel −1. Sedan: vem sjunger?",
+  },  flocken: {
+    name: "Flocken",
+    short: "Frågor utan rätt svar. Alla svarar i hemlighet, och den som tänker som flest får poäng.",
   },
+  utmaning: {
+    name: "Utmaning",
+    short: "Lagens duellanter möts i fysiska utmaningar. Vinnaren av varje utmaning får +1.",
+  },
+
 };
 
 // ---------- Frågebank ----------
@@ -162,6 +174,22 @@ export interface MusicWord {
   correct: number;
 }
 
+export interface FlockQuestion {
+  id: string;
+  question: string;
+  options: string[];
+}
+
+export interface Challenge {
+  id: string;
+  title: string;
+  text: string;
+  /** "timer": appen mäter, närmast målet vinner. "vote": lagen röstar på vinnaren. */
+  kind: "timer" | "vote";
+  /** För timer: målet i sekunder. För vote: valfri nedräkning som visas. */
+  seconds?: number;
+}
+
 export interface Bank {
   trips: Trip[];
   lists: TopList[];
@@ -174,6 +202,8 @@ export interface Bank {
   topics: PingTopic[];
   places: MapPlace[];
   music: { lines: MusicLine[]; words: MusicWord[] };
+  flock: FlockQuestion[];
+  challenges: Challenge[];
 }
 
 // ---------- Spelets tillstånd (bara på servern) ----------
@@ -191,6 +221,8 @@ export interface Team {
   name: string;
   color: string;
   score: number;
+  /** Antal spelare i laget (sätts i lobbyn, viktigt när laget delar en telefon). */
+  size?: number;
 }
 
 export type Phase = "lobby" | "choose" | "round" | "standings" | "final" | "tiebreak" | "finished";
@@ -339,6 +371,33 @@ export interface MusicRound {
   points: Record<string, number>;
 }
 
+export interface FlockRound {
+  kind: "flocken";
+  questions: string[];
+  index: number;
+  step: "answer" | "result" | "done";
+  /** Alla svar per lag på aktuell fråga (en per spelare). */
+  answers: Record<string, number[]>;
+  /** Vilka telefoner som svarat (när alla har egen telefon). */
+  answeredBy: string[];
+  points: Record<string, number>;
+}
+
+export interface ChallengeRound {
+  kind: "utmaning";
+  challenges: string[];
+  index: number;
+  step: "ready" | "go" | "vote" | "result" | "done";
+  /** Typ av aktuell utmaning. */
+  mode?: "timer" | "vote";
+  /** Tidsutmaning: när duellanten tryckte Stopp, ms efter start. */
+  times: Record<string, number | null>;
+  startedAt: number | null;
+  votes: Record<string, string>;
+  winners: string[];
+  points: Record<string, number>;
+}
+
 export type RoundState =
   | ResanRound
   | Topp10Round
@@ -349,7 +408,9 @@ export type RoundState =
   | DuelRound
   | PingRound
   | NearRound
-  | MusicRound;
+  | MusicRound
+  | FlockRound
+  | ChallengeRound;
 
 export interface FinalState {
   step: "bet" | "question" | "reveal";
@@ -416,6 +477,11 @@ export type Action =
   | { type: "musicBuzz" }
   | { type: "musicJudge"; ok: boolean }
   | { type: "musicWord"; option: number }
+  | { type: "setTeamSize"; teamId: string; size: number }
+  | { type: "flockAnswer"; option: number }
+  | { type: "challengeStart" }
+  | { type: "challengeStop" }
+  | { type: "challengeVote"; teamId: string }
   | { type: "finalBet"; amount: number }
   | { type: "finalAnswer"; option: number }
   | { type: "tiebreakAnswer"; value: number }
@@ -480,7 +546,40 @@ export type RoundView =
   | DuelView
   | PingView
   | NearView
-  | MusicView;
+  | MusicView
+  | FlockView
+  | ChallengeView;
+
+export type FlockView = {
+  kind: "flocken";
+  step: FlockRound["step"];
+  index: number;
+  total: number;
+  question: string;
+  options: string[];
+  /** Hur många svar varje lag har lämnat, och hur många som behövs. */
+  progress: Record<string, { given: number; needed: number }>;
+  iAnswered: boolean;
+  /** Efter frågan: antal svar per alternativ och lag, och vilka alternativ som var flocken. */
+  result?: { counts: Record<string, number[]>; flock: number[]; gained: Record<string, number> };
+  points: Record<string, number>;
+};
+
+export type ChallengeView = {
+  kind: "utmaning";
+  step: ChallengeRound["step"];
+  index: number;
+  total: number;
+  challenge: { title: string; text: string; kind: "timer" | "vote"; seconds?: number };
+  startedAt: number | null;
+  stopped: Record<string, boolean>;
+  /** Visas i resultatet: hur långt ifrån målet (sekunder, med decimaler). */
+  times?: Record<string, number | null>;
+  voted: string[];
+  votes?: Record<string, string>;
+  winners: string[];
+  points: Record<string, number>;
+};
 
 export type MusicView = {
   kind: "musik";

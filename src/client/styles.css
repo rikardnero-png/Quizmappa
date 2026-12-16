@@ -362,3 +362,31 @@ button:active:not(:disabled) { transform: scale(0.96); }
 .lyric.emoji { font-size: 2.6rem; font-style: normal; text-align: center; letter-spacing: 0.1em; }
 .say-now { text-align: center; font-size: 1.4rem; font-weight: 800; color: #ffd84d; animation: pulse-btn 0.8s ease-in-out infinite; }
 .lyric .year-tag { display: block; font-size: 0.9rem; letter-spacing: 0; opacity: 0.75; margin-top: 0.3rem; }
+
+/* Lobby: antal spelare */
+.team-size { display: flex; align-items: center; gap: 0.4rem; padding: 0.3rem 0.6rem; font-size: 0.85rem; }
+.team-size strong { min-width: 1.5em; text-align: center; }
+.hint.small, p.small { font-size: 0.75rem; margin: 0; }
+
+/* Flocken */
+.pass-phone { background: rgba(242,183,5,.15); color: #ffd84d; border-radius: var(--radius); padding: 0.6rem; text-align: center; font-weight: 700; }
+.flock-bars { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.35rem; }
+.flock-bars li { display: grid; grid-template-columns: 7.5rem 1fr 1.5rem; align-items: center; gap: 0.4rem; font-size: 0.85rem; animation: slide-in 0.4s backwards; }
+.flock-bars li.flock { font-weight: 800; }
+.flock-bars .bar { display: flex; height: 18px; background: rgba(255,255,255,.06); border-radius: 6px; overflow: hidden; }
+.flock-bars .bar i { display: block; height: 100%; border-right: 1px solid rgba(0,0,0,.3); animation: grow 0.6s ease-out; transform-origin: left; }
+@keyframes grow { from { transform: scaleX(0); } }
+
+/* Utmaning */
+.challenge-card { display: flex; flex-direction: column; gap: 0.4rem; padding: 1rem; border-radius: var(--radius); background: linear-gradient(135deg, #5b2d7a, #23204a); animation: pop-in 0.45s cubic-bezier(.2,1.6,.4,1); }
+.challenge-card strong { font-size: 1.4rem; }
+.challenge-card p { margin: 0; line-height: 1.4; }
+.challenge-kind { font-size: 0.8rem; color: #ffd84d; font-weight: 700; }
+.buzzer.stop { background: radial-gradient(circle at 30% 30%, #ffcf4a, #e09a00); box-shadow: 0 8px 0 #9a6a00, 0 12px 30px rgba(242,183,5,.4); color: #1a1400; }
+.stopwatch { text-align: center; font-size: 3rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+
+/* Kategorimeny för 12 kort utan scroll */
+.cat-grid { gap: 0.45rem; }
+.cat-card { aspect-ratio: auto; height: min(19vw, 12.5vh); min-height: 64px; padding: 0.25rem; border-radius: 14px; }
+.cat-card-icon { font-size: min(7vw, 4.2vh); }
+.cat-card-name { font-size: 0.7rem; }
