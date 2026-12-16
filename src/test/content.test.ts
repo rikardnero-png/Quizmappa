@@ -36,10 +36,22 @@ describe("textmatchning", () => {
     expect(matches("Saskatchewan", ["Saskatchewan"])).toBe(true);
     expect(matches("Saskachewan", ["Saskatchewan"])).toBe(true);
   });
-  it("korta svar måste vara exakta", () => {
+  it("snälltolkar stavning", () => {
+    expect(matches("Reikjavik", ["Reykjavik"])).toBe(true);
+    expect(matches("Barselona", ["Barcelona"])).toBe(true);
+    expect(matches("Saskachevan", ["Saskatchewan"])).toBe(true);
+    expect(matches("Tjekoslovakien", ["Tjeckoslovakien"])).toBe(true);
+    expect(matches("Amsterdamm", ["Amsterdam"])).toBe(true);
+    expect(matches("Venezia italien", ["Venezia"])).toBe(true);
+    expect(matches("Kiruma", ["Kiruna"])).toBe(true);
+    expect(matches("Toko", ["Tokyo"])).toBe(true);
+  });
+  it("men godkänner inte helt andra svar", () => {
     expect(matches("Rom", ["Rom"])).toBe(true);
     expect(matches("Ron", ["Rom"])).toBe(false);
-    expect(matches("Mali", ["Bali"])).toBe(false);
+    expect(matches("Oslo", ["Kiruna"])).toBe(false);
+    expect(matches("Stockholm", ["Göteborg"])).toBe(false);
+    expect(matches("Niger", ["Nigeria"])).toBe(false);
   });
   it("godkänner inte tomma svar", () => {
     expect(matches("   ", ["Rom"])).toBe(false);

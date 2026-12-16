@@ -24,24 +24,21 @@ export const ROUND_OPTIONS = [5, 6];
 export const RESAN_POINTS = [10, 8, 6, 4, 2];
 export const TIMELINE_EVENTS_PER_ROUND = 6;
 
+/**
+ * Allt där laget ska svara eller välja har minst en minut.
+ * Resultatskärmar har ingen tid: man trycker Fortsätt när alla sett svaren.
+ */
 export const SECONDS = {
-  choose: 30,
-  resanClue: 25,
-  resanReveal: 20,
-  resanRevealNoJudging: 10,
-  afterJudging: 5,
-  topp10Answer: 30,
-  topp10Decide: 15,
-  topp10Done: 12,
-  timelinePlace: 45,
-  timelineDecide: 15,
-  timelineDone: 12,
-  standings: 12,
-  finalBet: 45,
-  finalQuestion: 45,
-  finalReveal: 15,
-  tiebreakQuestion: 30,
-  tiebreakReveal: 12,
+  choose: 60,
+  resanClue: 60,
+  resanJudging: 60,
+  topp10Answer: 60,
+  topp10Decide: 60,
+  timelinePlace: 60,
+  timelineDecide: 60,
+  finalBet: 60,
+  finalQuestion: 60,
+  tiebreakQuestion: 60,
 };
 
 const TEAM_PRESETS = [
@@ -220,10 +217,10 @@ function handle(s: GameState, playerId: string, a: Action, ctx: Ctx): void {
     case "tiebreakAnswer":
       return tiebreakAnswer(s, playerId, a.value, ctx);
     case "skip": {
-      if (!isHost) fail("Bara värden kan hoppa fram.");
-      if (!isSkippable(s)) fail("Det går inte att hoppa fram just nu.");
-      s.deadline = ctx.now;
-      return;
+      const host = s.players.find((p) => p.id === s.hostId);
+      if (!isHost && host?.connected) fail("Det är värden som trycker Fortsätt.");
+      if (!isSkippable(s)) fail("Det går inte att fortsätta just nu.");
+      return onDeadline(s, ctx);
     }
     case "newGame": {
       if (!isHost) fail("Bara värden kan starta ett nytt spel.");
@@ -302,17 +299,16 @@ function startRound(s: GameState, category: CategoryId, ctx: Ctx): void {
     s.deadline = ctx.now + ms(SECONDS.resanClue);
   } else if (category === "topp10") {
     const list = pick(ctx.bank.lists, s, ctx);
+    const teams: Topp10Round["teams"] = {};
+    for (const id of teamIds(s)) teams[id] = { pot: 0, status: "active" };
     s.round = {
       kind: "topp10",
       listId: list.id,
-      activeTeamId: chooserTeamId(s)!,
-      stealTeamId: null,
+      turnTeamId: chooserTeamId(s)!,
+      teams,
       found: list.answers.map(() => null),
-      pot: 0,
-      lostPot: 0,
       step: "answer",
       feed: [],
-      deltas: {},
     };
     s.deadline = ctx.now + ms(SECONDS.topp10Answer);
   } else {
@@ -338,7 +334,7 @@ function endRound(s: GameState, category: CategoryId, deltas: Record<string, num
   s.lastRoundResult = { category, deltas };
   s.round = null;
   s.phase = "standings";
-  s.deadline = ctx.now + ms(SECONDS.standings);
+  s.deadline = null;
 }
 
 // ---------- Resan ----------
@@ -366,7 +362,7 @@ function finishResan(s: GameState, r: ResanRound, ctx: Ctx): void {
   }
   r.step = "reveal";
   const anyPending = Object.values(r.answers).some((a) => a.verdict === "pending");
-  s.deadline = ctx.now + ms(anyPending ? SECONDS.resanReveal : SECONDS.resanRevealNoJudging);
+  s.deadline = anyPending ? ctx.now + ms(SECONDS.resanJudging) : null;
 }
 
 function judge(s: GameState, playerId: string, targetTeamId: string, ok: boolean, ctx: Ctx): void {
@@ -379,7 +375,7 @@ function judge(s: GameState, playerId: string, targetTeamId: string, ok: boolean
   if (!a || a.verdict !== "pending") fail("Svaret är redan dömt.");
   a.verdict = ok ? "correct" : "wrong";
   if (!Object.values(r.answers).some((x) => x.verdict === "pending")) {
-    s.deadline = Math.min(s.deadline ?? Infinity, ctx.now + ms(SECONDS.afterJudging));
+    s.deadline = null;
   }
 }
 
@@ -393,11 +389,15 @@ function resanDeadline(s: GameState, r: ResanRound, ctx: Ctx): void {
     }
     return;
   }
-  const deltas: Record<string, number> = {};
-  for (const [teamId, a] of Object.entries(r.answers)) {
-    if (a.verdict === "pending") a.verdict = "wrong";
-    deltas[teamId] = a.verdict === "correct" ? a.points : 0;
+  const pending = Object.values(r.answers).filter((a) => a.verdict === "pending");
+  if (pending.length) {
+    // Tiden för att döma gick ut: odömda svar räknas som fel, sedan väntar vi på Fortsätt.
+    for (const a of pending) a.verdict = "wrong";
+    s.deadline = null;
+    return;
   }
+  const deltas: Record<string, number> = {};
+  for (const [teamId, a] of Object.entries(r.answers)) deltas[teamId] = a.verdict === "correct" ? a.points : 0;
   endRound(s, "resan", deltas, ctx);
 }
 
@@ -414,105 +414,89 @@ function matchSlot(r: Topp10Round, text: string, ctx: Ctx): { slot: number; dupl
   return slot === null ? null : { slot, duplicate: r.found[slot] !== null };
 }
 
-function nextTeamAfter(s: GameState, teamId: string): string | null {
-  if (s.teams.length < 2) return null;
-  const i = s.teams.findIndex((t) => t.id === teamId);
-  return s.teams[(i + 1) % s.teams.length].id;
+/** Nästa lag i tur som fortfarande är med, med början efter det lag som just svarade. */
+function nextActiveTeam(s: GameState, r: Topp10Round, after: string): string | null {
+  const ids = teamIds(s);
+  const i = ids.indexOf(after);
+  for (let k = 1; k <= ids.length; k++) {
+    const id = ids[(i + k) % ids.length];
+    if (r.teams[id]?.status === "active") return id;
+  }
+  return null;
 }
 
 function topp10Done(s: GameState, r: Topp10Round, ctx: Ctx): void {
   r.step = "done";
-  s.deadline = ctx.now + ms(SECONDS.topp10Done);
+  s.deadline = null;
 }
 
-function topp10Lose(s: GameState, r: Topp10Round, ctx: Ctx): void {
-  r.lostPot = r.pot;
-  r.pot = 0;
-  r.stealTeamId = nextTeamAfter(s, r.activeTeamId);
-  if (r.stealTeamId) {
-    r.step = "steal";
-    s.deadline = ctx.now + ms(SECONDS.topp10Answer);
-  } else {
-    topp10Done(s, r, ctx);
-  }
+/** Turen går vidare till nästa lag som är kvar. Är ingen kvar är omgången slut. */
+function topp10NextTurn(s: GameState, r: Topp10Round, ctx: Ctx): void {
+  const next = nextActiveTeam(s, r, r.turnTeamId);
+  if (!next) return topp10Done(s, r, ctx);
+  r.turnTeamId = next;
+  r.step = "answer";
+  s.deadline = ctx.now + ms(SECONDS.topp10Answer);
+}
+
+function topp10Bust(s: GameState, r: Topp10Round, ctx: Ctx): void {
+  const t = r.teams[r.turnTeamId];
+  t.pot = 0;
+  t.status = "busted";
+  topp10NextTurn(s, r, ctx);
 }
 
 function topp10Answer(s: GameState, playerId: string, text: string, ctx: Ctx): void {
   const r = topp10Round(s);
+  if (r.step !== "answer") fail("Det är inte dags att svara just nu.");
   const teamId = captainTeam(s, playerId);
+  if (teamId !== r.turnTeamId) fail("Det är inte ert lag som svarar.");
   const clean = text.trim().slice(0, 60);
   if (!clean) fail("Skriv ett svar först.");
 
-  if (r.step === "answer") {
-    if (teamId !== r.activeTeamId) fail("Det är inte ert lag som svarar.");
-    const m = matchSlot(r, clean, ctx);
-    if (m?.duplicate) {
-      r.feed.push({ teamId, text: clean, result: "duplicate" });
-      return;
-    }
-    if (!m) {
-      r.feed.push({ teamId, text: clean, result: "wrong" });
-      return topp10Lose(s, r, ctx);
-    }
-    r.found[m.slot] = teamId;
-    r.pot++;
-    r.feed.push({ teamId, text: clean, result: "correct" });
-    if (r.found.every((f) => f !== null)) {
-      r.deltas[teamId] = r.pot;
-      return topp10Done(s, r, ctx);
-    }
-    r.step = "decide";
-    s.deadline = ctx.now + ms(SECONDS.topp10Decide);
+  const m = matchSlot(r, clean, ctx);
+  if (m?.duplicate) {
+    r.feed.push({ teamId, text: clean, result: "duplicate" });
     return;
   }
-
-  if (r.step === "steal") {
-    if (teamId !== r.stealTeamId) fail("Det är inte ert lag som får ta över.");
-    const m = matchSlot(r, clean, ctx);
-    if (m?.duplicate) {
-      r.feed.push({ teamId, text: clean, result: "duplicate" });
-      return;
-    }
-    if (m) {
-      r.found[m.slot] = teamId;
-      r.deltas[teamId] = r.lostPot + 1;
-      r.feed.push({ teamId, text: clean, result: "correct" });
-    } else {
-      r.feed.push({ teamId, text: clean, result: "wrong" });
-    }
+  if (!m) {
+    r.feed.push({ teamId, text: clean, result: "wrong" });
+    return topp10Bust(s, r, ctx);
+  }
+  r.found[m.slot] = teamId;
+  r.teams[teamId].pot++;
+  r.feed.push({ teamId, text: clean, result: "correct" });
+  if (r.found.every((f) => f !== null)) {
+    // Alla svar hittade: lag som fortfarande är med sparar sina pottar.
+    for (const t of Object.values(r.teams)) if (t.status === "active") t.status = "stopped";
     return topp10Done(s, r, ctx);
   }
-
-  fail("Det är inte dags att svara just nu.");
+  r.step = "decide";
+  s.deadline = ctx.now + ms(SECONDS.topp10Decide);
 }
 
 function topp10Decide(s: GameState, playerId: string, cont: boolean, ctx: Ctx): void {
   const r = topp10Round(s);
   if (r.step !== "decide") fail("Det finns inget att välja just nu.");
   const teamId = captainTeam(s, playerId);
-  if (teamId !== r.activeTeamId) fail("Det är inte ert lag som väljer.");
-  if (cont) {
-    r.step = "answer";
-    s.deadline = ctx.now + ms(SECONDS.topp10Answer);
-  } else {
-    r.deltas[teamId] = r.pot;
-    topp10Done(s, r, ctx);
-  }
+  if (teamId !== r.turnTeamId) fail("Det är inte ert lag som väljer.");
+  if (!cont) r.teams[teamId].status = "stopped";
+  topp10NextTurn(s, r, ctx);
 }
 
 function topp10Deadline(s: GameState, r: Topp10Round, ctx: Ctx): void {
   switch (r.step) {
     case "answer":
-      r.feed.push({ teamId: r.activeTeamId, text: "", result: "timeout" });
-      return topp10Lose(s, r, ctx);
+      r.feed.push({ teamId: r.turnTeamId, text: "", result: "timeout" });
+      return topp10Bust(s, r, ctx);
     case "decide":
-      r.deltas[r.activeTeamId] = r.pot;
-      return topp10Done(s, r, ctx);
-    case "steal":
-      r.feed.push({ teamId: r.stealTeamId!, text: "", result: "timeout" });
-      return topp10Done(s, r, ctx);
-    case "done":
-      return endRound(s, "topp10", r.deltas, ctx);
+      r.teams[r.turnTeamId].status = "stopped";
+      return topp10NextTurn(s, r, ctx);
+    case "done": {
+      const deltas: Record<string, number> = {};
+      for (const [id, t] of Object.entries(r.teams)) deltas[id] = t.status === "stopped" ? t.pot : 0;
+      return endRound(s, "topp10", deltas, ctx);
+    }
   }
 }
 
@@ -602,7 +586,7 @@ function advanceTimeline(s: GameState, r: TimelineRound, ctx: Ctx): void {
 
 function timelineDone(s: GameState, r: TimelineRound, ctx: Ctx): void {
   r.step = "done";
-  s.deadline = ctx.now + ms(SECONDS.timelineDone);
+  s.deadline = null;
 }
 
 function timelineDeadline(s: GameState, r: TimelineRound, ctx: Ctx): void {
@@ -668,7 +652,7 @@ function finalReveal(s: GameState, ctx: Ctx): void {
     t.score += delta;
   }
   f.step = "reveal";
-  s.deadline = ctx.now + ms(SECONDS.finalReveal);
+  s.deadline = null;
 }
 
 function leaders(s: GameState): string[] {
@@ -717,7 +701,7 @@ function tiebreakReveal(s: GameState, ctx: Ctx): void {
   }
   s.winners = winners;
   tb.step = "reveal";
-  s.deadline = ctx.now + ms(SECONDS.tiebreakReveal);
+  s.deadline = null;
 }
 
 // ---------- Tid ----------
@@ -837,15 +821,12 @@ function roundView(s: GameState, r: GameState["round"] & {}, myTeam: string | nu
       kind: "topp10",
       step: r.step,
       question: list.question,
-      activeTeamId: r.activeTeamId,
-      stealTeamId: r.stealTeamId,
+      turnTeamId: r.turnTeamId,
+      teams: r.teams,
       slots: list.answers.map((a, i) =>
         r.found[i] !== null || r.step === "done" ? { text: a.text, teamId: r.found[i] } : null,
       ),
-      pot: r.pot,
-      lostPot: r.lostPot,
       feed: r.feed,
-      deltas: r.deltas,
     };
   }
   const current = byId(bank.events, r.events[r.index]);

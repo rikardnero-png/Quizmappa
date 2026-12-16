@@ -4,63 +4,73 @@ import { AnswerForm, TeamDot } from "./common";
 
 type R = Extract<RoundView, { kind: "topp10" }>;
 
+const STATUS: Record<string, string> = { active: "med", stopped: "stannade", busted: "ute" };
+
 export function Topp10View({ ctx, r }: { ctx: Ctx; r: R }) {
   const { view, send } = ctx;
   const myTeam = view.me!.teamId;
   const lastFeed = r.feed[r.feed.length - 1];
-  const answeringTeam = r.step === "steal" ? r.stealTeamId! : r.activeTeamId;
-  const myTurn = myTeam === answeringTeam;
+  const turn = r.turnTeamId;
+  const myTurn = myTeam === turn;
+  const captain = myTurn && ctx.amCaptainOf(turn);
+  const turnPot = r.teams[turn]?.pot ?? 0;
 
   return (
     <section>
       <h2 className="title">Topp 10</h2>
       <p className="question">{r.question}</p>
 
-      <div className="pot">
-        {r.step === "steal" ? (
-          <>
-            <strong>{ctx.teamName(r.stealTeamId!)}</strong> kan ta över! Ett rätt svar ger {r.lostPot + 1} poäng.
-          </>
-        ) : r.step === "done" ? (
-          <>Omgången är slut.</>
-        ) : (
-          <>
-            <TeamDot color={ctx.teamColor(r.activeTeamId)} /> {ctx.teamName(r.activeTeamId)} · potten: <strong>{r.pot}</strong>
-          </>
-        )}
-      </div>
-
       {lastFeed && r.step !== "done" && (
         <p className={`feed ${lastFeed.result}`}>
+          {ctx.teamName(lastFeed.teamId)}:{" "}
           {lastFeed.result === "correct" && <>"{lastFeed.text}" – rätt!</>}
-          {lastFeed.result === "wrong" && <>"{lastFeed.text}" – fel! Potten är tom.</>}
+          {lastFeed.result === "wrong" && <>"{lastFeed.text}" – fel! Potten är tom och laget är ute.</>}
           {lastFeed.result === "duplicate" && <>"{lastFeed.text}" är redan taget. Försök igen.</>}
-          {lastFeed.result === "timeout" && <>Tiden tog slut. Potten är tom.</>}
+          {lastFeed.result === "timeout" && <>tiden tog slut. Potten är tom och laget är ute.</>}
         </p>
       )}
 
-      {(r.step === "answer" || r.step === "steal") &&
-        (myTurn && ctx.amCaptainOf(answeringTeam) ? (
+      {r.step !== "done" && (
+        <div className="pot">
+          <TeamDot color={ctx.teamColor(turn)} /> <strong>{ctx.teamName(turn)}</strong>{" "}
+          {r.step === "decide" ? "väljer" : "svarar"} · potten: <strong>{turnPot}</strong>
+        </div>
+      )}
+
+      {r.step === "answer" &&
+        (captain ? (
           <AnswerForm button="Svara" onSubmit={(text) => send({ type: "topp10Answer", text })} />
         ) : myTurn ? (
-          <p className="hint">Prata ihop er. {ctx.captainName(answeringTeam)} skriver in svaret.</p>
+          <p className="hint">Er tur! Prata ihop er. {ctx.captainName(turn)} skriver in svaret.</p>
         ) : (
-          <p className="hint">{ctx.teamName(answeringTeam)} svarar…</p>
+          <p className="hint">{ctx.teamName(turn)} svarar…</p>
         ))}
 
       {r.step === "decide" &&
-        (ctx.amCaptainOf(r.activeTeamId) ? (
+        (captain ? (
           <div className="choice">
             <button className="primary" onClick={() => send({ type: "topp10Decide", cont: true })}>
               Chansa vidare
             </button>
             <button className="secondary" onClick={() => send({ type: "topp10Decide", cont: false })}>
-              Stanna och ta {r.pot} p
+              Stanna och ta {turnPot} p
             </button>
           </div>
         ) : (
-          <p className="hint">{ctx.teamName(r.activeTeamId)} funderar: chansa vidare eller stanna?</p>
+          <p className="hint">{ctx.teamName(turn)} väljer: chansa vidare eller stanna?</p>
         ))}
+
+      <ul className="status-list">
+        {view.teams.map((t) => {
+          const x = r.teams[t.id];
+          if (!x) return null;
+          return (
+            <li key={t.id}>
+              <TeamDot color={t.color} /> {t.name}: {x.pot} p i potten ({STATUS[x.status]})
+            </li>
+          );
+        })}
+      </ul>
 
       <ol className="slots">
         {r.slots.map((s, i) => (
@@ -78,12 +88,15 @@ export function Topp10View({ ctx, r }: { ctx: Ctx; r: R }) {
       {r.step === "done" && (
         <div className="reveal">
           <ul className="results">
-            {view.teams.map((t) => (
-              <li key={t.id} style={{ borderColor: t.color }}>
-                <span className="name">{t.name}</span>
-                <strong>+{r.deltas[t.id] ?? 0}</strong>
-              </li>
-            ))}
+            {view.teams.map((t) => {
+              const x = r.teams[t.id];
+              return (
+                <li key={t.id} style={{ borderColor: t.color }}>
+                  <span className="name">{t.name}</span>
+                  <strong>+{x?.status === "stopped" ? x.pot : 0}</strong>
+                </li>
+              );
+            })}
           </ul>
           <HostSkip ctx={ctx} />
         </div>

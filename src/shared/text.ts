@@ -27,10 +27,27 @@ export function editDistance(a: string, b: string): number {
   return d[a.length][b.length];
 }
 
-/** Hur många stavfel som tolereras för ett svar av en viss längd. */
-function tolerance(len: number): number {
-  if (len >= 9) return 2;
-  if (len >= 5) return 1;
+/**
+ * En ännu lösare form för att snälltolka stavning: ljud som ofta stavas olika
+ * görs lika (c/k, w/v, z/s, ph/f, th/t) och dubbelbokstäver slås ihop.
+ */
+export function loose(s: string): string {
+  return normalize(s)
+    .replace(/ph/g, "f")
+    .replace(/th/g, "t")
+    .replace(/ck/g, "k")
+    .replace(/[cq]/g, "k")
+    .replace(/w/g, "v")
+    .replace(/z/g, "s")
+    .replace(/x/g, "ks")
+    .replace(/(.)\1+/g, "$1");
+}
+
+/** Hur många stavfel som tolereras för ett svar av en viss längd: ungefär vart fjärde tecken. */
+export function tolerance(len: number): number {
+  if (len >= 12) return 3;
+  if (len >= 8) return 2;
+  if (len >= 4) return 1;
   return 0;
 }
 
@@ -46,8 +63,16 @@ export function matchDistance(guess: string, accepted: string[]): number | null 
   for (const a of accepted) {
     const n = normalize(a);
     if (!n) continue;
-    const dist = n === g || n.replace(/ /g, "") === gNoSpace ? 0 : editDistance(n, g);
-    if (dist <= tolerance(n.length) && (best === null || dist < best)) best = dist;
+    let dist: number;
+    if (n === g || n.replace(/ /g, "") === gNoSpace) dist = 0;
+    else if (g.split(" ").includes(n) || gNoSpace.includes(n.replace(/ /g, ""))) dist = 0.5; // t.ex. "Paris i Frankrike"
+    else {
+      const ln = loose(n).replace(/ /g, "");
+      const lg = loose(g).replace(/ /g, "");
+      dist = ln === lg ? 0.25 : Math.min(editDistance(n, g), editDistance(ln, lg));
+      if (dist > tolerance(ln.length)) continue;
+    }
+    if (best === null || dist < best) best = dist;
   }
   return best;
 }

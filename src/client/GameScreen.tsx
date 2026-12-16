@@ -311,7 +311,7 @@ function Choose({ ctx }: { ctx: Ctx }) {
 }
 
 function Standings({ ctx }: { ctx: Ctx }) {
-  const { view, send } = ctx;
+  const { view } = ctx;
   const deltas = view.lastRoundResult?.deltas ?? {};
   const sorted = [...view.teams].sort((a, b) => b.score - a.score);
   const last = view.roundNo >= view.settings.rounds;
@@ -333,11 +333,7 @@ function Standings({ ctx }: { ctx: Ctx }) {
         ))}
       </ol>
       <p className="hint">{last ? "Nästa: finalen Allt eller inget." : `Nästa: ${ctx.teamName(nextChooser(view))} väljer kategori.`}</p>
-      {view.me!.isHost && (
-        <button className="primary" onClick={() => send({ type: "skip" })}>
-          Fortsätt
-        </button>
-      )}
+      <HostSkip ctx={ctx} />
     </section>
   );
 }
@@ -347,11 +343,17 @@ function nextChooser(view: View): string {
   return view.teams[(i + 1) % view.teams.length].id;
 }
 
-/** Knapp som bara värden ser, för att slippa vänta ut en nedräkning. */
+/**
+ * Fortsätt-knappen på resultatskärmarna. Värden trycker när alla har sett svaren.
+ * Har värden tappat anslutningen kan vem som helst trycka.
+ */
 export function HostSkip({ ctx, label = "Fortsätt" }: { ctx: Ctx; label?: string }) {
-  if (!ctx.view.me?.isHost) return null;
+  const { view } = ctx;
+  const host = view.players.find((p) => p.id === view.hostId);
+  const canPress = view.me?.isHost || !host?.connected;
+  if (!canPress) return <p className="hint">Väntar på att {host?.name ?? "värden"} trycker Fortsätt…</p>;
   return (
-    <button className="secondary" onClick={() => ctx.send({ type: "skip" })}>
+    <button className="primary big" onClick={() => ctx.send({ type: "skip" })}>
       {label}
     </button>
   );

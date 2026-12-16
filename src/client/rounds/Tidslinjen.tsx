@@ -58,16 +58,30 @@ export function TidslinjenView({ ctx, r }: { ctx: Ctx; r: R }) {
 
       {t && (
         <div className="timeline">
-          <Slot index={0} active={canPlace && captain} chosen={shownPlacement === 0} onPick={setSelected} />
+          <div className="tl-end">↑ Tidigare</div>
+          <Slot
+            index={0}
+            label={slotLabel(t.timeline, 0)}
+            active={canPlace && captain}
+            chosen={shownPlacement === 0}
+            onPick={setSelected}
+          />
           {t.timeline.map((c, i) => (
             <div key={c.id}>
               <div className={`tl-card ${c.isNew ? "new" : ""}`}>
                 <span className="year">{formatYear(c.year)}</span>
                 <span>{c.text}</span>
               </div>
-              <Slot index={i + 1} active={canPlace && captain} chosen={shownPlacement === i + 1} onPick={setSelected} />
+              <Slot
+                index={i + 1}
+                label={slotLabel(t.timeline, i + 1)}
+                active={canPlace && captain}
+                chosen={shownPlacement === i + 1}
+                onPick={setSelected}
+              />
             </div>
           ))}
+          <div className="tl-end">↓ Senare</div>
         </div>
       )}
       {canPlace && captain && (
@@ -76,7 +90,7 @@ export function TidslinjenView({ ctx, r }: { ctx: Ctx; r: R }) {
           disabled={selected === null}
           onClick={() => selected !== null && send({ type: "timelinePlace", position: selected })}
         >
-          {selected === null ? "Tryck där händelsen hör hemma" : "Lås placeringen"}
+          {selected === null ? "Välj en plats i tidslinjen" : `Lås: ${slotLabel(t!.timeline, selected)}`}
         </button>
       )}
 
@@ -121,11 +135,32 @@ export function TidslinjenView({ ctx, r }: { ctx: Ctx; r: R }) {
   );
 }
 
-function Slot({ index, active, chosen, onPick }: { index: number; active: boolean; chosen: boolean; onPick: (i: number) => void }) {
+/** Text på platsknappen, så att det syns om händelsen hamnar före, mellan eller efter korten. */
+function slotLabel(cards: { year: number }[], index: number): string {
+  const before = cards[index - 1];
+  const after = cards[index];
+  if (!before && after) return `Före ${formatYear(after.year)}`;
+  if (before && !after) return `Efter ${formatYear(before.year)}`;
+  return `Mellan ${formatYear(before.year)} och ${formatYear(after.year)}`;
+}
+
+function Slot({
+  index,
+  label,
+  active,
+  chosen,
+  onPick,
+}: {
+  index: number;
+  label: string;
+  active: boolean;
+  chosen: boolean;
+  onPick: (i: number) => void;
+}) {
   if (!active && !chosen) return <div className="slot-gap" />;
   return (
     <button className={`slot ${chosen ? "chosen" : ""}`} disabled={!active} onClick={() => onPick(index)}>
-      {chosen ? "Här" : "+"}
+      {chosen ? `✓ ${label}` : `+ ${label}`}
     </button>
   );
 }

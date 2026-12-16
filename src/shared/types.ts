@@ -9,7 +9,7 @@ export const CATEGORY_INFO: Record<CategoryId, { name: string; short: string }> 
   },
   topp10: {
     name: "Topp 10",
-    short: "Tio dolda svar. Chansa vidare eller stanna och spara potten.",
+    short: "Tio dolda svar. Lagen svarar varannan gång. Chansa vidare eller stanna och spara potten.",
   },
   tidslinjen: {
     name: "Tidslinjen",
@@ -95,17 +95,19 @@ export interface Topp10Feed {
   result: "correct" | "wrong" | "duplicate" | "timeout";
 }
 
+export interface Topp10Team {
+  pot: number;
+  status: "active" | "stopped" | "busted";
+}
+
 export interface Topp10Round {
   kind: "topp10";
   listId: string;
-  activeTeamId: string;
-  stealTeamId: string | null;
+  turnTeamId: string;
+  teams: Record<string, Topp10Team>;
   found: (string | null)[];
-  pot: number;
-  lostPot: number;
-  step: "answer" | "decide" | "steal" | "done";
+  step: "answer" | "decide" | "done";
   feed: Topp10Feed[];
-  deltas: Record<string, number>;
 }
 
 export interface TimelineTeam {
@@ -209,13 +211,10 @@ export type RoundView =
       kind: "topp10";
       step: Topp10Round["step"];
       question: string;
-      activeTeamId: string;
-      stealTeamId: string | null;
+      turnTeamId: string;
+      teams: Record<string, Topp10Team>;
       slots: ({ text: string; teamId: string | null } | null)[];
-      pot: number;
-      lostPot: number;
       feed: Topp10Feed[];
-      deltas: Record<string, number>;
     }
   | {
       kind: "tidslinjen";

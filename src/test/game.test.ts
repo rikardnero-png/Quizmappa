@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { bank } from "../shared/bank";
-import { applyAction, captainOf, createGame, isCorrectPlacement, SECONDS, tick, viewFor, type Ctx } from "../shared/game";
+import { applyAction, captainOf, createGame, isCorrectPlacement, isSkippable, SECONDS, tick, viewFor, type Ctx } from "../shared/game";
 import type { Action, GameState, ResanRound, TimelineRound, Topp10Round } from "../shared/types";
 
 function seeded(seed = 1) {
@@ -23,6 +23,17 @@ class Harness {
   wait(seconds: number) {
     this.now += seconds * 1000;
     this.s = tick(structuredClone(this.s), this.ctx());
+  }
+  /** Värden trycker Fortsätt. */
+  next() {
+    this.act(this.s.hostId!, { type: "skip" });
+  }
+  /** Låt tiden gå och tryck Fortsätt när det behövs, tills spelet når en viss fas. */
+  runUntil(phase: GameState["phase"]) {
+    for (let i = 0; i < 3000 && this.s.phase !== phase; i++) {
+      if (isSkippable(this.s)) this.next();
+      else this.wait(5);
+    }
   }
   captain(teamId: string) {
     return captainOf(this.s, teamId)!;
@@ -106,7 +117,7 @@ describe("Resan", () => {
     expect((h.s.round as ResanRound).answers.t2.verdict).toBe("pending");
     expect(() => h.act(h.captain("t2"), { type: "judge", teamId: "t2", ok: true })).toThrow();
     h.act("a2", { type: "judge", teamId: "t2", ok: false });
-    h.wait(SECONDS.afterJudging);
+    h.next();
     expect(h.s.phase).toBe("standings");
     expect(h.s.teams.find((t) => t.id === "t1")!.score).toBe(10);
     expect(h.s.teams.find((t) => t.id === "t2")!.score).toBe(0);
@@ -117,7 +128,7 @@ describe("Resan", () => {
     h.choose("resan");
     for (let i = 0; i < 5; i++) h.wait(SECONDS.resanClue);
     expect((h.s.round as ResanRound).step).toBe("reveal");
-    h.wait(SECONDS.resanRevealNoJudging);
+    h.next();
     expect(h.s.phase).toBe("standings");
   });
 });
@@ -128,38 +139,62 @@ describe("Topp 10", () => {
     h.choose("topp10");
     const r = h.s.round as Topp10Round;
     const list = bank.lists.find((l) => l.id === r.listId)!;
-    return { h, list, active: r.activeTeamId, other: r.activeTeamId === "t1" ? "t2" : "t1" };
+    const first = r.turnTeamId;
+    return { h, list, first, second: first === "t1" ? "t2" : "t1" };
   }
+  const round = (h: Harness) => h.s.round as Topp10Round;
+  const score = (h: Harness, id: string) => h.s.teams.find((t) => t.id === id)!.score;
 
-  it("rätt svar bygger potten och stanna sparar den", () => {
-    const { h, list, active } = setup();
-    h.act(h.captain(active), { type: "topp10Answer", text: list.answers[0].text });
-    h.act(h.captain(active), { type: "topp10Decide", cont: true });
-    h.act(h.captain(active), { type: "topp10Answer", text: list.answers[1].text });
-    h.act(h.captain(active), { type: "topp10Decide", cont: false });
-    h.wait(SECONDS.topp10Done);
-    expect(h.s.teams.find((t) => t.id === active)!.score).toBe(2);
+  it("laget som valde börjar och sedan svarar lagen varannan gång", () => {
+    const { h, list, first, second } = setup();
+    h.act(h.captain(first), { type: "topp10Answer", text: list.answers[0].text });
+    expect(() => h.act(h.captain(second), { type: "topp10Answer", text: list.answers[1].text })).toThrow();
+    h.act(h.captain(first), { type: "topp10Decide", cont: true });
+    expect(round(h).turnTeamId).toBe(second);
+    h.act(h.captain(second), { type: "topp10Answer", text: list.answers[1].text });
+    h.act(h.captain(second), { type: "topp10Decide", cont: true });
+    expect(round(h).turnTeamId).toBe(first);
   });
 
-  it("fel svar tömmer potten och nästa lag kan ta över", () => {
-    const { h, list, active, other } = setup();
-    h.act(h.captain(active), { type: "topp10Answer", text: list.answers[0].text });
-    h.act(h.captain(active), { type: "topp10Decide", cont: true });
-    h.act(h.captain(active), { type: "topp10Answer", text: "zzzz" });
-    expect((h.s.round as Topp10Round).step).toBe("steal");
-    h.act(h.captain(other), { type: "topp10Answer", text: list.answers[5].text });
-    h.wait(SECONDS.topp10Done);
-    expect(h.s.teams.find((t) => t.id === active)!.score).toBe(0);
-    expect(h.s.teams.find((t) => t.id === other)!.score).toBe(2);
+  it("när ett lag stannat kör det andra vidare själv", () => {
+    const { h, list, first, second } = setup();
+    h.act(h.captain(first), { type: "topp10Answer", text: list.answers[0].text });
+    h.act(h.captain(first), { type: "topp10Decide", cont: false });
+    h.act(h.captain(second), { type: "topp10Answer", text: list.answers[1].text });
+    h.act(h.captain(second), { type: "topp10Decide", cont: true });
+    expect(round(h).turnTeamId).toBe(second);
+    h.act(h.captain(second), { type: "topp10Answer", text: list.answers[2].text });
+    h.act(h.captain(second), { type: "topp10Decide", cont: false });
+    expect(round(h).step).toBe("done");
+    h.next();
+    expect(score(h, first)).toBe(1);
+    expect(score(h, second)).toBe(2);
+  });
+
+  it("fel svar tömmer lagets pott och laget är ute", () => {
+    const { h, list, first, second } = setup();
+    h.act(h.captain(first), { type: "topp10Answer", text: list.answers[0].text });
+    h.act(h.captain(first), { type: "topp10Decide", cont: true });
+    h.act(h.captain(second), { type: "topp10Answer", text: list.answers[1].text });
+    h.act(h.captain(second), { type: "topp10Decide", cont: true });
+    h.act(h.captain(first), { type: "topp10Answer", text: "zzzz" });
+    expect(round(h).teams[first]).toEqual({ pot: 0, status: "busted" });
+    expect(round(h).turnTeamId).toBe(second);
+    h.act(h.captain(second), { type: "topp10Answer", text: list.answers[2].text });
+    h.act(h.captain(second), { type: "topp10Decide", cont: false });
+    h.next();
+    expect(score(h, first)).toBe(0);
+    expect(score(h, second)).toBe(2);
   });
 
   it("samma svar två gånger straffas inte", () => {
-    const { h, list, active } = setup();
-    h.act(h.captain(active), { type: "topp10Answer", text: list.answers[0].text });
-    h.act(h.captain(active), { type: "topp10Decide", cont: true });
-    h.act(h.captain(active), { type: "topp10Answer", text: list.answers[0].text });
-    expect((h.s.round as Topp10Round).step).toBe("answer");
-    expect((h.s.round as Topp10Round).pot).toBe(1);
+    const { h, list, first, second } = setup();
+    h.act(h.captain(first), { type: "topp10Answer", text: list.answers[0].text });
+    h.act(h.captain(first), { type: "topp10Decide", cont: true });
+    h.act(h.captain(second), { type: "topp10Answer", text: list.answers[0].text });
+    expect(round(h).step).toBe("answer");
+    expect(round(h).turnTeamId).toBe(second);
+    expect(round(h).teams[second].status).toBe("active");
   });
 
   it("dolda svar skickas inte till mobilerna", () => {
@@ -202,7 +237,7 @@ describe("Tidslinjen", () => {
     r = h.s.round as TimelineRound;
     expect(r.step).toBe("done");
     expect(r.teams.t2.status).toBe("busted");
-    h.wait(SECONDS.timelineDone);
+    h.next();
     expect(h.s.teams.find((t) => t.id === "t1")!.score).toBe(1);
     expect(h.s.teams.find((t) => t.id === "t2")!.score).toBe(0);
   });
@@ -219,9 +254,9 @@ describe("Tidslinjen", () => {
 });
 
 describe("hela spelet", () => {
-  it("går att spela från start till vinnare bara genom att låta tiden gå", () => {
+  it("går att spela från start till vinnare genom att låta tiden gå och trycka Fortsätt", () => {
     const h = Harness.started();
-    for (let i = 0; i < 2000 && h.s.phase !== "finished"; i++) h.wait(5);
+    h.runUntil("finished");
     expect(h.s.phase).toBe("finished");
     expect(h.s.winners?.length).toBeGreaterThan(0);
     // Varje kategori har spelats högst två gånger.
@@ -231,7 +266,7 @@ describe("hela spelet", () => {
 
   it("finalen: satsning, rätt svar dubblar insatsen, fel drar av", () => {
     const h = Harness.started();
-    for (let i = 0; i < 2000 && h.s.phase !== "final"; i++) h.wait(5);
+    h.runUntil("final");
     h.s.teams[0].score = 10;
     h.s.teams[1].score = 6;
     h.act(h.captain(h.s.teams[0].id), { type: "finalBet", amount: 4 });
@@ -243,25 +278,65 @@ describe("hela spelet", () => {
     h.act(h.captain(h.s.teams[1].id), { type: "finalAnswer", option: q.correct });
     expect(h.s.teams[0].score).toBe(6);
     expect(h.s.teams[1].score).toBe(12);
-    h.wait(SECONDS.finalReveal);
+    h.next();
     expect(h.s.phase).toBe("finished");
     expect(h.s.winners).toEqual([h.s.teams[1].id]);
   });
 
   it("oavgjort leder till utslagsfråga där närmast vinner", () => {
     const h = Harness.started();
-    for (let i = 0; i < 2000 && h.s.phase !== "final"; i++) h.wait(5);
+    h.runUntil("final");
     h.s.teams[0].score = 5;
     h.s.teams[1].score = 5;
     h.wait(SECONDS.finalBet);
     h.wait(SECONDS.finalQuestion);
-    h.wait(SECONDS.finalReveal);
+    h.next();
     expect(h.s.phase).toBe("tiebreak");
     const q = bank.tiebreaks.find((t) => t.id === h.s.tiebreak!.questionId)!;
     h.act(h.captain(h.s.teams[0].id), { type: "tiebreakAnswer", value: q.answer + 10 });
     h.act(h.captain(h.s.teams[1].id), { type: "tiebreakAnswer", value: q.answer - 1 });
     expect(h.s.winners).toEqual([h.s.teams[1].id]);
-    h.wait(SECONDS.tiebreakReveal);
+    h.next();
     expect(h.s.phase).toBe("finished");
+  });
+});
+
+describe("Fortsätt-knappen", () => {
+  it("resultatskärmar står kvar tills värden trycker Fortsätt", () => {
+    const h = Harness.started();
+    h.choose("resan");
+    for (let i = 0; i < 5; i++) h.wait(SECONDS.resanClue);
+    expect(h.s.deadline).toBeNull();
+    h.wait(600);
+    expect((h.s.round as ResanRound).step).toBe("reveal");
+    expect(() => h.act("b1", { type: "skip" })).toThrow(/värden/);
+    h.next();
+    expect(h.s.phase).toBe("standings");
+    h.wait(600);
+    expect(h.s.phase).toBe("standings");
+    h.next();
+    expect(h.s.phase).toBe("choose");
+  });
+
+  it("andra spelare kan trycka Fortsätt om värden har tappat anslutningen", () => {
+    const h = Harness.started();
+    h.choose("resan");
+    for (let i = 0; i < 5; i++) h.wait(SECONDS.resanClue);
+    h.s.players.find((p) => p.id === "a1")!.connected = false;
+    h.act("b1", { type: "skip" });
+    expect(h.s.phase).toBe("standings");
+  });
+
+  it("odömda svar blir fel efter en minut, sedan väntar spelet på Fortsätt", () => {
+    const h = Harness.started();
+    h.choose("resan");
+    h.act(h.captain("t1"), { type: "resanAnswer", text: "Ingenstans" });
+    h.act(h.captain("t2"), { type: "resanAnswer", text: "Ingenstans" });
+    expect(() => h.next()).toThrow();
+    h.wait(SECONDS.resanJudging);
+    expect(Object.values((h.s.round as ResanRound).answers).every((a) => a.verdict === "wrong")).toBe(true);
+    expect(h.s.deadline).toBeNull();
+    h.next();
+    expect(h.s.phase).toBe("standings");
   });
 });

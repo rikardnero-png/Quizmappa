@@ -173,7 +173,7 @@ input[type="range"] { padding: 0; accent-color: var(--accent2); }
 /* ---------- Topp 10 ---------- */
 .pot { text-align: center; background: var(--bg2); border-radius: var(--radius); padding: 0.6rem; }
 .pot strong { color: var(--accent2); font-size: 1.2rem; }
-.slots { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem; }
+.slots { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(5, auto); grid-auto-flow: column; gap: 0.4rem; }
 .slots li { background: var(--bg2); border: 1px dashed var(--line); border-radius: 10px; padding: 0.5rem 0.6rem; min-height: 2.4rem; display: flex; gap: 0.5rem; align-items: center; font-weight: 600; font-size: 0.92rem; }
 .slots li.found { border: 2px solid; background: var(--card); animation: pop 0.4s ease-out; }
 .slots li.missed { color: var(--muted); border-style: solid; }
@@ -191,6 +191,8 @@ input[type="range"] { padding: 0; accent-color: var(--accent2); }
 .slot { width: 100%; padding: 0.35em; margin: 0.3rem 0; border: 1px dashed var(--accent); background: transparent; color: var(--accent); font-size: 0.9rem; }
 .slot.chosen { background: var(--accent); color: #fff; border-style: solid; }
 .slot-gap { height: 0.45rem; }
+.tl-end { text-align: center; color: var(--muted); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; margin: 0.3rem 0; }
+.slot { line-height: 1.25; }
 .sticky { position: sticky; bottom: 4.6rem; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45); }
 
 /* ---------- Final ---------- */
