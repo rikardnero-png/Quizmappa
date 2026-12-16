@@ -1,0 +1,337 @@
+[
+  {
+    "id": "plats-01",
+    "name": "Eiffeltornet",
+    "lat": 48.858,
+    "lon": 2.294,
+    "hint": "Paris, Frankrike"
+  },
+  {
+    "id": "plats-02",
+    "name": "Frihetsgudinnan",
+    "lat": 40.689,
+    "lon": -74.045,
+    "hint": "New York, USA"
+  },
+  {
+    "id": "plats-03",
+    "name": "Mount Everest",
+    "lat": 27.988,
+    "lon": 86.925,
+    "hint": "Nepal/Kina"
+  },
+  {
+    "id": "plats-04",
+    "name": "Machu Picchu",
+    "lat": -13.163,
+    "lon": -72.545,
+    "hint": "Peru"
+  },
+  {
+    "id": "plats-05",
+    "name": "Kapstaden",
+    "lat": -33.925,
+    "lon": 18.424,
+    "hint": "Sydafrika"
+  },
+  {
+    "id": "plats-06",
+    "name": "Sydney",
+    "lat": -33.857,
+    "lon": 151.215,
+    "hint": "Australien"
+  },
+  {
+    "id": "plats-07",
+    "name": "Tokyo",
+    "lat": 35.682,
+    "lon": 139.759,
+    "hint": "Japan"
+  },
+  {
+    "id": "plats-08",
+    "name": "Reykjavik",
+    "lat": 64.147,
+    "lon": -21.942,
+    "hint": "Island"
+  },
+  {
+    "id": "plats-09",
+    "name": "Rio de Janeiro",
+    "lat": -22.907,
+    "lon": -43.173,
+    "hint": "Brasilien"
+  },
+  {
+    "id": "plats-10",
+    "name": "Kairo",
+    "lat": 30.044,
+    "lon": 31.236,
+    "hint": "Egypten"
+  },
+  {
+    "id": "plats-11",
+    "name": "Moskva",
+    "lat": 55.756,
+    "lon": 37.617,
+    "hint": "Ryssland"
+  },
+  {
+    "id": "plats-12",
+    "name": "Peking",
+    "lat": 39.904,
+    "lon": 116.407,
+    "hint": "Kina"
+  },
+  {
+    "id": "plats-13",
+    "name": "Mumbai",
+    "lat": 19.076,
+    "lon": 72.878,
+    "hint": "Indien"
+  },
+  {
+    "id": "plats-14",
+    "name": "Honolulu",
+    "lat": 21.307,
+    "lon": -157.858,
+    "hint": "Hawaii, USA"
+  },
+  {
+    "id": "plats-15",
+    "name": "Anchorage",
+    "lat": 61.218,
+    "lon": -149.9,
+    "hint": "Alaska, USA"
+  },
+  {
+    "id": "plats-16",
+    "name": "Buenos Aires",
+    "lat": -34.604,
+    "lon": -58.382,
+    "hint": "Argentina"
+  },
+  {
+    "id": "plats-17",
+    "name": "Mexico City",
+    "lat": 19.433,
+    "lon": -99.133,
+    "hint": "Mexiko"
+  },
+  {
+    "id": "plats-18",
+    "name": "Nairobi",
+    "lat": -1.286,
+    "lon": 36.817,
+    "hint": "Kenya"
+  },
+  {
+    "id": "plats-19",
+    "name": "Singapore",
+    "lat": 1.29,
+    "lon": 103.852
+  },
+  {
+    "id": "plats-20",
+    "name": "Dubai",
+    "lat": 25.197,
+    "lon": 55.274,
+    "hint": "Förenade Arabemiraten"
+  },
+  {
+    "id": "plats-21",
+    "name": "Istanbul",
+    "lat": 41.008,
+    "lon": 28.978,
+    "hint": "Turkiet"
+  },
+  {
+    "id": "plats-22",
+    "name": "Aten",
+    "lat": 37.984,
+    "lon": 23.728,
+    "hint": "Grekland"
+  },
+  {
+    "id": "plats-23",
+    "name": "Lissabon",
+    "lat": 38.722,
+    "lon": -9.139,
+    "hint": "Portugal"
+  },
+  {
+    "id": "plats-24",
+    "name": "Nordkap",
+    "lat": 71.169,
+    "lon": 25.784,
+    "hint": "Norge"
+  },
+  {
+    "id": "plats-25",
+    "name": "Påskön",
+    "lat": -27.113,
+    "lon": -109.35,
+    "hint": "Chile"
+  },
+  {
+    "id": "plats-26",
+    "name": "Niagarafallen",
+    "lat": 43.083,
+    "lon": -79.074,
+    "hint": "Kanada/USA"
+  },
+  {
+    "id": "plats-27",
+    "name": "Victoriafallen",
+    "lat": -17.925,
+    "lon": 25.857,
+    "hint": "Zambia/Zimbabwe"
+  },
+  {
+    "id": "plats-28",
+    "name": "Kilimanjaro",
+    "lat": -3.068,
+    "lon": 37.356,
+    "hint": "Tanzania"
+  },
+  {
+    "id": "plats-29",
+    "name": "Grand Canyon",
+    "lat": 36.107,
+    "lon": -112.113,
+    "hint": "Arizona, USA"
+  },
+  {
+    "id": "plats-30",
+    "name": "Uluru",
+    "lat": -25.345,
+    "lon": 131.036,
+    "hint": "Australien"
+  },
+  {
+    "id": "plats-31",
+    "name": "Taj Mahal",
+    "lat": 27.175,
+    "lon": 78.042,
+    "hint": "Agra, Indien"
+  },
+  {
+    "id": "plats-32",
+    "name": "Kinesiska muren vid Badaling",
+    "lat": 40.36,
+    "lon": 116.02,
+    "hint": "nära Peking, Kina"
+  },
+  {
+    "id": "plats-33",
+    "name": "Angkor Wat",
+    "lat": 13.412,
+    "lon": 103.867,
+    "hint": "Kambodja"
+  },
+  {
+    "id": "plats-34",
+    "name": "Sydpolen",
+    "lat": -90.0,
+    "lon": 0.0,
+    "hint": "Antarktis"
+  },
+  {
+    "id": "plats-35",
+    "name": "Galápagosöarna",
+    "lat": -0.777,
+    "lon": -91.142,
+    "hint": "Ecuador"
+  },
+  {
+    "id": "plats-36",
+    "name": "Antananarivo",
+    "lat": -18.879,
+    "lon": 47.508,
+    "hint": "Madagaskars huvudstad"
+  },
+  {
+    "id": "plats-37",
+    "name": "Wellington",
+    "lat": -41.287,
+    "lon": 174.776,
+    "hint": "Nya Zeeland"
+  },
+  {
+    "id": "plats-38",
+    "name": "Kiruna",
+    "lat": 67.856,
+    "lon": 20.225,
+    "hint": "Sverige"
+  },
+  {
+    "id": "plats-39",
+    "name": "Visby",
+    "lat": 57.635,
+    "lon": 18.295,
+    "hint": "Gotland"
+  },
+  {
+    "id": "plats-40",
+    "name": "Ystad",
+    "lat": 55.429,
+    "lon": 13.82,
+    "hint": "Skåne"
+  },
+  {
+    "id": "plats-41",
+    "name": "Haparanda",
+    "lat": 65.836,
+    "lon": 24.137,
+    "hint": "Sverige"
+  },
+  {
+    "id": "plats-42",
+    "name": "Strömstad",
+    "lat": 58.937,
+    "lon": 11.172,
+    "hint": "Bohuslän"
+  },
+  {
+    "id": "plats-43",
+    "name": "Östersund",
+    "lat": 63.179,
+    "lon": 14.636,
+    "hint": "Jämtland"
+  },
+  {
+    "id": "plats-44",
+    "name": "Sälen",
+    "lat": 61.158,
+    "lon": 13.267,
+    "hint": "Dalarna"
+  },
+  {
+    "id": "plats-45",
+    "name": "Gränna",
+    "lat": 58.026,
+    "lon": 14.465,
+    "hint": "Småland"
+  },
+  {
+    "id": "plats-46",
+    "name": "Umeå",
+    "lat": 63.826,
+    "lon": 20.263,
+    "hint": "Västerbotten"
+  },
+  {
+    "id": "plats-47",
+    "name": "Treriksröset",
+    "lat": 69.06,
+    "lon": 20.548,
+    "hint": "Sverige/Norge/Finland"
+  },
+  {
+    "id": "plats-48",
+    "name": "Smögen",
+    "lat": 58.354,
+    "lon": 11.225,
+    "hint": "Bohuslän"
+  }
+]

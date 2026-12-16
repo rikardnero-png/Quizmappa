@@ -2,7 +2,8 @@ import { describe, expect, it } from "vitest";
 import { bank } from "../shared/bank";
 import { SECONDS, viewFor } from "../shared/game";
 import { isPercentCorrect } from "../shared/categories/procenten";
-import type { BrainRound, DuelRound, PercentRound, PingRound, TrustRound } from "../shared/types";
+import type { BrainRound, DuelRound, NearRound, PercentRound, PingRound, TrustRound } from "../shared/types";
+import { distanceKm } from "../shared/categories/narmast";
 import { Harness } from "./harness";
 
 const score = (h: Harness, id: string) => h.s.teams.find((t) => t.id === id)!.score;
@@ -145,5 +146,47 @@ describe("Ping-pong", () => {
     const first = (h.s.round as PingRound).turnTeamId;
     h.wait(SECONDS.pingAnswer);
     expect((h.s.round as PingRound).out).toEqual([{ teamId: first, reason: "time" }]);
+  });
+});
+
+describe("Närmast vinner", () => {
+  it("räknar avstånd rätt", () => {
+    // Stockholm–Göteborg är ungefär 400 km fågelvägen.
+    expect(distanceKm({ lat: 59.33, lon: 18.07 }, { lat: 57.71, lon: 11.97 })).toBeGreaterThan(380);
+    expect(distanceKm({ lat: 59.33, lon: 18.07 }, { lat: 57.71, lon: 11.97 })).toBeLessThan(420);
+  });
+
+  it("närmast vinner platsen, flest vunna platser ger 3 poäng", () => {
+    const h = started();
+    h.choose("narmast");
+    const r = () => h.s.round as NearRound;
+    const place = () => bank.places.find((p) => p.id === r().places[r().index])!;
+    expect(r().places).toHaveLength(5);
+    for (let i = 0; i < 5; i++) {
+      const p = place();
+      // Lag 1 är närmast på de tre första platserna, lag 2 på de två sista.
+      const near = { lat: p.lat, lon: p.lon };
+      const far = { lat: Math.max(-90, p.lat - 10), lon: p.lon };
+      h.act(h.captain("t1"), { type: "mapPin", ...(i < 3 ? near : far) });
+      expect(() => h.act(h.captain("t1"), { type: "mapPin", ...near })).toThrow();
+      expect(r().step).toBe("place");
+      h.act(h.captain("t2"), { type: "mapPin", ...(i < 3 ? far : near) });
+      expect(r().step).toBe("result");
+      h.next();
+    }
+    expect(r().step).toBe("done");
+    h.next();
+    expect(score(h, "t1")).toBe(3);
+    expect(score(h, "t2")).toBe(0);
+  });
+
+  it("lag utan nål när tiden går ut kan inte vinna platsen", () => {
+    const h = started();
+    h.choose("narmast");
+    const r = () => h.s.round as NearRound;
+    h.act(h.captain("t2"), { type: "mapPin", lat: 0, lon: 0 });
+    h.wait(60);
+    expect(r().step).toBe("result");
+    expect(r().pins.t1[0]).toBeNull();
   });
 });

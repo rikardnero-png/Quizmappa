@@ -1,0 +1,121 @@
+import { byId, captainTeam, endRound, fail, ms, pick, SECONDS, teamIds, type Ctx } from "../game";
+import type { Bank, GameState, MapPin, NearRound, NearView } from "../types";
+
+export const NEAR_PLACES = 5;
+export const NEAR_POINTS = 3;
+
+function round(s: GameState): NearRound {
+  if (s.phase !== "round" || s.round?.kind !== "narmast") fail("Det är ingen kartomgång just nu.");
+  return s.round;
+}
+
+/** Avstånd längs jordytan i km (haversine). */
+export function distanceKm(a: MapPin, b: MapPin): number {
+  const rad = Math.PI / 180;
+  const dLat = (b.lat - a.lat) * rad;
+  const dLon = (b.lon - a.lon) * rad;
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin(dLon / 2) ** 2;
+  return 2 * 6371 * Math.asin(Math.min(1, Math.sqrt(h)));
+}
+
+export function startNear(s: GameState, ctx: Ctx): void {
+  const places: string[] = [];
+  for (let i = 0; i < NEAR_PLACES; i++) places.push(pick(ctx.bank.places, s, ctx, places).id);
+  const pins: NearRound["pins"] = {};
+  for (const id of teamIds(s)) pins[id] = places.map(() => null);
+  s.round = { kind: "narmast", places, index: 0, step: "place", pins };
+  s.deadline = ctx.now + ms(SECONDS.nearPlace);
+}
+
+/** Kaptenen sätter lagets nål. Nålen låses direkt. */
+export function nearPin(s: GameState, playerId: string, lat: number, lon: number, ctx: Ctx): void {
+  const r = round(s);
+  if (r.step !== "place") fail("Det är inte dags att sätta nålen.");
+  const teamId = captainTeam(s, playerId);
+  if (!r.pins[teamId]) r.pins[teamId] = r.places.map(() => null);
+  if (r.pins[teamId][r.index]) fail("Ni har redan satt er nål.");
+  if (!Number.isFinite(lat) || !Number.isFinite(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180) fail("Ogiltig position.");
+  r.pins[teamId][r.index] = { lat, lon };
+  if (teamIds(s).every((id) => r.pins[id]?.[r.index])) result(s, r);
+  void ctx;
+}
+
+function result(s: GameState, r: NearRound): void {
+  r.step = "result";
+  s.deadline = null;
+}
+
+/** Lagen som var närmast på en plats. Lika avstånd (avrundat till km) delar vinsten. */
+export function placeWinners(r: NearRound, i: number, bank: Bank): string[] {
+  const target = byId(bank.places, r.places[i]);
+  let best = Infinity;
+  let winners: string[] = [];
+  for (const [id, pins] of Object.entries(r.pins)) {
+    const pin = pins[i];
+    if (!pin) continue;
+    const km = Math.round(distanceKm(pin, target));
+    if (km < best) {
+      best = km;
+      winners = [id];
+    } else if (km === best) winners.push(id);
+  }
+  return winners;
+}
+
+export function nearWins(r: NearRound, bank: Bank, upTo: number): Record<string, number> {
+  const wins: Record<string, number> = {};
+  for (const id of Object.keys(r.pins)) wins[id] = 0;
+  for (let i = 0; i < upTo; i++) for (const id of placeWinners(r, i, bank)) wins[id]++;
+  return wins;
+}
+
+export function nearRoundWinners(r: NearRound, bank: Bank): string[] {
+  const wins = nearWins(r, bank, r.places.length);
+  const best = Math.max(0, ...Object.values(wins));
+  if (best === 0) return [];
+  return Object.keys(wins).filter((id) => wins[id] === best);
+}
+
+export function nearDeadline(s: GameState, r: NearRound, ctx: Ctx): void {
+  if (r.step === "place") return result(s, r);
+  if (r.step === "result") {
+    if (r.index + 1 >= r.places.length) {
+      r.step = "done";
+      s.deadline = null;
+      return;
+    }
+    r.index++;
+    r.step = "place";
+    s.deadline = ctx.now + ms(SECONDS.nearPlace);
+    return;
+  }
+  const deltas: Record<string, number> = {};
+  for (const id of nearRoundWinners(r, ctx.bank)) deltas[id] = NEAR_POINTS;
+  endRound(s, "narmast", deltas, ctx);
+}
+
+export function nearView(r: NearRound, myTeam: string | null, bank: Bank): NearView {
+  const place = byId(bank.places, r.places[r.index]);
+  const placed: Record<string, boolean> = {};
+  for (const [id, pins] of Object.entries(r.pins)) placed[id] = !!pins[r.index];
+  const shown = r.step !== "place";
+  const pins: NonNullable<NearView["result"]>["pins"] = {};
+  if (shown) {
+    for (const [id, p] of Object.entries(r.pins)) {
+      const pin = p[r.index];
+      pins[id] = pin ? { pin, km: Math.round(distanceKm(pin, place)) } : null;
+    }
+  }
+  return {
+    kind: "narmast",
+    step: r.step,
+    index: r.index,
+    total: r.places.length,
+    place: { name: place.name, hint: place.hint },
+    placed,
+    myPin: myTeam ? (r.pins[myTeam]?.[r.index] ?? null) : null,
+    result: shown ? { target: { lat: place.lat, lon: place.lon }, pins, winners: placeWinners(r, r.index, bank) } : undefined,
+    wins: nearWins(r, bank, shown ? r.index + 1 : r.index),
+    roundWinners: r.step === "done" ? nearRoundWinners(r, bank) : undefined,
+  };
+}

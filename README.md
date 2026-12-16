@@ -18,6 +18,7 @@ Regelutkastet finns i projektets SPELREGLER.md. Den här versionen är den förs
   - **Litar ni på mig?**: en spelare i varje lag svarar i hemlighet, kaptenen gissar om svaret är rätt. Rätt gissning 2 poäng, plus 1 om svaret var rätt och laget litade på det. Ett lag med en spelare får 2 poäng för rätt svar.
   - **Duellen**: lagens kaptener möts. Snabbast rätt vinner frågan, fel svar låser ute. Bäst av fem, vinnaren får 3 poäng.
   - **Ping-pong**: lagen turas om att ge svar inom ett ämne. Fel, upprepning eller tiden ute = ute. Svar appen inte känner igen döms av nästa lag (odömt godkänns). Sista laget kvar får 3 poäng plus 1 per fem giltiga svar.
+  - **Närmast vinner**: fem platser per omgång. Kaptenen sätter lagets nål på en världskarta (60 s per plats). Närmast vinner platsen; laget med flest vunna platser får 3 poäng (delas vid lika).
 - Finalen Allt eller inget med hemliga satsningar och en flervalsfråga, och utslagsfråga (närmast vinner) vid oavgjort.
 - Återanslutning: tappar en mobil nätet kommer spelaren tillbaka till sin plats automatiskt.
 

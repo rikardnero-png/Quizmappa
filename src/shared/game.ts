@@ -3,6 +3,7 @@ import { percentAnswer, percentDeadline, percentLevel, percentView, startProcent
 import { brainAnswer, brainDeadline, brainView, startBrain } from "./categories/hjarnslappet";
 import { startTrust, trustAnswer, trustDeadline, trustGuess, trustView } from "./categories/litar";
 import { duelAnswer, duelDeadline, duelView, startDuel } from "./categories/duellen";
+import { nearDeadline, nearPin, nearView, startNear } from "./categories/narmast";
 import { pingAnswer, pingDeadline, pingJudge, pingView, startPing } from "./categories/pingpong";
 import {
   CATEGORY_IDS,
@@ -51,6 +52,7 @@ export const SECONDS = {
   duelQuestion: 60,
   pingAnswer: 60,
   pingJudge: 60,
+  nearPlace: 60,
 };
 
 const TEAM_PRESETS = [
@@ -238,6 +240,8 @@ function handle(s: GameState, playerId: string, a: Action, ctx: Ctx): void {
       return trustGuess(s, playerId, a.guess, ctx);
     case "duelAnswer":
       return duelAnswer(s, playerId, a.option, ctx);
+    case "mapPin":
+      return nearPin(s, playerId, a.lat, a.lon, ctx);
     case "pingAnswer":
       return pingAnswer(s, playerId, a.text, ctx);
     case "pingJudge":
@@ -330,6 +334,7 @@ function startRound(s: GameState, category: CategoryId, ctx: Ctx): void {
   if (category === "litar") return startTrust(s, ctx);
   if (category === "duellen") return startDuel(s, ctx);
   if (category === "pingpong") return startPing(s, ctx);
+  if (category === "narmast") return startNear(s, ctx);
   if (category === "resan") {
     const trip = pick(ctx.bank.trips, s, ctx);
     s.round = { kind: "resan", tripId: trip.id, clueIndex: 0, step: "clues", answers: {} };
@@ -761,6 +766,7 @@ export function isSkippable(s: GameState): boolean {
     case "litar":
       return r.step === "reveal";
     case "duellen":
+    case "narmast":
       return r.step === "result" || r.step === "done";
     default:
       return r.step === "done";
@@ -801,6 +807,8 @@ function onDeadline(s: GameState, ctx: Ctx): void {
           return duelDeadline(s, r, ctx);
         case "pingpong":
           return pingDeadline(s, r, ctx);
+        case "narmast":
+          return nearDeadline(s, r, ctx);
       }
       return;
     }
@@ -882,6 +890,8 @@ function roundView(
       return duelView(r, bank);
     case "pingpong":
       return pingView(s, r, bank);
+    case "narmast":
+      return nearView(r, myTeam, bank);
   }
   if (r.kind === "resan") {
     const trip = byId(bank.trips, r.tripId);

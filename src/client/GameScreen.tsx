@@ -11,6 +11,7 @@ import { BrainView } from "./rounds/Hjarnslappet";
 import { TrustView } from "./rounds/Litar";
 import { DuelView } from "./rounds/Duellen";
 import { PingView } from "./rounds/Pingpong";
+import { NearView } from "./rounds/Narmast";
 
 export interface Props {
   code: string;
@@ -116,6 +117,8 @@ function Phase({ ctx }: { ctx: Ctx }) {
           return <DuelView ctx={ctx} r={r} />;
         case "pingpong":
           return <PingView ctx={ctx} r={r} />;
+        case "narmast":
+          return <NearView ctx={ctx} r={r} />;
       }
       return null;
     }

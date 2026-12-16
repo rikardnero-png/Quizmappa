@@ -244,3 +244,20 @@ input[type="range"] { padding: 0; accent-color: var(--accent2); }
 .trip-photo figcaption a {
   color: inherit;
 }
+
+/* Närmast vinner */
+.world-map { position: relative; margin: 0.5rem 0; border-radius: 12px; overflow: hidden; }
+.world-map svg { display: block; width: 100%; aspect-ratio: 2 / 1; touch-action: none; user-select: none; }
+.world-map svg.tappable { cursor: crosshair; }
+.world-map .sea { fill: #16324f; }
+.world-map .land { fill: #c9b98f; }
+.world-map .borders { fill: none; stroke: #6d6146; }
+.world-map .map-loading { fill: #fff; font-size: 24px; }
+.world-map .pin-label { fill: #fff; font-weight: 700; paint-order: stroke; stroke: #000; stroke-width: 0.25em; }
+.map-zoom { position: absolute; right: 6px; top: 6px; display: flex; flex-direction: column; gap: 4px; }
+.map-zoom button { width: 36px; height: 36px; padding: 0; font-size: 1.3rem; line-height: 1; border-radius: 8px; background: #000a; color: #fff; }
+.near-place small { font-weight: 400; opacity: 0.75; font-size: 0.8em; }
+.near-wins { display: flex; flex-wrap: wrap; gap: 0.4rem; justify-content: center; margin: 0.4rem 0; }
+.near-wins span { padding: 0.25rem 0.6rem; border-radius: 999px; color: #fff; font-weight: 700; font-size: 0.85rem; }
+.near-status { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; justify-content: center; }
+.near-status li { border-left: 4px solid; padding: 0.2rem 0.5rem; font-size: 0.85rem; }

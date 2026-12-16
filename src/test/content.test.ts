@@ -4,7 +4,7 @@ import { bestMatch, matches, normalize } from "../shared/text";
 
 describe("frågebanken", () => {
   it("har unika id:n", () => {
-    const ids = [...bank.trips, ...bank.lists, ...bank.events, ...bank.finals, ...bank.tiebreaks].map((x) => x.id);
+    const ids = [...bank.trips, ...bank.lists, ...bank.events, ...bank.finals, ...bank.tiebreaks, ...bank.places].map((x) => x.id);
     expect(new Set(ids).size).toBe(ids.length);
   });
   it("varje resa har fem ledtrådar", () => {

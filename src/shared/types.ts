@@ -6,7 +6,8 @@ export type CategoryId =
   | "hjarnslappet"
   | "litar"
   | "duellen"
-  | "pingpong";
+  | "pingpong"
+  | "narmast";
 
 export const CATEGORY_IDS: CategoryId[] = [
   "resan",
@@ -17,6 +18,7 @@ export const CATEGORY_IDS: CategoryId[] = [
   "litar",
   "duellen",
   "pingpong",
+  "narmast",
 ];
 
 export const CATEGORY_INFO: Record<CategoryId, { name: string; short: string }> = {
@@ -51,6 +53,10 @@ export const CATEGORY_INFO: Record<CategoryId, { name: string; short: string }> 
   pingpong: {
     name: "Ping-pong",
     short: "Lagen turas om att ge svar inom ett ämne tills någon tar slut.",
+  },
+  narmast: {
+    name: "Närmast vinner",
+    short: "Sätt kartnålen där platsen ligger. Närmast vinner platsen, flest vunna platser av fem ger 3 poäng.",
   },
 };
 
@@ -124,6 +130,15 @@ export interface PingTopic {
   answers: { text: string; accept?: string[] }[];
 }
 
+export interface MapPlace {
+  id: string;
+  name: string;
+  /** Kort förtydligande, t.ex. land, så att platsen inte går att förväxla. */
+  hint?: string;
+  lat: number;
+  lon: number;
+}
+
 export interface Bank {
   trips: Trip[];
   lists: TopList[];
@@ -134,6 +149,7 @@ export interface Bank {
   brain: ChoiceQuestion[];
   trivia: ChoiceQuestion[];
   topics: PingTopic[];
+  places: MapPlace[];
 }
 
 // ---------- Spelets tillstånd (bara på servern) ----------
@@ -252,6 +268,20 @@ export interface PingRound {
   out: { teamId: string; reason: "time" | "repeat" | "wrong" }[];
 }
 
+export interface MapPin {
+  lat: number;
+  lon: number;
+}
+
+export interface NearRound {
+  kind: "narmast";
+  places: string[];
+  index: number;
+  step: "place" | "result" | "done";
+  /** pins[lagId][platsindex] */
+  pins: Record<string, (MapPin | null)[]>;
+}
+
 export type RoundState =
   | ResanRound
   | Topp10Round
@@ -260,7 +290,8 @@ export type RoundState =
   | BrainRound
   | TrustRound
   | DuelRound
-  | PingRound;
+  | PingRound
+  | NearRound;
 
 export interface FinalState {
   step: "bet" | "question" | "reveal";
@@ -322,6 +353,7 @@ export type Action =
   | { type: "duelAnswer"; option: number }
   | { type: "pingAnswer"; text: string }
   | { type: "pingJudge"; ok: boolean }
+  | { type: "mapPin"; lat: number; lon: number }
   | { type: "finalBet"; amount: number }
   | { type: "finalAnswer"; option: number }
   | { type: "tiebreakAnswer"; value: number }
@@ -380,7 +412,28 @@ export type RoundView =
   | BrainView
   | TrustView
   | DuelView
-  | PingView;
+  | PingView
+  | NearView;
+
+export type NearView = {
+  kind: "narmast";
+  step: NearRound["step"];
+  index: number;
+  total: number;
+  place: { name: string; hint?: string };
+  /** Lagen som har satt sin nål på den aktuella platsen. */
+  placed: Record<string, boolean>;
+  myPin: MapPin | null;
+  /** Visas efter varje plats: rätt position, alla nålar och avstånd i km. */
+  result?: {
+    target: MapPin;
+    pins: Record<string, { pin: MapPin; km: number } | null>;
+    winners: string[];
+  };
+  wins: Record<string, number>;
+  /** Visas när alla fem platser är spelade. */
+  roundWinners?: string[];
+};
 
 export type PercentView = {
   kind: "procenten";
