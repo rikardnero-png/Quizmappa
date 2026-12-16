@@ -1,0 +1,317 @@
+[
+  {
+    "id": "enkel-01",
+    "question": "Vilken färg har snö?",
+    "options": [
+      "Vit",
+      "Svart"
+    ],
+    "correct": 0
+  },
+  {
+    "id": "enkel-02",
+    "question": "Hur många ben har en hund?",
+    "options": [
+      "Tre",
+      "Fyra"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "enkel-03",
+    "question": "Vad heter Sveriges huvudstad?",
+    "options": [
+      "Stockholm",
+      "Göteborg"
+    ],
+    "correct": 0
+  },
+  {
+    "id": "enkel-04",
+    "question": "Vilket djur är störst?",
+    "options": [
+      "Musen",
+      "Elefanten"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "enkel-05",
+    "question": "Vad är 2 + 2?",
+    "options": [
+      "4",
+      "5"
+    ],
+    "correct": 0
+  },
+  {
+    "id": "enkel-06",
+    "question": "Vilken dag kommer efter måndag?",
+    "options": [
+      "Onsdag",
+      "Tisdag"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "enkel-07",
+    "question": "Vilket djur säger mu?",
+    "options": [
+      "Kon",
+      "Katten"
+    ],
+    "correct": 0
+  },
+  {
+    "id": "enkel-08",
+    "question": "Vad dricker en ko?",
+    "options": [
+      "Mjölk",
+      "Vatten"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "enkel-09",
+    "question": "Hur många månader har 28 dagar?",
+    "options": [
+      "Alla tolv",
+      "En"
+    ],
+    "correct": 0
+  },
+  {
+    "id": "enkel-10",
+    "question": "Du kör om den som ligger tvåa i ett lopp. Vilken plats har du nu?",
+    "options": [
+      "Etta",
+      "Tvåa"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "enkel-11",
+    "question": "Vad är fruset vatten?",
+    "options": [
+      "Is",
+      "Ånga"
+    ],
+    "correct": 0
+  },
+  {
+    "id": "enkel-12",
+    "question": "Hur många hörn har en triangel?",
+    "options": [
+      "Fyra",
+      "Tre"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "enkel-13",
+    "question": "Vad är motsatsen till upp?",
+    "options": [
+      "Ner",
+      "Fram"
+    ],
+    "correct": 0
+  },
+  {
+    "id": "enkel-14",
+    "question": "Vad väger mest: ett kilo fjädrar eller ett kilo sten?",
+    "options": [
+      "Stenen",
+      "Lika mycket"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "enkel-15",
+    "question": "Vilken bokstav kommer efter A?",
+    "options": [
+      "B",
+      "C"
+    ],
+    "correct": 0
+  },
+  {
+    "id": "enkel-16",
+    "question": "Vilken av dessa är en frukt?",
+    "options": [
+      "Morot",
+      "Äpple"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "enkel-17",
+    "question": "Vad heter Kalle Ankas flickvän?",
+    "options": [
+      "Kajsa",
+      "Mimmi"
+    ],
+    "correct": 0
+  },
+  {
+    "id": "enkel-18",
+    "question": "I vilket land ligger Paris?",
+    "options": [
+      "Italien",
+      "Frankrike"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "enkel-19",
+    "question": "Hur många timmar har ett dygn?",
+    "options": [
+      "24",
+      "12"
+    ],
+    "correct": 0
+  },
+  {
+    "id": "enkel-20",
+    "question": "Vilket djur har snabel?",
+    "options": [
+      "Giraffen",
+      "Elefanten"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "enkel-21",
+    "question": "Vilken årstid kommer efter vintern?",
+    "options": [
+      "Våren",
+      "Hösten"
+    ],
+    "correct": 0
+  },
+  {
+    "id": "enkel-22",
+    "question": "Vad är 10 − 3?",
+    "options": [
+      "6",
+      "7"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "enkel-23",
+    "question": "Vad heter Bamses fru?",
+    "options": [
+      "Brummelisa",
+      "Skalman"
+    ],
+    "correct": 0
+  },
+  {
+    "id": "enkel-24",
+    "question": "Vilken färg blir det om man blandar blått och gult?",
+    "options": [
+      "Lila",
+      "Grönt"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "enkel-25",
+    "question": "Vad lägger en höna?",
+    "options": [
+      "Ägg",
+      "Mjölk"
+    ],
+    "correct": 0
+  },
+  {
+    "id": "enkel-26",
+    "question": "En bonde har 15 får. Alla utom 8 dör. Hur många får har han kvar?",
+    "options": [
+      "7",
+      "8"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "enkel-27",
+    "question": "Hur många sidor har en kvadrat?",
+    "options": [
+      "Fyra",
+      "Fem"
+    ],
+    "correct": 0
+  },
+  {
+    "id": "enkel-28",
+    "question": "I vilket hav ligger Gotland?",
+    "options": [
+      "Medelhavet",
+      "Östersjön"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "enkel-29",
+    "question": "I vilken månad är det julafton?",
+    "options": [
+      "December",
+      "November"
+    ],
+    "correct": 0
+  },
+  {
+    "id": "enkel-30",
+    "question": "Vilket ord rimmar på katt?",
+    "options": [
+      "Hund",
+      "Hatt"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "enkel-31",
+    "question": "Vad heter planeten vi bor på?",
+    "options": [
+      "Jorden",
+      "Mars"
+    ],
+    "correct": 0
+  },
+  {
+    "id": "enkel-32",
+    "question": "Vad är hälften av 10?",
+    "options": [
+      "4",
+      "5"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "enkel-33",
+    "question": "Vilken färg har en mogen banan?",
+    "options": [
+      "Gul",
+      "Blå"
+    ],
+    "correct": 0
+  },
+  {
+    "id": "enkel-34",
+    "question": "Hur många hjul har en cykel?",
+    "options": [
+      "Tre",
+      "Två"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "enkel-35",
+    "question": "Vad brukar man ha på fötterna?",
+    "options": [
+      "Skor",
+      "Vantar"
+    ],
+    "correct": 0
+  }
+]

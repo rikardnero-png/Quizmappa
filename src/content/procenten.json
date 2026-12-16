@@ -1,0 +1,213 @@
+[
+  {
+    "id": "gata-90-01",
+    "level": 90,
+    "question": "Vad är 15 + 27?",
+    "answer": "42"
+  },
+  {
+    "id": "gata-90-02",
+    "level": 90,
+    "question": "Hur många minuter är två och en halv timme?",
+    "answer": "150"
+  },
+  {
+    "id": "gata-90-03",
+    "level": 90,
+    "question": "Vilket tal kommer härnäst: 2, 4, 6, 8, …?",
+    "answer": "10"
+  },
+  {
+    "id": "gata-90-04",
+    "level": 90,
+    "question": "En tröja kostar 200 kr och säljs till halva priset. Vad kostar den nu, i kronor?",
+    "answer": "100"
+  },
+  {
+    "id": "gata-90-05",
+    "level": 90,
+    "question": "Hur många ben har tre spindlar tillsammans?",
+    "answer": "24"
+  },
+  {
+    "id": "gata-90-06",
+    "level": 90,
+    "question": "Vad är 9 × 7?",
+    "answer": "63"
+  },
+  {
+    "id": "gata-90-07",
+    "level": 90,
+    "question": "Vilket tal kommer härnäst: 5, 10, 20, 40, …?",
+    "answer": "80"
+  },
+  {
+    "id": "gata-90-08",
+    "level": 90,
+    "question": "Anna är 12 år. Hennes pappa är tre gånger så gammal. Hur gammal är pappan?",
+    "answer": "36"
+  },
+  {
+    "id": "gata-50-01",
+    "level": 50,
+    "question": "Vilket tal kommer härnäst: 1, 1, 2, 3, 5, 8, …?",
+    "answer": "13"
+  },
+  {
+    "id": "gata-50-02",
+    "level": 50,
+    "question": "Ett tåg går 09:47 och resan tar 1 timme och 38 minuter. När kommer det fram? Svara som klockslag, t.ex. 12:30.",
+    "answer": "11:25",
+    "accept": [
+      "1125",
+      "11.25"
+    ]
+  },
+  {
+    "id": "gata-50-03",
+    "level": 50,
+    "question": "Vad är 25 procent av 80?",
+    "answer": "20"
+  },
+  {
+    "id": "gata-50-04",
+    "level": 50,
+    "question": "Vilket tal kommer härnäst: 1, 4, 9, 16, 25, …?",
+    "answer": "36"
+  },
+  {
+    "id": "gata-50-05",
+    "level": 50,
+    "question": "Ett rep är 12 meter långt. Du klipper det i bitar som är 1,5 meter. Hur många bitar blir det?",
+    "answer": "8"
+  },
+  {
+    "id": "gata-50-06",
+    "level": 50,
+    "question": "Tre katter fångar tre möss på tre minuter. Hur många minuter tar det för 100 katter att fånga 100 möss?",
+    "answer": "3"
+  },
+  {
+    "id": "gata-50-07",
+    "level": 50,
+    "question": "Vad är 13 × 13?",
+    "answer": "169"
+  },
+  {
+    "id": "gata-50-08",
+    "level": 50,
+    "question": "Hur många sekunder är det på en timme?",
+    "answer": "3600"
+  },
+  {
+    "id": "gata-50-09",
+    "level": 50,
+    "question": "Vilket tal kommer härnäst: 1, 3, 6, 10, 15, …?",
+    "answer": "21"
+  },
+  {
+    "id": "gata-10-01",
+    "level": 10,
+    "question": "Ett slagträ och en boll kostar 110 kr tillsammans. Slagträet kostar 100 kr mer än bollen. Vad kostar bollen, i kronor?",
+    "answer": "5"
+  },
+  {
+    "id": "gata-10-02",
+    "level": 10,
+    "question": "Vilket tal kommer härnäst: 2, 3, 5, 7, 11, 13, …?",
+    "answer": "17"
+  },
+  {
+    "id": "gata-10-03",
+    "level": 10,
+    "question": "En näckros fördubblar sin yta varje dag och täcker hela dammen efter 48 dagar. Efter hur många dagar täckte den halva dammen?",
+    "answer": "47"
+  },
+  {
+    "id": "gata-10-04",
+    "level": 10,
+    "question": "Hur många gånger finns siffran 9 med när man skriver alla tal från 1 till 100?",
+    "answer": "20"
+  },
+  {
+    "id": "gata-10-05",
+    "level": 10,
+    "question": "Vad blir summan av alla heltal från 1 till 100?",
+    "answer": "5050"
+  },
+  {
+    "id": "gata-10-06",
+    "level": 10,
+    "question": "Vilket tal kommer härnäst: 3, 6, 11, 18, 27, …?",
+    "answer": "38"
+  },
+  {
+    "id": "gata-10-07",
+    "level": 10,
+    "question": "Ett pris höjs med 10 procent och sänks sedan med 10 procent. Hur många procent lägre än från början är priset nu?",
+    "answer": "1"
+  },
+  {
+    "id": "gata-10-08",
+    "level": 10,
+    "question": "Lisa har lika många bröder som systrar. Hennes bror har dubbelt så många systrar som bröder. Hur många barn finns i familjen?",
+    "answer": "7"
+  },
+  {
+    "id": "gata-10-09",
+    "level": 10,
+    "question": "Vilket tal kommer härnäst: 1, 2, 6, 24, 120, …?",
+    "answer": "720"
+  },
+  {
+    "id": "gata-1-01",
+    "level": 1,
+    "question": "Vilket tal kommer härnäst: 1, 11, 21, 1211, 111221, …?",
+    "answer": "312211"
+  },
+  {
+    "id": "gata-1-02",
+    "level": 1,
+    "question": "En klocka visar 3:15. Hur många grader är det mellan tim- och minutvisaren?",
+    "answer": "7,5",
+    "accept": [
+      "7.5"
+    ]
+  },
+  {
+    "id": "gata-1-03",
+    "level": 1,
+    "question": "Hur många nollor slutar talet 100! (100-fakultet) på?",
+    "answer": "24"
+  },
+  {
+    "id": "gata-1-04",
+    "level": 1,
+    "question": "Hur många kvadrater, av alla storlekar, finns det på ett schackbräde?",
+    "answer": "204"
+  },
+  {
+    "id": "gata-1-05",
+    "level": 1,
+    "question": "En snigel ska upp ur en 10 meter djup brunn. Varje dag kryper den 3 meter upp och varje natt glider den 2 meter ner. På vilken dag når den upp?",
+    "answer": "8"
+  },
+  {
+    "id": "gata-1-06",
+    "level": 1,
+    "question": "Hur många gånger per dygn står tim- och minutvisaren exakt över varandra?",
+    "answer": "22"
+  },
+  {
+    "id": "gata-1-07",
+    "level": 1,
+    "question": "Vilket är det minsta positiva heltal som går att dela jämnt med alla tal från 1 till 10?",
+    "answer": "2520"
+  },
+  {
+    "id": "gata-1-08",
+    "level": 1,
+    "question": "En klocka slår lika många slag som timmen visar, från 1 till 12, varje hel timme. Hur många slag blir det på ett dygn?",
+    "answer": "156"
+  }
+]

@@ -8,15 +8,20 @@ Regelutkastet finns i projektets SPELREGLER.md. Den här versionen är den förs
 
 - Lobby med spelkod, QR-kod och 2–4 lag med 1–4 spelare per lag. Värden spelar också.
 - Lagkapten som roterar varje omgång. Alla i laget ser frågan, kaptenen svarar.
-- Kort spel (5 omgångar) eller standard (6 omgångar). Varje kategori kan väljas högst två gånger.
-- Tre kategorier (arbetsnamn):
+- Kort spel (5 omgångar) eller standard (8 omgångar). Varje kategori kan väljas en gång per spel.
+- Åtta kategorier:
   - **Resan**: ledtrådar om en plats på 10, 8, 6, 4 och 2 poäng. Alla lag spelar samtidigt och stoppar tåget när de vet, men bara ett lag per poängnivå: har ett lag stoppat får de andra vänta på nästa ledtråd. Svaren visas för alla på en gång. Är appen osäker på ett svar dömer ett annat lag.
   - **Topp 10**: laget som valde kategorin börjar, sedan svarar lagen varannan gång med var sin pott. Efter varje rätt svar väljer laget att chansa vidare eller stanna. Fel svar tömmer lagets pott och laget är ute. Lag som stannat är klara och de andra kör vidare.
   - **Tidslinjen**: alla lag placerar samma händelser på sina egna tidslinjer. Rätt = kortet stannar (1 poäng), sedan ta ett kort till eller stanna. Fel tömmer omgångens kort. Högst 6 händelser per omgång.
+  - **Procenten**: logik och matte. Varje lag väljer hemligt svårighet (90 %, 50 %, 10 % eller 1 % = 1, 2, 4 eller 8 poäng) och får en egen fråga. Två frågor per omgång.
+  - **Hjärnsläppet**: fem löjligt enkla frågor med två svarsalternativ. Nästa fråga kommer så fort alla svarat. Rätt +1, fel −1, inget svar 0.
+  - **Litar ni på mig?**: en spelare i varje lag svarar i hemlighet, kaptenen gissar om svaret är rätt. Rätt gissning 2 poäng, plus 1 om svaret var rätt och laget litade på det. Ett lag med en spelare får 2 poäng för rätt svar.
+  - **Duellen**: lagens kaptener möts. Snabbast rätt vinner frågan, fel svar låser ute. Bäst av fem, vinnaren får 3 poäng.
+  - **Ping-pong**: lagen turas om att ge svar inom ett ämne. Fel, upprepning eller tiden ute = ute. Svar appen inte känner igen döms av nästa lag (odömt godkänns). Sista laget kvar får 3 poäng plus 1 per fem giltiga svar.
 - Finalen Allt eller inget med hemliga satsningar och en flervalsfråga, och utslagsfråga (närmast vinner) vid oavgjort.
 - Återanslutning: tappar en mobil nätet kommer spelaren tillbaka till sin plats automatiskt.
 
-Inte med än: boosters, musik, Duellen och övriga kategorier, tv-läge, engelska.
+Inte med än: boosters, Musikrundan, tv-läge, engelska.
 
 ## Tolkningar av regelutkastet
 
@@ -36,6 +41,10 @@ Frågorna ligger i `src/content/` som JSON-filer:
 | `tidslinjen.json` | Händelser med årtal (negativt år = före Kristus) |
 | `final.json` | Flervalsfrågor till finalen (`correct` räknas från 0) |
 | `utslag.json` | Utslagsfrågor där svaret är ett tal |
+| `procenten.json` | Gåtor och mattetal per nivå (90, 50, 10, 1) |
+| `hjarnslappet.json` | Löjligt enkla frågor med två alternativ |
+| `trivia.json` | Flervalsfrågor till Litar ni på mig? och Duellen |
+| `pingpong.json` | Ämnen med kända svar (andra svar döms av lagen) |
 
 Svaren skickas aldrig till mobilerna i förväg: bara spelservern läser frågebanken.
 

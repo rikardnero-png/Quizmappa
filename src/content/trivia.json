@@ -1,0 +1,486 @@
+[
+  {
+    "id": "fraga-01",
+    "question": "Vilket land har flest invånare i världen?",
+    "options": [
+      "Kina",
+      "Indien",
+      "USA",
+      "Indonesien"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "fraga-02",
+    "question": "Vilket är Sveriges största landskap till ytan?",
+    "options": [
+      "Jämtland",
+      "Dalarna",
+      "Lappland",
+      "Småland"
+    ],
+    "correct": 2
+  },
+  {
+    "id": "fraga-03",
+    "question": "Vad heter Sveriges största sjö?",
+    "options": [
+      "Vättern",
+      "Vänern",
+      "Mälaren",
+      "Storsjön"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "fraga-04",
+    "question": "Vem målade Mona Lisa?",
+    "options": [
+      "Michelangelo",
+      "Rafael",
+      "Leonardo da Vinci",
+      "Rembrandt"
+    ],
+    "correct": 2
+  },
+  {
+    "id": "fraga-05",
+    "question": "Hur många spelare har ett fotbollslag på planen samtidigt?",
+    "options": [
+      "9",
+      "10",
+      "11",
+      "12"
+    ],
+    "correct": 2
+  },
+  {
+    "id": "fraga-06",
+    "question": "Vilket grundämne har det kemiska tecknet Fe?",
+    "options": [
+      "Fluor",
+      "Järn",
+      "Fosfor",
+      "Bly"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "fraga-07",
+    "question": "Vilket är världens största hav?",
+    "options": [
+      "Atlanten",
+      "Indiska oceanen",
+      "Stilla havet",
+      "Norra ishavet"
+    ],
+    "correct": 2
+  },
+  {
+    "id": "fraga-08",
+    "question": "Vilken planet kallas den röda planeten?",
+    "options": [
+      "Venus",
+      "Mars",
+      "Jupiter",
+      "Saturnus"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "fraga-09",
+    "question": "I vilken stad står klocktornet Big Ben?",
+    "options": [
+      "London",
+      "Dublin",
+      "Edinburgh",
+      "Manchester"
+    ],
+    "correct": 0
+  },
+  {
+    "id": "fraga-10",
+    "question": "Vilket år landade människan på månen för första gången?",
+    "options": [
+      "1965",
+      "1969",
+      "1972",
+      "1975"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "fraga-11",
+    "question": "Vem skrev Pippi Långstrump?",
+    "options": [
+      "Elsa Beskow",
+      "Astrid Lindgren",
+      "Selma Lagerlöf",
+      "Maria Gripe"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "fraga-12",
+    "question": "Vilket land vann herrarnas fotbolls-VM 2022?",
+    "options": [
+      "Frankrike",
+      "Brasilien",
+      "Argentina",
+      "Kroatien"
+    ],
+    "correct": 2
+  },
+  {
+    "id": "fraga-13",
+    "question": "Vad heter Norges huvudstad?",
+    "options": [
+      "Bergen",
+      "Oslo",
+      "Trondheim",
+      "Stavanger"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "fraga-14",
+    "question": "Vilket är världens största djur?",
+    "options": [
+      "Afrikansk elefant",
+      "Valhaj",
+      "Blåval",
+      "Kaskelot"
+    ],
+    "correct": 2
+  },
+  {
+    "id": "fraga-15",
+    "question": "Hur många grader är en rät vinkel?",
+    "options": [
+      "45",
+      "90",
+      "180",
+      "360"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "fraga-16",
+    "question": "Vem uppfann dynamiten?",
+    "options": [
+      "Alfred Nobel",
+      "Anders Celsius",
+      "Carl von Linné",
+      "Thomas Edison"
+    ],
+    "correct": 0
+  },
+  {
+    "id": "fraga-17",
+    "question": "Vilken valuta används i Danmark?",
+    "options": [
+      "Euro",
+      "Danska kronor",
+      "Pund",
+      "Gulden"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "fraga-18",
+    "question": "Vilken är den minsta planeten i vårt solsystem?",
+    "options": [
+      "Mars",
+      "Merkurius",
+      "Venus",
+      "Pluto"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "fraga-19",
+    "question": "Vilket år blev Sverige medlem i EU?",
+    "options": [
+      "1991",
+      "1995",
+      "1999",
+      "2001"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "fraga-20",
+    "question": "Vad heter Spaniens huvudstad?",
+    "options": [
+      "Barcelona",
+      "Sevilla",
+      "Madrid",
+      "Valencia"
+    ],
+    "correct": 2
+  },
+  {
+    "id": "fraga-21",
+    "question": "Hur många strängar har en vanlig gitarr?",
+    "options": [
+      "4",
+      "5",
+      "6",
+      "7"
+    ],
+    "correct": 2
+  },
+  {
+    "id": "fraga-22",
+    "question": "Vilket instrument finns i en stråkkvartett förutom två violiner och en viola?",
+    "options": [
+      "Kontrabas",
+      "Cello",
+      "Harpa",
+      "Gitarr"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "fraga-23",
+    "question": "I vilken småländsk ort grundades IKEA?",
+    "options": [
+      "Älmhult",
+      "Agunnaryd",
+      "Ljungby",
+      "Växjö"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "fraga-24",
+    "question": "Vad står H:et för i klädkedjan H&M?",
+    "options": [
+      "Hans",
+      "Hennes",
+      "Hemma",
+      "Helsingborg"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "fraga-25",
+    "question": "Vad heter Jupiters största måne?",
+    "options": [
+      "Europa",
+      "Io",
+      "Ganymedes",
+      "Titan"
+    ],
+    "correct": 2
+  },
+  {
+    "id": "fraga-26",
+    "question": "Vem skrev romanen Röda rummet?",
+    "options": [
+      "Selma Lagerlöf",
+      "Hjalmar Söderberg",
+      "August Strindberg",
+      "Vilhelm Moberg"
+    ],
+    "correct": 2
+  },
+  {
+    "id": "fraga-27",
+    "question": "Vilket år föll Berlinmuren?",
+    "options": [
+      "1987",
+      "1989",
+      "1991",
+      "1993"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "fraga-28",
+    "question": "Hur många ben har en insekt?",
+    "options": [
+      "4",
+      "6",
+      "8",
+      "10"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "fraga-29",
+    "question": "Vilken gas tar växterna upp ur luften vid fotosyntesen?",
+    "options": [
+      "Syre",
+      "Kväve",
+      "Koldioxid",
+      "Väte"
+    ],
+    "correct": 2
+  },
+  {
+    "id": "fraga-30",
+    "question": "I vilket land ligger inkastaden Machu Picchu?",
+    "options": [
+      "Mexiko",
+      "Peru",
+      "Chile",
+      "Bolivia"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "fraga-31",
+    "question": "Vem var USA:s förste president?",
+    "options": [
+      "Abraham Lincoln",
+      "Thomas Jefferson",
+      "George Washington",
+      "John Adams"
+    ],
+    "correct": 2
+  },
+  {
+    "id": "fraga-32",
+    "question": "Vilket är Sveriges högsta berg?",
+    "options": [
+      "Sarektjåkkå",
+      "Kebnekaise",
+      "Helags",
+      "Åreskutan"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "fraga-33",
+    "question": "Hur många minuter är en fotbollsmatch, utan förlängning och tillägg?",
+    "options": [
+      "80",
+      "90",
+      "100",
+      "120"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "fraga-34",
+    "question": "Vad mäts i enheten ampere?",
+    "options": [
+      "Spänning",
+      "Effekt",
+      "Elektrisk ström",
+      "Motstånd"
+    ],
+    "correct": 2
+  },
+  {
+    "id": "fraga-35",
+    "question": "Vilket land sägs ha flest sjöar i världen?",
+    "options": [
+      "Finland",
+      "Sverige",
+      "Ryssland",
+      "Kanada"
+    ],
+    "correct": 3
+  },
+  {
+    "id": "fraga-36",
+    "question": "Vilken stad kallas den eviga staden?",
+    "options": [
+      "Aten",
+      "Rom",
+      "Jerusalem",
+      "Paris"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "fraga-37",
+    "question": "Vilket organ renar blodet från gifter?",
+    "options": [
+      "Levern",
+      "Lungorna",
+      "Hjärtat",
+      "Magsäcken"
+    ],
+    "correct": 0
+  },
+  {
+    "id": "fraga-38",
+    "question": "Vem komponerade De fyra årstiderna?",
+    "options": [
+      "Mozart",
+      "Bach",
+      "Vivaldi",
+      "Beethoven"
+    ],
+    "correct": 2
+  },
+  {
+    "id": "fraga-39",
+    "question": "Vilket år sjönk Titanic?",
+    "options": [
+      "1905",
+      "1912",
+      "1918",
+      "1923"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "fraga-40",
+    "question": "Vilken fågel är Sveriges nationalfågel?",
+    "options": [
+      "Koltrast",
+      "Kungsörn",
+      "Gråsparv",
+      "Talgoxe"
+    ],
+    "correct": 0
+  },
+  {
+    "id": "fraga-41",
+    "question": "Vilken blomma är Sveriges nationalblomma?",
+    "options": [
+      "Blåklint",
+      "Prästkrage",
+      "Linnea",
+      "Liljekonvalj"
+    ],
+    "correct": 2
+  },
+  {
+    "id": "fraga-42",
+    "question": "Vad heter Finlands huvudstad på svenska?",
+    "options": [
+      "Åbo",
+      "Helsingfors",
+      "Tammerfors",
+      "Uleåborg"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "fraga-43",
+    "question": "Vilket land har formen av en stövel?",
+    "options": [
+      "Grekland",
+      "Italien",
+      "Portugal",
+      "Kroatien"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "fraga-44",
+    "question": "Vilket grundämne har det kemiska tecknet Au?",
+    "options": [
+      "Silver",
+      "Guld",
+      "Aluminium",
+      "Argon"
+    ],
+    "correct": 1
+  }
+]

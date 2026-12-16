@@ -6,6 +6,11 @@ import { ResanView } from "./rounds/Resan";
 import { Topp10View } from "./rounds/Topp10";
 import { TidslinjenView } from "./rounds/Tidslinjen";
 import { FinalView, FinishedView, TiebreakView } from "./rounds/Final";
+import { ProcentenView } from "./rounds/Procenten";
+import { BrainView } from "./rounds/Hjarnslappet";
+import { TrustView } from "./rounds/Litar";
+import { DuelView } from "./rounds/Duellen";
+import { PingView } from "./rounds/Pingpong";
 
 export interface Props {
   code: string;
@@ -22,6 +27,7 @@ export interface Ctx {
   teamName: (id: string) => string;
   teamColor: (id: string) => string;
   captainName: (teamId: string) => string;
+  playerName: (playerId: string) => string;
   amCaptainOf: (teamId: string) => boolean;
 }
 
@@ -58,6 +64,7 @@ export function GameScreen(props: Props) {
       const cid = view.teams.find((t) => t.id === teamId)?.captainId;
       return view.players.find((p) => p.id === cid)?.name ?? "kaptenen";
     },
+    playerName: (id) => view.players.find((p) => p.id === id)?.name ?? "?",
     amCaptainOf: (teamId) => view.me?.teamId === teamId && !!view.me?.isCaptain,
   };
 
@@ -92,9 +99,25 @@ function Phase({ ctx }: { ctx: Ctx }) {
       return <Choose ctx={ctx} />;
     case "round": {
       const r = view.round!;
-      if (r.kind === "resan") return <ResanView ctx={ctx} r={r} />;
-      if (r.kind === "topp10") return <Topp10View ctx={ctx} r={r} />;
-      return <TidslinjenView ctx={ctx} r={r} />;
+      switch (r.kind) {
+        case "resan":
+          return <ResanView ctx={ctx} r={r} />;
+        case "topp10":
+          return <Topp10View ctx={ctx} r={r} />;
+        case "tidslinjen":
+          return <TidslinjenView ctx={ctx} r={r} />;
+        case "procenten":
+          return <ProcentenView ctx={ctx} r={r} />;
+        case "hjarnslappet":
+          return <BrainView ctx={ctx} r={r} />;
+        case "litar":
+          return <TrustView ctx={ctx} r={r} />;
+        case "duellen":
+          return <DuelView ctx={ctx} r={r} />;
+        case "pingpong":
+          return <PingView ctx={ctx} r={r} />;
+      }
+      return null;
     }
     case "standings":
       return <Standings ctx={ctx} />;
@@ -200,13 +223,13 @@ function Lobby({ ctx, onLeave }: { ctx: Ctx; onLeave: () => void }) {
           )}
           <div className="segmented">
             <span>Längd</span>
-            {[5, 6].map((n) => (
+            {[5, 8].map((n) => (
               <button
                 key={n}
                 className={view.settings.rounds === n ? "active" : ""}
                 onClick={() => send({ type: "setRounds", rounds: n })}
               >
-                {n === 5 ? "Kort (5 omgångar)" : "Standard (6 omgångar)"}
+                {n === 5 ? "Kort (5 omgångar)" : `Standard (${n} omgångar)`}
               </button>
             ))}
           </div>

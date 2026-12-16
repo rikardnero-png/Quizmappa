@@ -1,0 +1,1171 @@
+[
+  {
+    "id": "amne-01",
+    "topic": "Länder i Afrika",
+    "answers": [
+      {
+        "text": "Algeriet"
+      },
+      {
+        "text": "Angola"
+      },
+      {
+        "text": "Benin"
+      },
+      {
+        "text": "Botswana"
+      },
+      {
+        "text": "Burkina Faso"
+      },
+      {
+        "text": "Burundi"
+      },
+      {
+        "text": "Centralafrikanska republiken",
+        "accept": [
+          "CAR"
+        ]
+      },
+      {
+        "text": "Djibouti"
+      },
+      {
+        "text": "Egypten"
+      },
+      {
+        "text": "Ekvatorialguinea"
+      },
+      {
+        "text": "Elfenbenskusten",
+        "accept": [
+          "Côte d'Ivoire"
+        ]
+      },
+      {
+        "text": "Eritrea"
+      },
+      {
+        "text": "Eswatini",
+        "accept": [
+          "Swaziland"
+        ]
+      },
+      {
+        "text": "Etiopien"
+      },
+      {
+        "text": "Gabon"
+      },
+      {
+        "text": "Gambia"
+      },
+      {
+        "text": "Ghana"
+      },
+      {
+        "text": "Guinea"
+      },
+      {
+        "text": "Guinea-Bissau"
+      },
+      {
+        "text": "Kamerun"
+      },
+      {
+        "text": "Kap Verde"
+      },
+      {
+        "text": "Kenya"
+      },
+      {
+        "text": "Komorerna"
+      },
+      {
+        "text": "Kongo-Brazzaville",
+        "accept": [
+          "Kongo",
+          "Republiken Kongo"
+        ]
+      },
+      {
+        "text": "Kongo-Kinshasa",
+        "accept": [
+          "DR Kongo",
+          "Demokratiska republiken Kongo",
+          "Kongo Kinshasa"
+        ]
+      },
+      {
+        "text": "Lesotho"
+      },
+      {
+        "text": "Liberia"
+      },
+      {
+        "text": "Libyen"
+      },
+      {
+        "text": "Madagaskar"
+      },
+      {
+        "text": "Malawi"
+      },
+      {
+        "text": "Mali"
+      },
+      {
+        "text": "Marocko"
+      },
+      {
+        "text": "Mauretanien"
+      },
+      {
+        "text": "Mauritius"
+      },
+      {
+        "text": "Moçambique",
+        "accept": [
+          "Mocambique",
+          "Mozambique"
+        ]
+      },
+      {
+        "text": "Namibia"
+      },
+      {
+        "text": "Niger"
+      },
+      {
+        "text": "Nigeria"
+      },
+      {
+        "text": "Rwanda"
+      },
+      {
+        "text": "São Tomé och Príncipe",
+        "accept": [
+          "Sao Tome"
+        ]
+      },
+      {
+        "text": "Senegal"
+      },
+      {
+        "text": "Seychellerna"
+      },
+      {
+        "text": "Sierra Leone"
+      },
+      {
+        "text": "Somalia"
+      },
+      {
+        "text": "Sudan"
+      },
+      {
+        "text": "Sydafrika"
+      },
+      {
+        "text": "Sydsudan"
+      },
+      {
+        "text": "Tanzania"
+      },
+      {
+        "text": "Tchad"
+      },
+      {
+        "text": "Togo"
+      },
+      {
+        "text": "Tunisien"
+      },
+      {
+        "text": "Uganda"
+      },
+      {
+        "text": "Zambia"
+      },
+      {
+        "text": "Zimbabwe"
+      }
+    ]
+  },
+  {
+    "id": "amne-02",
+    "topic": "Länder i Europa",
+    "answers": [
+      {
+        "text": "Albanien"
+      },
+      {
+        "text": "Andorra"
+      },
+      {
+        "text": "Belgien"
+      },
+      {
+        "text": "Bosnien och Hercegovina"
+      },
+      {
+        "text": "Bulgarien"
+      },
+      {
+        "text": "Cypern"
+      },
+      {
+        "text": "Danmark"
+      },
+      {
+        "text": "Estland"
+      },
+      {
+        "text": "Finland"
+      },
+      {
+        "text": "Frankrike"
+      },
+      {
+        "text": "Grekland"
+      },
+      {
+        "text": "Irland"
+      },
+      {
+        "text": "Island"
+      },
+      {
+        "text": "Italien"
+      },
+      {
+        "text": "Kosovo"
+      },
+      {
+        "text": "Kroatien"
+      },
+      {
+        "text": "Lettland"
+      },
+      {
+        "text": "Liechtenstein"
+      },
+      {
+        "text": "Litauen"
+      },
+      {
+        "text": "Luxemburg"
+      },
+      {
+        "text": "Malta"
+      },
+      {
+        "text": "Moldavien",
+        "accept": [
+          "Moldova"
+        ]
+      },
+      {
+        "text": "Monaco"
+      },
+      {
+        "text": "Montenegro"
+      },
+      {
+        "text": "Nederländerna",
+        "accept": [
+          "Holland"
+        ]
+      },
+      {
+        "text": "Nordmakedonien"
+      },
+      {
+        "text": "Norge"
+      },
+      {
+        "text": "Polen"
+      },
+      {
+        "text": "Portugal"
+      },
+      {
+        "text": "Rumänien"
+      },
+      {
+        "text": "Ryssland"
+      },
+      {
+        "text": "San Marino"
+      },
+      {
+        "text": "Schweiz"
+      },
+      {
+        "text": "Serbien"
+      },
+      {
+        "text": "Slovakien"
+      },
+      {
+        "text": "Slovenien"
+      },
+      {
+        "text": "Spanien"
+      },
+      {
+        "text": "Storbritannien",
+        "accept": [
+          "England",
+          "UK",
+          "Förenade kungariket"
+        ]
+      },
+      {
+        "text": "Sverige"
+      },
+      {
+        "text": "Tjeckien",
+        "accept": [
+          "Tjeckiska republiken"
+        ]
+      },
+      {
+        "text": "Tyskland"
+      },
+      {
+        "text": "Ukraina"
+      },
+      {
+        "text": "Ungern"
+      },
+      {
+        "text": "Vatikanstaten",
+        "accept": [
+          "Vatikanen"
+        ]
+      },
+      {
+        "text": "Belarus",
+        "accept": [
+          "Vitryssland"
+        ]
+      },
+      {
+        "text": "Österrike",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "amne-03",
+    "topic": "Huvudstäder i Europa",
+    "answers": [
+      {
+        "text": "Stockholm"
+      },
+      {
+        "text": "Oslo"
+      },
+      {
+        "text": "Köpenhamn"
+      },
+      {
+        "text": "Helsingfors",
+        "accept": [
+          "Helsinki"
+        ]
+      },
+      {
+        "text": "Reykjavik",
+        "accept": [
+          "Reykjavík"
+        ]
+      },
+      {
+        "text": "Tallinn"
+      },
+      {
+        "text": "Riga"
+      },
+      {
+        "text": "Vilnius"
+      },
+      {
+        "text": "Warszawa"
+      },
+      {
+        "text": "Berlin"
+      },
+      {
+        "text": "Amsterdam"
+      },
+      {
+        "text": "Bryssel",
+        "accept": [
+          "Brussels"
+        ]
+      },
+      {
+        "text": "Luxemburg"
+      },
+      {
+        "text": "Paris"
+      },
+      {
+        "text": "London"
+      },
+      {
+        "text": "Dublin"
+      },
+      {
+        "text": "Madrid"
+      },
+      {
+        "text": "Lissabon"
+      },
+      {
+        "text": "Rom"
+      },
+      {
+        "text": "Bern"
+      },
+      {
+        "text": "Wien"
+      },
+      {
+        "text": "Prag"
+      },
+      {
+        "text": "Bratislava"
+      },
+      {
+        "text": "Budapest"
+      },
+      {
+        "text": "Ljubljana"
+      },
+      {
+        "text": "Zagreb"
+      },
+      {
+        "text": "Belgrad"
+      },
+      {
+        "text": "Sarajevo"
+      },
+      {
+        "text": "Podgorica"
+      },
+      {
+        "text": "Tirana"
+      },
+      {
+        "text": "Skopje"
+      },
+      {
+        "text": "Sofia"
+      },
+      {
+        "text": "Bukarest"
+      },
+      {
+        "text": "Aten",
+        "accept": [
+          "Athen"
+        ]
+      },
+      {
+        "text": "Valletta"
+      },
+      {
+        "text": "Nicosia"
+      },
+      {
+        "text": "Chisinău"
+      },
+      {
+        "text": "Kiev"
+      },
+      {
+        "text": "Minsk",
+        "accept": []
+      },
+      {
+        "text": "Moskva"
+      },
+      {
+        "text": "Andorra la Vella"
+      },
+      {
+        "text": "Monaco"
+      },
+      {
+        "text": "San Marino"
+      },
+      {
+        "text": "Vaduz"
+      },
+      {
+        "text": "Pristina"
+      }
+    ]
+  },
+  {
+    "id": "amne-04",
+    "topic": "Sveriges landskap",
+    "answers": [
+      {
+        "text": "Skåne"
+      },
+      {
+        "text": "Blekinge"
+      },
+      {
+        "text": "Halland"
+      },
+      {
+        "text": "Småland"
+      },
+      {
+        "text": "Öland"
+      },
+      {
+        "text": "Gotland"
+      },
+      {
+        "text": "Östergötland"
+      },
+      {
+        "text": "Västergötland"
+      },
+      {
+        "text": "Bohuslän"
+      },
+      {
+        "text": "Dalsland"
+      },
+      {
+        "text": "Värmland"
+      },
+      {
+        "text": "Närke"
+      },
+      {
+        "text": "Västmanland"
+      },
+      {
+        "text": "Södermanland"
+      },
+      {
+        "text": "Uppland"
+      },
+      {
+        "text": "Dalarna"
+      },
+      {
+        "text": "Gästrikland"
+      },
+      {
+        "text": "Hälsingland"
+      },
+      {
+        "text": "Härjedalen"
+      },
+      {
+        "text": "Jämtland"
+      },
+      {
+        "text": "Medelpad"
+      },
+      {
+        "text": "Ångermanland"
+      },
+      {
+        "text": "Västerbotten"
+      },
+      {
+        "text": "Norrbotten"
+      },
+      {
+        "text": "Lappland"
+      }
+    ]
+  },
+  {
+    "id": "amne-05",
+    "topic": "Sveriges län",
+    "answers": [
+      {
+        "text": "Stockholms län",
+        "accept": [
+          "Stockholm"
+        ]
+      },
+      {
+        "text": "Uppsala län",
+        "accept": [
+          "Uppsala"
+        ]
+      },
+      {
+        "text": "Södermanlands län",
+        "accept": [
+          "Södermanland"
+        ]
+      },
+      {
+        "text": "Östergötlands län",
+        "accept": [
+          "Östergötland"
+        ]
+      },
+      {
+        "text": "Jönköpings län",
+        "accept": [
+          "Jönköping"
+        ]
+      },
+      {
+        "text": "Kronobergs län",
+        "accept": [
+          "Kronoberg"
+        ]
+      },
+      {
+        "text": "Kalmar län",
+        "accept": [
+          "Kalmar"
+        ]
+      },
+      {
+        "text": "Gotlands län",
+        "accept": [
+          "Gotland"
+        ]
+      },
+      {
+        "text": "Blekinge län",
+        "accept": [
+          "Blekinge"
+        ]
+      },
+      {
+        "text": "Skåne län",
+        "accept": [
+          "Skåne"
+        ]
+      },
+      {
+        "text": "Hallands län",
+        "accept": [
+          "Halland"
+        ]
+      },
+      {
+        "text": "Västra Götalands län",
+        "accept": [
+          "Västra Götaland"
+        ]
+      },
+      {
+        "text": "Värmlands län",
+        "accept": [
+          "Värmland"
+        ]
+      },
+      {
+        "text": "Örebro län",
+        "accept": [
+          "Örebro"
+        ]
+      },
+      {
+        "text": "Västmanlands län",
+        "accept": [
+          "Västmanland"
+        ]
+      },
+      {
+        "text": "Dalarnas län",
+        "accept": [
+          "Dalarna"
+        ]
+      },
+      {
+        "text": "Gävleborgs län",
+        "accept": [
+          "Gävleborg"
+        ]
+      },
+      {
+        "text": "Västernorrlands län",
+        "accept": [
+          "Västernorrland"
+        ]
+      },
+      {
+        "text": "Jämtlands län",
+        "accept": [
+          "Jämtland"
+        ]
+      },
+      {
+        "text": "Västerbottens län",
+        "accept": [
+          "Västerbotten"
+        ]
+      },
+      {
+        "text": "Norrbottens län",
+        "accept": [
+          "Norrbotten"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amne-06",
+    "topic": "USA:s delstater",
+    "answers": [
+      {
+        "text": "Alabama"
+      },
+      {
+        "text": "Alaska"
+      },
+      {
+        "text": "Arizona"
+      },
+      {
+        "text": "Arkansas"
+      },
+      {
+        "text": "Kalifornien",
+        "accept": [
+          "California"
+        ]
+      },
+      {
+        "text": "Colorado",
+        "accept": []
+      },
+      {
+        "text": "Connecticut"
+      },
+      {
+        "text": "Delaware"
+      },
+      {
+        "text": "Florida"
+      },
+      {
+        "text": "Georgia"
+      },
+      {
+        "text": "Hawaii"
+      },
+      {
+        "text": "Idaho"
+      },
+      {
+        "text": "Illinois"
+      },
+      {
+        "text": "Indiana"
+      },
+      {
+        "text": "Iowa"
+      },
+      {
+        "text": "Kansas"
+      },
+      {
+        "text": "Kentucky"
+      },
+      {
+        "text": "Louisiana"
+      },
+      {
+        "text": "Maine"
+      },
+      {
+        "text": "Maryland"
+      },
+      {
+        "text": "Massachusetts"
+      },
+      {
+        "text": "Michigan"
+      },
+      {
+        "text": "Minnesota"
+      },
+      {
+        "text": "Mississippi"
+      },
+      {
+        "text": "Missouri"
+      },
+      {
+        "text": "Montana"
+      },
+      {
+        "text": "Nebraska"
+      },
+      {
+        "text": "Nevada"
+      },
+      {
+        "text": "New Hampshire"
+      },
+      {
+        "text": "New Jersey"
+      },
+      {
+        "text": "New Mexico"
+      },
+      {
+        "text": "New York"
+      },
+      {
+        "text": "North Carolina",
+        "accept": [
+          "Nordkarolina"
+        ]
+      },
+      {
+        "text": "North Dakota",
+        "accept": [
+          "Norddakota"
+        ]
+      },
+      {
+        "text": "Ohio"
+      },
+      {
+        "text": "Oklahoma"
+      },
+      {
+        "text": "Oregon"
+      },
+      {
+        "text": "Pennsylvania"
+      },
+      {
+        "text": "Rhode Island"
+      },
+      {
+        "text": "South Carolina",
+        "accept": [
+          "Sydkarolina"
+        ]
+      },
+      {
+        "text": "South Dakota",
+        "accept": [
+          "Syddakota"
+        ]
+      },
+      {
+        "text": "Tennessee"
+      },
+      {
+        "text": "Texas"
+      },
+      {
+        "text": "Utah"
+      },
+      {
+        "text": "Vermont"
+      },
+      {
+        "text": "Virginia"
+      },
+      {
+        "text": "Washington"
+      },
+      {
+        "text": "West Virginia",
+        "accept": [
+          "Västvirginia"
+        ]
+      },
+      {
+        "text": "Wisconsin"
+      },
+      {
+        "text": "Wyoming"
+      }
+    ]
+  },
+  {
+    "id": "amne-07",
+    "topic": "Bilmärken",
+    "open": true,
+    "answers": [
+      {
+        "text": "Volvo"
+      },
+      {
+        "text": "Saab"
+      },
+      {
+        "text": "Volkswagen"
+      },
+      {
+        "text": "Audi"
+      },
+      {
+        "text": "BMW"
+      },
+      {
+        "text": "Mercedes-Benz"
+      },
+      {
+        "text": "Porsche"
+      },
+      {
+        "text": "Opel"
+      },
+      {
+        "text": "Ford"
+      },
+      {
+        "text": "Chevrolet"
+      },
+      {
+        "text": "Tesla"
+      },
+      {
+        "text": "Toyota"
+      },
+      {
+        "text": "Honda"
+      },
+      {
+        "text": "Nissan"
+      },
+      {
+        "text": "Mazda"
+      },
+      {
+        "text": "Subaru"
+      },
+      {
+        "text": "Mitsubishi"
+      },
+      {
+        "text": "Suzuki"
+      },
+      {
+        "text": "Lexus"
+      },
+      {
+        "text": "Hyundai"
+      },
+      {
+        "text": "Kia"
+      },
+      {
+        "text": "Peugeot"
+      },
+      {
+        "text": "Renault"
+      },
+      {
+        "text": "Citroën"
+      },
+      {
+        "text": "Fiat"
+      },
+      {
+        "text": "Ferrari"
+      },
+      {
+        "text": "Lamborghini"
+      },
+      {
+        "text": "Alfa Romeo"
+      },
+      {
+        "text": "Maserati"
+      },
+      {
+        "text": "Skoda"
+      },
+      {
+        "text": "Seat"
+      },
+      {
+        "text": "Jaguar"
+      },
+      {
+        "text": "Land Rover"
+      },
+      {
+        "text": "Mini"
+      },
+      {
+        "text": "Rolls-Royce"
+      },
+      {
+        "text": "Bentley"
+      },
+      {
+        "text": "Aston Martin"
+      },
+      {
+        "text": "Dacia"
+      },
+      {
+        "text": "Jeep"
+      },
+      {
+        "text": "Dodge"
+      },
+      {
+        "text": "Cadillac"
+      },
+      {
+        "text": "Polestar"
+      },
+      {
+        "text": "Lotus"
+      },
+      {
+        "text": "Bugatti"
+      },
+      {
+        "text": "Koenigsegg"
+      }
+    ]
+  },
+  {
+    "id": "amne-08",
+    "topic": "Frukter och bär",
+    "open": true,
+    "answers": [
+      {
+        "text": "Äpple"
+      },
+      {
+        "text": "Päron"
+      },
+      {
+        "text": "Banan"
+      },
+      {
+        "text": "Apelsin"
+      },
+      {
+        "text": "Citron"
+      },
+      {
+        "text": "Lime"
+      },
+      {
+        "text": "Mandarin"
+      },
+      {
+        "text": "Grapefrukt"
+      },
+      {
+        "text": "Ananas"
+      },
+      {
+        "text": "Mango"
+      },
+      {
+        "text": "Papaya"
+      },
+      {
+        "text": "Kiwi"
+      },
+      {
+        "text": "Druva"
+      },
+      {
+        "text": "Persika"
+      },
+      {
+        "text": "Nektarin"
+      },
+      {
+        "text": "Plommon"
+      },
+      {
+        "text": "Körsbär"
+      },
+      {
+        "text": "Jordgubbe"
+      },
+      {
+        "text": "Hallon"
+      },
+      {
+        "text": "Blåbär"
+      },
+      {
+        "text": "Lingon"
+      },
+      {
+        "text": "Hjortron"
+      },
+      {
+        "text": "Björnbär"
+      },
+      {
+        "text": "Vinbär"
+      },
+      {
+        "text": "Krusbär"
+      },
+      {
+        "text": "Tranbär"
+      },
+      {
+        "text": "Vattenmelon"
+      },
+      {
+        "text": "Melon"
+      },
+      {
+        "text": "Fikon"
+      },
+      {
+        "text": "Dadel"
+      },
+      {
+        "text": "Granatäpple"
+      },
+      {
+        "text": "Passionsfrukt"
+      },
+      {
+        "text": "Aprikos"
+      },
+      {
+        "text": "Avokado"
+      },
+      {
+        "text": "Kokosnöt"
+      },
+      {
+        "text": "Lychee"
+      },
+      {
+        "text": "Clementin"
+      },
+      {
+        "text": "Nypon"
+      },
+      {
+        "text": "Smultron"
+      },
+      {
+        "text": "Åkerbär"
+      }
+    ]
+  }
+]

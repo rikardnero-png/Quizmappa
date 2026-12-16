@@ -1,0 +1,149 @@
+import { describe, expect, it } from "vitest";
+import { bank } from "../shared/bank";
+import { SECONDS, viewFor } from "../shared/game";
+import { isPercentCorrect } from "../shared/categories/procenten";
+import type { BrainRound, DuelRound, PercentRound, PingRound, TrustRound } from "../shared/types";
+import { Harness } from "./harness";
+
+const score = (h: Harness, id: string) => h.s.teams.find((t) => t.id === id)!.score;
+
+/** Lag t1 har två spelare (a1, a2), lag t2 en (b1). */
+function started() {
+  return Harness.started();
+}
+
+describe("Procenten", () => {
+  it("svårare nivå ger fler poäng, och andras frågor syns inte", () => {
+    const h = started();
+    h.choose("procenten");
+    h.act(h.captain("t1"), { type: "percentLevel", level: 10 });
+    h.act(h.captain("t2"), { type: "percentLevel", level: 90 });
+    const r = h.s.round as PercentRound;
+    expect(r.step).toBe("answer");
+    const v = viewFor(h.s, "b1", bank, h.now).round as any;
+    expect(v.teams.t1.puzzle).toBeUndefined();
+    expect(v.teams.t2.puzzle).toBeDefined();
+    const p1 = bank.puzzles.find((p) => p.id === r.teams.t1.puzzleId)!;
+    h.act(h.captain("t1"), { type: "percentAnswer", text: p1.answer });
+    h.act(h.captain("t2"), { type: "percentAnswer", text: "nej" });
+    expect((h.s.round as PercentRound).step).toBe("reveal");
+    h.next();
+    expect((h.s.round as PercentRound).step).toBe("level");
+    h.wait(SECONDS.percentLevel);
+    h.wait(SECONDS.percentAnswer);
+    h.next();
+    expect(h.s.phase).toBe("standings");
+    expect(score(h, "t1")).toBeGreaterThanOrEqual(4);
+  });
+
+  it("rättar tal snällt", () => {
+    const p = bank.puzzles.find((x) => x.answer === "7,5")!;
+    expect(isPercentCorrect(p, "7.5")).toBe(true);
+    expect(isPercentCorrect(p, "7,5 grader")).toBe(false);
+    const t = bank.puzzles.find((x) => x.answer === "11:25")!;
+    expect(isPercentCorrect(t, "11.25")).toBe(true);
+    expect(isPercentCorrect(t, "11:25")).toBe(true);
+    const n = bank.puzzles.find((x) => x.answer === "3600")!;
+    expect(isPercentCorrect(n, "3 600")).toBe(true);
+  });
+});
+
+describe("Hjärnsläppet", () => {
+  it("+1 för rätt, −1 för fel, 0 utan svar, och nästa fråga kommer direkt", () => {
+    const h = started();
+    h.choose("hjarnslappet");
+    const r = () => h.s.round as BrainRound;
+    const q = (i: number) => bank.brain.find((b) => b.id === r().questions[i])!;
+    h.act(h.captain("t1"), { type: "brainAnswer", option: q(0).correct });
+    h.act(h.captain("t2"), { type: "brainAnswer", option: 1 - q(0).correct });
+    expect(r().index).toBe(1);
+    h.act(h.captain("t1"), { type: "brainAnswer", option: q(1).correct });
+    h.wait(SECONDS.brainQuestion);
+    h.wait(SECONDS.brainQuestion);
+    h.wait(SECONDS.brainQuestion);
+    h.wait(SECONDS.brainQuestion);
+    expect(r().step).toBe("reveal");
+    h.next();
+    expect(score(h, "t1")).toBe(2);
+    expect(score(h, "t2")).toBe(-1);
+  });
+});
+
+describe("Litar ni på mig?", () => {
+  it("en svarar i hemlighet, kaptenen gissar, ensamlag får poäng för rätt svar", () => {
+    const h = started();
+    h.choose("litar");
+    const r = () => h.s.round as TrustRound;
+    const t1 = r().teams.t1;
+    expect(t1.solo).toBe(false);
+    expect(t1.answererId).not.toBe(h.captain("t1"));
+    expect(r().teams.t2.solo).toBe(true);
+    const q1 = bank.trivia.find((q) => q.id === t1.questionId)!;
+    h.act(t1.answererId, { type: "trustAnswer", option: q1.correct });
+    const captainView = viewFor(h.s, h.captain("t1"), bank, h.now).round as any;
+    expect(captainView.teams.t1.answer).toBeUndefined();
+    expect(captainView.teams.t1.correct).toBeUndefined();
+    h.act(h.captain("t1"), { type: "trustGuess", guess: "right" });
+    const q2 = bank.trivia.find((q) => q.id === r().teams.t2.questionId)!;
+    h.act("b1", { type: "trustAnswer", option: q2.correct });
+    expect(r().step).toBe("reveal");
+    h.next();
+    expect(score(h, "t1")).toBe(3);
+    expect(score(h, "t2")).toBe(2);
+  });
+});
+
+describe("Duellen", () => {
+  it("snabbast rätt vinner frågan, fel låser ute, först till tre vinner", () => {
+    const h = started();
+    h.choose("duellen");
+    const r = () => h.s.round as DuelRound;
+    const q = () => bank.trivia.find((x) => x.id === r().questions[r().index])!;
+    const d1 = r().duelists.t1;
+    const d2 = r().duelists.t2;
+    h.act(d2, { type: "duelAnswer", option: (q().correct + 1) % 4 });
+    expect(() => h.act(d2, { type: "duelAnswer", option: q().correct })).toThrow();
+    h.act(d1, { type: "duelAnswer", option: q().correct });
+    expect(r().winner).toBe("t1");
+    for (let i = 0; i < 2; i++) {
+      h.next();
+      h.act(d1, { type: "duelAnswer", option: q().correct });
+    }
+    h.next();
+    expect(r().step).toBe("done");
+    h.next();
+    expect(score(h, "t1")).toBe(3);
+    expect(score(h, "t2")).toBe(0);
+  });
+});
+
+describe("Ping-pong", () => {
+  it("lagen turas om, upprepning åker ut, okända svar döms av nästa lag", () => {
+    const h = started();
+    h.s.chooserIndex = 0;
+    h.choose("pingpong");
+    const r = () => h.s.round as PingRound;
+    const topic = bank.topics.find((t) => t.id === r().topicId)!;
+    const first = r().turnTeamId;
+    const second = first === "t1" ? "t2" : "t1";
+    h.act(h.captain(first), { type: "pingAnswer", text: topic.answers[0].text });
+    expect(r().turnTeamId).toBe(second);
+    h.act(h.captain(second), { type: "pingAnswer", text: "Något helt påhittat" });
+    expect(r().step).toBe("judge");
+    expect(r().pending?.judgeTeamId).toBe(first);
+    h.act(h.captain(first), { type: "pingJudge", ok: true });
+    expect(r().turnTeamId).toBe(first);
+    h.act(h.captain(first), { type: "pingAnswer", text: topic.answers[0].text });
+    expect(r().step).toBe("done");
+    h.next();
+    expect(score(h, second)).toBe(3);
+  });
+
+  it("tiden ute åker ut", () => {
+    const h = started();
+    h.choose("pingpong");
+    const first = (h.s.round as PingRound).turnTeamId;
+    h.wait(SECONDS.pingAnswer);
+    expect((h.s.round as PingRound).out).toEqual([{ teamId: first, reason: "time" }]);
+  });
+});

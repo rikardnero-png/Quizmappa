@@ -1,4 +1,9 @@
 import { bestMatch, matches } from "./text";
+import { percentAnswer, percentDeadline, percentLevel, percentView, startProcenten } from "./categories/procenten";
+import { brainAnswer, brainDeadline, brainView, startBrain } from "./categories/hjarnslappet";
+import { startTrust, trustAnswer, trustDeadline, trustGuess, trustView } from "./categories/litar";
+import { duelAnswer, duelDeadline, duelView, startDuel } from "./categories/duellen";
+import { pingAnswer, pingDeadline, pingJudge, pingView, startPing } from "./categories/pingpong";
 import {
   CATEGORY_IDS,
   CATEGORY_INFO,
@@ -19,8 +24,8 @@ import {
 
 export const MAX_TEAMS = 4;
 export const MAX_PLAYERS_PER_TEAM = 4;
-export const MAX_USES_PER_CATEGORY = 2;
-export const ROUND_OPTIONS = [5, 6];
+export const MAX_USES_PER_CATEGORY = 1;
+export const ROUND_OPTIONS = [5, 8];
 export const RESAN_POINTS = [10, 8, 6, 4, 2];
 export const TIMELINE_EVENTS_PER_ROUND = 6;
 
@@ -39,6 +44,13 @@ export const SECONDS = {
   finalBet: 60,
   finalQuestion: 60,
   tiebreakQuestion: 60,
+  percentLevel: 60,
+  percentAnswer: 60,
+  brainQuestion: 60,
+  trustAnswer: 60,
+  duelQuestion: 60,
+  pingAnswer: 60,
+  pingJudge: 60,
 };
 
 const TEAM_PRESETS = [
@@ -56,13 +68,17 @@ export interface Ctx {
 
 export class GameError extends Error {}
 
-function fail(message: string): never {
+export function fail(message: string): never {
   throw new GameError(message);
 }
 
-const ms = (seconds: number) => seconds * 1000;
+export const ms = (seconds: number) => seconds * 1000;
 
 // ---------- Skapa spel ----------
+
+function emptyUses(): Record<CategoryId, number> {
+  return Object.fromEntries(CATEGORY_IDS.map((c) => [c, 0])) as Record<CategoryId, number>;
+}
 
 export function createGame(code: string, now: number): GameState {
   return {
@@ -74,7 +90,7 @@ export function createGame(code: string, now: number): GameState {
     phase: "lobby",
     roundNo: 0,
     chooserIndex: 0,
-    categoryUses: { resan: 0, topp10: 0, tidslinjen: 0 },
+    categoryUses: emptyUses(),
     used: [],
     deadline: null,
     round: null,
@@ -105,23 +121,23 @@ export function captainOf(s: GameState, teamId: string): string | null {
   return members[start].id;
 }
 
-function team(s: GameState, teamId: string): Team {
+export function team(s: GameState, teamId: string): Team {
   return s.teams.find((t) => t.id === teamId) ?? fail("Laget finns inte.");
 }
 
-function player(s: GameState, playerId: string): Player {
+export function player(s: GameState, playerId: string): Player {
   return s.players.find((p) => p.id === playerId) ?? fail("Gå med i spelet först.");
 }
 
 /** Spelarens lag, och kontroll att spelaren är kapten. */
-function captainTeam(s: GameState, playerId: string): string {
+export function captainTeam(s: GameState, playerId: string): string {
   const p = player(s, playerId);
   if (!p.teamId) fail("Du är inte med i något lag.");
   if (captainOf(s, p.teamId) !== playerId) fail("Bara lagets kapten kan svara.");
   return p.teamId;
 }
 
-function pick<T extends { id: string }>(items: T[], s: GameState, ctx: Ctx, exclude: string[] = []): T {
+export function pick<T extends { id: string }>(items: T[], s: GameState, ctx: Ctx, exclude: string[] = []): T {
   const avoid = new Set([...s.used, ...exclude]);
   let pool = items.filter((i) => !avoid.has(i.id));
   if (!pool.length) pool = items.filter((i) => !exclude.includes(i.id));
@@ -131,11 +147,11 @@ function pick<T extends { id: string }>(items: T[], s: GameState, ctx: Ctx, excl
   return item;
 }
 
-function byId<T extends { id: string }>(items: T[], id: string): T {
+export function byId<T extends { id: string }>(items: T[], id: string): T {
   return items.find((i) => i.id === id) ?? fail(`Hittar inte fråga ${id}.`);
 }
 
-function teamIds(s: GameState): string[] {
+export function teamIds(s: GameState): string[] {
   return s.teams.map((t) => t.id);
 }
 
@@ -145,7 +161,7 @@ function chooserTeamId(s: GameState): string | null {
 }
 
 function availableCategories(s: GameState): CategoryId[] {
-  return CATEGORY_IDS.filter((c) => s.categoryUses[c] < MAX_USES_PER_CATEGORY);
+  return CATEGORY_IDS.filter((c) => (s.categoryUses[c] ?? 0) < MAX_USES_PER_CATEGORY);
 }
 
 // ---------- Åtgärder från spelarna ----------
@@ -210,6 +226,22 @@ function handle(s: GameState, playerId: string, a: Action, ctx: Ctx): void {
       return timelineDecide(s, playerId, a.cont, ctx);
     case "judge":
       return judge(s, playerId, a.teamId, a.ok, ctx);
+    case "percentLevel":
+      return percentLevel(s, playerId, a.level, ctx);
+    case "percentAnswer":
+      return percentAnswer(s, playerId, a.text, ctx);
+    case "brainAnswer":
+      return brainAnswer(s, playerId, a.option, ctx);
+    case "trustAnswer":
+      return trustAnswer(s, playerId, a.option, ctx);
+    case "trustGuess":
+      return trustGuess(s, playerId, a.guess, ctx);
+    case "duelAnswer":
+      return duelAnswer(s, playerId, a.option, ctx);
+    case "pingAnswer":
+      return pingAnswer(s, playerId, a.text, ctx);
+    case "pingJudge":
+      return pingJudge(s, playerId, a.ok, ctx);
     case "finalBet":
       return finalBet(s, playerId, a.amount, ctx);
     case "finalAnswer":
@@ -230,7 +262,7 @@ function handle(s: GameState, playerId: string, a: Action, ctx: Ctx): void {
         phase: "lobby",
         roundNo: 0,
         chooserIndex: 0,
-        categoryUses: { resan: 0, topp10: 0, tidslinjen: 0 },
+        categoryUses: emptyUses(),
         deadline: null,
         round: null,
         lastRoundResult: null,
@@ -291,8 +323,13 @@ function chooseCategory(s: GameState, playerId: string, category: CategoryId, ct
 }
 
 function startRound(s: GameState, category: CategoryId, ctx: Ctx): void {
-  s.categoryUses[category]++;
+  s.categoryUses[category] = (s.categoryUses[category] ?? 0) + 1;
   s.phase = "round";
+  if (category === "procenten") return startProcenten(s, ctx);
+  if (category === "hjarnslappet") return startBrain(s, ctx);
+  if (category === "litar") return startTrust(s, ctx);
+  if (category === "duellen") return startDuel(s, ctx);
+  if (category === "pingpong") return startPing(s, ctx);
   if (category === "resan") {
     const trip = pick(ctx.bank.trips, s, ctx);
     s.round = { kind: "resan", tripId: trip.id, clueIndex: 0, step: "clues", answers: {} };
@@ -329,7 +366,7 @@ function startRound(s: GameState, category: CategoryId, ctx: Ctx): void {
   }
 }
 
-function endRound(s: GameState, category: CategoryId, deltas: Record<string, number>, ctx: Ctx): void {
+export function endRound(s: GameState, category: CategoryId, deltas: Record<string, number>, ctx: Ctx): void {
   for (const t of s.teams) t.score += deltas[t.id] ?? 0;
   s.lastRoundResult = { category, deltas };
   s.round = null;
@@ -716,8 +753,18 @@ export function isSkippable(s: GameState): boolean {
   if (s.phase === "tiebreak") return s.tiebreak?.step === "reveal";
   if (s.phase !== "round" || !s.round) return false;
   const r = s.round;
-  if (r.kind === "resan") return r.step === "reveal" && !Object.values(r.answers).some((a) => a.verdict === "pending");
-  return r.step === "done";
+  switch (r.kind) {
+    case "resan":
+      return r.step === "reveal" && !Object.values(r.answers).some((a) => a.verdict === "pending");
+    case "procenten":
+    case "hjarnslappet":
+    case "litar":
+      return r.step === "reveal";
+    case "duellen":
+      return r.step === "result" || r.step === "done";
+    default:
+      return r.step === "done";
+  }
 }
 
 /** Kör allt som ska hända när en tidsgräns gått ut. */
@@ -737,9 +784,25 @@ function onDeadline(s: GameState, ctx: Ctx): void {
     }
     case "round": {
       const r = s.round!;
-      if (r.kind === "resan") return resanDeadline(s, r, ctx);
-      if (r.kind === "topp10") return topp10Deadline(s, r, ctx);
-      return timelineDeadline(s, r, ctx);
+      switch (r.kind) {
+        case "resan":
+          return resanDeadline(s, r, ctx);
+        case "topp10":
+          return topp10Deadline(s, r, ctx);
+        case "tidslinjen":
+          return timelineDeadline(s, r, ctx);
+        case "procenten":
+          return percentDeadline(s, r, ctx);
+        case "hjarnslappet":
+          return brainDeadline(s, r, ctx);
+        case "litar":
+          return trustDeadline(s, r, ctx);
+        case "duellen":
+          return duelDeadline(s, r, ctx);
+        case "pingpong":
+          return pingDeadline(s, r, ctx);
+      }
+      return;
     }
     case "standings":
       if (s.roundNo >= s.settings.rounds) return startFinal(s, ctx);
@@ -790,10 +853,10 @@ export function viewFor(s: GameState, playerId: string | null, bank: Bank, now: 
     categories: CATEGORY_IDS.map((id) => ({
       id,
       ...CATEGORY_INFO[id],
-      usesLeft: MAX_USES_PER_CATEGORY - s.categoryUses[id],
+      usesLeft: MAX_USES_PER_CATEGORY - (s.categoryUses[id] ?? 0),
     })),
     currentCategory: s.round?.kind ?? null,
-    round: s.round ? roundView(s, s.round, myTeam, bank) : null,
+    round: s.round ? roundView(s, s.round, myTeam, playerId, bank) : null,
     lastRoundResult: s.lastRoundResult,
     final: finalView(s, myTeam, bank),
     tiebreak: tiebreakView(s, myTeam, bank),
@@ -801,7 +864,25 @@ export function viewFor(s: GameState, playerId: string | null, bank: Bank, now: 
   };
 }
 
-function roundView(s: GameState, r: GameState["round"] & {}, myTeam: string | null, bank: Bank): RoundView {
+function roundView(
+  s: GameState,
+  r: GameState["round"] & {},
+  myTeam: string | null,
+  playerId: string | null,
+  bank: Bank,
+): RoundView {
+  switch (r.kind) {
+    case "procenten":
+      return percentView(r, myTeam, bank);
+    case "hjarnslappet":
+      return brainView(r, myTeam, bank);
+    case "litar":
+      return trustView(r, myTeam, playerId, bank);
+    case "duellen":
+      return duelView(r, bank);
+    case "pingpong":
+      return pingView(s, r, bank);
+  }
   if (r.kind === "resan") {
     const trip = byId(bank.trips, r.tripId);
     const revealed = r.step === "reveal";

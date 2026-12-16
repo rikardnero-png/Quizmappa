@@ -1,6 +1,23 @@
-export type CategoryId = "resan" | "topp10" | "tidslinjen";
+export type CategoryId =
+  | "resan"
+  | "topp10"
+  | "tidslinjen"
+  | "procenten"
+  | "hjarnslappet"
+  | "litar"
+  | "duellen"
+  | "pingpong";
 
-export const CATEGORY_IDS: CategoryId[] = ["resan", "topp10", "tidslinjen"];
+export const CATEGORY_IDS: CategoryId[] = [
+  "resan",
+  "topp10",
+  "tidslinjen",
+  "procenten",
+  "hjarnslappet",
+  "litar",
+  "duellen",
+  "pingpong",
+];
 
 export const CATEGORY_INFO: Record<CategoryId, { name: string; short: string }> = {
   resan: {
@@ -14,6 +31,26 @@ export const CATEGORY_INFO: Record<CategoryId, { name: string; short: string }> 
   tidslinjen: {
     name: "Tidslinjen",
     short: "Placera händelser rätt i tiden. Ett fel och omgångens kort är borta.",
+  },
+  procenten: {
+    name: "Procenten",
+    short: "Logik och matte. Välj själva hur svårt: ju färre som klarar den, desto fler poäng.",
+  },
+  hjarnslappet: {
+    name: "Hjärnsläppet",
+    short: "Fem löjligt enkla frågor. Rätt ger +1, fel ger −1. Det ska svida att missa!",
+  },
+  litar: {
+    name: "Litar ni på mig?",
+    short: "En i laget svarar i hemlighet. Resten gissar om svaret var rätt.",
+  },
+  duellen: {
+    name: "Duellen",
+    short: "Lagens kaptener möts. Snabbast rätt vinner frågan, bäst av fem.",
+  },
+  pingpong: {
+    name: "Ping-pong",
+    short: "Lagen turas om att ge svar inom ett ämne tills någon tar slut.",
   },
 };
 
@@ -52,12 +89,42 @@ export interface TiebreakQuestion {
   unit?: string;
 }
 
+/** Flervalsfråga, används i Hjärnsläppet, Litar ni på mig? och Duellen. */
+export interface ChoiceQuestion {
+  id: string;
+  question: string;
+  options: string[];
+  correct: number;
+}
+
+export type PercentLevel = 90 | 50 | 10 | 1;
+
+export interface PercentPuzzle {
+  id: string;
+  level: PercentLevel;
+  question: string;
+  answer: string;
+  accept?: string[];
+}
+
+export interface PingTopic {
+  id: string;
+  topic: string;
+  /** Öppet ämne: svar som inte finns i listan döms av ett annat lag. */
+  open?: boolean;
+  answers: { text: string; accept?: string[] }[];
+}
+
 export interface Bank {
   trips: Trip[];
   lists: TopList[];
   events: TimelineEvent[];
   finals: FinalQuestion[];
   tiebreaks: TiebreakQuestion[];
+  puzzles: PercentPuzzle[];
+  brain: ChoiceQuestion[];
+  trivia: ChoiceQuestion[];
+  topics: PingTopic[];
 }
 
 // ---------- Spelets tillstånd (bara på servern) ----------
@@ -128,7 +195,63 @@ export interface TimelineRound {
   teams: Record<string, TimelineTeam>;
 }
 
-export type RoundState = ResanRound | Topp10Round | TimelineRound;
+export interface PercentRound {
+  kind: "procenten";
+  question: number; // 0-baserat, vilken fråga i omgången
+  step: "level" | "answer" | "reveal";
+  teams: Record<
+    string,
+    { level: PercentLevel | null; puzzleId: string | null; answer: string | null; correct: boolean | null; total: number }
+  >;
+}
+
+export interface BrainRound {
+  kind: "hjarnslappet";
+  questions: string[];
+  index: number;
+  step: "question" | "reveal";
+  answers: Record<string, (number | null)[]>;
+}
+
+export interface TrustRound {
+  kind: "litar";
+  step: "answer" | "reveal";
+  teams: Record<
+    string,
+    { answererId: string; questionId: string; answer: number | null; guess: "right" | "wrong" | null; solo: boolean }
+  >;
+}
+
+export interface DuelRound {
+  kind: "duellen";
+  questions: string[];
+  index: number;
+  step: "question" | "result" | "done";
+  duelists: Record<string, string>;
+  wins: Record<string, number>;
+  locked: string[];
+  winner: string | null;
+}
+
+export interface PingRound {
+  kind: "pingpong";
+  topicId: string;
+  turnTeamId: string;
+  step: "answer" | "judge" | "done";
+  said: { teamId: string; text: string; slot: number | null }[];
+  pending: { teamId: string; text: string; judgeTeamId: string } | null;
+  out: { teamId: string; reason: "time" | "repeat" | "wrong" }[];
+}
+
+export type RoundState =
+  | ResanRound
+  | Topp10Round
+  | TimelineRound
+  | PercentRound
+  | BrainRound
+  | TrustRound
+  | DuelRound
+  | PingRound;
 
 export interface FinalState {
   step: "bet" | "question" | "reveal";
@@ -182,6 +305,14 @@ export type Action =
   | { type: "timelinePlace"; position: number }
   | { type: "timelineDecide"; cont: boolean }
   | { type: "judge"; teamId: string; ok: boolean }
+  | { type: "percentLevel"; level: PercentLevel }
+  | { type: "percentAnswer"; text: string }
+  | { type: "brainAnswer"; option: number }
+  | { type: "trustAnswer"; option: number }
+  | { type: "trustGuess"; guess: "right" | "wrong" }
+  | { type: "duelAnswer"; option: number }
+  | { type: "pingAnswer"; text: string }
+  | { type: "pingJudge"; ok: boolean }
   | { type: "finalBet"; amount: number }
   | { type: "finalAnswer"; option: number }
   | { type: "tiebreakAnswer"; value: number }
@@ -234,7 +365,90 @@ export type RoundView =
           roundCards: number;
         }
       >;
-    };
+    }
+  | PercentView
+  | BrainView
+  | TrustView
+  | DuelView
+  | PingView;
+
+export type PercentView = {
+  kind: "procenten";
+  step: PercentRound["step"];
+  question: number;
+  total: number;
+  teams: Record<
+    string,
+    {
+      level: PercentLevel | null;
+      hasLevel: boolean;
+      puzzle?: string;
+      answer?: string | null;
+      hasAnswered: boolean;
+      correct?: boolean | null;
+      correctAnswer?: string;
+      total: number;
+    }
+  >;
+};
+
+export type BrainView = {
+  kind: "hjarnslappet";
+  step: BrainRound["step"];
+  index: number;
+  total: number;
+  current?: { question: string; options: string[] };
+  answered: Record<string, boolean>;
+  myAnswer?: number | null;
+  summary?: { question: string; options: string[]; correct: number; answers: Record<string, number | null> }[];
+};
+
+export type TrustView = {
+  kind: "litar";
+  step: TrustRound["step"];
+  teams: Record<
+    string,
+    {
+      answererId: string;
+      solo: boolean;
+      question?: string;
+      options?: string[];
+      answer?: number | null;
+      hasAnswered: boolean;
+      guess?: "right" | "wrong" | null;
+      hasGuessed: boolean;
+      correct?: number;
+      points?: number;
+    }
+  >;
+};
+
+export type DuelView = {
+  kind: "duellen";
+  step: DuelRound["step"];
+  index: number;
+  total: number;
+  question: string;
+  options: string[];
+  correct?: number;
+  duelists: Record<string, string>;
+  wins: Record<string, number>;
+  locked: string[];
+  winner: string | null;
+};
+
+export type PingView = {
+  kind: "pingpong";
+  step: PingRound["step"];
+  topic: string;
+  turnTeamId: string;
+  said: { teamId: string; text: string }[];
+  pending: PingRound["pending"];
+  out: PingRound["out"];
+  validCount: number;
+  winner?: string;
+  points?: number;
+};
 
 export interface View {
   code: string;

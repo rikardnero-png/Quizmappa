@@ -57,3 +57,20 @@ describe("textmatchning", () => {
     expect(matches("   ", ["Rom"])).toBe(false);
   });
 });
+
+describe("frågebanken för de nya kategorierna", () => {
+  it("flervalsfrågor har giltiga rätta svar", () => {
+    for (const q of [...bank.brain, ...bank.trivia]) expect(q.options[q.correct], q.id).toBeDefined();
+  });
+  it("Procenten har minst fyra frågor per nivå", () => {
+    for (const level of [90, 50, 10, 1]) expect(bank.puzzles.filter((p) => p.level === level).length).toBeGreaterThanOrEqual(4);
+  });
+  it("svaren i ping-pong förväxlas inte med varandra", () => {
+    for (const t of bank.topics) {
+      const candidates = t.answers.map((a) => [a.text, ...(a.accept ?? [])]);
+      candidates.forEach((variants, i) => {
+        for (const v of variants) expect(bestMatch(v, candidates), `${t.id}: ${v}`).toBe(i);
+      });
+    }
+  });
+});

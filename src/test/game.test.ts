@@ -1,60 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { bank } from "../shared/bank";
-import { applyAction, captainOf, createGame, isCorrectPlacement, isSkippable, SECONDS, tick, viewFor, type Ctx } from "../shared/game";
-import type { Action, GameState, ResanRound, TimelineRound, Topp10Round } from "../shared/types";
-
-function seeded(seed = 1) {
-  return () => {
-    seed = (seed * 16807) % 2147483647;
-    return (seed - 1) / 2147483646;
-  };
-}
-
-class Harness {
-  now = 1_000_000;
-  rand = seeded(7);
-  s: GameState = createGame("ABCD", this.now);
-  ctx(): Ctx {
-    return { now: this.now, rand: this.rand, bank };
-  }
-  act(playerId: string, action: Action) {
-    this.s = applyAction(this.s, playerId, action, this.ctx());
-  }
-  wait(seconds: number) {
-    this.now += seconds * 1000;
-    this.s = tick(structuredClone(this.s), this.ctx());
-  }
-  /** Värden trycker Fortsätt. */
-  next() {
-    this.act(this.s.hostId!, { type: "skip" });
-  }
-  /** Låt tiden gå och tryck Fortsätt när det behövs, tills spelet når en viss fas. */
-  runUntil(phase: GameState["phase"]) {
-    for (let i = 0; i < 3000 && this.s.phase !== phase; i++) {
-      if (isSkippable(this.s)) this.next();
-      else this.wait(5);
-    }
-  }
-  captain(teamId: string) {
-    return captainOf(this.s, teamId)!;
-  }
-  /** Spelare a1, a2 i lag t1 och b1 i lag t2. */
-  static started(): Harness {
-    const h = new Harness();
-    h.act("a1", { type: "join", name: "Anna", create: true });
-    h.act("b1", { type: "join", name: "Bertil" });
-    h.act("a2", { type: "join", name: "Alva" });
-    h.act("a2", { type: "setTeam", teamId: "t1" });
-    h.act("a1", { type: "start" });
-    return h;
-  }
-  chooser() {
-    return this.s.teams[this.s.chooserIndex % this.s.teams.length].id;
-  }
-  choose(category: "resan" | "topp10" | "tidslinjen") {
-    this.act(this.captain(this.chooser()), { type: "chooseCategory", category });
-  }
-}
+import { createGame, isCorrectPlacement, SECONDS, viewFor } from "../shared/game";
+import type { ResanRound, TimelineRound, Topp10Round } from "../shared/types";
+import { Harness } from "./harness";
 
 describe("textmatchning via spel", () => {
   it("tidslinjen räknar samma år som rätt", () => {
@@ -270,7 +218,7 @@ describe("hela spelet", () => {
     expect(h.s.phase).toBe("finished");
     expect(h.s.winners?.length).toBeGreaterThan(0);
     // Varje kategori har spelats högst två gånger.
-    expect(Math.max(...Object.values(h.s.categoryUses))).toBeLessThanOrEqual(2);
+    expect(Math.max(...Object.values(h.s.categoryUses))).toBeLessThanOrEqual(1);
     expect(Object.values(h.s.categoryUses).reduce((a, b) => a + b)).toBe(5);
   });
 
