@@ -3,7 +3,7 @@ import { percentAnswer, percentDeadline, percentLevel, percentView, startProcent
 import { brainAnswer, brainDeadline, brainView, startBrain } from "./categories/hjarnslappet";
 import { startTrust, trustAnswer, trustDeadline, trustGuess, trustView } from "./categories/litar";
 import { duelAnswer, duelDeadline, duelView, startDuel } from "./categories/duellen";
-import { flockAnswer, flockDeadline, flockView, startFlock } from "./categories/flocken";
+import { flockAnswer, flockDeadline, flockView, startFlock, teamSize } from "./categories/flocken";
 import { startTen, tenAnswer, tenDeadline, tenStop, tenView } from "./categories/tiokampen";
 import { musicBuzz, musicDeadline, musicJudge, musicView, parseCustomLyrics, startMusic } from "./categories/musik";
 import { nearDeadline, nearPin, nearView, startNear } from "./categories/narmast";
@@ -181,7 +181,16 @@ function chooserTeamId(s: GameState): string | null {
 }
 
 function availableCategories(s: GameState): CategoryId[] {
-  return CATEGORY_IDS.filter((c) => (s.categoryUses[c] ?? 0) < MAX_USES_PER_CATEGORY);
+  return CATEGORY_IDS.filter((c) => (s.categoryUses[c] ?? 0) < MAX_USES_PER_CATEGORY && !blockedReason(s, c));
+}
+
+/** Kategorier som inte går att spela med just det här sällskapet. */
+export function blockedReason(s: GameState, c: CategoryId): string | null {
+  if (c === "flocken") {
+    const players = teamIds(s).reduce((sum, id) => sum + teamSize(s, id), 0);
+    if (players <= 2) return "Flocken behöver minst tre spelare, annars kan ingen flock bildas.";
+  }
+  return null;
 }
 
 // ---------- Åtgärder från spelarna ----------
@@ -1040,6 +1049,7 @@ export function viewFor(s: GameState, playerId: string | null, bank: Bank, now: 
       id,
       ...CATEGORY_INFO[id],
       usesLeft: MAX_USES_PER_CATEGORY - (s.categoryUses[id] ?? 0),
+      blocked: blockedReason(s, id) ?? undefined,
     })),
     currentCategory: s.round?.kind ?? null,
     round: s.round ? roundView(s, s.round, myTeam, playerId, bank) : null,

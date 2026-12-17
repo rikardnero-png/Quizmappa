@@ -398,13 +398,13 @@ function Choose({ ctx }: { ctx: Ctx }) {
         {view.categories.map((c, i) => (
           <button
             key={c.id}
-            className={`cat-card ${c.usesLeft <= 0 ? "used" : ""} ${open === c.id ? "active" : ""}`}
+            className={`cat-card ${c.usesLeft <= 0 || c.blocked ? "used" : ""} ${open === c.id ? "active" : ""}`}
             style={{ animationDelay: `${i * 45}ms` }}
             onClick={() => setOpen(open === c.id ? null : c.id)}
           >
             <span className="cat-card-icon">{CATEGORY_ICON[c.id]}</span>
             <span className="cat-card-name">{c.name}</span>
-            {c.usesLeft <= 0 && <span className="cat-card-used">Spelad</span>}
+            {c.usesLeft <= 0 ? <span className="cat-card-used">Spelad</span> : c.blocked && <span className="cat-card-used">Ospelbar</span>}
           </button>
         ))}
       </div>
@@ -414,7 +414,9 @@ function Choose({ ctx }: { ctx: Ctx }) {
             <div className="cat-detail-icon">{CATEGORY_ICON[picked.id]}</div>
             <h3>{picked.name}</h3>
             <p>{picked.short}</p>
-            {picked.usesLeft <= 0 ? (
+            {picked.blocked ? (
+              <p className="hint">{picked.blocked}</p>
+            ) : picked.usesLeft <= 0 ? (
               <p className="hint">Den här kategorin är redan spelad.</p>
             ) : mine ? (
               <button className="primary big" onClick={() => send({ type: "chooseCategory", category: picked.id })}>

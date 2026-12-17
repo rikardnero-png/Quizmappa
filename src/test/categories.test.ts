@@ -619,3 +619,18 @@ describe("Boosters", () => {
     expect(h.s.boosters?.pending).toHaveLength(1);
   });
 });
+
+describe("Ospelbara kategorier", () => {
+  it("Flocken går inte att välja med bara två spelare totalt", () => {
+    const h = new Harness();
+    h.act("a1", { type: "join", name: "Anna", create: true });
+    h.act("b1", { type: "join", name: "Bertil" });
+    h.act("a1", { type: "start" });
+    const cats = viewFor(h.s, "a1", bank, h.now).categories;
+    expect(cats.find((c) => c.id === "flocken")!.blocked).toBeTruthy();
+    expect(() => h.choose("flocken")).toThrow();
+    // Med tre spelare (delad telefon räknas) går det.
+    const h3 = Harness.started();
+    expect(viewFor(h3.s, "a1", bank, h3.now).categories.find((c) => c.id === "flocken")!.blocked).toBeUndefined();
+  });
+});

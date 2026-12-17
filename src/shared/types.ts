@@ -922,7 +922,7 @@ export interface View {
   customLyrics?: number;
   roundNo: number;
   chooserTeamId: string | null;
-  categories: { id: CategoryId; name: string; short: string; usesLeft: number }[];
+  categories: { id: CategoryId; name: string; short: string; usesLeft: number; blocked?: string }[];
   currentCategory: CategoryId | null;
   round: RoundView | null;
   lastRoundResult: GameState["lastRoundResult"];
