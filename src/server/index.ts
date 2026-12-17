@@ -117,7 +117,7 @@ export class Game extends Server<Env> {
  * innehåller resmålets namn) inte syns i mobilen.
  */
 async function tripImage(id: string): Promise<Response> {
-  const trip = bank.trips.find((t) => t.id === id);
+  const trip = bank.trips.find((t) => t.id === id) ?? bank.places.find((p) => p.id === id);
   if (!trip?.image) return new Response("Hittades inte", { status: 404 });
   const res = await fetch(trip.image.url, {
     headers: { "User-Agent": "Quizmappa/1.0 (https://www.mediawiki.org/wiki/API:Etiquette)" },
@@ -132,7 +132,7 @@ async function tripImage(id: string): Promise<Response> {
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
-    const m = url.pathname.match(/^\/api\/trip-image\/([a-z0-9-]+)$/);
+    const m = url.pathname.match(/^\/api\/(?:trip-image|image)\/([a-z0-9-]+)$/);
     if (m) return tripImage(m[1]);
     return (await routePartykitRequest(request, env)) || new Response("Hittades inte", { status: 404 });
   },

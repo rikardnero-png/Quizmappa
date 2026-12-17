@@ -333,5 +333,705 @@
     "lat": 58.354,
     "lon": 11.225,
     "hint": "Bohuslän"
+  },
+  {
+    "id": "flagga-br",
+    "type": "flag",
+    "name": "Brasilien",
+    "country": "076",
+    "flag": "🇧🇷",
+    "lat": -10.6,
+    "lon": -53.2
+  },
+  {
+    "id": "flagga-jp",
+    "type": "flag",
+    "name": "Japan",
+    "country": "392",
+    "flag": "🇯🇵",
+    "lat": 36.5,
+    "lon": 138.5
+  },
+  {
+    "id": "flagga-ca",
+    "type": "flag",
+    "name": "Kanada",
+    "country": "124",
+    "flag": "🇨🇦",
+    "lat": 56,
+    "lon": -100
+  },
+  {
+    "id": "flagga-mx",
+    "type": "flag",
+    "name": "Mexiko",
+    "country": "484",
+    "flag": "🇲🇽",
+    "lat": 23.9,
+    "lon": -102.2
+  },
+  {
+    "id": "flagga-in",
+    "type": "flag",
+    "name": "Indien",
+    "country": "356",
+    "flag": "🇮🇳",
+    "lat": 22.8,
+    "lon": 79.6
+  },
+  {
+    "id": "flagga-za",
+    "type": "flag",
+    "name": "Sydafrika",
+    "country": "710",
+    "flag": "🇿🇦",
+    "lat": -29,
+    "lon": 25.2
+  },
+  {
+    "id": "flagga-ar",
+    "type": "flag",
+    "name": "Argentina",
+    "country": "032",
+    "flag": "🇦🇷",
+    "lat": -34.7,
+    "lon": -64.8
+  },
+  {
+    "id": "flagga-au",
+    "type": "flag",
+    "name": "Australien",
+    "country": "036",
+    "flag": "🇦🇺",
+    "lat": -25.8,
+    "lon": 134.3
+  },
+  {
+    "id": "flagga-tr",
+    "type": "flag",
+    "name": "Turkiet",
+    "country": "792",
+    "flag": "🇹🇷",
+    "lat": 39.1,
+    "lon": 35.2
+  },
+  {
+    "id": "flagga-gr",
+    "type": "flag",
+    "name": "Grekland",
+    "country": "300",
+    "flag": "🇬🇷",
+    "lat": 39,
+    "lon": 22.5
+  },
+  {
+    "id": "flagga-pt",
+    "type": "flag",
+    "name": "Portugal",
+    "country": "620",
+    "flag": "🇵🇹",
+    "lat": 39.6,
+    "lon": -8.2
+  },
+  {
+    "id": "flagga-ie",
+    "type": "flag",
+    "name": "Irland",
+    "country": "372",
+    "flag": "🇮🇪",
+    "lat": 53.2,
+    "lon": -8.1
+  },
+  {
+    "id": "flagga-ch",
+    "type": "flag",
+    "name": "Schweiz",
+    "country": "756",
+    "flag": "🇨🇭",
+    "lat": 46.8,
+    "lon": 8.2
+  },
+  {
+    "id": "flagga-pl",
+    "type": "flag",
+    "name": "Polen",
+    "country": "616",
+    "flag": "🇵🇱",
+    "lat": 52.1,
+    "lon": 19.4
+  },
+  {
+    "id": "flagga-ua",
+    "type": "flag",
+    "name": "Ukraina",
+    "country": "804",
+    "flag": "🇺🇦",
+    "lat": 49.2,
+    "lon": 31.3
+  },
+  {
+    "id": "flagga-eg",
+    "type": "flag",
+    "name": "Egypten",
+    "country": "818",
+    "flag": "🇪🇬",
+    "lat": 26.5,
+    "lon": 29.9
+  },
+  {
+    "id": "flagga-ke",
+    "type": "flag",
+    "name": "Kenya",
+    "country": "404",
+    "flag": "🇰🇪",
+    "lat": 0.6,
+    "lon": 37.8
+  },
+  {
+    "id": "flagga-ng",
+    "type": "flag",
+    "name": "Nigeria",
+    "country": "566",
+    "flag": "🇳🇬",
+    "lat": 9.6,
+    "lon": 8.1
+  },
+  {
+    "id": "flagga-sa",
+    "type": "flag",
+    "name": "Saudiarabien",
+    "country": "682",
+    "flag": "🇸🇦",
+    "lat": 24.1,
+    "lon": 44.7
+  },
+  {
+    "id": "flagga-kr",
+    "type": "flag",
+    "name": "Sydkorea",
+    "country": "410",
+    "flag": "🇰🇷",
+    "lat": 36.4,
+    "lon": 127.8
+  },
+  {
+    "id": "flagga-vn",
+    "type": "flag",
+    "name": "Vietnam",
+    "country": "704",
+    "flag": "🇻🇳",
+    "lat": 21.0,
+    "lon": 105.8
+  },
+  {
+    "id": "flagga-th",
+    "type": "flag",
+    "name": "Thailand",
+    "country": "764",
+    "flag": "🇹🇭",
+    "lat": 15.1,
+    "lon": 101
+  },
+  {
+    "id": "flagga-cl",
+    "type": "flag",
+    "name": "Chile",
+    "country": "152",
+    "flag": "🇨🇱",
+    "lat": -36.1,
+    "lon": -71.1
+  },
+  {
+    "id": "flagga-pe",
+    "type": "flag",
+    "name": "Peru",
+    "country": "604",
+    "flag": "🇵🇪",
+    "lat": -9.1,
+    "lon": -74.4
+  },
+  {
+    "id": "flagga-co",
+    "type": "flag",
+    "name": "Colombia",
+    "country": "170",
+    "flag": "🇨🇴",
+    "lat": 3.9,
+    "lon": -73.1
+  },
+  {
+    "id": "flagga-is",
+    "type": "flag",
+    "name": "Island",
+    "country": "352",
+    "flag": "🇮🇸",
+    "lat": 65,
+    "lon": -18.6
+  },
+  {
+    "id": "flagga-ee",
+    "type": "flag",
+    "name": "Estland",
+    "country": "233",
+    "flag": "🇪🇪",
+    "lat": 58.7,
+    "lon": 25.5
+  },
+  {
+    "id": "flagga-hu",
+    "type": "flag",
+    "name": "Ungern",
+    "country": "348",
+    "flag": "🇭🇺",
+    "lat": 47.2,
+    "lon": 19.4
+  },
+  {
+    "id": "flagga-at",
+    "type": "flag",
+    "name": "Österrike",
+    "country": "040",
+    "flag": "🇦🇹",
+    "lat": 47.6,
+    "lon": 14.1
+  },
+  {
+    "id": "flagga-be",
+    "type": "flag",
+    "name": "Belgien",
+    "country": "056",
+    "flag": "🇧🇪",
+    "lat": 50.6,
+    "lon": 4.6
+  },
+  {
+    "id": "flagga-nz",
+    "type": "flag",
+    "name": "Nya Zeeland",
+    "country": "554",
+    "flag": "🇳🇿",
+    "lat": -41.7,
+    "lon": 172.9
+  },
+  {
+    "id": "flagga-ma",
+    "type": "flag",
+    "name": "Marocko",
+    "country": "504",
+    "flag": "🇲🇦",
+    "lat": 31.8,
+    "lon": -6.5
+  },
+  {
+    "id": "flagga-pk",
+    "type": "flag",
+    "name": "Pakistan",
+    "country": "586",
+    "flag": "🇵🇰",
+    "lat": 29.9,
+    "lon": 69.2
+  },
+  {
+    "id": "flagga-hr",
+    "type": "flag",
+    "name": "Kroatien",
+    "country": "191",
+    "flag": "🇭🇷",
+    "lat": 45.8,
+    "lon": 16.0
+  },
+  {
+    "id": "flagga-fr",
+    "type": "flag",
+    "name": "Frankrike",
+    "country": "250",
+    "flag": "🇫🇷",
+    "lat": 46.6,
+    "lon": 2.4
+  },
+  {
+    "id": "flagga-it",
+    "type": "flag",
+    "name": "Italien",
+    "country": "380",
+    "flag": "🇮🇹",
+    "lat": 42.7,
+    "lon": 12.2
+  },
+  {
+    "id": "flagga-es",
+    "type": "flag",
+    "name": "Spanien",
+    "country": "724",
+    "flag": "🇪🇸",
+    "lat": 40.2,
+    "lon": -3.7
+  },
+  {
+    "id": "flagga-de",
+    "type": "flag",
+    "name": "Tyskland",
+    "country": "276",
+    "flag": "🇩🇪",
+    "lat": 51.1,
+    "lon": 10.4
+  },
+  {
+    "id": "flagga-gb",
+    "type": "flag",
+    "name": "Storbritannien",
+    "country": "826",
+    "flag": "🇬🇧",
+    "lat": 54,
+    "lon": -2.8
+  },
+  {
+    "id": "flagga-no",
+    "type": "flag",
+    "name": "Norge",
+    "country": "578",
+    "flag": "🇳🇴",
+    "lat": 64.5,
+    "lon": 12
+  },
+  {
+    "id": "flagga-fi",
+    "type": "flag",
+    "name": "Finland",
+    "country": "246",
+    "flag": "🇫🇮",
+    "lat": 64.3,
+    "lon": 26.2
+  },
+  {
+    "id": "flagga-dk",
+    "type": "flag",
+    "name": "Danmark",
+    "country": "208",
+    "flag": "🇩🇰",
+    "lat": 56,
+    "lon": 9.5
+  },
+  {
+    "id": "sevard-01",
+    "type": "sight",
+    "name": "Kristusstatyn",
+    "hint": "Rio de Janeiro, Brasilien",
+    "lat": -22.9519,
+    "lon": -43.2105,
+    "image": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Christ_the_Redeemer_-_Cristo_Redentor.jpg/960px-Christ_the_Redeemer_-_Cristo_Redentor.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": "Arne Müseler",
+      "license": "CC BY-SA 3.0 de",
+      "source": "https://commons.wikimedia.org/wiki/File:Christ_the_Redeemer_-_Cristo_Redentor.jpg"
+    }
+  },
+  {
+    "id": "sevard-02",
+    "type": "sight",
+    "name": "Petra",
+    "hint": "Jordanien",
+    "lat": 30.3285,
+    "lon": 35.4444,
+    "image": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Petra_Jordan_BW_21.JPG/960px-Petra_Jordan_BW_21.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": "Berthold Werner",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Petra_Jordan_BW_21.JPG"
+    }
+  },
+  {
+    "id": "sevard-03",
+    "type": "sight",
+    "name": "Chichén Itzá",
+    "hint": "Yucatán, Mexiko",
+    "lat": 20.6843,
+    "lon": -88.5678,
+    "image": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Chichen_Itza_3.jpg/960px-Chichen_Itza_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": "Daniel Schwen",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Chichen_Itza_3.jpg"
+    }
+  },
+  {
+    "id": "sevard-04",
+    "type": "sight",
+    "name": "Neuschwanstein",
+    "hint": "Bayern, Tyskland",
+    "lat": 47.5576,
+    "lon": 10.7498,
+    "image": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Schloss_Neuschwanstein_2013.jpg/960px-Schloss_Neuschwanstein_2013.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": "Thomas Wolf, www.foto-tw.de",
+      "license": "CC BY-SA 3.0 de",
+      "source": "https://commons.wikimedia.org/wiki/File:Schloss_Neuschwanstein_2013.jpg"
+    }
+  },
+  {
+    "id": "sevard-05",
+    "type": "sight",
+    "name": "Big Ben",
+    "hint": "London, Storbritannien",
+    "lat": 51.5007,
+    "lon": -0.1246,
+    "image": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Clock_Tower_-_Palace_of_Westminster%2C_London_-_May_2007.jpg/960px-Clock_Tower_-_Palace_of_Westminster%2C_London_-_May_2007.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": "Diliff",
+      "license": "CC BY 2.5",
+      "source": "https://commons.wikimedia.org/wiki/File:Clock_Tower_-_Palace_of_Westminster,_London_-_May_2007.jpg"
+    }
+  },
+  {
+    "id": "sevard-06",
+    "type": "sight",
+    "name": "Colosseum",
+    "hint": "Rom, Italien",
+    "lat": 41.8902,
+    "lon": 12.4922,
+    "image": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Colosseum_in_Rome%2C_Italy_-_April_2007.jpg/960px-Colosseum_in_Rome%2C_Italy_-_April_2007.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": "Diliff",
+      "license": "CC BY-SA 2.5",
+      "source": "https://commons.wikimedia.org/wiki/File:Colosseum_in_Rome,_Italy_-_April_2007.jpg"
+    }
+  },
+  {
+    "id": "sevard-07",
+    "type": "sight",
+    "name": "Parthenon på Akropolis",
+    "hint": "Aten, Grekland",
+    "lat": 37.9715,
+    "lon": 23.7267,
+    "image": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/The_Parthenon_in_Athens.jpg/960px-The_Parthenon_in_Athens.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": "Steve Swayne",
+      "license": "CC BY 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:The_Parthenon_in_Athens.jpg"
+    }
+  },
+  {
+    "id": "sevard-08",
+    "type": "sight",
+    "name": "Golden Gate-bron",
+    "hint": "San Francisco, USA",
+    "lat": 37.8199,
+    "lon": -122.4783,
+    "image": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/GoldenGateBridge-001.jpg/960px-GoldenGateBridge-001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": "Rich Niewiroski Jr.",
+      "license": "CC BY 2.5",
+      "source": "https://commons.wikimedia.org/wiki/File:GoldenGateBridge-001.jpg"
+    }
+  },
+  {
+    "id": "sevard-09",
+    "type": "sight",
+    "name": "Stonehenge",
+    "hint": "England",
+    "lat": 51.1789,
+    "lon": -1.8262,
+    "image": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Stonehenge2007_07_30.jpg/960px-Stonehenge2007_07_30.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": "garethwiscombe",
+      "license": "CC BY 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Stonehenge2007_07_30.jpg"
+    }
+  },
+  {
+    "id": "sevard-10",
+    "type": "sight",
+    "name": "Fuji",
+    "hint": "Japan",
+    "lat": 35.3606,
+    "lon": 138.7274,
+    "image": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Mount_Fuji_at_sunset%2C_March_2025.jpg/960px-Mount_Fuji_at_sunset%2C_March_2025.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": "Romain Guy from San Francisco, USA",
+      "license": "CC0",
+      "source": "https://commons.wikimedia.org/wiki/File:Mount_Fuji_at_sunset,_March_2025.jpg"
+    }
+  },
+  {
+    "id": "sevard-11",
+    "type": "sight",
+    "name": "Basiliuskatedralen",
+    "hint": "Moskva, Ryssland",
+    "lat": 55.7525,
+    "lon": 37.6231,
+    "image": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Saint_Basil%27s_Cathedral_and_the_Red_Square.jpg/960px-Saint_Basil%27s_Cathedral_and_the_Red_Square.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": "U.S. Department of State",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Saint_Basil%27s_Cathedral_and_the_Red_Square.jpg"
+    }
+  },
+  {
+    "id": "sevard-12",
+    "type": "sight",
+    "name": "Lutande tornet i Pisa",
+    "hint": "Italien",
+    "lat": 43.723,
+    "lon": 10.3966,
+    "image": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/The_Leaning_Tower_of_Pisa_SB.jpeg/960px-The_Leaning_Tower_of_Pisa_SB.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": "Saffron Blaze",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:The_Leaning_Tower_of_Pisa_SB.jpeg"
+    }
+  },
+  {
+    "id": "sevard-13",
+    "type": "sight",
+    "name": "Matterhorn",
+    "hint": "Schweiz/Italien",
+    "lat": 45.9763,
+    "lon": 7.6586,
+    "image": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Matterhorn_Riffelsee_2005-06-11.jpg/960px-Matterhorn_Riffelsee_2005-06-11.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": "Dirk Beyer",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Matterhorn_Riffelsee_2005-06-11.jpg"
+    }
+  },
+  {
+    "id": "sevard-14",
+    "type": "sight",
+    "name": "Pyramiderna i Giza",
+    "hint": "Egypten",
+    "lat": 29.9792,
+    "lon": 31.1342,
+    "image": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/All_Gizah_Pyramids.jpg/960px-All_Gizah_Pyramids.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": "Ricardo Liberato",
+      "license": "CC BY-SA 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:All_Gizah_Pyramids.jpg"
+    }
+  },
+  {
+    "id": "sevard-15",
+    "type": "sight",
+    "name": "Alhambra",
+    "hint": "Granada, Spanien",
+    "lat": 37.1761,
+    "lon": -3.5881,
+    "image": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Dawn_Charles_V_Palace_Alhambra_Granada_Andalusia_Spain.jpg/960px-Dawn_Charles_V_Palace_Alhambra_Granada_Andalusia_Spain.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": "Jebulon",
+      "license": "CC0",
+      "source": "https://commons.wikimedia.org/wiki/File:Dawn_Charles_V_Palace_Alhambra_Granada_Andalusia_Spain.jpg"
+    }
+  },
+  {
+    "id": "sevard-16",
+    "type": "sight",
+    "name": "Brandenburger Tor",
+    "hint": "Berlin, Tyskland",
+    "lat": 52.5163,
+    "lon": 13.3777,
+    "image": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Brandenburger_Tor_morgens.jpg/960px-Brandenburger_Tor_morgens.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": "Thomas Wolf, www.foto-tw.de",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Brandenburger_Tor_morgens.jpg"
+    }
+  },
+  {
+    "id": "sevard-17",
+    "type": "sight",
+    "name": "Sagrada Família",
+    "hint": "Barcelona, Spanien",
+    "lat": 41.4036,
+    "lon": 2.1744,
+    "image": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Sagrada_Familia_01.jpg/960px-Sagrada_Familia_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": "Bernard Gagnon",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Sagrada_Familia_01.jpg"
+    }
+  },
+  {
+    "id": "sevard-18",
+    "type": "sight",
+    "name": "Mont-Saint-Michel",
+    "hint": "Normandie, Frankrike",
+    "lat": 48.6361,
+    "lon": -1.5115,
+    "image": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Mont_St_Michel_at_sunrise.jpg/960px-Mont_St_Michel_at_sunrise.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": "Lynx1211",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Mont_St_Michel_at_sunrise.jpg"
+    }
+  },
+  {
+    "id": "sevard-19",
+    "type": "sight",
+    "name": "Petronas Twin Towers",
+    "hint": "Kuala Lumpur, Malaysia",
+    "lat": 3.1579,
+    "lon": 101.7116,
+    "image": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Petronas_Panorama_II.jpg/960px-Petronas_Panorama_II.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": "Someformofhuman",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Petronas_Panorama_II.jpg"
+    }
+  },
+  {
+    "id": "sevard-20",
+    "type": "sight",
+    "name": "Taffelberget",
+    "hint": "Kapstaden, Sydafrika",
+    "lat": -33.9628,
+    "lon": 18.4098,
+    "image": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Table_Mountain_DanieVDM.jpg/960px-Table_Mountain_DanieVDM.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": "Danie van der Merwe from Cape Town, South Africa",
+      "license": "CC BY 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Table_Mountain_DanieVDM.jpg"
+    }
+  },
+  {
+    "id": "sevard-21",
+    "type": "sight",
+    "name": "Borobudur",
+    "hint": "Java, Indonesien",
+    "lat": -7.6079,
+    "lon": 110.2038,
+    "image": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Borobudur-Nothwest-view.jpg/960px-Borobudur-Nothwest-view.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": "Gunawan Kartapranata",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Borobudur-Nothwest-view.jpg"
+    }
+  },
+  {
+    "id": "sevard-22",
+    "type": "sight",
+    "name": "Iguazúfallen",
+    "hint": "Argentina/Brasilien",
+    "lat": -25.6953,
+    "lon": -54.4367,
+    "image": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Iguazu_D%C3%A9cembre_2007_-_Panorama_3.jpg/960px-Iguazu_D%C3%A9cembre_2007_-_Panorama_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": "Martin St-Amant (S23678)",
+      "license": "CC BY 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Iguazu_D%C3%A9cembre_2007_-_Panorama_3.jpg"
+    }
+  },
+  {
+    "id": "sevard-23",
+    "type": "sight",
+    "name": "Moraine Lake",
+    "hint": "Kanada",
+    "lat": 51.3217,
+    "lon": -116.186,
+    "image": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Moraine_Lake_17092005.jpg/960px-Moraine_Lake_17092005.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "credit": "Gorgo",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Moraine_Lake_17092005.jpg"
+    }
   }
 ]

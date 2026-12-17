@@ -32,10 +32,10 @@ export function NearView({ ctx, r }: { ctx: Ctx; r: R }) {
           <p className="answer-reveal">
             {w.length ? (
               <>
-                <strong>{w.map(ctx.teamName).join(" och ")}</strong> vann flest platser (+3)
+                <strong>{w.map(ctx.teamName).join(" och ")}</strong> vann flest frågor (+3)
               </>
             ) : (
-              "Ingen vann någon plats."
+              "Ingen vann någon fråga."
             )}
           </p>
           <HostSkip ctx={ctx} />
@@ -61,12 +61,33 @@ export function NearView({ ctx, r }: { ctx: Ctx; r: R }) {
     <section>
       <h2 className="title">Närmast vinner</h2>
       <p className="hint">
-        Plats {r.index + 1} av {r.total}
+        Fråga {r.index + 1} av {r.total} ·{" "}
+        {r.place.type === "flag" ? "Vilket land? Sätt nålen i landet." : r.place.type === "sight" ? "Var ligger det här?" : "Var ligger platsen?"}
       </p>
-      <p className="question near-place">
-        {r.place.name}
-        {r.place.hint && <small> ({r.place.hint})</small>}
-      </p>
+      {r.place.type === "flag" && (
+        <p className="near-flag" key={r.index}>
+          {r.place.flag}
+        </p>
+      )}
+      {r.place.type === "sight" && r.place.image && (
+        <figure className="near-photo" key={r.index}>
+          <img src={r.place.image} alt="" />
+          {r.place.credit && (
+            <figcaption>
+              Foto: {r.place.credit.credit}, {r.place.credit.license},{" "}
+              <a href={r.place.credit.source} target="_blank" rel="noreferrer">
+                Wikimedia Commons
+              </a>
+            </figcaption>
+          )}
+        </figure>
+      )}
+      {r.place.name && (
+        <p className="question near-place">
+          {r.place.name}
+          {r.place.hint && <small> ({r.place.hint})</small>}
+        </p>
+      )}
       <WorldMap
         markers={markers}
         fitTo={fitTo}
@@ -76,7 +97,7 @@ export function NearView({ ctx, r }: { ctx: Ctx; r: R }) {
         <>
           {iAmCaptain && !locked && (
             <>
-              <p className="hint">Dra för att snurra jordgloben, nyp eller tryck + för att zooma. Tryck där ni tror att platsen ligger.</p>
+              <p className="hint">Dra för att snurra jordgloben, nyp eller tryck + för att zooma. Tryck där ni tror att det ligger.</p>
               <button className="primary big sticky" disabled={!draft} onClick={() => draft && send({ type: "mapPin", ...draft })}>
                 {draft ? "Lås nålen" : "Tryck på kartan först"}
               </button>
@@ -100,17 +121,19 @@ export function NearView({ ctx, r }: { ctx: Ctx; r: R }) {
           <ul className="results">
             {view.teams
               .map((t) => ({ t, p: r.result!.pins[t.id] }))
-              .sort((a, b) => (a.p?.km ?? Infinity) - (b.p?.km ?? Infinity))
+              .sort((a, b) => (a.p?.inCountry ? -1 : 0) - (b.p?.inCountry ? -1 : 0) || (a.p?.km ?? Infinity) - (b.p?.km ?? Infinity))
               .map(({ t, p }) => (
                 <li key={t.id} className={r.result!.winners.includes(t.id) ? "correct" : ""} style={{ borderColor: t.color }}>
                   <span>{t.name}</span>
-                  <strong>{p ? km(p.km) : "ingen nål"}</strong>
+                  <strong>
+                    {!p ? "ingen nål" : p.inCountry === undefined ? km(p.km) : p.inCountry ? "rätt land ✓" : `fel land (${km(p.km)} från mitten)`}
+                  </strong>
                   {r.result!.winners.includes(t.id) && <span> 🏆</span>}
                 </li>
               ))}
           </ul>
           {winsRow}
-          <HostSkip ctx={ctx} label={r.index + 1 < r.total ? "Nästa plats" : "Fortsätt"} />
+          <HostSkip ctx={ctx} label={r.index + 1 < r.total ? "Nästa fråga" : "Fortsätt"} />
         </div>
       )}
     </section>

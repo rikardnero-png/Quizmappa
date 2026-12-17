@@ -62,7 +62,7 @@ export const CATEGORY_INFO: Record<CategoryId, { name: string; short: string }> 
   },
   narmast: {
     name: "Närmast vinner",
-    short: "Sätt kartnålen där platsen ligger. Närmast vinner platsen, flest vunna platser av fem ger 3 poäng.",
+    short: "Tio frågor på jordgloben: platser, flaggor (pricka rätt land) och foton på sevärdheter. Flest vunna frågor ger 3 poäng.",
   },
   musik: {
     name: "Musik",
@@ -158,6 +158,12 @@ export interface MapPlace {
   hint?: string;
   lat: number;
   lon: number;
+  /** "flag": pricka rätt land (lat/lon = landets mitt). "sight": foto på sevärdheten. Annars en namngiven plats. */
+  type?: "flag" | "sight";
+  /** Landets ISO-nummer i world-atlas (flaggfrågor). */
+  country?: string;
+  flag?: string;
+  image?: TripImage;
 }
 
 export interface MusicLine {
@@ -620,14 +626,15 @@ export type NearView = {
   step: NearRound["step"];
   index: number;
   total: number;
-  place: { name: string; hint?: string };
+  /** Namnet visas för flaggor och foton först efteråt. */
+  place: { type: "place" | "flag" | "sight"; name?: string; hint?: string; flag?: string; image?: string; credit?: TripImage };
   /** Lagen som har satt sin nål på den aktuella platsen. */
   placed: Record<string, boolean>;
   myPin: MapPin | null;
   /** Visas efter varje plats: rätt position, alla nålar och avstånd i km. */
   result?: {
     target: MapPin;
-    pins: Record<string, { pin: MapPin; km: number } | null>;
+    pins: Record<string, { pin: MapPin; km: number; inCountry?: boolean } | null>;
     winners: string[];
   };
   wins: Record<string, number>;

@@ -1,7 +1,12 @@
 import { byId, captainTeam, endRound, fail, ms, pick, SECONDS, teamIds, type Ctx } from "../game";
-import type { Bank, GameState, MapPin, NearRound, NearView } from "../types";
+import { inCountry } from "../countries";
+import type { Bank, GameState, MapPin, MapPlace, NearRound, NearView } from "../types";
 
-export const NEAR_PLACES = 5;
+export const NEAR_PLACES = 10;
+/** Blandningen i en omgång: platser, flaggor och foton på sevärdheter. */
+export const NEAR_MIX: Record<"place" | "flag" | "sight", number> = { place: 4, flag: 3, sight: 3 };
+
+const typeOf = (p: MapPlace) => p.type ?? "place";
 export const NEAR_POINTS = 3;
 
 function round(s: GameState): NearRound {
@@ -20,7 +25,16 @@ export function distanceKm(a: MapPin, b: MapPin): number {
 
 export function startNear(s: GameState, ctx: Ctx): void {
   const places: string[] = [];
-  for (let i = 0; i < NEAR_PLACES; i++) places.push(pick(ctx.bank.places, s, ctx, places).id);
+  for (const [type, n] of Object.entries(NEAR_MIX)) {
+    const pool = ctx.bank.places.filter((p) => typeOf(p) === type);
+    for (let i = 0; i < n && pool.length; i++) places.push(pick(pool, s, ctx, places).id);
+  }
+  while (places.length < NEAR_PLACES) places.push(pick(ctx.bank.places, s, ctx, places).id);
+  // Blanda ordningen.
+  for (let i = places.length - 1; i > 0; i--) {
+    const j = Math.floor(ctx.rand() * (i + 1));
+    [places[i], places[j]] = [places[j], places[i]];
+  }
   const pins: NearRound["pins"] = {};
   for (const id of teamIds(s)) pins[id] = places.map(() => null);
   s.round = { kind: "narmast", places, index: 0, step: "place", pins };
@@ -45,9 +59,17 @@ function result(s: GameState, r: NearRound): void {
   s.deadline = null;
 }
 
-/** Lagen som var närmast på en plats. Lika avstånd (avrundat till km) delar vinsten. */
+/**
+ * Lagen som vann en plats. Platser och foton: närmast vinner, lika avstånd (avrundat till km) delar.
+ * Flaggor: alla lag som prickar rätt land vinner (oavgjort om flera gör det).
+ */
 export function placeWinners(r: NearRound, i: number, bank: Bank): string[] {
   const target = byId(bank.places, r.places[i]);
+  if (target.type === "flag" && target.country) {
+    return Object.entries(r.pins)
+      .filter(([, pins]) => pins[i] && inCountry(target.country!, pins[i]!.lat, pins[i]!.lon))
+      .map(([id]) => id);
+  }
   let best = Infinity;
   let winners: string[] = [];
   for (const [id, pins] of Object.entries(r.pins)) {
@@ -103,7 +125,13 @@ export function nearView(r: NearRound, myTeam: string | null, bank: Bank): NearV
   if (shown) {
     for (const [id, p] of Object.entries(r.pins)) {
       const pin = p[r.index];
-      pins[id] = pin ? { pin, km: Math.round(distanceKm(pin, place)) } : null;
+      pins[id] = pin
+        ? {
+            pin,
+            km: Math.round(distanceKm(pin, place)),
+            ...(place.type === "flag" && place.country ? { inCountry: inCountry(place.country, pin.lat, pin.lon) } : {}),
+          }
+        : null;
     }
   }
   return {
@@ -111,7 +139,14 @@ export function nearView(r: NearRound, myTeam: string | null, bank: Bank): NearV
     step: r.step,
     index: r.index,
     total: r.places.length,
-    place: { name: place.name, hint: place.hint },
+    place: {
+      type: typeOf(place),
+      name: typeOf(place) === "place" || shown ? place.name : undefined,
+      hint: typeOf(place) === "place" || shown ? place.hint : undefined,
+      flag: place.flag,
+      image: place.image ? `/api/image/${place.id}` : undefined,
+      credit: shown ? place.image : undefined,
+    },
     placed,
     myPin: myTeam ? (r.pins[myTeam]?.[r.index] ?? null) : null,
     result: shown ? { target: { lat: place.lat, lon: place.lon }, pins, winners: placeWinners(r, r.index, bank) } : undefined,

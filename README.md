@@ -22,7 +22,7 @@ Regelutkastet finns i projektets SPELREGLER.md. Den här versionen är den förs
   - **Flocken**: frågor utan rätt svar, fem alternativ. Alla spelare svarar (lag med en telefon skickar runt den). Flest lika svar är flocken; varje svar i flocken ger lagets 1 poäng.
   - **Utmaning**: tre fysiska utmaningar. Tidsutmaningar mäts av appen (närmast målet vinner), övriga avgörs av lagens röster (inte på sig själv). Vinnaren av varje utmaning +1.
   - **Antal spelare per lag** anges i lobbyn; lag kan dela en telefon.
-  - **Närmast vinner**: fem platser per omgång. Kaptenen snurrar en jordglob och sätter lagets nål (60 s per plats). Närmast vinner platsen; laget med flest vunna platser får 3 poäng (delas vid lika).
+  - **Närmast vinner**: tio frågor per omgång, blandat platser, flaggor och foton på sevärdheter. Kaptenen snurrar en jordglob och sätter lagets nål (60 s per fråga). Platser och foton: närmast vinner. Flaggor: alla lag som prickar rätt land vinner (oavgjort). Laget med flest vunna frågor får 3 poäng (delas vid lika). Landsgränserna kommer från world-atlas (`src/content/flagshapes.json`, byggs med `scripts/flag-shapes.mjs`) och fotona från Wikimedia Commons med fotograf och licens.
 - Finalen Allt eller inget med hemliga satsningar och en flervalsfråga, och utslagsfråga (närmast vinner) vid oavgjort.
 - Återanslutning: tappar en mobil nätet kommer spelaren tillbaka till sin plats automatiskt.
 

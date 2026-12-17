@@ -1,3 +1,4 @@
+import { inCountry } from "../shared/countries";
 import { describe, expect, it } from "vitest";
 import { bank } from "../shared/bank";
 import { bestMatch, matches, normalize } from "../shared/text";
@@ -62,6 +63,11 @@ describe("textmatchning", () => {
 describe("frågebanken för de nya kategorierna", () => {
   it("flervalsfrågor har giltiga rätta svar", () => {
     for (const q of [...bank.brain, ...bank.trivia]) expect(q.options[q.correct], q.id).toBeDefined();
+  });
+  it("varje flagga har landets gräns, och mittpunkten ligger i landet", () => {
+    const flags = bank.places.filter((p) => p.type === "flag");
+    expect(flags.length).toBeGreaterThanOrEqual(20);
+    expect(flags.filter((f) => !inCountry(f.country!, f.lat, f.lon)).map((f) => f.name)).toEqual([]);
   });
   it("Procenten har minst fyra frågor per nivå", () => {
     for (const level of [90, 50, 10, 1]) expect(bank.puzzles.filter((p) => p.level === level).length).toBeGreaterThanOrEqual(4);

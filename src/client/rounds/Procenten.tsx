@@ -1,4 +1,3 @@
-import { PERCENT_POINTS } from "../../shared/categories/procenten";
 import type { PercentLevel, PercentView } from "../../shared/types";
 import { HostSkip, type Ctx } from "../GameScreen";
 import { AnswerForm, TeamDot } from "./common";
@@ -54,7 +53,7 @@ export function ProcentenView({ ctx, r }: { ctx: Ctx; r: PercentView }) {
         <>
           <div className="event-card">
             <span className="muted">
-              {mine.level} %-frågan · {PERCENT_POINTS[mine.level!]} poäng
+              {mine.level} %-frågan · {LEVELS.find((l) => l.level === mine.level)?.points} poäng
             </span>
             <strong>{mine.puzzle}</strong>
           </div>

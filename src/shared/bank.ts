@@ -1,4 +1,4 @@
-import type { Bank, Challenge, PercentPuzzle } from "./types";
+import type { Bank, Challenge, MapPlace, PercentPuzzle } from "./types";
 import trips from "../content/resan.json";
 import lists from "../content/topp10.json";
 import events from "../content/tidslinjen.json";
@@ -24,7 +24,7 @@ export const bank: Bank = {
   brain,
   trivia,
   topics,
-  places,
+  places: places as MapPlace[],
   music,
   flock,
   challenges: challenges as Challenge[],

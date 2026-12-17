@@ -218,21 +218,24 @@ describe("Närmast vinner", () => {
     expect(distanceKm({ lat: 59.33, lon: 18.07 }, { lat: 57.71, lon: 11.97 })).toBeLessThan(420);
   });
 
-  it("närmast vinner platsen, flest vunna platser ger 3 poäng", () => {
+  it("tio blandade frågor, flest vunna ger 3 poäng", () => {
     const h = started();
     h.choose("narmast");
     const r = () => h.s.round as NearRound;
     const place = () => bank.places.find((p) => p.id === r().places[r().index])!;
-    expect(r().places).toHaveLength(5);
-    for (let i = 0; i < 5; i++) {
+    expect(r().places).toHaveLength(10);
+    const types = r().places.map((id) => bank.places.find((p) => p.id === id)!.type ?? "place");
+    expect(types.filter((t) => t === "flag").length).toBe(3);
+    expect(types.filter((t) => t === "place").length).toBeGreaterThanOrEqual(4);
+    for (let i = 0; i < 10; i++) {
       const p = place();
-      // Lag 1 är närmast på de tre första platserna, lag 2 på de två sista.
+      // Lag 1 vinner de sex första frågorna, lag 2 de fyra sista.
       const near = { lat: p.lat, lon: p.lon };
-      const far = { lat: Math.max(-90, p.lat - 10), lon: p.lon };
-      h.act(h.captain("t1"), { type: "mapPin", ...(i < 3 ? near : far) });
+      const far = { lat: p.lat, lon: p.lon > 0 ? p.lon - 90 : p.lon + 90 };
+      h.act(h.captain("t1"), { type: "mapPin", ...(i < 6 ? near : far) });
       expect(() => h.act(h.captain("t1"), { type: "mapPin", ...near })).toThrow();
       expect(r().step).toBe("place");
-      h.act(h.captain("t2"), { type: "mapPin", ...(i < 3 ? far : near) });
+      h.act(h.captain("t2"), { type: "mapPin", ...(i < 6 ? far : near) });
       expect(r().step).toBe("result");
       h.next();
     }
@@ -240,6 +243,27 @@ describe("Närmast vinner", () => {
     h.next();
     expect(score(h, "t1")).toBe(3);
     expect(score(h, "t2")).toBe(0);
+  });
+
+  it("flaggor: alla lag som prickar rätt land vinner, och landet syns först efteråt", () => {
+    const h = started();
+    h.choose("narmast");
+    const r = () => h.s.round as NearRound;
+    const i = r().places.findIndex((id) => bank.places.find((p) => p.id === id)!.type === "flag");
+    for (let k = 0; k < i; k++) {
+      h.wait(60);
+      h.next();
+    }
+    const flag = bank.places.find((p) => p.id === r().places[i])!;
+    const v = viewFor(h.s, "b1", bank, h.now).round as any;
+    expect(v.place.name).toBeUndefined();
+    expect(v.place.flag).toBe(flag.flag);
+    // Båda i landet, olika långt från mitten: oavgjort.
+    h.act(h.captain("t1"), { type: "mapPin", lat: flag.lat, lon: flag.lon });
+    h.act(h.captain("t2"), { type: "mapPin", lat: flag.lat + 0.3, lon: flag.lon + 0.3 });
+    const after = viewFor(h.s, "b1", bank, h.now).round as any;
+    expect(after.place.name).toBe(flag.name);
+    expect(after.result.winners.sort()).toEqual(["t1", "t2"]);
   });
 
   it("lag utan nål när tiden går ut kan inte vinna platsen", () => {
