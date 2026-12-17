@@ -7,7 +7,7 @@ import { flockAnswer, flockDeadline, flockView, startFlock } from "./categories/
 import { startTen, tenAnswer, tenDeadline, tenStop, tenView } from "./categories/tiokampen";
 import { musicBuzz, musicDeadline, musicJudge, musicView, parseCustomLyrics, startMusic } from "./categories/musik";
 import { nearDeadline, nearPin, nearView, startNear } from "./categories/narmast";
-import { bidCount, bidDeadline, bidPass, bidRaise, bidView, startBid } from "./categories/budkrig";
+import { bidCount, bidDeadline, bidRaise, bidView, startBid } from "./categories/budkrig";
 import { sportAnswer, sportDeadline, sportNext, sportView, startSport } from "./categories/sport";
 import { pingAnswer, pingDeadline, pingJudge, pingView, startPing } from "./categories/pingpong";
 import {
@@ -277,8 +277,6 @@ function handle(s: GameState, playerId: string, a: Action, ctx: Ctx): void {
       return tenStop(s, playerId, ctx);
     case "bidRaise":
       return bidRaise(s, playerId, a.bid, ctx);
-    case "bidPass":
-      return bidPass(s, playerId, ctx);
     case "bidCount":
       return bidCount(s, playerId, a.delta, ctx);
     case "useBooster":
@@ -1082,7 +1080,7 @@ function roundView(
     case "sport":
       return sportView(s, r, myTeam, bank);
     case "budkrig":
-      return bidView(r, bank);
+      return bidView(r, myTeam, bank);
   }
   if (r.kind === "resan") {
     const trip = byId(bank.trips, r.tripId);

@@ -85,7 +85,7 @@ export const CATEGORY_INFO: Record<CategoryId, { name: string; short: string }> 
     short: "Gissa idrottaren på tre ledtrådar (3, 2 eller 1 poäng), startelvor där två spelare saknas och världsrekord där närmast vinner.",
   },  budkrig: {
     name: "Budkrig",
-    short: "Lagen bjuder över varandra: hur många svar i ämnet klarar ni? Högsta budet har 30 sekunder att leverera högt. Klarat +3, annars får de andra lagen +2.",
+    short: "Alla lag bjuder samtidigt i hemlighet: hur många svar i ämnet klarar ni? Högsta budet har 30 sekunder att leverera högt. Klarat +3, annars får de andra lagen +2.",
   },
 };
 
@@ -494,11 +494,16 @@ export interface BidRound {
   kind: "budkrig";
   topics: string[];
   index: number;
-  /** "bid": lagen turas om att höja eller passa. "deliver": högsta budet säger svaren högt. */
+  /** "bid": alla lag bjuder samtidigt i hemlighet. "deliver": högsta budet säger svaren högt. */
   step: "bid" | "deliver" | "result" | "done";
   order: string[];
-  turn: string | null;
-  passed: string[];
+  /** Dolda bud. */
+  bids: Record<string, { bid: number; at: number }>;
+  /** Lika högsta bud: de lagen bjuder igen (höjer eller står kvar) tills ett lag ensamt har högst. */
+  tied?: string[];
+  tieBid?: number;
+  /** När varje lag lämnade sitt första bud (avgör om ingen vill höja). */
+  firstAt?: Record<string, number>;
   high: { teamId: string; bid: number } | null;
   /** Vem i varje lag som ska svara (bjuder gör någon annan i laget). */
   answerer: Record<string, string | null>;
@@ -614,7 +619,6 @@ export type Action =
   | { type: "tenAnswer"; item: number; option: number }
   | { type: "tenStop" }
   | { type: "bidRaise"; bid: number }
-  | { type: "bidPass" }
   | { type: "bidCount"; delta: 1 | -1 }
   | { type: "useBooster"; booster: BoosterType; target?: string }
   | { type: "sportNext" }
@@ -696,8 +700,12 @@ export type BidView = {
   total: number;
   topic: string;
   order: string[];
-  turn: string | null;
-  passed: string[];
+  /** Vilka lag som bjudit. Buden syns först när budgivningen är klar. */
+  bidded: string[];
+  bids?: Record<string, number>;
+  tied?: string[];
+  tieBid?: number;
+  myBid?: number;
   high: BidRound["high"];
   answerer: Record<string, string | null>;
   judge: string | null;

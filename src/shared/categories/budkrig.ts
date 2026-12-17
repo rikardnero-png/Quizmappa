@@ -38,8 +38,7 @@ export function startBid(s: GameState, ctx: Ctx): void {
     index: 0,
     step: "bid",
     order: [],
-    turn: null,
-    passed: [],
+    bids: {},
     high: null,
     answerer: {},
     judge: null,
@@ -54,8 +53,10 @@ function beginTopic(s: GameState, r: BidRound, ctx: Ctx): void {
   const ids = teamIds(s);
   const start = (s.chooserIndex + r.index) % ids.length;
   r.order = [...ids.slice(start), ...ids.slice(0, start)];
-  r.turn = r.order[0];
-  r.passed = [];
+  r.bids = {};
+  r.tied = undefined;
+  r.tieBid = undefined;
+  r.firstAt = {};
   r.high = null;
   r.answerer = {};
   for (const id of ids) r.answerer[id] = answererFor(s, id, r.index);
@@ -66,46 +67,56 @@ function beginTopic(s: GameState, r: BidRound, ctx: Ctx): void {
   s.deadline = ctx.now + ms(SECONDS.bidTurn);
 }
 
-function myTurnTeam(s: GameState, r: BidRound, playerId: string): string {
-  if (r.step !== "bid") fail("Budgivningen är slut.");
-  const teamId = player(s, playerId).teamId;
-  if (!teamId || teamId !== r.turn) fail("Det är inte ert lag som bjuder nu.");
-  if (!canBid(s, r, playerId)) fail("Du ska svara. Någon annan i laget bjuder.");
-  return teamId;
+/** Lagen som bjuder just nu: alla, eller bara de som hade lika högsta bud. */
+function bidders(r: BidRound): string[] {
+  return r.tied ?? r.order;
 }
 
+/** Alla lag bjuder samtidigt. Budet syns inte för de andra förrän alla bjudit. */
 export function bidRaise(s: GameState, playerId: string, bid: number, ctx: Ctx): void {
   const r = round(s);
-  const teamId = myTurnTeam(s, r, playerId);
+  if (r.step !== "bid") fail("Budgivningen är slut.");
+  const teamId = player(s, playerId).teamId;
+  if (!teamId) fail("Du är inte med i något lag.");
+  if (!canBid(s, r, playerId)) fail("Du ska svara. Någon annan i laget bjuder.");
+  if (!bidders(r).includes(teamId)) fail("Nu bjuder bara lagen som hade lika bud.");
+  if (r.bids[teamId]) fail("Ert lag har redan bjudit.");
   if (!Number.isInteger(bid) || bid < 1 || bid > BID_MAX) fail(`Budet ska vara mellan 1 och ${BID_MAX}.`);
-  if (r.high && bid <= r.high.bid) fail(`Ni måste bjuda mer än ${r.high.bid}.`);
-  r.high = { teamId, bid };
-  advance(s, r, ctx);
+  if (r.tieBid && bid < r.tieBid) fail(`Ni kan inte gå under ${r.tieBid}.`);
+  r.bids[teamId] = { bid, at: ctx.now };
+  r.firstAt ??= {};
+  r.firstAt[teamId] ??= ctx.now;
+  if (bidders(r).every((id) => r.bids[id])) closeBidding(s, r, ctx);
 }
 
-export function bidPass(s: GameState, playerId: string, ctx: Ctx): void {
-  const r = round(s);
-  const teamId = myTurnTeam(s, r, playerId);
-  if (!r.high) fail("Första laget måste lägga ett bud.");
-  if (r.high.teamId === teamId) fail("Ni har redan högsta budet.");
-  r.passed.push(teamId);
-  advance(s, r, ctx);
-}
-
-/** Nästa lag som inte passat. Är bara högsta budet kvar ska det leverera. */
-function advance(s: GameState, r: BidRound, ctx: Ctx): void {
-  const active = r.order.filter((id) => !r.passed.includes(id));
-  if (active.length <= 1 && r.high) return deliver(s, r, ctx);
-  const i = r.order.indexOf(r.turn!);
-  for (let k = 1; k <= r.order.length; k++) {
-    const next = r.order[(i + k) % r.order.length];
-    if (!r.passed.includes(next)) {
-      r.turn = next;
-      break;
-    }
+/**
+ * Högsta budet vinner. Lika högsta bud: de lagen bjuder igen (höja eller stå kvar).
+ * Står alla kvar avgör vem som bjöd först. Bjöd ingen blir det 1 för första laget.
+ */
+function closeBidding(s: GameState, r: BidRound, ctx: Ctx): void {
+  // Lag i omgjord budgivning som inte bjudit står kvar på sitt bud.
+  if (r.tied) for (const id of r.tied) r.bids[id] ??= { bid: r.tieBid!, at: ctx.now };
+  const given = r.order.filter((id) => r.bids[id]);
+  if (!given.length) {
+    r.bids[r.order[0]] = { bid: 1, at: ctx.now };
+    given.push(r.order[0]);
   }
-  if (r.high && r.turn === r.high.teamId) return deliver(s, r, ctx);
-  s.deadline = ctx.now + ms(SECONDS.bidTurn);
+  const max = Math.max(...given.map((id) => r.bids[id].bid));
+  const top = given.filter((id) => r.bids[id].bid === max);
+  let winner: string | null = top.length === 1 ? top[0] : null;
+  if (!winner && r.tied && max === r.tieBid) {
+    // Ingen höjde: den som bjöd först vinner.
+    winner = top.reduce((a, b) => ((r.firstAt?.[b] ?? 0) < (r.firstAt?.[a] ?? 0) ? b : a));
+  }
+  if (!winner) {
+    r.tied = top;
+    r.tieBid = max;
+    for (const id of top) delete r.bids[id];
+    s.deadline = ctx.now + ms(SECONDS.bidTurn);
+    return;
+  }
+  r.high = { teamId: winner, bid: r.bids[winner].bid };
+  deliver(s, r, ctx);
 }
 
 function deliver(s: GameState, r: BidRound, ctx: Ctx): void {
@@ -113,7 +124,6 @@ function deliver(s: GameState, r: BidRound, ctx: Ctx): void {
   const i = r.order.indexOf(bidder);
   r.judge = r.order[(i + 1) % r.order.length];
   if (r.judge === bidder) r.judge = null;
-  r.turn = null;
   r.step = "deliver";
   r.count = 0;
   s.deadline = ctx.now + ms(SECONDS.bidDeliver);
@@ -139,12 +149,7 @@ function result(s: GameState, r: BidRound, success: boolean): void {
 }
 
 export function bidDeadline(s: GameState, r: BidRound, ctx: Ctx): void {
-  if (r.step === "bid") {
-    // Tiden ute: första budet blir 1, annars passar laget.
-    if (!r.high) r.high = { teamId: r.turn!, bid: 1 };
-    else r.passed.push(r.turn!);
-    return advance(s, r, ctx);
-  }
+  if (r.step === "bid") return closeBidding(s, r, ctx);
   if (r.step === "deliver") return result(s, r, r.count >= r.high!.bid);
   if (r.step === "result") {
     if (r.index + 1 >= r.topics.length) {
@@ -158,7 +163,10 @@ export function bidDeadline(s: GameState, r: BidRound, ctx: Ctx): void {
   endRound(s, "budkrig", { ...r.points }, ctx);
 }
 
-export function bidView(r: BidRound, bank: Bank): BidView {
+export function bidView(r: BidRound, myTeam: string | null, bank: Bank): BidView {
+  const open = r.step !== "bid";
+  const bids: Record<string, number> = {};
+  for (const [id, b] of Object.entries(r.bids)) bids[id] = b.bid;
   return {
     kind: "budkrig",
     step: r.step,
@@ -166,8 +174,11 @@ export function bidView(r: BidRound, bank: Bank): BidView {
     total: r.topics.length,
     topic: byId(bank.bids, r.topics[r.index]).topic,
     order: r.order,
-    turn: r.turn,
-    passed: r.passed,
+    bidded: Object.keys(r.bids).filter((id) => !r.tied || r.tied.includes(id)),
+    tied: r.tied,
+    tieBid: r.tieBid,
+    bids: open ? bids : undefined,
+    myBid: myTeam ? r.bids[myTeam]?.bid : undefined,
     high: r.high,
     answerer: r.answerer,
     judge: r.judge,

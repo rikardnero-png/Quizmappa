@@ -7,9 +7,10 @@ export function BidView({ ctx, r }: { ctx: Ctx; r: R }) {
   const { view, send } = ctx;
   const me = view.me!;
   const myTeam = me.teamId;
-  const min = (r.high?.bid ?? 0) + 1;
-  const [bid, setBid] = useState(min);
-  useEffect(() => setBid(min), [min, r.index]);
+  const min = r.tieBid ?? 1;
+  const [bid, setBid] = useState(5);
+  useEffect(() => setBid(r.tieBid ?? 5), [r.index, r.tieBid]);
+  const inBidding = !!myTeam && (!r.tied || r.tied.includes(myTeam));
 
   const pointsRow = (
     <div className="near-wins">
@@ -40,7 +41,6 @@ export function BidView({ ctx, r }: { ctx: Ctx; r: R }) {
   const phones = view.players.filter((p) => p.teamId === myTeam).length;
   const sharedPhone = phones === 1 && (myTeamObj?.size ?? 1) > 1;
   const iAnswer = !!myTeam && r.answerer[myTeam] === me.id;
-  const myTurn = r.step === "bid" && r.turn === myTeam;
   const bidder = r.high?.teamId;
 
   return (
@@ -55,25 +55,29 @@ export function BidView({ ctx, r }: { ctx: Ctx; r: R }) {
 
       {r.step === "bid" && (
         <>
-          <p className="answer-reveal">
-            {r.high ? (
-              <>
-                Högsta bud: <strong>{r.high.bid}</strong> ({ctx.teamName(r.high.teamId)})
-              </>
-            ) : (
-              "Inget bud än"
-            )}
-          </p>
-          {myTurn && iAnswer && (
+          {r.tied ? (
+            <p className="pass-phone">
+              ⚖️ Lika bud på {r.tieBid}! {r.tied.map((id) => ctx.teamName(id)).join(" och ")} bjuder igen i hemlighet: höj
+              eller stå kvar. Står alla kvar vinner den som bjöd först.
+            </p>
+          ) : (
+            <p className="hint">Alla lag bjuder samtidigt. Ingen ser de andras bud förrän alla bjudit.</p>
+          )}
+          {inBidding && r.myBid !== undefined && (
+            <p className="locked">
+              Ert bud: <strong>{r.myBid}</strong>. Väntar på de andra lagen…
+            </p>
+          )}
+          {inBidding && r.myBid === undefined && iAnswer && (
             <p className="pass-phone">🎤 Du ska svara! Din lagkamrat bjuder på hur många du klarar.</p>
           )}
-          {myTurn && !iAnswer && (
+          {inBidding && r.myBid === undefined && !iAnswer && (
             <div className="bid-box">
               <p className="hint">
                 {sharedPhone
-                  ? "Spelare 2 bjuder: hur många tror du att spelare 1 klarar på 30 sekunder?"
-                  : answererName(myTeam!)
-                    ? `Hur många tror du att ${answererName(myTeam!)} klarar på 30 sekunder?`
+                  ? "Spelare 2 bjuder: hur många tror du att spelare 1 klarar på 30 sekunder? Visa inte de andra lagen!"
+                  : answererName(myTeam)
+                    ? `Hur många tror du att ${answererName(myTeam)} klarar på 30 sekunder?`
                     : "Hur många klarar du på 30 sekunder?"}
               </p>
               <div className="bid-stepper">
@@ -83,23 +87,17 @@ export function BidView({ ctx, r }: { ctx: Ctx; r: R }) {
                 <strong>{bid}</strong>
                 <button onClick={() => setBid(Math.min(50, bid + 1))}>+</button>
               </div>
-              <div className="options two">
-                <button className="primary" onClick={() => send({ type: "bidRaise", bid })}>
-                  Bjud {bid}
-                </button>
-                {r.high && r.high.teamId !== myTeam && (
-                  <button onClick={() => send({ type: "bidPass" })}>Pass, de får försöka</button>
-                )}
-              </div>
+              <button className="primary big" onClick={() => send({ type: "bidRaise", bid })}>
+                {r.tieBid && bid === r.tieBid ? `Stå kvar på ${bid}` : `Bjud ${bid} i hemlighet`}
+              </button>
             </div>
           )}
-          {!myTurn && r.turn && <p className="locked">{ctx.teamName(r.turn)} bjuder…</p>}
           <ul className="status-list">
-            {r.order.map((id) => (
+            {(r.tied ?? r.order).map((id) => (
               <li key={id}>
                 <TeamDot color={ctx.teamColor(id)} /> {ctx.teamName(id)}
                 {answererName(id) && <span className="hint"> · {answererName(id)} svarar</span>}
-                {r.passed.includes(id) ? " · pass" : r.high?.teamId === id ? ` · bud ${r.high.bid}` : ""}
+                {r.bidded.includes(id) ? " · har bjudit ✓" : " · tänker…"}
               </li>
             ))}
           </ul>
@@ -112,6 +110,11 @@ export function BidView({ ctx, r }: { ctx: Ctx; r: R }) {
             {ctx.teamName(bidder!)}
             {answererName(bidder!) ? ` (${answererName(bidder!)})` : ""} säger {r.high.bid} svar högt!
           </p>
+          {r.bids && (
+            <p className="hint">
+              Buden: {r.order.map((id) => `${ctx.teamName(id)} ${r.bids![id] ?? "–"}`).join(" · ")}
+            </p>
+          )}
           <div className="bid-count">
             <strong>{r.count}</strong> / {r.high.bid}
           </div>
