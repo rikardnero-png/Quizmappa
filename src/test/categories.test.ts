@@ -32,7 +32,8 @@ describe("Procenten", () => {
     h.act(h.captain("t1"), { type: "percentAnswer", text: p.answer });
     h.act(h.captain("t2"), { type: "percentAnswer", text: "nej" });
     expect(r().step).toBe("reveal");
-    expect(r().teams.t1.total).toBe(5);
+    // Bara ett lag rätt: ingen snabbhetsbonus.
+    expect(r().teams.t1.total).toBe(4);
     h.next();
     expect(r().step).toBe("level");
     expect((viewFor(h.s, "b1", bank, h.now).round as any).chooser).toBe(other);
@@ -40,7 +41,7 @@ describe("Procenten", () => {
     h.wait(SECONDS.percentAnswer);
     h.next();
     expect(h.s.phase).toBe("standings");
-    expect(score(h, "t1")).toBe(5);
+    expect(score(h, "t1")).toBe(4);
   });
 
   it("laget som svarar rätt först får en bonuspoäng", () => {
@@ -56,6 +57,18 @@ describe("Procenten", () => {
     expect(r().teams.t2.bonus).toBe(true);
     expect(r().teams.t1.bonus).toBe(false);
     expect(r().teams.t2.total).toBe(2);
+    expect(r().teams.t1.total).toBe(1);
+  });
+
+  it("ingen snabbhetsbonus om bara ett lag svarar rätt", () => {
+    const h = started();
+    h.choose("procenten");
+    const r = () => h.s.round as PercentRound;
+    h.act(h.captain(r().order![0]), { type: "percentLevel", level: 90 });
+    const ans = bank.puzzles.find((p) => p.id === r().teams.t1.puzzleId)!.answer;
+    h.act(h.captain("t1"), { type: "percentAnswer", text: ans });
+    h.act(h.captain("t2"), { type: "percentAnswer", text: "fel svar" });
+    expect(r().teams.t1.bonus).toBe(false);
     expect(r().teams.t1.total).toBe(1);
   });
 

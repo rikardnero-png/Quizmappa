@@ -93,10 +93,11 @@ function reveal(s: GameState, r: PercentRound, ctx: Ctx): void {
     t.bonus = false;
     if (t.correct) t.total += PERCENT_POINTS[t.level!];
   }
-  // Bonus till laget som svarade rätt först.
-  const firstRight = Object.values(r.teams)
+  // Bonus till laget som svarade rätt först, men bara om minst två lag svarade rätt.
+  const right = Object.values(r.teams)
     .filter((t) => t.correct && t.answeredAt != null)
-    .sort((a, b) => a.answeredAt! - b.answeredAt!)[0];
+    .sort((a, b) => a.answeredAt! - b.answeredAt!);
+  const firstRight = right.length >= 2 ? right[0] : undefined;
   if (firstRight) {
     firstRight.bonus = true;
     firstRight.total += PERCENT_FIRST_BONUS;

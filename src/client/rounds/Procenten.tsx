@@ -29,7 +29,7 @@ export function ProcentenView({ ctx, r }: { ctx: Ctx; r: PercentView }) {
           return (
             <>
               <p className="lead">Ni väljer svårighet. Alla lag får samma fråga! Andelen visar hur många som brukar klara den.</p>
-              <p className="hint">⚡ Laget som svarar rätt snabbast får 1 bonuspoäng.</p>
+              <p className="hint">⚡ Svarar flera lag rätt får det snabbaste 1 bonuspoäng.</p>
               <div className="options">
                 {LEVELS.map((l) => (
                   <button key={l.level} className="option" onClick={() => send({ type: "percentLevel", level: l.level })}>
