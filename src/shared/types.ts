@@ -10,7 +10,7 @@ export type CategoryId =
   | "narmast"
   | "musik"
   | "flocken"
-  | "utmaning";
+  | "tiokampen";
 
 export const CATEGORY_IDS: CategoryId[] = [
   "resan",
@@ -24,7 +24,7 @@ export const CATEGORY_IDS: CategoryId[] = [
   "narmast",
   "musik",
   "flocken",
-  "utmaning",
+  "tiokampen",
 ];
 
 export const CATEGORY_INFO: Record<CategoryId, { name: string; short: string }> = {
@@ -72,9 +72,9 @@ export const CATEGORY_INFO: Record<CategoryId, { name: string; short: string }> 
     name: "Flocken",
     short: "Frågor utan rätt svar. Alla svarar i hemlighet, och den som tänker som flest får poäng.",
   },
-  utmaning: {
-    name: "Utmaning",
-    short: "Lagens duellanter möts i fysiska utmaningar. Vinnaren av varje utmaning får +1.",
+  tiokampen: {
+    name: "Tiokampen",
+    short: "En fråga, tio alternativ. Lagen turas om att svara. Rätt ger +1 i potten: stanna och säkra, eller chansa vidare. Fel och potten är borta.",
   },
 
 };
@@ -187,14 +187,13 @@ export interface FlockQuestion {
   options: string[];
 }
 
-export interface Challenge {
+export interface TenQuestion {
   id: string;
-  title: string;
-  text: string;
-  /** "timer": appen mäter, närmast målet vinner. "vote": lagen röstar på vinnaren. */
-  kind: "timer" | "vote";
-  /** För timer: målet i sekunder. För vote: valfri nedräkning som visas. */
-  seconds?: number;
+  question: string;
+  /** Svarsalternativen för varje påstående, t.ex. ["Ja", "Nej"]. */
+  options: string[];
+  /** Exakt tio påståenden med rätt svar (index i options). */
+  items: { text: string; answer: number }[];
 }
 
 export interface Bank {
@@ -210,7 +209,7 @@ export interface Bank {
   places: MapPlace[];
   music: { lines: MusicLine[]; about: MusicClue[] };
   flock: FlockQuestion[];
-  challenges: Challenge[];
+  ten: TenQuestion[];
 }
 
 // ---------- Spelets tillstånd (bara på servern) ----------
@@ -402,18 +401,20 @@ export interface FlockRound {
   points: Record<string, number>;
 }
 
-export interface ChallengeRound {
-  kind: "utmaning";
-  challenges: string[];
+export interface TenRound {
+  kind: "tiokampen";
+  questions: string[];
   index: number;
-  step: "ready" | "go" | "vote" | "result" | "done";
-  /** Typ av aktuell utmaning. */
-  mode?: "timer" | "vote";
-  /** Tidsutmaning: när duellanten tryckte Stopp, ms efter start. */
-  times: Record<string, number | null>;
-  startedAt: number | null;
-  votes: Record<string, string>;
-  winners: string[];
+  /** "turn": laget vars tur det är väljer och svarar; "decide": rätt svar, stanna eller chansa vidare. */
+  step: "turn" | "decide" | "result" | "done";
+  /** Turordningen för den aktuella frågan. */
+  order: string[];
+  turn: string | null;
+  /** Tagna påståenden: vem som svarade och om det var rätt. */
+  taken: Record<number, { teamId: string; option: number; correct: boolean }>;
+  status: Record<string, "in" | "stopped" | "out">;
+  pots: Record<string, number>;
+  /** Säkrade poäng i hela omgången. */
   points: Record<string, number>;
 }
 
@@ -429,7 +430,7 @@ export type RoundState =
   | NearRound
   | MusicRound
   | FlockRound
-  | ChallengeRound;
+  | TenRound;
 
 export interface FinalState {
   step: "bet" | "question" | "reveal";
@@ -500,9 +501,8 @@ export type Action =
   | { type: "setCustomLyrics"; text: string }
   | { type: "setTeamSize"; teamId: string; size: number }
   | { type: "flockAnswer"; option: number }
-  | { type: "challengeStart" }
-  | { type: "challengeStop" }
-  | { type: "challengeVote"; teamId: string }
+  | { type: "tenAnswer"; item: number; option: number }
+  | { type: "tenDecide"; go: boolean }
   | { type: "finalBet"; amount: number }
   | { type: "finalAnswer"; option: number }
   | { type: "tiebreakAnswer"; value: number }
@@ -569,7 +569,7 @@ export type RoundView =
   | NearView
   | MusicView
   | FlockView
-  | ChallengeView;
+  | TenView;
 
 export type FlockView = {
   kind: "flocken";
@@ -586,19 +586,19 @@ export type FlockView = {
   points: Record<string, number>;
 };
 
-export type ChallengeView = {
-  kind: "utmaning";
-  step: ChallengeRound["step"];
+export type TenView = {
+  kind: "tiokampen";
+  step: TenRound["step"];
   index: number;
   total: number;
-  challenge: { title: string; text: string; kind: "timer" | "vote"; seconds?: number };
-  startedAt: number | null;
-  stopped: Record<string, boolean>;
-  /** Visas i resultatet: hur långt ifrån målet (sekunder, med decimaler). */
-  times?: Record<string, number | null>;
-  voted: string[];
-  votes?: Record<string, string>;
-  winners: string[];
+  question: string;
+  options: string[];
+  /** Påståendena; svaret syns när det är taget eller frågan är slut. */
+  items: { text: string; taken?: { teamId: string; option: number; correct: boolean }; answer?: number }[];
+  order: string[];
+  turn: string | null;
+  status: Record<string, "in" | "stopped" | "out">;
+  pots: Record<string, number>;
   points: Record<string, number>;
 };
 

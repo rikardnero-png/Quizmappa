@@ -14,7 +14,7 @@ import { PingView } from "./rounds/Pingpong";
 import { NearView } from "./rounds/Narmast";
 import { MusicView } from "./rounds/Musik";
 import { FlockView } from "./rounds/Flocken";
-import { ChallengeView } from "./rounds/Utmaning";
+import { TenView } from "./rounds/Tiokampen";
 import { CATEGORY_ICON, RoundIntro, ScoreBox } from "./effects";
 
 export interface Props {
@@ -132,8 +132,8 @@ function Phase({ ctx }: { ctx: Ctx }) {
           return <MusicView ctx={ctx} r={r} />;
         case "flocken":
           return <FlockView ctx={ctx} r={r} />;
-        case "utmaning":
-          return <ChallengeView ctx={ctx} r={r} />;
+        case "tiokampen":
+          return <TenView ctx={ctx} r={r} />;
       }
       return null;
     }

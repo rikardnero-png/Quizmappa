@@ -1,0 +1,752 @@
+[
+  {
+    "id": "tio-01",
+    "question": "Ligger landet i Afrika?",
+    "options": [
+      "Ja",
+      "Nej"
+    ],
+    "items": [
+      {
+        "text": "Marocko",
+        "answer": 0
+      },
+      {
+        "text": "Peru",
+        "answer": 1
+      },
+      {
+        "text": "Etiopien",
+        "answer": 0
+      },
+      {
+        "text": "Laos",
+        "answer": 1
+      },
+      {
+        "text": "Ghana",
+        "answer": 0
+      },
+      {
+        "text": "Mongoliet",
+        "answer": 1
+      },
+      {
+        "text": "Madagaskar",
+        "answer": 0
+      },
+      {
+        "text": "Surinam",
+        "answer": 1
+      },
+      {
+        "text": "Namibia",
+        "answer": 0
+      },
+      {
+        "text": "Jemen",
+        "answer": 1
+      }
+    ]
+  },
+  {
+    "id": "tio-02",
+    "question": "Flod eller berg?",
+    "options": [
+      "Flod",
+      "Berg"
+    ],
+    "items": [
+      {
+        "text": "Amazonas",
+        "answer": 0
+      },
+      {
+        "text": "Kilimanjaro",
+        "answer": 1
+      },
+      {
+        "text": "Donau",
+        "answer": 0
+      },
+      {
+        "text": "Mont Blanc",
+        "answer": 1
+      },
+      {
+        "text": "Mekong",
+        "answer": 0
+      },
+      {
+        "text": "Kebnekaise",
+        "answer": 1
+      },
+      {
+        "text": "Ganges",
+        "answer": 0
+      },
+      {
+        "text": "Aconcagua",
+        "answer": 1
+      },
+      {
+        "text": "Klarälven",
+        "answer": 0
+      },
+      {
+        "text": "Denali",
+        "answer": 1
+      }
+    ]
+  },
+  {
+    "id": "tio-03",
+    "question": "Är djuret ett däggdjur?",
+    "options": [
+      "Ja",
+      "Nej"
+    ],
+    "items": [
+      {
+        "text": "Delfin",
+        "answer": 0
+      },
+      {
+        "text": "Pingvin",
+        "answer": 1
+      },
+      {
+        "text": "Fladdermus",
+        "answer": 0
+      },
+      {
+        "text": "Haj",
+        "answer": 1
+      },
+      {
+        "text": "Näbbdjur",
+        "answer": 0
+      },
+      {
+        "text": "Krokodil",
+        "answer": 1
+      },
+      {
+        "text": "Blåval",
+        "answer": 0
+      },
+      {
+        "text": "Groda",
+        "answer": 1
+      },
+      {
+        "text": "Igelkott",
+        "answer": 0
+      },
+      {
+        "text": "Struts",
+        "answer": 1
+      }
+    ]
+  },
+  {
+    "id": "tio-04",
+    "question": "Hände det före eller efter år 1900?",
+    "options": [
+      "Före",
+      "Efter"
+    ],
+    "items": [
+      {
+        "text": "Titanic sjunker",
+        "answer": 1
+      },
+      {
+        "text": "Franska revolutionen börjar",
+        "answer": 0
+      },
+      {
+        "text": "Benz bygger sin första bil",
+        "answer": 0
+      },
+      {
+        "text": "Bröderna Wright flyger första gången",
+        "answer": 1
+      },
+      {
+        "text": "Eiffeltornet invigs",
+        "answer": 0
+      },
+      {
+        "text": "Första nobelpriset delas ut",
+        "answer": 1
+      },
+      {
+        "text": "USA:s självständighetsförklaring",
+        "answer": 0
+      },
+      {
+        "text": "Telefonen patenteras",
+        "answer": 0
+      },
+      {
+        "text": "De första moderna olympiska spelen",
+        "answer": 0
+      },
+      {
+        "text": "Ryska revolutionen",
+        "answer": 1
+      }
+    ]
+  },
+  {
+    "id": "tio-05",
+    "question": "Är staden landets huvudstad?",
+    "options": [
+      "Ja",
+      "Nej"
+    ],
+    "items": [
+      {
+        "text": "Sydney",
+        "answer": 1
+      },
+      {
+        "text": "Ottawa",
+        "answer": 0
+      },
+      {
+        "text": "Zürich",
+        "answer": 1
+      },
+      {
+        "text": "Canberra",
+        "answer": 0
+      },
+      {
+        "text": "Istanbul",
+        "answer": 1
+      },
+      {
+        "text": "Ankara",
+        "answer": 0
+      },
+      {
+        "text": "Rio de Janeiro",
+        "answer": 1
+      },
+      {
+        "text": "Wellington",
+        "answer": 0
+      },
+      {
+        "text": "Mumbai",
+        "answer": 1
+      },
+      {
+        "text": "Nairobi",
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "tio-06",
+    "question": "Är det ett grundämne?",
+    "options": [
+      "Ja",
+      "Nej"
+    ],
+    "items": [
+      {
+        "text": "Guld",
+        "answer": 0
+      },
+      {
+        "text": "Vatten",
+        "answer": 1
+      },
+      {
+        "text": "Neon",
+        "answer": 0
+      },
+      {
+        "text": "Salt",
+        "answer": 1
+      },
+      {
+        "text": "Helium",
+        "answer": 0
+      },
+      {
+        "text": "Brons",
+        "answer": 1
+      },
+      {
+        "text": "Kisel",
+        "answer": 0
+      },
+      {
+        "text": "Stål",
+        "answer": 1
+      },
+      {
+        "text": "Uran",
+        "answer": 0
+      },
+      {
+        "text": "Mässing",
+        "answer": 1
+      }
+    ]
+  },
+  {
+    "id": "tio-07",
+    "question": "Är det en planet i vårt solsystem?",
+    "options": [
+      "Ja",
+      "Nej"
+    ],
+    "items": [
+      {
+        "text": "Mars",
+        "answer": 0
+      },
+      {
+        "text": "Pluto",
+        "answer": 1
+      },
+      {
+        "text": "Neptunus",
+        "answer": 0
+      },
+      {
+        "text": "Månen",
+        "answer": 1
+      },
+      {
+        "text": "Venus",
+        "answer": 0
+      },
+      {
+        "text": "Solen",
+        "answer": 1
+      },
+      {
+        "text": "Saturnus",
+        "answer": 0
+      },
+      {
+        "text": "Ceres",
+        "answer": 1
+      },
+      {
+        "text": "Merkurius",
+        "answer": 0
+      },
+      {
+        "text": "Halleys komet",
+        "answer": 1
+      }
+    ]
+  },
+  {
+    "id": "tio-08",
+    "question": "Gren i vinter-OS eller sommar-OS?",
+    "options": [
+      "Vinter",
+      "Sommar"
+    ],
+    "items": [
+      {
+        "text": "Skeleton",
+        "answer": 0
+      },
+      {
+        "text": "Kanot",
+        "answer": 1
+      },
+      {
+        "text": "Curling",
+        "answer": 0
+      },
+      {
+        "text": "Rodd",
+        "answer": 1
+      },
+      {
+        "text": "Skidskytte",
+        "answer": 0
+      },
+      {
+        "text": "Bågskytte",
+        "answer": 1
+      },
+      {
+        "text": "Konståkning",
+        "answer": 0
+      },
+      {
+        "text": "Brottning",
+        "answer": 1
+      },
+      {
+        "text": "Puckelpist",
+        "answer": 0
+      },
+      {
+        "text": "Triathlon",
+        "answer": 1
+      }
+    ]
+  },
+  {
+    "id": "tio-09",
+    "question": "Skrev Astrid Lindgren boken?",
+    "options": [
+      "Ja",
+      "Nej"
+    ],
+    "items": [
+      {
+        "text": "Bröderna Lejonhjärta",
+        "answer": 0
+      },
+      {
+        "text": "Kometen kommer",
+        "answer": 1
+      },
+      {
+        "text": "Ronja Rövardotter",
+        "answer": 0
+      },
+      {
+        "text": "Nils Holgerssons underbara resa",
+        "answer": 1
+      },
+      {
+        "text": "Mio, min Mio",
+        "answer": 0
+      },
+      {
+        "text": "Pelle Svanslös",
+        "answer": 1
+      },
+      {
+        "text": "Emil i Lönneberga",
+        "answer": 0
+      },
+      {
+        "text": "Alfons Åberg",
+        "answer": 1
+      },
+      {
+        "text": "Madicken",
+        "answer": 0
+      },
+      {
+        "text": "Karlsson på taket",
+        "answer": 0
+      }
+    ]
+  },
+  {
+    "id": "tio-10",
+    "question": "Har instrumentet strängar?",
+    "options": [
+      "Ja",
+      "Nej"
+    ],
+    "items": [
+      {
+        "text": "Harpa",
+        "answer": 0
+      },
+      {
+        "text": "Oboe",
+        "answer": 1
+      },
+      {
+        "text": "Cello",
+        "answer": 0
+      },
+      {
+        "text": "Trumpet",
+        "answer": 1
+      },
+      {
+        "text": "Banjo",
+        "answer": 0
+      },
+      {
+        "text": "Xylofon",
+        "answer": 1
+      },
+      {
+        "text": "Mandolin",
+        "answer": 0
+      },
+      {
+        "text": "Klarinett",
+        "answer": 1
+      },
+      {
+        "text": "Nyckelharpa",
+        "answer": 0
+      },
+      {
+        "text": "Tuba",
+        "answer": 1
+      }
+    ]
+  },
+  {
+    "id": "tio-11",
+    "question": "Finns det blått i landets flagga?",
+    "options": [
+      "Ja",
+      "Nej"
+    ],
+    "items": [
+      {
+        "text": "Sverige",
+        "answer": 0
+      },
+      {
+        "text": "Japan",
+        "answer": 1
+      },
+      {
+        "text": "Frankrike",
+        "answer": 0
+      },
+      {
+        "text": "Tyskland",
+        "answer": 1
+      },
+      {
+        "text": "Grekland",
+        "answer": 0
+      },
+      {
+        "text": "Italien",
+        "answer": 1
+      },
+      {
+        "text": "Argentina",
+        "answer": 0
+      },
+      {
+        "text": "Kanada",
+        "answer": 1
+      },
+      {
+        "text": "Finland",
+        "answer": 0
+      },
+      {
+        "text": "Kina",
+        "answer": 1
+      }
+    ]
+  },
+  {
+    "id": "tio-12",
+    "question": "Ligger staden norr eller söder om Stockholm?",
+    "options": [
+      "Norr",
+      "Söder"
+    ],
+    "items": [
+      {
+        "text": "Uppsala",
+        "answer": 0
+      },
+      {
+        "text": "Göteborg",
+        "answer": 1
+      },
+      {
+        "text": "Sundsvall",
+        "answer": 0
+      },
+      {
+        "text": "Malmö",
+        "answer": 1
+      },
+      {
+        "text": "Oslo",
+        "answer": 0
+      },
+      {
+        "text": "Köpenhamn",
+        "answer": 1
+      },
+      {
+        "text": "Helsingfors",
+        "answer": 0
+      },
+      {
+        "text": "Visby",
+        "answer": 1
+      },
+      {
+        "text": "Tallinn",
+        "answer": 0
+      },
+      {
+        "text": "Kalmar",
+        "answer": 1
+      }
+    ]
+  },
+  {
+    "id": "tio-13",
+    "question": "Är det en sorts pasta?",
+    "options": [
+      "Ja",
+      "Nej"
+    ],
+    "items": [
+      {
+        "text": "Penne",
+        "answer": 0
+      },
+      {
+        "text": "Risotto",
+        "answer": 1
+      },
+      {
+        "text": "Farfalle",
+        "answer": 0
+      },
+      {
+        "text": "Bruschetta",
+        "answer": 1
+      },
+      {
+        "text": "Tagliatelle",
+        "answer": 0
+      },
+      {
+        "text": "Focaccia",
+        "answer": 1
+      },
+      {
+        "text": "Fusilli",
+        "answer": 0
+      },
+      {
+        "text": "Tiramisu",
+        "answer": 1
+      },
+      {
+        "text": "Rigatoni",
+        "answer": 0
+      },
+      {
+        "text": "Panna cotta",
+        "answer": 1
+      }
+    ]
+  },
+  {
+    "id": "tio-14",
+    "question": "Är uppfinningen svensk?",
+    "options": [
+      "Ja",
+      "Nej"
+    ],
+    "items": [
+      {
+        "text": "Skiftnyckeln",
+        "answer": 0
+      },
+      {
+        "text": "Telefonen",
+        "answer": 1
+      },
+      {
+        "text": "Dynamiten",
+        "answer": 0
+      },
+      {
+        "text": "Glödlampan",
+        "answer": 1
+      },
+      {
+        "text": "Tetra Pak-förpackningen",
+        "answer": 0
+      },
+      {
+        "text": "Kulspetspennan",
+        "answer": 1
+      },
+      {
+        "text": "Trepunktsbältet",
+        "answer": 0
+      },
+      {
+        "text": "Ångmaskinen",
+        "answer": 1
+      },
+      {
+        "text": "Celsiusskalan",
+        "answer": 0
+      },
+      {
+        "text": "Dammsugaren",
+        "answer": 1
+      }
+    ]
+  },
+  {
+    "id": "tio-15",
+    "question": "Var personen med i The Beatles?",
+    "options": [
+      "Ja",
+      "Nej"
+    ],
+    "items": [
+      {
+        "text": "Ringo Starr",
+        "answer": 0
+      },
+      {
+        "text": "Mick Jagger",
+        "answer": 1
+      },
+      {
+        "text": "George Harrison",
+        "answer": 0
+      },
+      {
+        "text": "Keith Richards",
+        "answer": 1
+      },
+      {
+        "text": "Paul McCartney",
+        "answer": 0
+      },
+      {
+        "text": "Roger Daltrey",
+        "answer": 1
+      },
+      {
+        "text": "John Lennon",
+        "answer": 0
+      },
+      {
+        "text": "Freddie Mercury",
+        "answer": 1
+      },
+      {
+        "text": "Elton John",
+        "answer": 1
+      },
+      {
+        "text": "Brian May",
+        "answer": 1
+      }
+    ]
+  }
+]

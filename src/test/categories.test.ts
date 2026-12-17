@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { bank } from "../shared/bank";
 import { SECONDS, viewFor } from "../shared/game";
 import { isPercentCorrect } from "../shared/categories/procenten";
-import type { ChallengeRound, FlockRound, MusicRound, BrainRound, DuelRound, NearRound, PercentRound, PingRound, TrustRound } from "../shared/types";
+import type { TenRound, FlockRound, MusicRound, BrainRound, DuelRound, NearRound, PercentRound, PingRound, TrustRound } from "../shared/types";
 import { distanceKm } from "../shared/categories/narmast";
 import { Harness } from "./harness";
 
@@ -377,45 +377,54 @@ describe("Flocken", () => {
   });
 });
 
-describe("Utmaning", () => {
-  it("tidsutmaning: närmast målet vinner, röstutmaning: lagen röstar", () => {
+describe("Tiokampen", () => {
+  it("rätt fyller potten, stanna säkrar, fel tömmer potten och laget är ute", () => {
     const h = Harness.started();
-    h.choose("utmaning");
-    const r = () => h.s.round as ChallengeRound;
-    const c = () => bank.challenges.find((x) => x.id === r().challenges[r().index])!;
-    expect(c().kind).toBe("timer");
-    expect(() => h.act("b1", { type: "challengeStart" })).toThrow();
-    h.act(h.s.hostId!, { type: "challengeStart" });
-    // Ingen synlig klocka under tidsutmaningen.
-    expect(h.s.deadline).toBeNull();
-    h.wait(c().seconds! - 4);
-    h.act(h.captain("t1"), { type: "challengeStop" });
-    h.wait(3);
-    h.act(h.captain("t2"), { type: "challengeStop" });
+    h.choose("tiokampen");
+    const r = () => h.s.round as TenRound;
+    const q = () => bank.ten.find((x) => x.id === r().questions[r().index])!;
+    const first = r().turn!;
+    const second = first === "t1" ? "t2" : "t1";
+    expect(() => h.act(h.captain(second), { type: "tenAnswer", item: 0, option: 0 })).toThrow();
+    // Inga svar syns innan de är tagna.
+    expect((viewFor(h.s, "b1", bank, h.now).round as any).items[0].answer).toBeUndefined();
+    // Första laget: rätt på 0, chansar vidare.
+    h.act(h.captain(first), { type: "tenAnswer", item: 0, option: q().items[0].answer });
+    expect(r().step).toBe("decide");
+    h.act(h.captain(first), { type: "tenDecide", go: true });
+    expect(r().turn).toBe(second);
+    expect(() => h.act(h.captain(second), { type: "tenAnswer", item: 0, option: 0 })).toThrow();
+    // Andra laget: fel på 1, ute.
+    h.act(h.captain(second), { type: "tenAnswer", item: 1, option: 1 - q().items[1].answer });
+    expect(r().status[second]).toBe("out");
+    expect(r().turn).toBe(first);
+    // Första laget: rätt på 2 och stannar med 2 poäng. Ingen kvar: frågan slut.
+    h.act(h.captain(first), { type: "tenAnswer", item: 2, option: q().items[2].answer });
+    h.act(h.captain(first), { type: "tenDecide", go: false });
     expect(r().step).toBe("result");
-    expect(r().winners).toEqual(["t2"]);
+    expect(r().points[first]).toBe(2);
+    expect(r().points[second]).toBe(0);
     h.next();
-    // Resten: kör igenom och rösta på lag 1 om det är en röstutmaning.
-    for (let i = 1; i < 3; i++) {
-      h.act(h.s.hostId!, { type: "challengeStart" });
-      if (c().kind === "timer") {
-        h.act(h.captain("t1"), { type: "challengeStop" });
-        h.act(h.captain("t2"), { type: "challengeStop" });
-      } else {
-        if (r().step === "go") {
-          if (c().seconds) h.wait(c().seconds!);
-          else h.next();
-        }
-        expect(r().step).toBe("vote");
-        expect(() => h.act(h.captain("t1"), { type: "challengeVote", teamId: "t1" })).toThrow();
-        h.act(h.captain("t1"), { type: "challengeVote", teamId: "t2" });
-        h.act(h.captain("t2"), { type: "challengeVote", teamId: "t1" });
-        expect(r().winners.sort()).toEqual(["t1", "t2"]);
-      }
-      h.next();
-    }
+    // Fråga 2 börjar med det andra laget.
+    expect(r().index).toBe(1);
+    expect(r().turn).toBe(second);
+    // Tiden går ut: laget stannar (med tom pott), sedan det andra.
+    h.wait(60);
+    h.wait(60);
+    expect(r().step).toBe("result");
+    h.next();
+    h.wait(60);
+    h.wait(60);
+    h.next();
     expect(r().step).toBe("done");
     h.next();
-    expect(h.s.phase).toBe("standings");
+    expect(score(h, first)).toBe(2);
+  });
+
+  it("frågebanken har tio påståenden med giltiga svar", () => {
+    for (const q of bank.ten) {
+      expect(q.items, q.id).toHaveLength(10);
+      for (const it of q.items) expect(q.options[it.answer], `${q.id}: ${it.text}`).toBeDefined();
+    }
   });
 });
