@@ -72,6 +72,9 @@ describe("frågebanken för de nya kategorierna", () => {
   it("Procenten har minst fyra frågor per nivå", () => {
     for (const level of [90, 50, 10, 1]) expect(bank.puzzles.filter((p) => p.level === level).length).toBeGreaterThanOrEqual(4);
   });
+  it("ping-pong-ämnena har högst 50 möjliga svar", () => {
+    for (const t of bank.topics) expect(t.answers.length, t.topic).toBeLessThanOrEqual(50);
+  });
   it("svaren i ping-pong förväxlas inte med varandra", () => {
     for (const t of bank.topics) {
       const candidates = t.answers.map((a) => [a.text, ...(a.accept ?? [])]);

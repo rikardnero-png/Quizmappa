@@ -49,7 +49,7 @@ Frågorna ligger i `src/content/` som JSON-filer:
 | `procenten.json` | Logiska gåtor per nivå (90, 50, 10, 1) |
 | `hjarnslappet.json` | Löjligt enkla frågor med två alternativ |
 | `trivia.json` | Flervalsfrågor till Litar ni på mig? och Duellen |
-| `pingpong.json` | Ämnen med kända svar (andra svar döms av lagen) |
+| `pingpong.json` | Ämnen med kända svar, högst 50 möjliga svar per ämne (andra svar döms av lagen) |
 
 Svaren skickas aldrig till mobilerna i förväg: bara spelservern läser frågebanken.
 
