@@ -439,3 +439,4 @@ button.host-skip { position: fixed; left: max(1rem, calc(50vw - 250px)); right: 
 .booster-btn span { font-size: 1.3rem; line-height: 1; }
 .booster-btn:disabled { opacity: 0.35; filter: grayscale(1); }
 .booster-note { margin: 0; text-align: center; font-size: 0.85rem; color: #f2b705; }
+.clues li .hint { white-space: nowrap; }

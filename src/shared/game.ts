@@ -8,7 +8,7 @@ import { startTen, tenAnswer, tenDeadline, tenStop, tenView } from "./categories
 import { musicBuzz, musicDeadline, musicJudge, musicView, parseCustomLyrics, startMusic } from "./categories/musik";
 import { nearDeadline, nearPin, nearView, startNear } from "./categories/narmast";
 import { bidCount, bidDeadline, bidPass, bidRaise, bidView, startBid } from "./categories/budkrig";
-import { sportAnswer, sportDeadline, sportView, startSport } from "./categories/sport";
+import { sportAnswer, sportDeadline, sportNext, sportView, startSport } from "./categories/sport";
 import { pingAnswer, pingDeadline, pingJudge, pingView, startPing } from "./categories/pingpong";
 import {
   CATEGORY_IDS,
@@ -66,6 +66,8 @@ export const SECONDS = {
   tenTurn: 60,
   sportAnswer: 60,
   sportLineup: 90,
+  /** Gissa idrottaren: 30 sekunder per ledtråd, som Resan. */
+  sportClue: 30,
   bidTurn: 60,
   /** Leveransen i Budkrig är 30 sekunder, enligt reglerna. */
   bidDeliver: 30,
@@ -281,6 +283,8 @@ function handle(s: GameState, playerId: string, a: Action, ctx: Ctx): void {
       return bidCount(s, playerId, a.delta, ctx);
     case "useBooster":
       return useBooster(s, playerId, a.booster, a.target);
+    case "sportNext":
+      return sportNext(s, playerId, ctx);
     case "sportAnswer":
       return sportAnswer(s, playerId, a, ctx);
     case "musicBuzz":

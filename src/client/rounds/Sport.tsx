@@ -5,7 +5,7 @@ import { HostSkip, type Ctx } from "../GameScreen";
 import { AnswerForm, TeamDot } from "./common";
 
 const TYPE_LABEL = {
-  club: "Klubbmärket",
+  athlete: "Gissa idrottaren",
   lineup: "Startelvan",
   record: "Världsrekordet",
 } as const;
@@ -43,20 +43,37 @@ export function SportView({ ctx, r }: { ctx: Ctx; r: R }) {
         Fråga {r.index + 1} av {r.total} · {TYPE_LABEL[r.type]}
       </p>
 
-      {r.club && (
+      {r.athlete && (
         <>
-          <p className="hint">
-            Vilken klubb har det här klubbmärket? ({r.club.hint})
-          </p>
-          <p className="question big-q sport-badge" key={r.index}>
-            🛡️ {r.club.badge}
-          </p>
-          {answering && (
-            <AnswerForm
-              button="Svara"
-              placeholder="Klubbens namn"
-              onSubmit={(text) => send({ type: "sportAnswer", text })}
-            />
+          <p className="hint">Vem är idrottaren? Svara tidigt för fler poäng. Ett lag per poängnivå.</p>
+          <ol className="clues">
+            {r.athlete.clues.map((c, i) => (
+              <li key={i} className={i === r.athlete!.clues.length - 1 && r.step === "answer" ? "latest" : ""}>
+                <span className="hint">{[3, 2, 1][i]} p</span> {c}
+              </li>
+            ))}
+          </ol>
+          {r.step === "answer" && myTeam && !r.myAnswer && (
+            <>
+              {Object.values(r.athlete.taken).includes(r.athlete.points) ? (
+                <p className="locked">Ett annat lag har svarat på {r.athlete.points} poäng. Vänta på nästa ledtråd.</p>
+              ) : (
+                <AnswerForm
+                  button={`Svara (${r.athlete.points} p)`}
+                  placeholder="Idrottarens namn"
+                  onSubmit={(text) => send({ type: "sportAnswer", text })}
+                />
+              )}
+              {r.athlete.points > 1 && (
+                <button
+                  className="big continue-trip"
+                  disabled={r.athlete.nextVotes.includes(myTeam)}
+                  onClick={() => send({ type: "sportNext" })}
+                >
+                  {r.athlete.nextVotes.includes(myTeam) ? "Väntar på de andra lagen…" : "Nästa ledtråd ⏭"}
+                </button>
+              )}
+            </>
           )}
         </>
       )}

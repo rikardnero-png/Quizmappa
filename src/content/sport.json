@@ -1,204 +1,231 @@
 {
-  "clubs": [
+  "athletes": [
     {
-      "id": "klubb-01",
-      "badge": "Ett segelfartyg överst och en röd djävul med treudd i mitten.",
-      "hint": "England",
-      "answer": "Manchester United",
+      "id": "idrottare-01",
+      "answer": "Zlatan Ibrahimović",
       "accept": [
-        "Man United",
-        "Man Utd",
-        "United",
-        "Manchester Utd"
+        "Zlatan",
+        "Ibrahimovic"
+      ],
+      "clues": [
+        "Debuterade i allsvenskan 1999 och har sedan spelat i Nederländerna, Italien, Spanien, Frankrike, England och USA.",
+        "Gjorde ett berömt cykelsparksmål mot England 2012.",
+        "Svensk anfallare som växte upp i Rosengård i Malmö."
       ]
     },
     {
-      "id": "klubb-02",
-      "badge": "En guldfärgad kanon på röd botten.",
-      "hint": "England",
-      "answer": "Arsenal"
-    },
-    {
-      "id": "klubb-03",
-      "badge": "En tupp som står på en fotboll.",
-      "hint": "England",
-      "answer": "Tottenham",
+      "id": "idrottare-02",
+      "answer": "Armand Duplantis",
       "accept": [
-        "Tottenham Hotspur",
-        "Spurs"
+        "Mondo",
+        "Duplantis",
+        "Mondo Duplantis"
+      ],
+      "clues": [
+        "Föddes 1999 i Lafayette i USA.",
+        "Har slagit världsrekord i sin gren femton gånger.",
+        "Stavhoppare som tävlar för Sverige och kallas Mondo."
       ]
     },
     {
-      "id": "klubb-04",
-      "badge": "Ett upprest blått lejon som håller en herdestav.",
-      "hint": "England",
-      "answer": "Chelsea"
-    },
-    {
-      "id": "klubb-05",
-      "badge": "En röd fantasifågel med en kvist i näbben.",
-      "hint": "England",
-      "answer": "Liverpool"
-    },
-    {
-      "id": "klubb-06",
-      "badge": "Två korslagda hammare och ett slott.",
-      "hint": "England",
-      "answer": "West Ham",
+      "id": "idrottare-03",
+      "answer": "Annika Sörenstam",
       "accept": [
-        "West Ham United"
+        "Sörenstam",
+        "Sorenstam"
+      ],
+      "clues": [
+        "Var den första kvinnan att gå en tävlingsrunda på damtouren på 59 slag (2001).",
+        "Ställde upp i en tävling på herrarnas PGA-tour 2003.",
+        "Svensk golfspelare som vann tio majors."
       ]
     },
     {
-      "id": "klubb-07",
-      "badge": "Ett gammalt runt fängelsetorn (en arresthydda) på blå botten.",
-      "hint": "England",
-      "answer": "Everton"
-    },
-    {
-      "id": "klubb-08",
-      "badge": "En rund sköld med ett skepp, tre floder och en röd ros, på ljusblå botten.",
-      "hint": "England",
-      "answer": "Manchester City",
+      "id": "idrottare-04",
+      "answer": "Björn Borg",
       "accept": [
-        "Man City",
-        "City"
+        "Borg"
+      ],
+      "clues": [
+        "Slutade sin karriär redan som 26-åring.",
+        "Vann Franska öppna sex gånger.",
+        "Svensk tennisspelare som vann Wimbledon fem år i rad, 1976–1980."
       ]
     },
     {
-      "id": "klubb-09",
-      "badge": "En varginna som diar två små tvillingpojkar.",
-      "hint": "Italien",
-      "answer": "Roma",
+      "id": "idrottare-05",
+      "answer": "Ingemar Stenmark",
       "accept": [
-        "AS Roma"
+        "Stenmark",
+        "Stenis"
+      ],
+      "clues": [
+        "Kommer från Tärnaby i Lappland.",
+        "Har 86 segrar i världscupen.",
+        "Svensk slalomlegendar som kallas Stenis."
       ]
     },
     {
-      "id": "klubb-10",
-      "badge": "Ett stiliserat svart-vitt J.",
-      "hint": "Italien",
-      "answer": "Juventus",
+      "id": "idrottare-06",
+      "answer": "Usain Bolt",
       "accept": [
-        "Juve"
+        "Bolt"
+      ],
+      "clues": [
+        "Fick ett OS-guld i stafett indraget på grund av en lagkamrats dopning.",
+        "Har världsrekorden på 100 och 200 meter.",
+        "Sprinter från Jamaica som gör blixten-posen."
       ]
     },
     {
-      "id": "klubb-11",
-      "badge": "Ett blått N i en cirkel.",
-      "hint": "Italien",
-      "answer": "Napoli",
+      "id": "idrottare-07",
+      "answer": "Michael Jordan",
       "accept": [
-        "SSC Napoli"
+        "Jordan"
+      ],
+      "clues": [
+        "Tog en paus från sin sport och spelade baseboll 1994.",
+        "Vann sex NBA-titlar med samma lag.",
+        "Bar nummer 23 i Chicago Bulls."
       ]
     },
     {
-      "id": "klubb-12",
-      "badge": "En rund ring med de sammanflätade bokstäverna FCIM i svart och blått.",
-      "hint": "Italien",
-      "answer": "Inter",
+      "id": "idrottare-08",
+      "answer": "Serena Williams",
       "accept": [
-        "Internazionale",
-        "Inter Milan",
-        "Inter Milano"
+        "Serena"
+      ],
+      "clues": [
+        "Vann en Grand Slam-turnering medan hon var gravid (2017).",
+        "Har 23 Grand Slam-titlar i singel.",
+        "Amerikansk tennisspelare och lillasyster till Venus."
       ]
     },
     {
-      "id": "klubb-13",
-      "badge": "Röda och svarta ränder bredvid ett rött kors på vit botten, och årtalet 1899.",
-      "hint": "Italien",
-      "answer": "AC Milan",
+      "id": "idrottare-09",
+      "answer": "Lionel Messi",
       "accept": [
-        "Milan"
+        "Messi"
+      ],
+      "clues": [
+        "Fick hormonbehandling som barn för att växa.",
+        "Har vunnit Ballon d'Or åtta gånger.",
+        "Argentinsk fotbollsspelare som vann VM 2022."
       ]
     },
     {
-      "id": "klubb-14",
-      "badge": "En krona överst och ett blått diagonalt band, med tre sammanflätade bokstäver.",
-      "hint": "Spanien",
-      "answer": "Real Madrid",
+      "id": "idrottare-10",
+      "answer": "Carolina Klüft",
       "accept": [
-        "Real"
+        "Klüft",
+        "Kluft"
+      ],
+      "clues": [
+        "Vann VM-guld i sin gren tre gånger i rad: 2003, 2005 och 2007.",
+        "Bytte senare till längdhopp och tresteg.",
+        "Svensk sjukampare som tog OS-guld i Aten 2004."
       ]
     },
     {
-      "id": "klubb-15",
-      "badge": "Ett rött kors på vitt, gula och röda ränder, en fotboll och bokstäverna FCB.",
-      "hint": "Spanien",
-      "answer": "Barcelona",
+      "id": "idrottare-11",
+      "answer": "Peter Forsberg",
       "accept": [
-        "FC Barcelona",
-        "Barca",
-        "Barça"
+        "Foppa",
+        "Forsberg"
+      ],
+      "clues": [
+        "Hans avgörande straff i OS-finalen 1994 hamnade på ett frimärke.",
+        "Vann Stanley Cup två gånger med Colorado.",
+        "Svensk ishockeyspelare från Örnsköldsvik som kallas Foppa."
       ]
     },
     {
-      "id": "klubb-16",
-      "badge": "En björn som sträcker sig mot ett smultronträd, under sju stjärnor.",
-      "hint": "Spanien",
-      "answer": "Atlético Madrid",
+      "id": "idrottare-12",
+      "answer": "Charlotte Kalla",
       "accept": [
-        "Atletico",
-        "Atlético",
-        "Atletico de Madrid"
+        "Kalla"
+      ],
+      "clues": [
+        "Kommer från Tärendö i Norrbotten.",
+        "Tog OS-guld på 10 kilometer fristil i Vancouver 2010.",
+        "Svensk längdskidåkare som vann skiathlon i OS 2018."
       ]
     },
     {
-      "id": "klubb-17",
-      "badge": "Blåa och vita romber (rutor) i en röd ring.",
-      "hint": "Tyskland",
-      "answer": "Bayern München",
+      "id": "idrottare-13",
+      "answer": "Roger Federer",
       "accept": [
-        "Bayern",
-        "Bayern Munchen",
-        "Bayern Munich"
+        "Federer"
+      ],
+      "clues": [
+        "Var bollkalle i sin hemstad Basel som barn.",
+        "Vann Wimbledon åtta gånger.",
+        "Schweizisk tennisspelare med 20 Grand Slam-titlar."
       ]
     },
     {
-      "id": "klubb-18",
-      "badge": "En gul cirkel med texten BVB 09 i svart.",
-      "hint": "Tyskland",
-      "answer": "Borussia Dortmund",
+      "id": "idrottare-14",
+      "answer": "Sarah Sjöström",
       "accept": [
-        "Dortmund",
-        "BVB"
+        "Sjöström",
+        "Sjostrom"
+      ],
+      "clues": [
+        "Tog EM-guld redan som 14-åring 2008.",
+        "Har världsrekord på 50 meter frisim och 50 meter fjärilsim.",
+        "Svensk simmare som tog OS-guld på 100 meter fjärilsim i Rio 2016."
       ]
     },
     {
-      "id": "klubb-19",
-      "badge": "En grekisk hjälte i profil, tecknad med elva linjer.",
-      "hint": "Nederländerna",
-      "answer": "Ajax"
-    },
-    {
-      "id": "klubb-20",
-      "badge": "Ett rött Eiffeltorn på blå botten, med en vit lilja under.",
-      "hint": "Frankrike",
-      "answer": "Paris Saint-Germain",
+      "id": "idrottare-15",
+      "answer": "Muhammad Ali",
       "accept": [
-        "PSG",
-        "Paris SG",
-        "Paris Saint Germain",
-        "Paris"
+        "Ali",
+        "Cassius Clay"
+      ],
+      "clues": [
+        "Tog OS-guld i Rom 1960.",
+        "Vägrade göra militärtjänst under Vietnamkriget och blev av med sin titel.",
+        "Boxare som sa att han flög som en fjäril och stack som ett bi."
       ]
     },
     {
-      "id": "klubb-21",
-      "badge": "En örn som sitter ovanpå en sköld, med ett cykelhjul bakom.",
-      "hint": "Portugal",
-      "answer": "Benfica",
+      "id": "idrottare-16",
+      "answer": "Henrik Larsson",
       "accept": [
-        "SL Benfica"
+        "Larsson",
+        "Henke Larsson"
+      ],
+      "clues": [
+        "Började i Högaborg och Helsingborg innan han flyttade till Nederländerna.",
+        "Vann Europeiska guldskon med Celtic 2001.",
+        "Svensk anfallare som vann Champions League med Barcelona 2006."
       ]
     },
     {
-      "id": "klubb-22",
-      "badge": "En grön fyrklöver i en ring.",
-      "hint": "Skottland",
-      "answer": "Celtic",
+      "id": "idrottare-17",
+      "answer": "Tiger Woods",
       "accept": [
-        "Celtic FC",
-        "Celtic Glasgow"
+        "Tiger",
+        "Woods"
+      ],
+      "clues": [
+        "Puttade i ett tv-program redan som tvååring.",
+        "Vann Masters 2019 efter elva år utan majorseger.",
+        "Amerikansk golfare som egentligen heter Eldrick i förnamn."
+      ]
+    },
+    {
+      "id": "idrottare-18",
+      "answer": "Magdalena Forsberg",
+      "accept": [
+        "Magdalena",
+        "Magda Forsberg"
+      ],
+      "clues": [
+        "Började som längdskidåkare och bytte gren i mitten av 90-talet.",
+        "Vann den totala världscupen sex år i rad.",
+        "Svensk skidskytt, en av de mest framgångsrika genom tiderna."
       ]
     }
   ],

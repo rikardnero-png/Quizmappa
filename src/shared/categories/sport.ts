@@ -3,11 +3,13 @@ import { bestMatch, matches } from "../text";
 import { formatRecord } from "../sportFormat";
 import type { Bank, GameState, SportLineup, SportQuestionType, SportRound, SportView } from "../types";
 
-/** Två klubbmärken, två startelvor och två rekord per omgång, omväxlande. */
-export const SPORT_ORDER: SportQuestionType[] = ["club", "lineup", "record", "club", "lineup", "record"];
+/** Två idrottare, två startelvor och två rekord per omgång, omväxlande. */
+export const SPORT_ORDER: SportQuestionType[] = ["athlete", "lineup", "record", "athlete", "lineup", "record"];
 export const SPORT_HIDDEN = 2;
-/** Rätt klubb ger 2 poäng, varje rätt spelare 1, närmast rekordet 2 (delas inte, alla närmast får 2). */
-export const SPORT_POINTS = { club: 2, player: 1, record: 2 };
+/** Varje rätt spelare ger 1, närmast rekordet 2 (alla som är lika nära får 2). */
+export const SPORT_POINTS = { player: 1, record: 2 };
+/** Gissa idrottaren: som Resan, men tre nivåer. Ett lag per nivå. */
+export const ATHLETE_POINTS = [3, 2, 1];
 
 function round(s: GameState): SportRound {
   if (s.phase !== "round" || s.round?.kind !== "sport") fail("Det är ingen Sport just nu.");
@@ -15,13 +17,22 @@ function round(s: GameState): SportRound {
 }
 
 function seconds(type: SportQuestionType): number {
+  if (type === "athlete") return SECONDS.sportClue;
   return type === "lineup" ? SECONDS.sportLineup : SECONDS.sportAnswer;
 }
 
+function beginQuestion(s: GameState, r: SportRound, ctx: Ctx): void {
+  r.answers = {};
+  r.step = "answer";
+  r.clueIndex = 0;
+  r.nextVotes = [];
+  s.deadline = ctx.now + ms(seconds(r.questions[r.index].type));
+}
+
 export function startSport(s: GameState, ctx: Ctx): void {
-  const used: Record<SportQuestionType, string[]> = { club: [], lineup: [], record: [] };
+  const used: Record<SportQuestionType, string[]> = { athlete: [], lineup: [], record: [] };
   const questions: SportRound["questions"] = SPORT_ORDER.map((type) => {
-    const list: { id: string }[] = type === "club" ? ctx.bank.sport.clubs : type === "lineup" ? ctx.bank.sport.lineups : ctx.bank.sport.records;
+    const list: { id: string }[] = type === "athlete" ? ctx.bank.sport.athletes : type === "lineup" ? ctx.bank.sport.lineups : ctx.bank.sport.records;
     const id = pick(list, s, ctx, used[type]).id;
     used[type].push(id);
     if (type !== "lineup") return { type, id };
@@ -36,7 +47,7 @@ export function startSport(s: GameState, ctx: Ctx): void {
   const points: Record<string, number> = {};
   for (const id of teamIds(s)) points[id] = 0;
   s.round = { kind: "sport", questions, index: 0, step: "answer", answers: {}, points };
-  s.deadline = ctx.now + ms(seconds(questions[0].type));
+  beginQuestion(s, s.round, ctx);
 }
 
 export function sportAnswer(
@@ -51,10 +62,14 @@ export function sportAnswer(
   if (!teamId) fail("Du är inte med i något lag.");
   if (r.answers[teamId]) fail("Ert lag har redan svarat.");
   const q = r.questions[r.index];
-  if (q.type === "club") {
+  if (q.type === "athlete") {
     const text = a.text?.trim().slice(0, 60);
     if (!text) fail("Skriv ert svar först.");
-    r.answers[teamId] = { text };
+    const points = ATHLETE_POINTS[r.clueIndex ?? 0];
+    if (Object.values(r.answers).some((x) => x.points === points)) {
+      fail(`Ett annat lag har redan svarat på ${points} poäng. Vänta på nästa ledtråd.`);
+    }
+    r.answers[teamId] = { text, points };
   } else if (q.type === "lineup") {
     const names = (a.names ?? []).map((n) => n.trim().slice(0, 60)).slice(0, SPORT_HIDDEN);
     if (!names.some(Boolean)) fail("Skriv minst ett namn.");
@@ -64,7 +79,32 @@ export function sportAnswer(
     if (!Number.isFinite(value) || value <= 0 || value > 1e6) fail("Skriv ett tal.");
     r.answers[teamId] = { value };
   }
-  if (teamIds(s).every((id) => r.answers[id])) result(s, r, ctx);
+  if (teamIds(s).every((id) => r.answers[id])) return result(s, r, ctx);
+  if (q.type === "athlete") maybeNextClue(s, r, ctx);
+}
+
+/** Lag som inte svarat kan be om nästa ledtråd direkt. När alla sådana bett om det kommer den. */
+export function sportNext(s: GameState, playerId: string, ctx: Ctx): void {
+  const r = round(s);
+  if (r.step !== "answer" || r.questions[r.index].type !== "athlete") fail("Det finns ingen ledtråd att hoppa till.");
+  const teamId = player(s, playerId).teamId;
+  if (!teamId) fail("Du är inte med i något lag.");
+  if (r.answers[teamId]) fail("Ni har redan svarat.");
+  r.nextVotes ??= [];
+  if (!r.nextVotes.includes(teamId)) r.nextVotes.push(teamId);
+  maybeNextClue(s, r, ctx);
+}
+
+function maybeNextClue(s: GameState, r: SportRound, ctx: Ctx): void {
+  const waiting = teamIds(s).filter((id) => !r.answers[id]);
+  if (waiting.length && waiting.every((id) => r.nextVotes?.includes(id))) nextClue(s, r, ctx);
+}
+
+function nextClue(s: GameState, r: SportRound, ctx: Ctx): void {
+  if ((r.clueIndex ?? 0) + 1 >= ATHLETE_POINTS.length) return result(s, r, ctx);
+  r.clueIndex = (r.clueIndex ?? 0) + 1;
+  r.nextVotes = [];
+  s.deadline = ctx.now + ms(SECONDS.sportClue);
 }
 
 function accepted(l: SportLineup, name: string): string[] {
@@ -91,11 +131,11 @@ export function lineupHits(l: SportLineup, hidden: number[], names: string[]): b
 export function sportScore(r: SportRound, index: number, bank: Bank, answers = r.answers) {
   const q = r.questions[index];
   const out: Record<string, { gained: number; ok: boolean[] }> = {};
-  if (q.type === "club") {
-    const c = byId(bank.sport.clubs, q.id);
+  if (q.type === "athlete") {
+    const x = byId(bank.sport.athletes, q.id);
     for (const [id, a] of Object.entries(answers)) {
-      const ok = !!a.text && matches(a.text, [c.answer, ...(c.accept ?? [])]);
-      out[id] = { gained: ok ? SPORT_POINTS.club : 0, ok: [ok] };
+      const ok = !!a.text && matches(a.text, [x.answer, ...(x.accept ?? [])]);
+      out[id] = { gained: ok ? (a.points ?? 0) : 0, ok: [ok] };
     }
   } else if (q.type === "lineup") {
     const l = byId(bank.sport.lineups, q.id);
@@ -123,7 +163,10 @@ function result(s: GameState, r: SportRound, ctx: Ctx): void {
 }
 
 export function sportDeadline(s: GameState, r: SportRound, ctx: Ctx): void {
-  if (r.step === "answer") return result(s, r, ctx);
+  if (r.step === "answer") {
+    if (r.questions[r.index].type === "athlete") return nextClue(s, r, ctx);
+    return result(s, r, ctx);
+  }
   if (r.step === "result") {
     if (r.index + 1 >= r.questions.length) {
       r.step = "done";
@@ -131,10 +174,7 @@ export function sportDeadline(s: GameState, r: SportRound, ctx: Ctx): void {
       return;
     }
     r.index++;
-    r.answers = {};
-    r.step = "answer";
-    s.deadline = ctx.now + ms(seconds(r.questions[r.index].type));
-    return;
+    return beginQuestion(s, r, ctx);
   }
   endRound(s, "sport", { ...r.points }, ctx);
 }
@@ -157,10 +197,17 @@ export function sportView(s: GameState, r: SportRound, myTeam: string | null, ba
   let correct = "";
   let holder: string | undefined;
   let unit: "m" | "s" = "m";
-  if (q.type === "club") {
-    const c = byId(bank.sport.clubs, q.id);
-    view.club = { badge: c.badge, hint: c.hint };
-    correct = c.answer;
+  if (q.type === "athlete") {
+    const x = byId(bank.sport.athletes, q.id);
+    const taken: Record<string, number> = {};
+    for (const [id, a] of Object.entries(r.answers)) taken[id] = a.points ?? 0;
+    view.athlete = {
+      clues: x.clues.slice(0, showResult ? x.clues.length : (r.clueIndex ?? 0) + 1),
+      points: ATHLETE_POINTS[r.clueIndex ?? 0],
+      taken,
+      nextVotes: r.nextVotes ?? [],
+    };
+    correct = x.answer;
   } else if (q.type === "lineup") {
     const l = byId(bank.sport.lineups, q.id);
     const hidden = q.hidden ?? [];
@@ -180,7 +227,7 @@ export function sportView(s: GameState, r: SportRound, myTeam: string | null, ba
     const score = sportScore(r, r.index, bank);
     const answers: NonNullable<SportView["result"]>["answers"] = {};
     for (const [id, a] of Object.entries(r.answers)) {
-      const text = a.text ?? (a.names ? a.names.filter(Boolean).join(", ") : a.value !== undefined ? formatRecord(a.value, unit) : "");
+      const text = a.text ? (a.points ? `${a.text} (på ${a.points} p)` : a.text) : (a.names ? a.names.filter(Boolean).join(", ") : a.value !== undefined ? formatRecord(a.value, unit) : "");
       answers[id] = { text, gained: score[id]?.gained ?? 0, ok: score[id]?.ok ?? [] };
     }
     view.result = { correct, holder, answers };

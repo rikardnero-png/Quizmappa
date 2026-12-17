@@ -84,8 +84,8 @@ describe("frågebanken för de nya kategorierna", () => {
     }
   });
 
-  it("Sport: elvor har elva spelare, rekord och klubbar är rimliga", () => {
-    const ids = [...bank.sport.clubs, ...bank.sport.lineups, ...bank.sport.records].map((x) => x.id);
+  it("Sport: elvor har elva spelare, idrottare har tre ledtrådar", () => {
+    const ids = [...bank.sport.athletes, ...bank.sport.lineups, ...bank.sport.records].map((x) => x.id);
     expect(new Set(ids).size).toBe(ids.length);
     for (const l of bank.sport.lineups) {
       const all = l.rows.flat();
@@ -93,6 +93,6 @@ describe("frågebanken för de nya kategorierna", () => {
       expect(new Set(all).size, l.id).toBe(11);
     }
     for (const r of bank.sport.records) expect(r.answer, r.id).toBeGreaterThan(0);
-    for (const c of bank.sport.clubs) expect(matches(c.answer, [c.answer]), c.id).toBe(true);
+    for (const a of bank.sport.athletes) expect(a.clues, a.id).toHaveLength(3);
   });
 });

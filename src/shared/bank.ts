@@ -31,5 +31,5 @@ export const bank: Bank = {
   flock,
   ten: ten as TenQuestion[],
   bids,
-  sport: { clubs: sport.clubs, lineups: sport.lineups as SportLineup[], records: sport.records as SportRecord[] },
+  sport: { athletes: sport.athletes, lineups: sport.lineups as SportLineup[], records: sport.records as SportRecord[] },
 };

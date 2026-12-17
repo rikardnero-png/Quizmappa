@@ -475,15 +475,18 @@ describe("Sport", () => {
     h.choose("sport");
     const r = () => h.s.round as SportRound;
     const q = () => r().questions[r().index];
-    expect(r().questions.map((x) => x.type)).toEqual(["club", "lineup", "record", "club", "lineup", "record"]);
+    expect(r().questions.map((x) => x.type)).toEqual(["athlete", "lineup", "record", "athlete", "lineup", "record"]);
 
-    // Klubbmärke: t1 rätt (+2), t2 fel.
-    const club = bank.sport.clubs.find((c) => c.id === q().id)!;
-    h.act("a2", { type: "sportAnswer", text: club.answer.toLowerCase() });
-    expect(() => h.act("a1", { type: "sportAnswer", text: "x" })).toThrow();
-    h.act("b1", { type: "sportAnswer", text: "Fel klubb" });
+    // Gissa idrottaren: t2 ber om nästa ledtråd, t1 svarar rätt på 3 p. Sedan kan t2 inte ta 3 p.
+    const ath = bank.sport.athletes.find((c) => c.id === q().id)!;
+    expect((viewFor(h.s, "b1", bank, h.now).round as SportView).athlete!.clues).toHaveLength(1);
+    h.act("b1", { type: "sportNext" });
+    expect(r().clueIndex).toBe(0);
+    h.act("a2", { type: "sportAnswer", text: ath.answer.toLowerCase() });
+    expect(r().clueIndex).toBe(1); // t2 hade redan bett om nästa ledtråd
+    h.act("b1", { type: "sportAnswer", text: "Fel person" });
     expect(r().step).toBe("result");
-    expect(r().points).toEqual({ t1: 2, t2: 0 });
+    expect(r().points).toEqual({ t1: 3, t2: 0 });
     h.next();
 
     // Startelva: de dolda namnen syns inte förrän efteråt. t1 får båda (efternamn räcker), t2 ett.
@@ -496,24 +499,28 @@ describe("Sport", () => {
     const last = (n: string) => n.split(" ").slice(-1)[0];
     h.act("a1", { type: "sportAnswer", names: [last(hidden[1]), hidden[0]] });
     h.act("b1", { type: "sportAnswer", names: [hidden[0], hidden[0]] });
-    expect(r().points).toEqual({ t1: 4, t2: 1 });
+    expect(r().points).toEqual({ t1: 5, t2: 1 });
     h.next();
 
     // Rekord: närmast får 2.
     const rec = bank.sport.records.find((x) => x.id === q().id)!;
     h.act("a1", { type: "sportAnswer", value: rec.answer * 1.1 });
     h.act("b1", { type: "sportAnswer", value: rec.answer * 0.95 });
-    expect(r().points).toEqual({ t1: 4, t2: 3 });
+    expect(r().points).toEqual({ t1: 5, t2: 3 });
     h.next();
 
+    // Idrottare 2: tiden går ut på alla tre ledtrådarna.
+    for (let i = 0; i < 3; i++) h.wait(SECONDS.sportClue);
+    expect(r().step).toBe("result");
+    h.next();
     // Resten: tiden går ut utan svar.
-    for (let i = 0; i < 3; i++) {
+    for (let i = 0; i < 2; i++) {
       h.wait(SECONDS.sportLineup);
       h.next();
     }
     expect(r().step).toBe("done");
     h.next();
-    expect(score(h, "t1")).toBe(4);
+    expect(score(h, "t1")).toBe(5);
     expect(score(h, "t2")).toBe(3);
   });
 

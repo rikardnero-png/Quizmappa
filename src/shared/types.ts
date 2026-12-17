@@ -82,7 +82,7 @@ export const CATEGORY_INFO: Record<CategoryId, { name: string; short: string }> 
   },
   sport: {
     name: "Sport",
-    short: "Klubbmärken, startelvor där två spelare saknas och världsrekord där närmast vinner. Alla lag svarar på varje fråga.",
+    short: "Gissa idrottaren på tre ledtrådar (3, 2 eller 1 poäng), startelvor där två spelare saknas och världsrekord där närmast vinner.",
   },  budkrig: {
     name: "Budkrig",
     short: "Lagen bjuder över varandra: hur många svar i ämnet klarar ni? Högsta budet har 30 sekunder att leverera högt. Klarat +3, annars får de andra lagen +2.",
@@ -206,13 +206,12 @@ export interface TenQuestion {
   items: { text: string; answer: number }[];
 }
 
-/** Sport: ett klubbmärke beskrivet i ord (själva märkena är varumärken). */
-export interface SportClub {
+/** Sport: gissa idrottaren, tre ledtrådar från svår till lätt. */
+export interface SportAthlete {
   id: string;
-  badge: string;
-  hint: string;
   answer: string;
   accept?: string[];
+  clues: string[];
 }
 
 /** Sport: en startelva, rad för rad från målvakten. */
@@ -253,7 +252,7 @@ export interface Bank {
   flock: FlockQuestion[];
   ten: TenQuestion[];
   bids: BidTopic[];
-  sport: { clubs: SportClub[]; lineups: SportLineup[]; records: SportRecord[] };
+  sport: { athletes: SportAthlete[]; lineups: SportLineup[]; records: SportRecord[] };
 }
 
 // ---------- Spelets tillstånd (bara på servern) ----------
@@ -510,10 +509,12 @@ export interface BidRound {
   points: Record<string, number>;
 }
 
-export type SportQuestionType = "club" | "lineup" | "record";
+export type SportQuestionType = "athlete" | "lineup" | "record";
 
 export interface SportAnswer {
   text?: string;
+  /** Gissa idrottaren: poängnivån laget stoppade på. */
+  points?: number;
   names?: string[];
   value?: number;
 }
@@ -525,6 +526,9 @@ export interface SportRound {
   step: "answer" | "result" | "done";
   /** Lagets svar på aktuell fråga. */
   answers: Record<string, SportAnswer>;
+  /** Gissa idrottaren: vilken ledtråd som visas, och lag som vill ha nästa direkt. */
+  clueIndex?: number;
+  nextVotes?: string[];
   points: Record<string, number>;
 }
 
@@ -613,6 +617,7 @@ export type Action =
   | { type: "bidPass" }
   | { type: "bidCount"; delta: 1 | -1 }
   | { type: "useBooster"; booster: BoosterType; target?: string }
+  | { type: "sportNext" }
   | { type: "sportAnswer"; text?: string; names?: string[]; value?: number }
   | { type: "finalBet"; amount: number }
   | { type: "finalAnswer"; option: number }
@@ -707,7 +712,7 @@ export type SportView = {
   index: number;
   total: number;
   type: SportQuestionType;
-  club?: { badge: string; hint: string };
+  athlete?: { clues: string[]; points: number; taken: Record<string, number>; nextVotes: string[] };
   /** Startelvan; dolda spelare är null tills resultatet visas. */
   lineup?: { title: string; rows: (string | null)[][]; hidden: string[] };
   record?: { event: string; unit: "m" | "s" };
