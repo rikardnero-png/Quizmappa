@@ -71,10 +71,7 @@ export function tenAnswer(s: GameState, playerId: string, item: number, option: 
   r.taken[item] = { teamId, option, correct };
   if (correct) {
     r.pots[teamId] = (r.pots[teamId] ?? 0) + 1;
-    // Sista alternativet: inget att chansa på, potten säkras direkt.
-    if (Object.keys(r.taken).length >= 10) return finishQuestion(s, r);
-    r.step = "decide";
-    s.deadline = ctx.now + ms(SECONDS.tenTurn);
+    nextTurn(s, r, ctx);
   } else {
     r.pots[teamId] = 0;
     r.status[teamId] = "out";
@@ -82,20 +79,19 @@ export function tenAnswer(s: GameState, playerId: string, item: number, option: 
   }
 }
 
-/** Efter rätt svar: chansa vidare (go) eller stanna och säkra potten. */
-export function tenDecide(s: GameState, playerId: string, go: boolean, ctx: Ctx): void {
+/** På sin tur kan laget i stället för att svara stanna och säkra potten. */
+export function tenStop(s: GameState, playerId: string, ctx: Ctx): void {
   const r = round(s);
-  if (r.step !== "decide") fail("Det finns inget att bestämma just nu.");
+  if (r.step !== "turn") fail("Det är inte dags just nu.");
   const teamId = captainTeam(s, playerId);
   if (r.turn !== teamId) fail("Det är inte ert lags tur.");
-  if (!go) r.status[teamId] = "stopped";
+  r.status[teamId] = "stopped";
   nextTurn(s, r, ctx);
 }
 
 export function tenDeadline(s: GameState, r: TenRound, ctx: Ctx): void {
   switch (r.step) {
     case "turn":
-    case "decide":
       // Ingen tog beslut i tid: laget stannar och behåller potten.
       if (r.turn) r.status[r.turn] = "stopped";
       return nextTurn(s, r, ctx);

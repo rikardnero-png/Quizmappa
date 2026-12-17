@@ -16,7 +16,7 @@ export function DuelView({ ctx, r }: { ctx: Ctx; r: R }) {
     <section>
       <h2 className="title">Duellen</h2>
       <p className="hint">
-        Duell {r.duel + 1} av {r.duels} · först till två rätt
+        Duell {r.duel + 1} av {r.duels} · fråga {(r.index % 5) + 1} av 5
       </p>
       <div className="duel-board" key={r.duel}>
         {view.teams.map((t) => (

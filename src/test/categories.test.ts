@@ -167,24 +167,26 @@ describe("Duellen", () => {
     expect(r().lineup.t1[0]).not.toBe(r().lineup.t1[1]);
     expect(r().lineup.t2).toEqual(["b1", "b1"]);
     const d1 = r().duelists.t1;
-    // Duell 1: fel låser ute, lag 1 tar två rätt.
+    expect(r().questions).toHaveLength(10);
+    // Duell 1: fel låser ute; lag 1 tar tre av fem.
     h.act("b1", { type: "duelAnswer", option: (q().correct + 1) % 4 });
     expect(() => h.act("b1", { type: "duelAnswer", option: q().correct })).toThrow();
     h.act(d1, { type: "duelAnswer", option: q().correct });
-    expect(r().duelWinner).toBeUndefined();
-    h.next();
-    h.act(d1, { type: "duelAnswer", option: q().correct });
+    for (let i = 1; i < 5; i++) {
+      expect(r().duelWinner).toBeUndefined();
+      h.next();
+      h.act(i < 3 ? d1 : "b1", { type: "duelAnswer", option: q().correct });
+    }
     expect(r().duelWinner).toEqual(["t1"]);
     h.next();
     // Duell 2: den andra spelaren i lag 1.
     expect(r().duel).toBe(1);
     expect(r().duelists.t1).not.toBe(d1);
     expect(() => h.act(d1, { type: "duelAnswer", option: q().correct })).toThrow();
-    h.act("b1", { type: "duelAnswer", option: q().correct });
-    h.next();
-    h.act("b1", { type: "duelAnswer", option: q().correct });
-    expect(r().duelWinner).toEqual(["t2"]);
-    h.next();
+    for (let i = 0; i < 5; i++) {
+      h.act("b1", { type: "duelAnswer", option: q().correct });
+      h.next();
+    }
     expect(r().step).toBe("done");
     h.next();
     expect(score(h, "t1")).toBe(2);
@@ -413,9 +415,8 @@ describe("Tiokampen", () => {
     // Inga svar syns innan de är tagna.
     expect((viewFor(h.s, "b1", bank, h.now).round as any).items[0].answer).toBeUndefined();
     // Första laget: rätt på 0, chansar vidare.
+    expect(() => h.act(h.captain(second), { type: "tenStop" })).toThrow();
     h.act(h.captain(first), { type: "tenAnswer", item: 0, option: q().items[0].answer });
-    expect(r().step).toBe("decide");
-    h.act(h.captain(first), { type: "tenDecide", go: true });
     expect(r().turn).toBe(second);
     expect(() => h.act(h.captain(second), { type: "tenAnswer", item: 0, option: 0 })).toThrow();
     // Andra laget: fel på 1, ute.
@@ -424,7 +425,8 @@ describe("Tiokampen", () => {
     expect(r().turn).toBe(first);
     // Första laget: rätt på 2 och stannar med 2 poäng. Ingen kvar: frågan slut.
     h.act(h.captain(first), { type: "tenAnswer", item: 2, option: q().items[2].answer });
-    h.act(h.captain(first), { type: "tenDecide", go: false });
+    expect(r().turn).toBe(first);
+    h.act(h.captain(first), { type: "tenStop" });
     expect(r().step).toBe("result");
     expect(r().points[first]).toBe(2);
     expect(r().points[second]).toBe(0);

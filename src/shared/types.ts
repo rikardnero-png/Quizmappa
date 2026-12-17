@@ -54,7 +54,7 @@ export const CATEGORY_INFO: Record<CategoryId, { name: string; short: string }> 
   },
   duellen: {
     name: "Duellen",
-    short: "Spelare 1 mot spelare 1, sedan 2 mot 2 och så vidare. Snabbast rätt vinner frågan, först till två vinner duellen (+2).",
+    short: "Spelare 1 mot spelare 1, sedan 2 mot 2 och så vidare. Fem frågor per duell, snabbast rätt vinner frågan. Flest rätt vinner duellen (+2).",
   },
   pingpong: {
     name: "Ping-pong",
@@ -418,8 +418,8 @@ export interface TenRound {
   kind: "tiokampen";
   questions: string[];
   index: number;
-  /** "turn": laget vars tur det är väljer och svarar; "decide": rätt svar, stanna eller chansa vidare. */
-  step: "turn" | "decide" | "result" | "done";
+  /** "turn": laget vars tur det är väljer ett alternativ och svarar, eller stannar och säkrar potten. */
+  step: "turn" | "result" | "done";
   /** Turordningen för den aktuella frågan. */
   order: string[];
   turn: string | null;
@@ -515,7 +515,7 @@ export type Action =
   | { type: "setTeamSize"; teamId: string; size: number }
   | { type: "flockAnswer"; option: number }
   | { type: "tenAnswer"; item: number; option: number }
-  | { type: "tenDecide"; go: boolean }
+  | { type: "tenStop" }
   | { type: "finalBet"; amount: number }
   | { type: "finalAnswer"; option: number }
   | { type: "tiebreakAnswer"; value: number }

@@ -76,40 +76,39 @@ export function TenView({ ctx, r }: { ctx: Ctx; r: R }) {
         })}
       </div>
 
-      {canPick && (
-        sel === null ? (
-          <p className="lead">Er tur! Tryck på ett alternativ.</p>
-        ) : (
-          <>
-            <p className="lead">{r.items[sel].text}: vad svarar ni?</p>
+      {canPick && sel === null && (
+        <p className="lead">
+          Er tur! Tryck på ett alternativ.{(r.pots[myTeam!] ?? 0) > 0 && ` Ni har ${r.pots[myTeam!]} i potten.`}
+        </p>
+      )}
+      {canPick && sel !== null && (
+        <div className="modal-backdrop" onClick={() => setSel(null)}>
+          <div className="modal ten-modal" onClick={(e) => e.stopPropagation()}>
+            <p className="muted">{r.question}</p>
+            <h3>{r.items[sel].text}</h3>
             <div className="choice">
               {r.options.map((o, k) => (
-                <button key={k} className="primary" onClick={() => send({ type: "tenAnswer", item: sel, option: k })}>
+                <button key={k} className="primary big" onClick={() => send({ type: "tenAnswer", item: sel, option: k })}>
                   {o}
                 </button>
               ))}
             </div>
-          </>
-        )
-      )}
-      {r.step === "decide" && myTurn && captain && (
-        <>
-          <p className="lead">Rätt! Ni har {r.pots[myTeam!]} i potten.</p>
-          <div className="choice">
-            <button className="ok" onClick={() => send({ type: "tenDecide", go: false })}>
-              Stanna och säkra {r.pots[myTeam!]} p
-            </button>
-            <button className="bad" onClick={() => send({ type: "tenDecide", go: true })}>
-              Chansa vidare
+            {(r.pots[myTeam!] ?? 0) > 0 && (
+              <button className="ok big" onClick={() => send({ type: "tenStop" })}>
+                Stanna och säkra {r.pots[myTeam!]} p
+              </button>
+            )}
+            <button className="link" onClick={() => setSel(null)}>
+              Välj ett annat
             </button>
           </div>
-        </>
+        </div>
       )}
       {!reveal && r.turn && !(myTurn && captain) && (
         <p className="hint">
           {myTurn
             ? `Er tur! Prata ihop er, ${ctx.captainName(myTeam!)} trycker.`
-            : `${ctx.teamName(r.turn)} ${r.step === "decide" ? "bestämmer sig: stanna eller chansa?" : "väljer…"}`}
+            : `${ctx.teamName(r.turn)} väljer…`}
         </p>
       )}
 

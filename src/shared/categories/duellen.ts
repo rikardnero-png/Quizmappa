@@ -2,9 +2,8 @@ import { byId, captainOf, endRound, fail, ms, pick, player, SECONDS, teamIds, te
 import { teamSize } from "./flocken";
 import type { Bank, DuelRound, DuelView, GameState } from "../types";
 
-/** Varje duell: först till två rätt, högst tre frågor. */
-export const DUEL_TO_WIN = 2;
-export const DUEL_MAX_QUESTIONS = 3;
+/** Varje duell har fem frågor. Flest rätt vinner duellen. */
+export const DUEL_QUESTIONS = 5;
 /** Poäng per vunnen duell. */
 export const DUEL_POINTS = 2;
 
@@ -29,7 +28,7 @@ export function startDuel(s: GameState, ctx: Ctx): void {
     wins[id] = 0;
   }
   const questions: string[] = [];
-  for (let i = 0; i < duels * DUEL_MAX_QUESTIONS; i++) questions.push(pick(ctx.bank.trivia, s, ctx, questions).id);
+  for (let i = 0; i < duels * DUEL_QUESTIONS; i++) questions.push(pick(ctx.bank.trivia, s, ctx, questions).id);
   s.round = {
     kind: "duellen",
     questions,
@@ -83,9 +82,9 @@ function result(s: GameState, r: DuelRound): void {
   r.asked++;
   r.step = "result";
   s.deadline = null;
-  // Avgjord? Någon har två rätt, eller alla frågor i duellen är spelade.
+  // Duellen är slut när alla fem frågor är spelade.
   const best = Math.max(...Object.values(r.hits));
-  if (best >= DUEL_TO_WIN || r.asked >= DUEL_MAX_QUESTIONS) {
+  if (r.asked >= DUEL_QUESTIONS) {
     const top = best > 0 ? Object.keys(r.hits).filter((id) => r.hits[id] === best) : [];
     // Bara en ensam ledare vinner duellen.
     r.duelWinner = top.length === 1 ? top : null;

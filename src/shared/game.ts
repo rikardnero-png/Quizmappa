@@ -4,7 +4,7 @@ import { brainAnswer, brainDeadline, brainView, startBrain } from "./categories/
 import { startTrust, trustAnswer, trustDeadline, trustGuess, trustView } from "./categories/litar";
 import { duelAnswer, duelDeadline, duelView, startDuel } from "./categories/duellen";
 import { flockAnswer, flockDeadline, flockView, startFlock } from "./categories/flocken";
-import { startTen, tenAnswer, tenDeadline, tenDecide, tenView } from "./categories/tiokampen";
+import { startTen, tenAnswer, tenDeadline, tenStop, tenView } from "./categories/tiokampen";
 import { musicBuzz, musicDeadline, musicJudge, musicView, parseCustomLyrics, startMusic } from "./categories/musik";
 import { nearDeadline, nearPin, nearView, startNear } from "./categories/narmast";
 import { pingAnswer, pingDeadline, pingJudge, pingView, startPing } from "./categories/pingpong";
@@ -263,8 +263,8 @@ function handle(s: GameState, playerId: string, a: Action, ctx: Ctx): void {
       return flockAnswer(s, playerId, a.option, ctx);
     case "tenAnswer":
       return tenAnswer(s, playerId, a.item, a.option, ctx);
-    case "tenDecide":
-      return tenDecide(s, playerId, a.go, ctx);
+    case "tenStop":
+      return tenStop(s, playerId, ctx);
     case "musicBuzz":
       return musicBuzz(s, playerId, ctx);
     case "musicJudge":
