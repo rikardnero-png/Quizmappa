@@ -43,8 +43,52 @@ function loadTexture(): Promise<Texture> {
   return textureCache;
 }
 
+/**
+ * Skarpare bild vid zoom: rutor (512×512, NASA GIBS Blue Marble 500 m, EPSG:4326) via /api/tile.
+ * Nivå z har rutor som spänner 288/2^z grader. Nivå 3–7 används; under det räcker grundbilden.
+ */
+const TILE = 512;
+const MIN_LEVEL = 3;
+const MAX_LEVEL = 7;
+const MAX_TILES = 36;
+type TileEntry = Uint8ClampedArray | "loading" | "error";
+/** Nyckel: nivå·1e6 + rad·1000 + kolumn. */
+const tiles = new Map<number, TileEntry>();
+const tileListeners = new Set<() => void>();
+let tilesInFlight = 0;
+
+function requestTile(key: number) {
+  if (tiles.has(key) || tilesInFlight >= 6) return;
+  tiles.set(key, "loading");
+  tilesInFlight++;
+  const img = new Image();
+  img.onload = () => {
+    tilesInFlight--;
+    const c = document.createElement("canvas");
+    c.width = TILE;
+    c.height = TILE;
+    const ctx = c.getContext("2d")!;
+    ctx.drawImage(img, 0, 0, TILE, TILE);
+    tiles.set(key, ctx.getImageData(0, 0, TILE, TILE).data);
+    // Släng de äldsta rutorna så att minnet räcker på mobilen.
+    for (const k of tiles.keys()) {
+      if (tiles.size <= MAX_TILES) break;
+      if (typeof tiles.get(k) !== "string") tiles.delete(k);
+    }
+    tileListeners.forEach((f) => f());
+  };
+  img.onerror = () => {
+    tilesInFlight--;
+    tiles.set(key, "error");
+  };
+  const L = Math.floor(key / 1e6);
+  const row = Math.floor((key % 1e6) / 1000);
+  img.src = `/api/tile/${L}/${row}/${key % 1000}`;
+}
+
 /** Ritar den texturerade jordgloben pixel för pixel (ortografisk projektion baklänges). */
-function renderGlobe(tex: Texture, size: number, v: ViewState, out: ImageData) {
+function renderGlobe(tex: Texture, size: number, v: ViewState, out: ImageData, fetchTiles: boolean) {
+  const smooth = fetchTiles && v.zoom > 2;
   const { w: tw, h: th, data: td } = tex;
   const od = out.data;
   const R = (size / 2) * 0.96 * v.zoom;
@@ -54,6 +98,13 @@ function renderGlobe(tex: Texture, size: number, v: ViewState, out: ImageData) {
   const sin0 = Math.sin(lat0);
   const cos0 = Math.cos(lat0);
   const lon0 = v.lon / DEG;
+  // Vilken rutnivå ger ungefär en bildpunkt per skärmpunkt i mitten?
+  const degPerPx = DEG / R;
+  const level = Math.min(MAX_LEVEL, Math.ceil(Math.log2(288 / TILE / degPerPx)));
+  const missing = new Set<number>();
+  // Senast använda ruta per nivå (grannpixlar hamnar nästan alltid i samma ruta).
+  const cacheKey = new Float64Array(MAX_LEVEL + 1).fill(-1);
+  const cacheTile: (Uint8ClampedArray | null)[] = new Array(MAX_LEVEL + 1).fill(null);
   for (let py = 0; py < size; py++) {
     const y = (cy - py - 0.5) / R;
     for (let px = 0; px < size; px++) {
@@ -68,19 +119,69 @@ function renderGlobe(tex: Texture, size: number, v: ViewState, out: ImageData) {
       const lat = Math.asin(z * sin0 + y * cos0);
       let lon = lon0 + Math.atan2(x, z * cos0 - y * sin0);
       lon = lon - 2 * Math.PI * Math.floor((lon + Math.PI) / (2 * Math.PI));
-      let tx = ((lon + Math.PI) / (2 * Math.PI)) * tw;
-      let ty = ((Math.PI / 2 - lat) / Math.PI) * th;
-      tx = tx < 0 ? 0 : tx >= tw ? tw - 1 : tx;
-      ty = ty < 0 ? 0 : ty >= th ? th - 1 : ty;
-      const t = ((ty | 0) * tw + (tx | 0)) * 4;
-      // Lite mörkare mot kanten ger en känsla av klot.
       const light = 0.62 + 0.38 * z;
-      od[o] = td[t] * light;
-      od[o + 1] = td[t + 1] * light;
-      od[o + 2] = td[t + 2] * light;
+      let src: Uint8ClampedArray = td;
+      let t = -1;
+      if (level >= MIN_LEVEL) {
+        const lonD = lon * DEG + 180;
+        const latD = 90 - lat * DEG;
+        // Pröva vald nivå och sedan grövre nivåer som redan finns.
+        for (let L = level; L >= MIN_LEVEL; L--) {
+          const span = 288 / 2 ** L;
+          const col = Math.floor(lonD / span);
+          const row = Math.floor(latD / span);
+          const key = L * 1e6 + row * 1000 + col;
+          let tile: Uint8ClampedArray | null;
+          if (cacheKey[L] === key) tile = cacheTile[L];
+          else {
+            const e = tiles.get(key);
+            tile = e && typeof e !== "string" ? e : null;
+            if (!e && L === level) missing.add(key);
+            cacheKey[L] = key;
+            cacheTile[L] = tile;
+          }
+          if (tile) {
+            const ux = Math.min(TILE - 1, ((lonD / span - col) * TILE) | 0);
+            const uy = Math.min(TILE - 1, ((latD / span - row) * TILE) | 0);
+            src = tile;
+            t = (uy * TILE + ux) * 4;
+            break;
+          }
+        }
+      }
+      if (t < 0) {
+        let tx = ((lon + Math.PI) / (2 * Math.PI)) * tw - 0.5;
+        let ty = ((Math.PI / 2 - lat) / Math.PI) * th - 0.5;
+        tx = tx < 0 ? 0 : tx >= tw - 1 ? tw - 1.001 : tx;
+        ty = ty < 0 ? 0 : ty >= th - 1 ? th - 1.001 : ty;
+        if (smooth) {
+          // Mjuk övergång mellan bildpunkterna (bilinjär), så att grundbilden inte blir pixlig vid zoom.
+          const x0 = tx | 0;
+          const y0 = ty | 0;
+          const fx = tx - x0;
+          const fy = ty - y0;
+          const a = (y0 * tw + x0) * 4;
+          const b = a + 4;
+          const c2 = a + tw * 4;
+          const d = c2 + 4;
+          for (let k = 0; k < 3; k++) {
+            const top = td[a + k] + (td[b + k] - td[a + k]) * fx;
+            const bot = td[c2 + k] + (td[d + k] - td[c2 + k]) * fx;
+            od[o + k] = (top + (bot - top) * fy) * light;
+          }
+          od[o + 3] = 255;
+          continue;
+        }
+        t = (((ty + 0.5) | 0) * tw + ((tx + 0.5) | 0)) * 4;
+      }
+      // Lite mörkare mot kanten ger en känsla av klot.
+      od[o] = src[t] * light;
+      od[o + 1] = src[t + 1] * light;
+      od[o + 2] = src[t + 2] * light;
       od[o + 3] = 255;
     }
   }
+  if (fetchTiles) for (const k of missing) requestTile(k);
 }
 
 export interface MapMarker {
@@ -172,7 +273,7 @@ export function WorldMap({
         b.canvas.height = size;
         b.image = b.canvas.getContext("2d")!.createImageData(size, size);
       }
-      renderGlobe(tex, size, v, b.image);
+      renderGlobe(tex, size, v, b.image, !moving.current);
       b.canvas.getContext("2d")!.putImageData(b.image, 0, 0);
       ctx.imageSmoothingEnabled = true;
       ctx.drawImage(b.canvas, 0, 0, c.width, c.height);
@@ -289,6 +390,14 @@ export function WorldMap({
   }, [requestDraw]);
 
   useEffect(requestDraw, [coarse, fine, texture, markers, requestDraw]);
+
+  // Rita om när skarpare rutor har laddats.
+  useEffect(() => {
+    tileListeners.add(requestDraw);
+    return () => {
+      tileListeners.delete(requestDraw);
+    };
+  }, [requestDraw]);
 
   // Mjuk övergång till ett nytt läge.
   const animateTo = useCallback(

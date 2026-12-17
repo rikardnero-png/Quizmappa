@@ -129,11 +129,41 @@ async function tripImage(id: string): Promise<Response> {
   });
 }
 
+/**
+ * Skarpare satellitbild när man zoomar: NASA GIBS (Blue Marble, public domain) i EPSG:4326,
+ * 512×512-rutor. Hämtas via oss så att de cachas och kan läsas i canvas utan CORS-problem.
+ */
+async function earthTile(z: number, y: number, x: number): Promise<Response> {
+  const span = 288 / 2 ** z;
+  if (z < 0 || z > 7 || y < 0 || x < 0 || y >= Math.ceil(180 / span) || x >= Math.ceil(360 / span))
+    return new Response("Hittades inte", { status: 404 });
+  // Prova några varianter av adressen (tidsfältet och filändelsen skiljer mellan lager).
+  const base = "https://gibs.earthdata.nasa.gov/wmts/epsg4326/best";
+  const urls = [
+    `${base}/BlueMarble_ShadedRelief_Bathymetry/default/default/500m/${z}/${y}/${x}.jpeg`,
+    `${base}/BlueMarble_ShadedRelief_Bathymetry/default/500m/${z}/${y}/${x}.jpeg`,
+    `${base}/BlueMarble_ShadedRelief_Bathymetry/default/default/500m/${z}/${y}/${x}.jpg`,
+    `${base}/BlueMarble_NextGeneration/default/default/500m/${z}/${y}/${x}.jpeg`,
+  ];
+  let res: Response | null = null;
+  for (const url of urls) {
+    res = await fetch(url, { cf: { cacheTtl: 60 * 60 * 24 * 30, cacheEverything: true } }).catch(() => null);
+    if (res?.ok && (res.headers.get("Content-Type") ?? "").startsWith("image/")) break;
+    res = null;
+  }
+  if (!res) return new Response("Rutan kunde inte hämtas", { status: 502 });
+  return new Response(res.body, {
+    headers: { "Content-Type": res.headers.get("Content-Type") ?? "image/jpeg", "Cache-Control": "public, max-age=2592000, immutable" },
+  });
+}
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
     const m = url.pathname.match(/^\/api\/(?:trip-image|image)\/([a-z0-9-]+)$/);
     if (m) return tripImage(m[1]);
+    const t = url.pathname.match(/^\/api\/tile\/(\d)\/(\d+)\/(\d+)$/);
+    if (t) return earthTile(Number(t[1]), Number(t[2]), Number(t[3]));
     return (await routePartykitRequest(request, env)) || new Response("Hittades inte", { status: 404 });
   },
 } satisfies ExportedHandler<Env>;

@@ -398,3 +398,5 @@ button:active:not(:disabled) { transform: scale(0.96); }
 .near-photo img { display: block; width: 100%; max-height: 32vh; object-fit: cover; }
 .near-photo figcaption { font-size: 0.7rem; opacity: .7; padding: 0.3rem 0.5rem; }
 .near-photo figcaption a { color: inherit; }
+button.host-skip { position: fixed; left: max(1rem, calc(50vw - 250px)); right: max(1rem, calc(50vw - 250px)); width: auto; bottom: 4.8rem; z-index: 20; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.55); }
+.host-skip-space { height: 4.4rem; }

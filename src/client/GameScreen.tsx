@@ -469,10 +469,14 @@ export function HostSkip({ ctx, label = "Fortsätt" }: { ctx: Ctx; label?: strin
   const host = view.players.find((p) => p.id === view.hostId);
   const canPress = view.me?.isHost || !host?.connected;
   if (!canPress) return <p className="hint">Väntar på att {host?.name ?? "värden"} trycker Fortsätt…</p>;
+  // Knappen ligger fast ovanför poängraden så att den alltid nås utan att scrolla.
   return (
-    <button className="primary big" onClick={() => ctx.send({ type: "skip" })}>
-      {label}
-    </button>
+    <>
+      <div className="host-skip-space" />
+      <button className="primary big host-skip" onClick={() => ctx.send({ type: "skip" })}>
+        {label}
+      </button>
+    </>
   );
 }
 

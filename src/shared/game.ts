@@ -842,7 +842,7 @@ export function isSkippable(s: GameState): boolean {
     case "flocken":
       return r.step === "result" || r.step === "done";
     case "utmaning":
-      return r.step === "ready" || r.step === "result" || r.step === "done" || (r.step === "go" && r.mode === "vote");
+      return r.step === "ready" || r.step === "result" || r.step === "done" || r.step === "go";
     default:
       return r.step === "done";
   }

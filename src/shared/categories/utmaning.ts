@@ -31,8 +31,9 @@ export function challengeStart(s: GameState, isHostOrFree: boolean, ctx: Ctx): v
   r.startedAt = ctx.now;
   r.mode = c.kind;
   r.step = "go";
-  // Tidsutmaning: 3 gånger målet som maxtid. Röstutmaning: vald tid, annars öppen tills någon går vidare.
-  s.deadline = c.kind === "timer" ? ctx.now + ms(c.seconds! * 3) : c.seconds ? ctx.now + ms(c.seconds) : null;
+  // Tidsutmaning: ingen synlig klocka alls (då går det inte att räkna). Värden kan avsluta om någon glömmer trycka.
+  // Röstutmaning: klocka bara om utmaningen verkligen har en tidsgräns.
+  s.deadline = c.kind === "vote" && c.seconds ? ctx.now + ms(c.seconds) : null;
 }
 
 /** Duellanten (lagets telefon) trycker Stopp i en tidsutmaning. */

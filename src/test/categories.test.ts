@@ -386,6 +386,8 @@ describe("Utmaning", () => {
     expect(c().kind).toBe("timer");
     expect(() => h.act("b1", { type: "challengeStart" })).toThrow();
     h.act(h.s.hostId!, { type: "challengeStart" });
+    // Ingen synlig klocka under tidsutmaningen.
+    expect(h.s.deadline).toBeNull();
     h.wait(c().seconds! - 4);
     h.act(h.captain("t1"), { type: "challengeStop" });
     h.wait(3);

@@ -73,12 +73,13 @@ export function ChallengeView({ ctx, r }: { ctx: Ctx; r: R }) {
               </li>
             ))}
           </ul>
+          {view.me?.isHost && <HostSkip ctx={ctx} label="Avsluta och visa resultatet" />}
         </>
       )}
 
       {r.step === "go" && c.kind === "vote" && (
         <>
-          <Stopwatch startedAt={r.startedAt} limit={c.seconds} />
+          {c.seconds ? <Stopwatch startedAt={r.startedAt} limit={c.seconds} /> : null}
           <HostSkip ctx={ctx} label="Klart – dags att rösta" />
         </>
       )}
