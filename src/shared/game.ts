@@ -7,12 +7,14 @@ import { flockAnswer, flockDeadline, flockView, startFlock } from "./categories/
 import { startTen, tenAnswer, tenDeadline, tenStop, tenView } from "./categories/tiokampen";
 import { musicBuzz, musicDeadline, musicJudge, musicView, parseCustomLyrics, startMusic } from "./categories/musik";
 import { nearDeadline, nearPin, nearView, startNear } from "./categories/narmast";
+import { bidCount, bidDeadline, bidPass, bidRaise, bidView, startBid } from "./categories/budkrig";
 import { sportAnswer, sportDeadline, sportView, startSport } from "./categories/sport";
 import { pingAnswer, pingDeadline, pingJudge, pingView, startPing } from "./categories/pingpong";
 import {
   CATEGORY_IDS,
   CATEGORY_INFO,
   type Action,
+  type BoosterType,
   type Bank,
   type CategoryId,
   type GameState,
@@ -64,6 +66,9 @@ export const SECONDS = {
   tenTurn: 60,
   sportAnswer: 60,
   sportLineup: 90,
+  bidTurn: 60,
+  /** Leveransen i Budkrig är 30 sekunder, enligt reglerna. */
+  bidDeliver: 30,
 };
 
 const TEAM_PRESETS = [
@@ -268,6 +273,14 @@ function handle(s: GameState, playerId: string, a: Action, ctx: Ctx): void {
       return tenAnswer(s, playerId, a.item, a.option, ctx);
     case "tenStop":
       return tenStop(s, playerId, ctx);
+    case "bidRaise":
+      return bidRaise(s, playerId, a.bid, ctx);
+    case "bidPass":
+      return bidPass(s, playerId, ctx);
+    case "bidCount":
+      return bidCount(s, playerId, a.delta, ctx);
+    case "useBooster":
+      return useBooster(s, playerId, a.booster, a.target);
     case "sportAnswer":
       return sportAnswer(s, playerId, a, ctx);
     case "musicBuzz":
@@ -308,6 +321,7 @@ function handle(s: GameState, playerId: string, a: Action, ctx: Ctx): void {
         deadline: null,
         round: null,
         lastRoundResult: null,
+        boosters: { used: {}, pending: [] },
         final: null,
         tiebreak: null,
         winners: null,
@@ -341,6 +355,7 @@ function join(s: GameState, playerId: string, rawName: string, ctx: Ctx): void {
 function start(s: GameState, isHost: boolean, ctx: Ctx): void {
   if (!isHost) fail("Bara värden kan starta spelet.");
   if (s.phase !== "lobby") fail("Spelet har redan startat.");
+  s.boosters = { used: {}, pending: [] };
   const filled = s.teams.filter((t) => teamMembers(s, t.id).length > 0);
   if (filled.length < 2) fail("Det behövs minst två lag med spelare.");
   for (const p of s.players) if (!p.teamId) p.teamId = filled[0].id;
@@ -377,6 +392,7 @@ function startRound(s: GameState, category: CategoryId, ctx: Ctx): void {
   if (category === "flocken") return startFlock(s, ctx);
   if (category === "tiokampen") return startTen(s, ctx);
   if (category === "sport") return startSport(s, ctx);
+  if (category === "budkrig") return startBid(s, ctx);
   if (category === "resan") {
     const trip = pick(ctx.bank.trips, s, ctx);
     s.round = { kind: "resan", tripId: trip.id, clueIndex: 0, step: "clues", answers: {} };
@@ -413,12 +429,82 @@ function startRound(s: GameState, category: CategoryId, ctx: Ctx): void {
   }
 }
 
-export function endRound(s: GameState, category: CategoryId, deltas: Record<string, number>, ctx: Ctx): void {
+export function endRound(s: GameState, category: CategoryId, raw: Record<string, number>, ctx: Ctx): void {
+  const { deltas, notes } = applyBoosters(s, raw);
   for (const t of s.teams) t.score += deltas[t.id] ?? 0;
-  s.lastRoundResult = { category, deltas };
+  s.lastRoundResult = { category, deltas, notes };
   s.round = null;
   s.phase = "standings";
   s.deadline = null;
+}
+
+// ---------- Boosters ----------
+
+export const BOOSTERS: Record<BoosterType, { name: string; icon: string; text: string; target: boolean }> = {
+  joker: { name: "Joker", icon: "🃏", text: "Era poäng i nästa kategori dubblas.", target: false },
+  sabotage: { name: "Sabotage", icon: "💣", text: "Ett lag ni väljer får bara hälften av sina poäng i nästa kategori.", target: true },
+  stold: { name: "Stöldrundan", icon: "🦹", text: "Ni snor hälften av poängen ett lag ni väljer tar i nästa kategori.", target: true },
+};
+
+/** Boosters kan aktiveras mellan omgångarna och medan kategorin väljs, inte inför finalen. */
+export function boostersOpen(s: GameState): boolean {
+  if (s.phase === "choose") return true;
+  return s.phase === "standings" && s.roundNo < s.settings.rounds;
+}
+
+function useBooster(s: GameState, playerId: string, type: BoosterType, target: string | undefined): void {
+  const teamId = captainTeam(s, playerId);
+  if (!(type in BOOSTERS)) fail("Okänd booster.");
+  if (!boostersOpen(s)) fail("Boosters används mellan omgångarna, innan kategorin väljs.");
+  s.boosters ??= { used: {}, pending: [] };
+  const b = s.boosters;
+  if (b.used[teamId]?.includes(type)) fail("Den boostern har ni redan använt.");
+  if (b.pending.some((p) => p.teamId === teamId)) fail("Ni har redan en booster till nästa kategori.");
+  if (BOOSTERS[type].target) {
+    if (!target || target === teamId) fail("Välj ett annat lag.");
+    team(s, target);
+  }
+  (b.used[teamId] ??= []).push(type);
+  b.pending.push({ teamId, type, target: BOOSTERS[type].target ? target : undefined });
+}
+
+/** Joker först, sedan sabotage och sist stölder. Bara plus halveras eller stjäls. */
+function applyBoosters(s: GameState, raw: Record<string, number>) {
+  const deltas = { ...raw };
+  const notes: string[] = [];
+  const pending = s.boosters?.pending ?? [];
+  const name = (id: string) => s.teams.find((t) => t.id === id)?.name ?? "";
+  for (const p of pending.filter((x) => x.type === "joker")) {
+    const before = deltas[p.teamId] ?? 0;
+    deltas[p.teamId] = before * 2;
+    notes.push(`🃏 ${name(p.teamId)} spelade Joker: ${signed(before)} blev ${signed(before * 2)}.`);
+  }
+  for (const p of pending.filter((x) => x.type === "sabotage")) {
+    const before = deltas[p.target!] ?? 0;
+    if (before > 0) deltas[p.target!] = Math.floor(before / 2);
+    notes.push(
+      before > 0
+        ? `💣 ${name(p.teamId)} saboterade ${name(p.target!)}: ${signed(before)} blev ${signed(deltas[p.target!])}.`
+        : `💣 ${name(p.teamId)} saboterade ${name(p.target!)}, men det fanns inga poäng att halvera.`,
+    );
+  }
+  for (const p of pending.filter((x) => x.type === "stold")) {
+    const before = deltas[p.target!] ?? 0;
+    const steal = before > 0 ? Math.ceil(before / 2) : 0;
+    deltas[p.target!] = before - steal;
+    deltas[p.teamId] = (deltas[p.teamId] ?? 0) + steal;
+    notes.push(
+      steal
+        ? `🦹 ${name(p.teamId)} snodde ${steal} poäng från ${name(p.target!)}.`
+        : `🦹 ${name(p.teamId)} försökte stjäla från ${name(p.target!)}, men det fanns inget att ta.`,
+    );
+  }
+  if (s.boosters) s.boosters.pending = [];
+  return { deltas, notes };
+}
+
+function signed(n: number): string {
+  return n > 0 ? `+${n}` : String(n);
 }
 
 // ---------- Resan ----------
@@ -845,6 +931,7 @@ export function isSkippable(s: GameState): boolean {
       return r.step === "result" || r.step === "done";
     case "tiokampen":
     case "sport":
+    case "budkrig":
       return r.step === "result" || r.step === "done";
     default:
       return r.step === "done";
@@ -895,6 +982,8 @@ function onDeadline(s: GameState, ctx: Ctx): void {
           return tenDeadline(s, r, ctx);
         case "sport":
           return sportDeadline(s, r, ctx);
+        case "budkrig":
+          return bidDeadline(s, r, ctx);
       }
       return;
     }
@@ -953,6 +1042,7 @@ export function viewFor(s: GameState, playerId: string | null, bank: Bank, now: 
     currentCategory: s.round?.kind ?? null,
     round: s.round ? roundView(s, s.round, myTeam, playerId, bank) : null,
     lastRoundResult: s.lastRoundResult,
+    boosters: { used: s.boosters?.used ?? {}, pending: s.boosters?.pending ?? [], open: boostersOpen(s) },
     final: finalView(s, myTeam, bank),
     tiebreak: tiebreakView(s, myTeam, bank),
     winners: s.winners,
@@ -987,6 +1077,8 @@ function roundView(
       return tenView(r, bank);
     case "sport":
       return sportView(s, r, myTeam, bank);
+    case "budkrig":
+      return bidView(r, bank);
   }
   if (r.kind === "resan") {
     const trip = byId(bank.trips, r.tripId);

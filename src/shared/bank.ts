@@ -13,6 +13,7 @@ import music from "../content/musik.json";
 import flock from "../content/flocken.json";
 import ten from "../content/tiokampen.json";
 import sport from "../content/sport.json";
+import bids from "../content/budkrig.json";
 
 /** Frågebanken. Importeras bara av servern, så att svaren aldrig skickas till mobilerna. */
 export const bank: Bank = {
@@ -29,5 +30,6 @@ export const bank: Bank = {
   music,
   flock,
   ten: ten as TenQuestion[],
+  bids,
   sport: { clubs: sport.clubs, lineups: sport.lineups as SportLineup[], records: sport.records as SportRecord[] },
 };

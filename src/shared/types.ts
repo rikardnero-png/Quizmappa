@@ -11,7 +11,8 @@ export type CategoryId =
   | "musik"
   | "flocken"
   | "tiokampen"
-  | "sport";
+  | "sport"
+  | "budkrig";
 
 export const CATEGORY_IDS: CategoryId[] = [
   "resan",
@@ -27,6 +28,7 @@ export const CATEGORY_IDS: CategoryId[] = [
   "flocken",
   "tiokampen",
   "sport",
+  "budkrig",
 ];
 
 export const CATEGORY_INFO: Record<CategoryId, { name: string; short: string }> = {
@@ -81,6 +83,9 @@ export const CATEGORY_INFO: Record<CategoryId, { name: string; short: string }> 
   sport: {
     name: "Sport",
     short: "Klubbmärken, startelvor där två spelare saknas och världsrekord där närmast vinner. Alla lag svarar på varje fråga.",
+  },  budkrig: {
+    name: "Budkrig",
+    short: "Lagen bjuder över varandra: hur många svar i ämnet klarar ni? Högsta budet har 30 sekunder att leverera högt. Klarat +3, annars får de andra lagen +2.",
   },
 };
 
@@ -228,6 +233,11 @@ export interface SportRecord {
   holder: string;
 }
 
+export interface BidTopic {
+  id: string;
+  topic: string;
+}
+
 export interface Bank {
   trips: Trip[];
   lists: TopList[];
@@ -242,6 +252,7 @@ export interface Bank {
   music: { lines: MusicLine[]; about: MusicClue[] };
   flock: FlockQuestion[];
   ten: TenQuestion[];
+  bids: BidTopic[];
   sport: { clubs: SportClub[]; lineups: SportLineup[]; records: SportRecord[] };
 }
 
@@ -477,7 +488,27 @@ export type RoundState =
   | MusicRound
   | FlockRound
   | TenRound
-  | SportRound;
+  | SportRound
+  | BidRound;
+
+export interface BidRound {
+  kind: "budkrig";
+  topics: string[];
+  index: number;
+  /** "bid": lagen turas om att höja eller passa. "deliver": högsta budet säger svaren högt. */
+  step: "bid" | "deliver" | "result" | "done";
+  order: string[];
+  turn: string | null;
+  passed: string[];
+  high: { teamId: string; bid: number } | null;
+  /** Vem i varje lag som ska svara (bjuder gör någon annan i laget). */
+  answerer: Record<string, string | null>;
+  /** Laget som räknar godkända svar. */
+  judge: string | null;
+  count: number;
+  success: boolean | null;
+  points: Record<string, number>;
+}
 
 export type SportQuestionType = "club" | "lineup" | "record";
 
@@ -512,6 +543,15 @@ export interface TiebreakState {
   answers: Record<string, number>;
 }
 
+export type BoosterType = "joker" | "sabotage" | "stold";
+
+export interface Boosters {
+  /** Boosters som varje lag redan använt (en av varje per spel). */
+  used: Record<string, BoosterType[]>;
+  /** Aktiverade inför nästa kategori. */
+  pending: { teamId: string; type: BoosterType; target?: string }[];
+}
+
 export interface GameState {
   code: string;
   hostId: string | null;
@@ -525,7 +565,8 @@ export interface GameState {
   used: string[];
   deadline: number | null;
   round: RoundState | null;
-  lastRoundResult: { category: CategoryId; deltas: Record<string, number> } | null;
+  lastRoundResult: { category: CategoryId; deltas: Record<string, number>; notes?: string[] } | null;
+  boosters?: Boosters;
   final: FinalState | null;
   tiebreak: TiebreakState | null;
   winners: string[] | null;
@@ -568,6 +609,10 @@ export type Action =
   | { type: "flockAnswer"; option: number }
   | { type: "tenAnswer"; item: number; option: number }
   | { type: "tenStop" }
+  | { type: "bidRaise"; bid: number }
+  | { type: "bidPass" }
+  | { type: "bidCount"; delta: 1 | -1 }
+  | { type: "useBooster"; booster: BoosterType; target?: string }
   | { type: "sportAnswer"; text?: string; names?: string[]; value?: number }
   | { type: "finalBet"; amount: number }
   | { type: "finalAnswer"; option: number }
@@ -636,7 +681,25 @@ export type RoundView =
   | MusicView
   | FlockView
   | SportView
+  | BidView
   | TenView;
+
+export type BidView = {
+  kind: "budkrig";
+  step: BidRound["step"];
+  index: number;
+  total: number;
+  topic: string;
+  order: string[];
+  turn: string | null;
+  passed: string[];
+  high: BidRound["high"];
+  answerer: Record<string, string | null>;
+  judge: string | null;
+  count: number;
+  success: boolean | null;
+  points: Record<string, number>;
+};
 
 export type SportView = {
   kind: "sport";
@@ -850,6 +913,7 @@ export interface View {
   currentCategory: CategoryId | null;
   round: RoundView | null;
   lastRoundResult: GameState["lastRoundResult"];
+  boosters: Boosters & { open: boolean };
   final:
     | {
         step: FinalState["step"];

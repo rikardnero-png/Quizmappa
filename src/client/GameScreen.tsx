@@ -15,6 +15,8 @@ import { NearView } from "./rounds/Narmast";
 import { MusicView } from "./rounds/Musik";
 import { FlockView } from "./rounds/Flocken";
 import { SportView } from "./rounds/Sport";
+import { BidView } from "./rounds/Budkrig";
+import { Boosters } from "./Boosters";
 import { TenView } from "./rounds/Tiokampen";
 import { CATEGORY_ICON, RoundIntro, ScoreBox } from "./effects";
 
@@ -137,6 +139,8 @@ function Phase({ ctx }: { ctx: Ctx }) {
           return <TenView ctx={ctx} r={r} />;
         case "sport":
           return <SportView ctx={ctx} r={r} />;
+        case "budkrig":
+          return <BidView ctx={ctx} r={r} />;
       }
       return null;
     }
@@ -425,7 +429,7 @@ function Choose({ ctx }: { ctx: Ctx }) {
           </div>
         </div>
       )}
-      <p className="hint small">{mine ? "Tryck på ett kort för att läsa mer. Väljer ni inte i tid slumpas en." : "Tryck på ett kort för att läsa mer."}</p>
+      <Boosters ctx={ctx} />
     </section>
   );
 }
@@ -452,7 +456,14 @@ function Standings({ ctx }: { ctx: Ctx }) {
           </li>
         ))}
       </ol>
+      {view.lastRoundResult?.notes?.map((n, i) => (
+        <p key={i} className="booster-note">
+          {n}
+        </p>
+      ))}
       <p className="hint">{last ? "Nästa: finalen Allt eller inget." : `Nästa: ${ctx.teamName(nextChooser(view))} väljer kategori.`}</p>
+      {!last && <p className="hint small">Boosters: använd dem nu eller medan kategorin väljs.</p>}
+      <Boosters ctx={ctx} />
       <HostSkip ctx={ctx} />
     </section>
   );

@@ -1,0 +1,146 @@
+import { useEffect, useState } from "react";
+import type { BidView as R } from "../../shared/types";
+import { HostSkip, type Ctx } from "../GameScreen";
+import { TeamDot } from "./common";
+
+export function BidView({ ctx, r }: { ctx: Ctx; r: R }) {
+  const { view, send } = ctx;
+  const me = view.me!;
+  const myTeam = me.teamId;
+  const min = (r.high?.bid ?? 0) + 1;
+  const [bid, setBid] = useState(min);
+  useEffect(() => setBid(min), [min, r.index]);
+
+  const pointsRow = (
+    <div className="near-wins">
+      {view.teams.map((t) => (
+        <span key={t.id} style={{ background: t.color }}>
+          {t.name}: {r.points[t.id] ?? 0}
+        </span>
+      ))}
+    </div>
+  );
+
+  if (r.step === "done") {
+    return (
+      <section>
+        <h2 className="title">Budkrig</h2>
+        <p className="answer-reveal">Budkriget är slut! 💰</p>
+        {pointsRow}
+        <HostSkip ctx={ctx} />
+      </section>
+    );
+  }
+
+  const answererName = (teamId: string) => {
+    const id = r.answerer[teamId];
+    return id ? ctx.playerName(id) : null;
+  };
+  const myTeamObj = view.teams.find((t) => t.id === myTeam);
+  const phones = view.players.filter((p) => p.teamId === myTeam).length;
+  const sharedPhone = phones === 1 && (myTeamObj?.size ?? 1) > 1;
+  const iAnswer = !!myTeam && r.answerer[myTeam] === me.id;
+  const myTurn = r.step === "bid" && r.turn === myTeam;
+  const bidder = r.high?.teamId;
+
+  return (
+    <section>
+      <h2 className="title">Budkrig</h2>
+      <p className="hint">
+        Ämne {r.index + 1} av {r.total}
+      </p>
+      <p className="question big-q" key={r.index}>
+        {r.topic}
+      </p>
+
+      {r.step === "bid" && (
+        <>
+          <p className="answer-reveal">
+            {r.high ? (
+              <>
+                Högsta bud: <strong>{r.high.bid}</strong> ({ctx.teamName(r.high.teamId)})
+              </>
+            ) : (
+              "Inget bud än"
+            )}
+          </p>
+          {myTurn && iAnswer && (
+            <p className="pass-phone">🎤 Du ska svara! Din lagkamrat bjuder på hur många du klarar.</p>
+          )}
+          {myTurn && !iAnswer && (
+            <div className="bid-box">
+              <p className="hint">
+                {sharedPhone
+                  ? "Spelare 2 bjuder: hur många tror du att spelare 1 klarar på 30 sekunder?"
+                  : answererName(myTeam!)
+                    ? `Hur många tror du att ${answererName(myTeam!)} klarar på 30 sekunder?`
+                    : "Hur många klarar du på 30 sekunder?"}
+              </p>
+              <div className="bid-stepper">
+                <button onClick={() => setBid(Math.max(min, bid - 1))} disabled={bid <= min}>
+                  −
+                </button>
+                <strong>{bid}</strong>
+                <button onClick={() => setBid(Math.min(50, bid + 1))}>+</button>
+              </div>
+              <div className="options two">
+                <button className="primary" onClick={() => send({ type: "bidRaise", bid })}>
+                  Bjud {bid}
+                </button>
+                {r.high && r.high.teamId !== myTeam && (
+                  <button onClick={() => send({ type: "bidPass" })}>Pass, de får försöka</button>
+                )}
+              </div>
+            </div>
+          )}
+          {!myTurn && r.turn && <p className="locked">{ctx.teamName(r.turn)} bjuder…</p>}
+          <ul className="status-list">
+            {r.order.map((id) => (
+              <li key={id}>
+                <TeamDot color={ctx.teamColor(id)} /> {ctx.teamName(id)}
+                {answererName(id) && <span className="hint"> · {answererName(id)} svarar</span>}
+                {r.passed.includes(id) ? " · pass" : r.high?.teamId === id ? ` · bud ${r.high.bid}` : ""}
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+
+      {r.step === "deliver" && r.high && (
+        <>
+          <p className="answer-reveal">
+            {ctx.teamName(bidder!)}
+            {answererName(bidder!) ? ` (${answererName(bidder!)})` : ""} säger {r.high.bid} svar högt!
+          </p>
+          <div className="bid-count">
+            <strong>{r.count}</strong> / {r.high.bid}
+          </div>
+          {myTeam && myTeam !== bidder && (!r.judge || r.judge === myTeam) ? (
+            <div className="options two">
+              <button className="primary big" onClick={() => send({ type: "bidCount", delta: 1 })}>
+                ✓ Godkänt svar
+              </button>
+              <button onClick={() => send({ type: "bidCount", delta: -1 })} disabled={r.count === 0}>
+                Ångra
+              </button>
+            </div>
+          ) : (
+            <p className="hint">{r.judge ? `${ctx.teamName(r.judge)} räknar godkända svar.` : ""}</p>
+          )}
+        </>
+      )}
+
+      {r.step === "result" && r.high && (
+        <>
+          <p className={`feed ${r.success ? "correct" : "timeout"}`}>
+            {r.success
+              ? `${ctx.teamName(r.high.teamId)} klarade ${r.high.bid}! +3`
+              : `${ctx.teamName(r.high.teamId)} klarade bara ${r.count} av ${r.high.bid}. Alla andra lag får +2.`}
+          </p>
+          {pointsRow}
+          <HostSkip ctx={ctx} label={r.index + 1 < r.total ? "Nästa ämne" : "Fortsätt"} />
+        </>
+      )}
+    </section>
+  );
+}

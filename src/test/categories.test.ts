@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { bank } from "../shared/bank";
 import { SECONDS, viewFor } from "../shared/game";
 import { isPercentCorrect } from "../shared/categories/procenten";
-import type { SportRound, SportView, TenRound, FlockRound, MusicRound, BrainRound, DuelRound, NearRound, PercentRound, PingRound, TrustRound } from "../shared/types";
+import type { BidRound, SportRound, SportView, TenRound, FlockRound, MusicRound, BrainRound, DuelRound, NearRound, PercentRound, PingRound, TrustRound } from "../shared/types";
 import { distanceKm } from "../shared/categories/narmast";
 import { Harness } from "./harness";
 import { formatRecord, parseRecord } from "../shared/sportFormat";
@@ -526,5 +526,79 @@ describe("Sport", () => {
     expect(formatRecord(7170, "s")).toBe("1:59:30");
     expect(formatRecord(100.91, "s")).toBe("1:40,91");
     expect(formatRecord(8.95, "m")).toBe("8,95 m");
+  });
+});
+
+describe("Budkrig", () => {
+  it("lagen bjuder, den som svarar får inte bjuda, och högsta budet levererar", () => {
+    const h = Harness.started();
+    h.choose("budkrig");
+    const r = () => h.s.round as BidRound;
+    const first = r().turn!;
+    const other = first === "t1" ? "t2" : "t1";
+    // I lag t1 (två telefoner) svarar en spelare och den andra bjuder.
+    const t1Answerer = r().answerer.t1!;
+    expect(t1Answerer).toBeTruthy();
+    expect(r().answerer.t2).toBeNull();
+    const t1Bidder = t1Answerer === "a1" ? "a2" : "a1";
+    const bidderOf = (t: string) => (t === "t1" ? t1Bidder : "b1");
+    if (first === "t1") expect(() => h.act(t1Answerer, { type: "bidRaise", bid: 3 })).toThrow();
+    expect(() => h.act(bidderOf(first), { type: "bidPass" })).toThrow(); // första laget måste bjuda
+    h.act(bidderOf(first), { type: "bidRaise", bid: 3 });
+    expect(r().turn).toBe(other);
+    expect(() => h.act(bidderOf(other), { type: "bidRaise", bid: 3 })).toThrow();
+    h.act(bidderOf(other), { type: "bidRaise", bid: 5 });
+    h.act(bidderOf(first), { type: "bidPass" });
+    expect(r().step).toBe("deliver");
+    expect(r().high).toEqual({ teamId: other, bid: 5 });
+    expect(r().judge).toBe(first);
+    // Budlaget får inte räkna själv.
+    expect(() => h.act(bidderOf(other), { type: "bidCount", delta: 1 })).toThrow();
+    for (let i = 0; i < 4; i++) h.act(bidderOf(first), { type: "bidCount", delta: 1 });
+    h.wait(SECONDS.bidDeliver);
+    expect(r().step).toBe("result");
+    expect(r().success).toBe(false);
+    expect(r().points[first]).toBe(2);
+    expect(r().points[other]).toBe(0);
+    h.next();
+    // Nästa ämne: tiden går ut på budet (bud 1), sedan pass, och räknaren når budet.
+    expect(r().index).toBe(1);
+    const opener = r().turn!;
+    h.wait(SECONDS.bidTurn);
+    expect(r().high).toEqual({ teamId: opener, bid: 1 });
+    h.wait(SECONDS.bidTurn);
+    expect(r().step).toBe("deliver");
+    const judge = r().judge!;
+    h.act(judge === "t1" ? "a1" : "b1", { type: "bidCount", delta: 1 });
+    expect(r().success).toBe(true);
+    expect(r().points[opener]).toBe(3);
+  });
+});
+
+describe("Boosters", () => {
+  it("Joker dubblar, Sabotage halverar och Stöldrundan snor hälften", () => {
+    const h = Harness.started();
+    h.act(h.captain("t1"), { type: "useBooster", booster: "joker" });
+    expect(() => h.act(h.captain("t1"), { type: "useBooster", booster: "stold", target: "t2" })).toThrow(); // en per omgång
+    expect(() => h.act(h.captain("t2"), { type: "useBooster", booster: "sabotage" })).toThrow(); // mål saknas
+    h.act(h.captain("t2"), { type: "useBooster", booster: "stold", target: "t1" });
+    h.choose("hjarnslappet");
+    const r = () => h.s.round as BrainRound;
+    // t1 svarar rätt snabbt på alla fem (+10), t2 svarar inte.
+    for (let i = 0; i < 5; i++) {
+      const q = bank.brain.find((x) => x.id === r().questions[i])!;
+      h.act(h.captain("t1"), { type: "brainAnswer", option: q.correct });
+      h.wait(SECONDS.brainQuestion);
+    }
+    h.next();
+    expect(h.s.phase).toBe("standings");
+    // Joker: 10 → 20. Stöld: t2 tar 10.
+    expect(score(h, "t1")).toBe(10);
+    expect(score(h, "t2")).toBe(10);
+    expect(h.s.lastRoundResult?.notes).toHaveLength(2);
+    // Samma booster går inte två gånger.
+    expect(() => h.act(h.captain("t1"), { type: "useBooster", booster: "joker" })).toThrow();
+    h.act(h.captain("t1"), { type: "useBooster", booster: "sabotage", target: "t2" });
+    expect(h.s.boosters?.pending).toHaveLength(1);
   });
 });

@@ -382,8 +382,7 @@ button:active:not(:disabled) { transform: scale(0.96); }
 
 /* Kategorimeny för 13 kort utan scroll (fem rader, sista kortet i mitten) */
 .cat-grid { gap: 0.4rem; }
-.cat-grid > .cat-card:last-child:nth-child(3n + 1) { grid-column: 2; }
-.cat-card { aspect-ratio: auto; height: min(19vw, 10.2vh); min-height: 64px; padding: 0.25rem; border-radius: 14px; }
+.cat-card { aspect-ratio: auto; height: min(19vw, 9.6vh); min-height: 64px; padding: 0.25rem; border-radius: 14px; }
 .cat-card-icon { font-size: min(7vw, 4.2vh); }
 .cat-card-name { font-size: 0.7rem; }
 .continue-trip { margin-top: 0.8rem; }
@@ -424,3 +423,19 @@ button.host-skip { position: fixed; left: max(1rem, calc(50vw - 250px)); right: 
 .pitch-player.revealed { background: #f2b705; color: #1a1400; font-weight: 700; }
 .sport-names { flex-wrap: wrap; }
 .sport-names input { flex: 1 1 45%; }
+
+/* Budkrig */
+.bid-box { display: grid; gap: 0.5rem; }
+.bid-stepper { display: flex; align-items: center; justify-content: center; gap: 1.2rem; }
+.bid-stepper strong { font-size: 2.6rem; min-width: 3rem; text-align: center; font-variant-numeric: tabular-nums; }
+.bid-stepper button { width: 3.2rem; height: 3.2rem; border-radius: 50%; font-size: 1.6rem; }
+.bid-count { text-align: center; font-size: 1.4rem; margin: 0.4rem 0; }
+.bid-count strong { font-size: 3.6rem; color: var(--accent); font-variant-numeric: tabular-nums; }
+
+/* Boosters */
+.boosters { margin-top: 0.5rem; display: grid; gap: 0.35rem; }
+.booster-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.4rem; }
+.booster-btn { display: flex; flex-direction: column; align-items: center; gap: 0.1rem; padding: 0.3rem; font-size: 0.72rem; font-weight: 700; border-radius: 12px; background: linear-gradient(160deg, #3a2a10, #24190a); border: 1px solid #f2b70566; }
+.booster-btn span { font-size: 1.3rem; line-height: 1; }
+.booster-btn:disabled { opacity: 0.35; filter: grayscale(1); }
+.booster-note { margin: 0; text-align: center; font-size: 0.85rem; color: #f2b705; }
