@@ -14,6 +14,7 @@ import { PingView } from "./rounds/Pingpong";
 import { NearView } from "./rounds/Narmast";
 import { MusicView } from "./rounds/Musik";
 import { FlockView } from "./rounds/Flocken";
+import { SportView } from "./rounds/Sport";
 import { TenView } from "./rounds/Tiokampen";
 import { CATEGORY_ICON, RoundIntro, ScoreBox } from "./effects";
 
@@ -134,6 +135,8 @@ function Phase({ ctx }: { ctx: Ctx }) {
           return <FlockView ctx={ctx} r={r} />;
         case "tiokampen":
           return <TenView ctx={ctx} r={r} />;
+        case "sport":
+          return <SportView ctx={ctx} r={r} />;
       }
       return null;
     }

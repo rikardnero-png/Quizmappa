@@ -1,4 +1,4 @@
-import type { Bank, MapPlace, PercentPuzzle, TenQuestion } from "./types";
+import type { Bank, MapPlace, PercentPuzzle, SportLineup, SportRecord, TenQuestion } from "./types";
 import trips from "../content/resan.json";
 import lists from "../content/topp10.json";
 import events from "../content/tidslinjen.json";
@@ -12,6 +12,7 @@ import places from "../content/narmast.json";
 import music from "../content/musik.json";
 import flock from "../content/flocken.json";
 import ten from "../content/tiokampen.json";
+import sport from "../content/sport.json";
 
 /** Frågebanken. Importeras bara av servern, så att svaren aldrig skickas till mobilerna. */
 export const bank: Bank = {
@@ -28,4 +29,5 @@ export const bank: Bank = {
   music,
   flock,
   ten: ten as TenQuestion[],
+  sport: { clubs: sport.clubs, lineups: sport.lineups as SportLineup[], records: sport.records as SportRecord[] },
 };

@@ -1,0 +1,708 @@
+{
+  "clubs": [
+    {
+      "id": "klubb-01",
+      "badge": "Ett segelfartyg överst och en röd djävul med treudd i mitten.",
+      "hint": "England",
+      "answer": "Manchester United",
+      "accept": [
+        "Man United",
+        "Man Utd",
+        "United",
+        "Manchester Utd"
+      ]
+    },
+    {
+      "id": "klubb-02",
+      "badge": "En guldfärgad kanon på röd botten.",
+      "hint": "England",
+      "answer": "Arsenal"
+    },
+    {
+      "id": "klubb-03",
+      "badge": "En tupp som står på en fotboll.",
+      "hint": "England",
+      "answer": "Tottenham",
+      "accept": [
+        "Tottenham Hotspur",
+        "Spurs"
+      ]
+    },
+    {
+      "id": "klubb-04",
+      "badge": "Ett upprest blått lejon som håller en herdestav.",
+      "hint": "England",
+      "answer": "Chelsea"
+    },
+    {
+      "id": "klubb-05",
+      "badge": "En röd fantasifågel med en kvist i näbben.",
+      "hint": "England",
+      "answer": "Liverpool"
+    },
+    {
+      "id": "klubb-06",
+      "badge": "Två korslagda hammare och ett slott.",
+      "hint": "England",
+      "answer": "West Ham",
+      "accept": [
+        "West Ham United"
+      ]
+    },
+    {
+      "id": "klubb-07",
+      "badge": "Ett gammalt runt fängelsetorn (en arresthydda) på blå botten.",
+      "hint": "England",
+      "answer": "Everton"
+    },
+    {
+      "id": "klubb-08",
+      "badge": "En rund sköld med ett skepp, tre floder och en röd ros, på ljusblå botten.",
+      "hint": "England",
+      "answer": "Manchester City",
+      "accept": [
+        "Man City",
+        "City"
+      ]
+    },
+    {
+      "id": "klubb-09",
+      "badge": "En varginna som diar två små tvillingpojkar.",
+      "hint": "Italien",
+      "answer": "Roma",
+      "accept": [
+        "AS Roma"
+      ]
+    },
+    {
+      "id": "klubb-10",
+      "badge": "Ett stiliserat svart-vitt J.",
+      "hint": "Italien",
+      "answer": "Juventus",
+      "accept": [
+        "Juve"
+      ]
+    },
+    {
+      "id": "klubb-11",
+      "badge": "Ett blått N i en cirkel.",
+      "hint": "Italien",
+      "answer": "Napoli",
+      "accept": [
+        "SSC Napoli"
+      ]
+    },
+    {
+      "id": "klubb-12",
+      "badge": "En rund ring med de sammanflätade bokstäverna FCIM i svart och blått.",
+      "hint": "Italien",
+      "answer": "Inter",
+      "accept": [
+        "Internazionale",
+        "Inter Milan",
+        "Inter Milano"
+      ]
+    },
+    {
+      "id": "klubb-13",
+      "badge": "Röda och svarta ränder bredvid ett rött kors på vit botten, och årtalet 1899.",
+      "hint": "Italien",
+      "answer": "AC Milan",
+      "accept": [
+        "Milan"
+      ]
+    },
+    {
+      "id": "klubb-14",
+      "badge": "En krona överst och ett blått diagonalt band, med tre sammanflätade bokstäver.",
+      "hint": "Spanien",
+      "answer": "Real Madrid",
+      "accept": [
+        "Real"
+      ]
+    },
+    {
+      "id": "klubb-15",
+      "badge": "Ett rött kors på vitt, gula och röda ränder, en fotboll och bokstäverna FCB.",
+      "hint": "Spanien",
+      "answer": "Barcelona",
+      "accept": [
+        "FC Barcelona",
+        "Barca",
+        "Barça"
+      ]
+    },
+    {
+      "id": "klubb-16",
+      "badge": "En björn som sträcker sig mot ett smultronträd, under sju stjärnor.",
+      "hint": "Spanien",
+      "answer": "Atlético Madrid",
+      "accept": [
+        "Atletico",
+        "Atlético",
+        "Atletico de Madrid"
+      ]
+    },
+    {
+      "id": "klubb-17",
+      "badge": "Blåa och vita romber (rutor) i en röd ring.",
+      "hint": "Tyskland",
+      "answer": "Bayern München",
+      "accept": [
+        "Bayern",
+        "Bayern Munchen",
+        "Bayern Munich"
+      ]
+    },
+    {
+      "id": "klubb-18",
+      "badge": "En gul cirkel med texten BVB 09 i svart.",
+      "hint": "Tyskland",
+      "answer": "Borussia Dortmund",
+      "accept": [
+        "Dortmund",
+        "BVB"
+      ]
+    },
+    {
+      "id": "klubb-19",
+      "badge": "En grekisk hjälte i profil, tecknad med elva linjer.",
+      "hint": "Nederländerna",
+      "answer": "Ajax"
+    },
+    {
+      "id": "klubb-20",
+      "badge": "Ett rött Eiffeltorn på blå botten, med en vit lilja under.",
+      "hint": "Frankrike",
+      "answer": "Paris Saint-Germain",
+      "accept": [
+        "PSG",
+        "Paris SG",
+        "Paris Saint Germain",
+        "Paris"
+      ]
+    },
+    {
+      "id": "klubb-21",
+      "badge": "En örn som sitter ovanpå en sköld, med ett cykelhjul bakom.",
+      "hint": "Portugal",
+      "answer": "Benfica",
+      "accept": [
+        "SL Benfica"
+      ]
+    },
+    {
+      "id": "klubb-22",
+      "badge": "En grön fyrklöver i en ring.",
+      "hint": "Skottland",
+      "answer": "Celtic",
+      "accept": [
+        "Celtic FC",
+        "Celtic Glasgow"
+      ]
+    }
+  ],
+  "lineups": [
+    {
+      "id": "elva-01",
+      "title": "Frankrike i VM-finalen 1998 mot Brasilien",
+      "rows": [
+        [
+          "Fabien Barthez"
+        ],
+        [
+          "Lilian Thuram",
+          "Frank Leboeuf",
+          "Marcel Desailly",
+          "Bixente Lizarazu"
+        ],
+        [
+          "Christian Karembeu",
+          "Didier Deschamps",
+          "Emmanuel Petit"
+        ],
+        [
+          "Youri Djorkaeff",
+          "Zinedine Zidane"
+        ],
+        [
+          "Stéphane Guivarc'h"
+        ]
+      ]
+    },
+    {
+      "id": "elva-02",
+      "title": "Spanien i VM-finalen 2010 mot Nederländerna",
+      "rows": [
+        [
+          "Iker Casillas"
+        ],
+        [
+          "Sergio Ramos",
+          "Gerard Piqué",
+          "Carles Puyol",
+          "Joan Capdevila"
+        ],
+        [
+          "Sergio Busquets",
+          "Xabi Alonso"
+        ],
+        [
+          "Pedro",
+          "Xavi",
+          "Andrés Iniesta"
+        ],
+        [
+          "David Villa"
+        ]
+      ]
+    },
+    {
+      "id": "elva-03",
+      "title": "Tyskland i VM-finalen 2014 mot Argentina",
+      "rows": [
+        [
+          "Manuel Neuer"
+        ],
+        [
+          "Philipp Lahm",
+          "Jérôme Boateng",
+          "Mats Hummels",
+          "Benedikt Höwedes"
+        ],
+        [
+          "Bastian Schweinsteiger",
+          "Christoph Kramer"
+        ],
+        [
+          "Thomas Müller",
+          "Toni Kroos",
+          "Mesut Özil"
+        ],
+        [
+          "Miroslav Klose"
+        ]
+      ]
+    },
+    {
+      "id": "elva-04",
+      "title": "Italien i VM-finalen 2006 mot Frankrike",
+      "rows": [
+        [
+          "Gianluigi Buffon"
+        ],
+        [
+          "Gianluca Zambrotta",
+          "Fabio Cannavaro",
+          "Marco Materazzi",
+          "Fabio Grosso"
+        ],
+        [
+          "Gennaro Gattuso",
+          "Andrea Pirlo"
+        ],
+        [
+          "Mauro Camoranesi",
+          "Francesco Totti",
+          "Simone Perrotta"
+        ],
+        [
+          "Luca Toni"
+        ]
+      ]
+    },
+    {
+      "id": "elva-05",
+      "title": "Brasilien i VM-finalen 2002 mot Tyskland",
+      "rows": [
+        [
+          "Marcos"
+        ],
+        [
+          "Lúcio",
+          "Edmílson",
+          "Roque Júnior"
+        ],
+        [
+          "Cafu",
+          "Gilberto Silva",
+          "Kléberson",
+          "Roberto Carlos"
+        ],
+        [
+          "Ronaldinho",
+          "Rivaldo"
+        ],
+        [
+          "Ronaldo"
+        ]
+      ]
+    },
+    {
+      "id": "elva-06",
+      "title": "Argentina i VM-finalen 2022 mot Frankrike",
+      "rows": [
+        [
+          "Emiliano Martínez"
+        ],
+        [
+          "Nahuel Molina",
+          "Cristian Romero",
+          "Nicolás Otamendi",
+          "Nicolás Tagliafico"
+        ],
+        [
+          "Rodrigo De Paul",
+          "Enzo Fernández",
+          "Alexis Mac Allister"
+        ],
+        [
+          "Lionel Messi",
+          "Julián Álvarez",
+          "Ángel Di María"
+        ]
+      ],
+      "accept": {
+        "Alexis Mac Allister": [
+          "MacAllister",
+          "Allister"
+        ],
+        "Emiliano Martínez": [
+          "Dibu",
+          "Dibu Martinez"
+        ]
+      }
+    },
+    {
+      "id": "elva-07",
+      "title": "Frankrike i VM-finalen 2018 mot Kroatien",
+      "rows": [
+        [
+          "Hugo Lloris"
+        ],
+        [
+          "Benjamin Pavard",
+          "Raphaël Varane",
+          "Samuel Umtiti",
+          "Lucas Hernández"
+        ],
+        [
+          "Paul Pogba",
+          "N'Golo Kanté"
+        ],
+        [
+          "Kylian Mbappé",
+          "Antoine Griezmann",
+          "Blaise Matuidi"
+        ],
+        [
+          "Olivier Giroud"
+        ]
+      ]
+    },
+    {
+      "id": "elva-08",
+      "title": "Manchester United i Champions League-finalen 1999 mot Bayern München",
+      "rows": [
+        [
+          "Peter Schmeichel"
+        ],
+        [
+          "Gary Neville",
+          "Ronny Johnsen",
+          "Jaap Stam",
+          "Denis Irwin"
+        ],
+        [
+          "David Beckham",
+          "Nicky Butt",
+          "Jesper Blomqvist",
+          "Ryan Giggs"
+        ],
+        [
+          "Dwight Yorke",
+          "Andy Cole"
+        ]
+      ]
+    },
+    {
+      "id": "elva-09",
+      "title": "Liverpool i Champions League-finalen 2005 mot AC Milan",
+      "rows": [
+        [
+          "Jerzy Dudek"
+        ],
+        [
+          "Steve Finnan",
+          "Jamie Carragher",
+          "Sami Hyypiä",
+          "Djimi Traoré"
+        ],
+        [
+          "Luis García",
+          "Steven Gerrard",
+          "Xabi Alonso",
+          "John Arne Riise"
+        ],
+        [
+          "Harry Kewell",
+          "Milan Baroš"
+        ]
+      ]
+    },
+    {
+      "id": "elva-10",
+      "title": "Barcelona i Champions League-finalen 2009 mot Manchester United",
+      "rows": [
+        [
+          "Víctor Valdés"
+        ],
+        [
+          "Carles Puyol",
+          "Yaya Touré",
+          "Gerard Piqué",
+          "Sylvinho"
+        ],
+        [
+          "Xavi",
+          "Sergio Busquets",
+          "Andrés Iniesta"
+        ],
+        [
+          "Lionel Messi",
+          "Samuel Eto'o",
+          "Thierry Henry"
+        ]
+      ]
+    },
+    {
+      "id": "elva-11",
+      "title": "Nederländerna i EM-finalen 1988 mot Sovjetunionen",
+      "rows": [
+        [
+          "Hans van Breukelen"
+        ],
+        [
+          "Berry van Aerle",
+          "Ronald Koeman",
+          "Frank Rijkaard",
+          "Adri van Tiggelen"
+        ],
+        [
+          "Gerald Vanenburg",
+          "Jan Wouters",
+          "Arnold Mühren",
+          "Erwin Koeman"
+        ],
+        [
+          "Ruud Gullit",
+          "Marco van Basten"
+        ]
+      ]
+    },
+    {
+      "id": "elva-12",
+      "title": "Real Madrid i Champions League-finalen 2002 mot Bayer Leverkusen",
+      "rows": [
+        [
+          "César Sánchez"
+        ],
+        [
+          "Míchel Salgado",
+          "Fernando Hierro",
+          "Iván Helguera",
+          "Roberto Carlos"
+        ],
+        [
+          "Luís Figo",
+          "Claude Makélélé",
+          "Zinedine Zidane",
+          "Santiago Solari"
+        ],
+        [
+          "Raúl",
+          "Fernando Morientes"
+        ]
+      ],
+      "accept": {
+        "César Sánchez": [
+          "César"
+        ]
+      }
+    },
+    {
+      "id": "elva-13",
+      "title": "Sverige i bronsmatchen i VM 1994 mot Bulgarien",
+      "rows": [
+        [
+          "Thomas Ravelli"
+        ],
+        [
+          "Roland Nilsson",
+          "Patrik Andersson",
+          "Joachim Björklund",
+          "Pontus Kåmark"
+        ],
+        [
+          "Tomas Brolin",
+          "Håkan Mild",
+          "Stefan Schwarz",
+          "Klas Ingesson"
+        ],
+        [
+          "Henrik Larsson",
+          "Kennet Andersson"
+        ]
+      ]
+    }
+  ],
+  "records": [
+    {
+      "id": "rekord-01",
+      "event": "Längdhopp, herrar",
+      "answer": 8.95,
+      "unit": "m",
+      "holder": "Mike Powell, USA, 1991"
+    },
+    {
+      "id": "rekord-02",
+      "event": "Längdhopp, damer",
+      "answer": 7.52,
+      "unit": "m",
+      "holder": "Galina Tjistjakova, Sovjetunionen, 1988"
+    },
+    {
+      "id": "rekord-03",
+      "event": "Maraton, herrar",
+      "answer": 7170,
+      "unit": "s",
+      "holder": "Sabastian Sawe, Kenya, London 2026"
+    },
+    {
+      "id": "rekord-04",
+      "event": "Släggkastning, herrar",
+      "answer": 86.74,
+      "unit": "m",
+      "holder": "Jurij Sedych, Sovjetunionen, 1986"
+    },
+    {
+      "id": "rekord-05",
+      "event": "Släggkastning, damer",
+      "answer": 82.98,
+      "unit": "m",
+      "holder": "Anita Włodarczyk, Polen, 2016"
+    },
+    {
+      "id": "rekord-06",
+      "event": "Kulstötning, herrar",
+      "answer": 23.56,
+      "unit": "m",
+      "holder": "Ryan Crouser, USA, 2023"
+    },
+    {
+      "id": "rekord-07",
+      "event": "Kulstötning, damer",
+      "answer": 22.63,
+      "unit": "m",
+      "holder": "Natalja Lisovskaja, Sovjetunionen, 1987"
+    },
+    {
+      "id": "rekord-08",
+      "event": "Stavhopp, herrar",
+      "answer": 6.31,
+      "unit": "m",
+      "holder": "Armand Duplantis, Sverige, Uppsala 2026"
+    },
+    {
+      "id": "rekord-09",
+      "event": "Stavhopp, damer",
+      "answer": 5.06,
+      "unit": "m",
+      "holder": "Jelena Isinbajeva, Ryssland, 2009"
+    },
+    {
+      "id": "rekord-10",
+      "event": "Höjdhopp, herrar",
+      "answer": 2.45,
+      "unit": "m",
+      "holder": "Javier Sotomayor, Kuba, 1993"
+    },
+    {
+      "id": "rekord-11",
+      "event": "Spjutkastning, herrar",
+      "answer": 98.48,
+      "unit": "m",
+      "holder": "Jan Železný, Tjeckien, 1996"
+    },
+    {
+      "id": "rekord-12",
+      "event": "Diskuskastning, herrar",
+      "answer": 75.56,
+      "unit": "m",
+      "holder": "Mykolas Alekna, Litauen, 2025"
+    },
+    {
+      "id": "rekord-13",
+      "event": "Tresteg, herrar",
+      "answer": 18.29,
+      "unit": "m",
+      "holder": "Jonathan Edwards, Storbritannien, 1995"
+    },
+    {
+      "id": "rekord-14",
+      "event": "100 meter, herrar",
+      "answer": 9.58,
+      "unit": "s",
+      "holder": "Usain Bolt, Jamaica, 2009"
+    },
+    {
+      "id": "rekord-15",
+      "event": "100 meter, damer",
+      "answer": 10.49,
+      "unit": "s",
+      "holder": "Florence Griffith-Joyner, USA, 1988"
+    },
+    {
+      "id": "rekord-16",
+      "event": "400 meter, herrar",
+      "answer": 43.03,
+      "unit": "s",
+      "holder": "Wayde van Niekerk, Sydafrika, 2016"
+    },
+    {
+      "id": "rekord-17",
+      "event": "800 meter, herrar",
+      "answer": 100.91,
+      "unit": "s",
+      "holder": "David Rudisha, Kenya, 2012"
+    },
+    {
+      "id": "rekord-18",
+      "event": "Engelska milen (1 609 m), herrar",
+      "answer": 222.66,
+      "unit": "s",
+      "holder": "Josh Kerr, Storbritannien, 2026"
+    },
+    {
+      "id": "rekord-19",
+      "event": "10 000 meter, herrar",
+      "answer": 1571,
+      "unit": "s",
+      "holder": "Joshua Cheptegei, Uganda, 2020"
+    },
+    {
+      "id": "rekord-20",
+      "event": "400 meter häck, herrar",
+      "answer": 45.94,
+      "unit": "s",
+      "holder": "Karsten Warholm, Norge, 2021"
+    },
+    {
+      "id": "rekord-21",
+      "event": "200 meter, herrar",
+      "answer": 19.19,
+      "unit": "s",
+      "holder": "Usain Bolt, Jamaica, 2009"
+    }
+  ]
+}

@@ -2,9 +2,10 @@ import { describe, expect, it } from "vitest";
 import { bank } from "../shared/bank";
 import { SECONDS, viewFor } from "../shared/game";
 import { isPercentCorrect } from "../shared/categories/procenten";
-import type { TenRound, FlockRound, MusicRound, BrainRound, DuelRound, NearRound, PercentRound, PingRound, TrustRound } from "../shared/types";
+import type { SportRound, SportView, TenRound, FlockRound, MusicRound, BrainRound, DuelRound, NearRound, PercentRound, PingRound, TrustRound } from "../shared/types";
 import { distanceKm } from "../shared/categories/narmast";
 import { Harness } from "./harness";
+import { formatRecord, parseRecord } from "../shared/sportFormat";
 
 const score = (h: Harness, id: string) => h.s.teams.find((t) => t.id === id)!.score;
 
@@ -465,5 +466,65 @@ describe("Tiokampen", () => {
       expect(q.items, q.id).toHaveLength(10);
       for (const it of q.items) expect(q.options[it.answer], `${q.id}: ${it.text}`).toBeDefined();
     }
+  });
+});
+
+describe("Sport", () => {
+  it("klubbmärke, startelva och rekord ger rätt poäng", () => {
+    const h = Harness.started();
+    h.choose("sport");
+    const r = () => h.s.round as SportRound;
+    const q = () => r().questions[r().index];
+    expect(r().questions.map((x) => x.type)).toEqual(["club", "lineup", "record", "club", "lineup", "record"]);
+
+    // Klubbmärke: t1 rätt (+2), t2 fel.
+    const club = bank.sport.clubs.find((c) => c.id === q().id)!;
+    h.act("a2", { type: "sportAnswer", text: club.answer.toLowerCase() });
+    expect(() => h.act("a1", { type: "sportAnswer", text: "x" })).toThrow();
+    h.act("b1", { type: "sportAnswer", text: "Fel klubb" });
+    expect(r().step).toBe("result");
+    expect(r().points).toEqual({ t1: 2, t2: 0 });
+    h.next();
+
+    // Startelva: de dolda namnen syns inte förrän efteråt. t1 får båda (efternamn räcker), t2 ett.
+    const lineup = bank.sport.lineups.find((l) => l.id === q().id)!;
+    const all = lineup.rows.flat();
+    const hidden = q().hidden!.map((i) => all[i]);
+    const v = viewFor(h.s, "b1", bank, h.now).round as SportView;
+    expect(v.lineup!.rows.flat().filter((n) => n === null)).toHaveLength(2);
+    expect(JSON.stringify(v)).not.toContain(JSON.stringify(hidden[0]));
+    const last = (n: string) => n.split(" ").slice(-1)[0];
+    h.act("a1", { type: "sportAnswer", names: [last(hidden[1]), hidden[0]] });
+    h.act("b1", { type: "sportAnswer", names: [hidden[0], hidden[0]] });
+    expect(r().points).toEqual({ t1: 4, t2: 1 });
+    h.next();
+
+    // Rekord: närmast får 2.
+    const rec = bank.sport.records.find((x) => x.id === q().id)!;
+    h.act("a1", { type: "sportAnswer", value: rec.answer * 1.1 });
+    h.act("b1", { type: "sportAnswer", value: rec.answer * 0.95 });
+    expect(r().points).toEqual({ t1: 4, t2: 3 });
+    h.next();
+
+    // Resten: tiden går ut utan svar.
+    for (let i = 0; i < 3; i++) {
+      h.wait(SECONDS.sportLineup);
+      h.next();
+    }
+    expect(r().step).toBe("done");
+    h.next();
+    expect(score(h, "t1")).toBe(4);
+    expect(score(h, "t2")).toBe(3);
+  });
+
+  it("tolkar rekordgissningar", () => {
+    expect(parseRecord("8,95", "m")).toBe(8.95);
+    expect(parseRecord("9.58", "s")).toBe(9.58);
+    expect(parseRecord("1:40,91", "s")).toBe(100.91);
+    expect(parseRecord("2:00:35", "s")).toBe(7235);
+    expect(parseRecord("abc", "m")).toBeNull();
+    expect(formatRecord(7170, "s")).toBe("1:59:30");
+    expect(formatRecord(100.91, "s")).toBe("1:40,91");
+    expect(formatRecord(8.95, "m")).toBe("8,95 m");
   });
 });

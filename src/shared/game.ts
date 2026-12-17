@@ -7,6 +7,7 @@ import { flockAnswer, flockDeadline, flockView, startFlock } from "./categories/
 import { startTen, tenAnswer, tenDeadline, tenStop, tenView } from "./categories/tiokampen";
 import { musicBuzz, musicDeadline, musicJudge, musicView, parseCustomLyrics, startMusic } from "./categories/musik";
 import { nearDeadline, nearPin, nearView, startNear } from "./categories/narmast";
+import { sportAnswer, sportDeadline, sportView, startSport } from "./categories/sport";
 import { pingAnswer, pingDeadline, pingJudge, pingView, startPing } from "./categories/pingpong";
 import {
   CATEGORY_IDS,
@@ -61,6 +62,8 @@ export const SECONDS = {
   musicJudge: 60,
   flockAnswer: 90,
   tenTurn: 60,
+  sportAnswer: 60,
+  sportLineup: 90,
 };
 
 const TEAM_PRESETS = [
@@ -265,6 +268,8 @@ function handle(s: GameState, playerId: string, a: Action, ctx: Ctx): void {
       return tenAnswer(s, playerId, a.item, a.option, ctx);
     case "tenStop":
       return tenStop(s, playerId, ctx);
+    case "sportAnswer":
+      return sportAnswer(s, playerId, a, ctx);
     case "musicBuzz":
       return musicBuzz(s, playerId, ctx);
     case "musicJudge":
@@ -371,6 +376,7 @@ function startRound(s: GameState, category: CategoryId, ctx: Ctx): void {
   if (category === "musik") return startMusic(s, ctx);
   if (category === "flocken") return startFlock(s, ctx);
   if (category === "tiokampen") return startTen(s, ctx);
+  if (category === "sport") return startSport(s, ctx);
   if (category === "resan") {
     const trip = pick(ctx.bank.trips, s, ctx);
     s.round = { kind: "resan", tripId: trip.id, clueIndex: 0, step: "clues", answers: {} };
@@ -838,6 +844,7 @@ export function isSkippable(s: GameState): boolean {
     case "flocken":
       return r.step === "result" || r.step === "done";
     case "tiokampen":
+    case "sport":
       return r.step === "result" || r.step === "done";
     default:
       return r.step === "done";
@@ -886,6 +893,8 @@ function onDeadline(s: GameState, ctx: Ctx): void {
           return flockDeadline(s, r, ctx);
         case "tiokampen":
           return tenDeadline(s, r, ctx);
+        case "sport":
+          return sportDeadline(s, r, ctx);
       }
       return;
     }
@@ -976,6 +985,8 @@ function roundView(
       return flockView(s, r, playerId, bank);
     case "tiokampen":
       return tenView(r, bank);
+    case "sport":
+      return sportView(s, r, myTeam, bank);
   }
   if (r.kind === "resan") {
     const trip = byId(bank.trips, r.tripId);

@@ -16,6 +16,7 @@ export const CATEGORY_ICON: Record<CategoryId, string> = {
   musik: "🎵",
   flocken: "🐑",
   tiokampen: "🎯",
+  sport: "⚽",
 };
 
 /** Kort intro när en ny omgång börjar: stor symbol och kategorinamn. */

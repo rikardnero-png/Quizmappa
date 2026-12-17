@@ -10,7 +10,8 @@ export type CategoryId =
   | "narmast"
   | "musik"
   | "flocken"
-  | "tiokampen";
+  | "tiokampen"
+  | "sport";
 
 export const CATEGORY_IDS: CategoryId[] = [
   "resan",
@@ -25,6 +26,7 @@ export const CATEGORY_IDS: CategoryId[] = [
   "musik",
   "flocken",
   "tiokampen",
+  "sport",
 ];
 
 export const CATEGORY_INFO: Record<CategoryId, { name: string; short: string }> = {
@@ -76,7 +78,10 @@ export const CATEGORY_INFO: Record<CategoryId, { name: string; short: string }> 
     name: "Tiokampen",
     short: "En fråga, tio alternativ. Lagen turas om att svara. Rätt ger +1 i potten: stanna och säkra, eller chansa vidare. Fel och potten är borta.",
   },
-
+  sport: {
+    name: "Sport",
+    short: "Klubbmärken, startelvor där två spelare saknas och världsrekord där närmast vinner. Alla lag svarar på varje fråga.",
+  },
 };
 
 // ---------- Frågebank ----------
@@ -196,6 +201,33 @@ export interface TenQuestion {
   items: { text: string; answer: number }[];
 }
 
+/** Sport: ett klubbmärke beskrivet i ord (själva märkena är varumärken). */
+export interface SportClub {
+  id: string;
+  badge: string;
+  hint: string;
+  answer: string;
+  accept?: string[];
+}
+
+/** Sport: en startelva, rad för rad från målvakten. */
+export interface SportLineup {
+  id: string;
+  title: string;
+  rows: string[][];
+  /** Fler godkända stavningar per spelare. */
+  accept?: Record<string, string[]>;
+}
+
+/** Sport: ett världsrekord. Meter eller sekunder. */
+export interface SportRecord {
+  id: string;
+  event: string;
+  answer: number;
+  unit: "m" | "s";
+  holder: string;
+}
+
 export interface Bank {
   trips: Trip[];
   lists: TopList[];
@@ -210,6 +242,7 @@ export interface Bank {
   music: { lines: MusicLine[]; about: MusicClue[] };
   flock: FlockQuestion[];
   ten: TenQuestion[];
+  sport: { clubs: SportClub[]; lineups: SportLineup[]; records: SportRecord[] };
 }
 
 // ---------- Spelets tillstånd (bara på servern) ----------
@@ -443,7 +476,26 @@ export type RoundState =
   | NearRound
   | MusicRound
   | FlockRound
-  | TenRound;
+  | TenRound
+  | SportRound;
+
+export type SportQuestionType = "club" | "lineup" | "record";
+
+export interface SportAnswer {
+  text?: string;
+  names?: string[];
+  value?: number;
+}
+
+export interface SportRound {
+  kind: "sport";
+  questions: { type: SportQuestionType; id: string; hidden?: number[] }[];
+  index: number;
+  step: "answer" | "result" | "done";
+  /** Lagets svar på aktuell fråga. */
+  answers: Record<string, SportAnswer>;
+  points: Record<string, number>;
+}
 
 export interface FinalState {
   step: "bet" | "question" | "reveal";
@@ -516,6 +568,7 @@ export type Action =
   | { type: "flockAnswer"; option: number }
   | { type: "tenAnswer"; item: number; option: number }
   | { type: "tenStop" }
+  | { type: "sportAnswer"; text?: string; names?: string[]; value?: number }
   | { type: "finalBet"; amount: number }
   | { type: "finalAnswer"; option: number }
   | { type: "tiebreakAnswer"; value: number }
@@ -582,7 +635,28 @@ export type RoundView =
   | NearView
   | MusicView
   | FlockView
+  | SportView
   | TenView;
+
+export type SportView = {
+  kind: "sport";
+  step: SportRound["step"];
+  index: number;
+  total: number;
+  type: SportQuestionType;
+  club?: { badge: string; hint: string };
+  /** Startelvan; dolda spelare är null tills resultatet visas. */
+  lineup?: { title: string; rows: (string | null)[][]; hidden: string[] };
+  record?: { event: string; unit: "m" | "s" };
+  answered: Record<string, boolean>;
+  myAnswer?: SportAnswer;
+  result?: {
+    correct: string;
+    holder?: string;
+    answers: Record<string, { text: string; gained: number; ok: boolean[] }>;
+  };
+  points: Record<string, number>;
+};
 
 export type FlockView = {
   kind: "flocken";

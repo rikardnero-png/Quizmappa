@@ -83,4 +83,16 @@ describe("frågebanken för de nya kategorierna", () => {
       });
     }
   });
+
+  it("Sport: elvor har elva spelare, rekord och klubbar är rimliga", () => {
+    const ids = [...bank.sport.clubs, ...bank.sport.lineups, ...bank.sport.records].map((x) => x.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const l of bank.sport.lineups) {
+      const all = l.rows.flat();
+      expect(all, l.id).toHaveLength(11);
+      expect(new Set(all).size, l.id).toBe(11);
+    }
+    for (const r of bank.sport.records) expect(r.answer, r.id).toBeGreaterThan(0);
+    for (const c of bank.sport.clubs) expect(matches(c.answer, [c.answer]), c.id).toBe(true);
+  });
 });
