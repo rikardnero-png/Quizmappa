@@ -16,7 +16,7 @@ export function NearView({ ctx, r }: { ctx: Ctx; r: R }) {
     <div className="near-wins">
       {view.teams.map((t) => (
         <span key={t.id} style={{ background: t.color }}>
-          {t.name}: {r.wins[t.id] ?? 0}
+          {t.name}: {r.wins[t.id] ?? 0} p
         </span>
       ))}
     </div>
@@ -32,12 +32,24 @@ export function NearView({ ctx, r }: { ctx: Ctx; r: R }) {
           <p className="answer-reveal">
             {w.length ? (
               <>
-                <strong>{w.map(ctx.teamName).join(" och ")}</strong> vann flest frågor (+3)
+                <strong>{w.map(ctx.teamName).join(" och ")}</strong> vann omgången!
               </>
             ) : (
-              "Ingen vann någon fråga."
+              "Ingen fick några poäng."
             )}
           </p>
+          <ul className="results">
+            {view.teams
+              .slice()
+              .sort((a, b) => (r.roundPoints?.[b.id] ?? 0) - (r.roundPoints?.[a.id] ?? 0))
+              .map((t) => (
+                <li key={t.id} style={{ borderColor: t.color }}>
+                  <span className="name">{t.name}</span>
+                  <span className="given">{r.wins[t.id] ?? 0} placeringspoäng</span>
+                  <strong>+{r.roundPoints?.[t.id] ?? 0}</strong>
+                </li>
+              ))}
+          </ul>
           <HostSkip ctx={ctx} />
         </div>
       </section>
@@ -129,6 +141,7 @@ export function NearView({ ctx, r }: { ctx: Ctx; r: R }) {
                     {!p ? "ingen nål" : p.inCountry === undefined ? km(p.km) : p.inCountry ? "rätt land ✓" : `fel land (${km(p.km)} från mitten)`}
                   </strong>
                   {r.result!.winners.includes(t.id) && <span> 🏆</span>}
+                  <span className="given">+{r.result!.points[t.id] ?? 0}</span>
                 </li>
               ))}
           </ul>

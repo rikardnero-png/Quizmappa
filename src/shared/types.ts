@@ -62,7 +62,7 @@ export const CATEGORY_INFO: Record<CategoryId, { name: string; short: string }> 
   },
   narmast: {
     name: "Närmast vinner",
-    short: "Tio frågor på jordgloben: platser, flaggor (pricka rätt land) och foton på sevärdheter. Flest vunna frågor ger 3 poäng.",
+    short: "Tio frågor på jordgloben: platser, flaggor och foton. Varje fråga ger placeringspoäng (närmast mest), och slutplaceringen ger spelpoäng.",
   },
   musik: {
     name: "Musik",
@@ -649,10 +649,14 @@ export type NearView = {
     target: MapPin;
     pins: Record<string, { pin: MapPin; km: number; inCountry?: boolean } | null>;
     winners: string[];
+    /** Placeringspoäng för frågan. */
+    points: Record<string, number>;
   };
   wins: Record<string, number>;
-  /** Visas när alla fem platser är spelade. */
+  /** Visas när alla frågor är spelade. */
   roundWinners?: string[];
+  /** Spelpoäng efter slutplacering. */
+  roundPoints?: Record<string, number>;
 };
 
 export type PercentView = {

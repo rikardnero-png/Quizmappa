@@ -7,7 +7,6 @@ export const NEAR_PLACES = 10;
 export const NEAR_MIX: Record<"place" | "flag" | "sight", number> = { place: 4, flag: 3, sight: 3 };
 
 const typeOf = (p: MapPlace) => p.type ?? "place";
-export const NEAR_POINTS = 3;
 
 function round(s: GameState): NearRound {
   if (s.phase !== "round" || s.round?.kind !== "narmast") fail("Det är ingen kartomgång just nu.");
@@ -84,18 +83,59 @@ export function placeWinners(r: NearRound, i: number, bank: Bank): string[] {
   return winners;
 }
 
+/**
+ * Placeringspoäng för en fråga: med N lag får närmast N, näst närmast N−1 och så vidare.
+ * Lika placering delar poängen (båda får den högre). Flaggor: alla som prickar rätt land delar förstaplatsen.
+ * Lag utan nål får 0.
+ */
+export function placePoints(r: NearRound, i: number, bank: Bank): Record<string, number> {
+  const target = byId(bank.places, r.places[i]);
+  const ids = Object.keys(r.pins);
+  const n = ids.length;
+  const key: Record<string, number> = {};
+  for (const id of ids) {
+    const pin = r.pins[id][i];
+    if (!pin) continue;
+    const km = Math.round(distanceKm(pin, target));
+    // Rätt land i flaggfrågor räknas som avstånd 0.
+    key[id] = target.type === "flag" && target.country && inCountry(target.country, pin.lat, pin.lon) ? -1 : km;
+  }
+  const out: Record<string, number> = {};
+  for (const id of ids) {
+    if (!(id in key)) {
+      out[id] = 0;
+      continue;
+    }
+    const better = Object.values(key).filter((k) => k < key[id]).length;
+    out[id] = n - better;
+  }
+  return out;
+}
+
+/** Summan av placeringspoängen hittills i omgången. */
 export function nearWins(r: NearRound, bank: Bank, upTo: number): Record<string, number> {
-  const wins: Record<string, number> = {};
-  for (const id of Object.keys(r.pins)) wins[id] = 0;
-  for (let i = 0; i < upTo; i++) for (const id of placeWinners(r, i, bank)) wins[id]++;
-  return wins;
+  const sum: Record<string, number> = {};
+  for (const id of Object.keys(r.pins)) sum[id] = 0;
+  for (let i = 0; i < upTo; i++) for (const [id, p] of Object.entries(placePoints(r, i, bank))) sum[id] += p;
+  return sum;
+}
+
+/** Slutplacering i omgången ger spelpoäng: N för bäst, N−1 för tvåan osv. Lika delar. */
+export function nearRoundPoints(r: NearRound, bank: Bank): Record<string, number> {
+  const sum = nearWins(r, bank, r.places.length);
+  const ids = Object.keys(sum);
+  const out: Record<string, number> = {};
+  for (const id of ids) {
+    const better = ids.filter((x) => sum[x] > sum[id]).length;
+    out[id] = sum[id] > 0 ? ids.length - better : 0;
+  }
+  return out;
 }
 
 export function nearRoundWinners(r: NearRound, bank: Bank): string[] {
-  const wins = nearWins(r, bank, r.places.length);
-  const best = Math.max(0, ...Object.values(wins));
-  if (best === 0) return [];
-  return Object.keys(wins).filter((id) => wins[id] === best);
+  const pts = nearRoundPoints(r, bank);
+  const best = Math.max(0, ...Object.values(pts));
+  return best ? Object.keys(pts).filter((id) => pts[id] === best) : [];
 }
 
 export function nearDeadline(s: GameState, r: NearRound, ctx: Ctx): void {
@@ -111,9 +151,7 @@ export function nearDeadline(s: GameState, r: NearRound, ctx: Ctx): void {
     s.deadline = ctx.now + ms(SECONDS.nearPlace);
     return;
   }
-  const deltas: Record<string, number> = {};
-  for (const id of nearRoundWinners(r, ctx.bank)) deltas[id] = NEAR_POINTS;
-  endRound(s, "narmast", deltas, ctx);
+  endRound(s, "narmast", nearRoundPoints(r, ctx.bank), ctx);
 }
 
 export function nearView(r: NearRound, myTeam: string | null, bank: Bank): NearView {
@@ -149,8 +187,9 @@ export function nearView(r: NearRound, myTeam: string | null, bank: Bank): NearV
     },
     placed,
     myPin: myTeam ? (r.pins[myTeam]?.[r.index] ?? null) : null,
-    result: shown ? { target: { lat: place.lat, lon: place.lon }, pins, winners: placeWinners(r, r.index, bank) } : undefined,
+    result: shown ? { target: { lat: place.lat, lon: place.lon }, pins, winners: placeWinners(r, r.index, bank), points: placePoints(r, r.index, bank) } : undefined,
     wins: nearWins(r, bank, shown ? r.index + 1 : r.index),
     roundWinners: r.step === "done" ? nearRoundWinners(r, bank) : undefined,
+    roundPoints: r.step === "done" ? nearRoundPoints(r, bank) : undefined,
   };
 }

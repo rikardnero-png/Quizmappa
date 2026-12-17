@@ -244,7 +244,7 @@ describe("Närmast vinner", () => {
     expect(distanceKm({ lat: 59.33, lon: 18.07 }, { lat: 57.71, lon: 11.97 })).toBeLessThan(420);
   });
 
-  it("tio blandade frågor, flest vunna ger 3 poäng", () => {
+  it("tio blandade frågor, placeringspoäng per fråga och slutplacering ger spelpoäng", () => {
     const h = started();
     h.choose("narmast");
     const r = () => h.s.round as NearRound;
@@ -267,8 +267,8 @@ describe("Närmast vinner", () => {
     }
     expect(r().step).toBe("done");
     h.next();
-    expect(score(h, "t1")).toBe(3);
-    expect(score(h, "t2")).toBe(0);
+    expect(score(h, "t1")).toBe(2);
+    expect(score(h, "t2")).toBe(1);
   });
 
   it("flaggor: alla lag som prickar rätt land vinner, och landet syns först efteråt", () => {
