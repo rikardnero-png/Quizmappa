@@ -14,6 +14,7 @@ import flock from "../content/flocken.json";
 import ten from "../content/tiokampen.json";
 import sport from "../content/sport.json";
 import bids from "../content/budkrig.json";
+import scales from "../content/skalan.json";
 
 /** Frågebanken. Importeras bara av servern, så att svaren aldrig skickas till mobilerna. */
 export const bank: Bank = {
@@ -31,5 +32,6 @@ export const bank: Bank = {
   flock,
   ten: ten as TenQuestion[],
   bids,
+  scales,
   sport: { athletes: sport.athletes, lineups: sport.lineups as SportLineup[], records: sport.records as SportRecord[] },
 };

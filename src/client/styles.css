@@ -440,3 +440,18 @@ button.host-skip { position: fixed; left: max(1rem, calc(50vw - 250px)); right: 
 .booster-btn:disabled { opacity: 0.35; filter: grayscale(1); }
 .booster-note { margin: 0; text-align: center; font-size: 0.85rem; color: #f2b705; }
 .clues li .hint { white-space: nowrap; }
+
+/* Skalan */
+.scale { margin: 0.6rem 0; }
+.scale-labels, .scale-ticks { display: flex; justify-content: space-between; font-weight: 700; font-size: 0.9rem; }
+.scale-ticks { font-weight: 400; font-size: 0.7rem; color: var(--muted); }
+.scale-bar { position: relative; height: 2.6rem; border-radius: 1.3rem; background: linear-gradient(90deg, #3e7bfa, #7c5cff 50%, #e5484d); margin: 0.3rem 0; overflow: hidden; }
+.scale-band { position: absolute; top: 0; bottom: 0; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 800; color: #1a1400; }
+.scale-band.b2 { background: rgba(255,255,255,.25); }
+.scale-band.b3 { background: rgba(255,255,255,.45); }
+.scale-band.b4 { background: #f2b705; }
+.scale-mark { position: absolute; top: -2px; bottom: -2px; width: 6px; margin-left: -3px; border-radius: 3px; }
+.scale-mark.target { background: #fff; box-shadow: 0 0 6px #000; }
+.scale-mark.guess { border: 2px solid #fff; width: 10px; margin-left: -5px; }
+.scale-guess { display: grid; gap: 0.5rem; }
+.scale-guess input[type=range] { width: 100%; accent-color: var(--accent); height: 2rem; }

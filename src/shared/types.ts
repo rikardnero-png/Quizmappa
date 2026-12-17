@@ -12,7 +12,8 @@ export type CategoryId =
   | "flocken"
   | "tiokampen"
   | "sport"
-  | "budkrig";
+  | "budkrig"
+  | "skalan";
 
 export const CATEGORY_IDS: CategoryId[] = [
   "resan",
@@ -29,6 +30,7 @@ export const CATEGORY_IDS: CategoryId[] = [
   "tiokampen",
   "sport",
   "budkrig",
+  "skalan",
 ];
 
 export const CATEGORY_INFO: Record<CategoryId, { name: string; short: string }> = {
@@ -86,6 +88,9 @@ export const CATEGORY_INFO: Record<CategoryId, { name: string; short: string }> 
   },  budkrig: {
     name: "Budkrig",
     short: "Alla lag bjuder samtidigt i hemlighet: hur många svar i ämnet klarar ni? Högsta budet har 30 sekunder att leverera högt. Klarat +3, annars får de andra lagen +2.",
+  },  skalan: {
+    name: "Skalan",
+    short: "En i laget ser ett hemligt tal 1–100 på en skala, t.ex. kallt–varmt, och ger en ledtråd. Laget gissar var på skalan, och motståndarna säger högre eller lägre. Kräver minst två i varje lag.",
   },
 };
 
@@ -237,6 +242,12 @@ export interface BidTopic {
   topic: string;
 }
 
+export interface ScalePair {
+  id: string;
+  left: string;
+  right: string;
+}
+
 export interface Bank {
   trips: Trip[];
   lists: TopList[];
@@ -252,6 +263,7 @@ export interface Bank {
   flock: FlockQuestion[];
   ten: TenQuestion[];
   bids: BidTopic[];
+  scales: ScalePair[];
   sport: { athletes: SportAthlete[]; lineups: SportLineup[]; records: SportRecord[] };
 }
 
@@ -488,7 +500,22 @@ export type RoundState =
   | FlockRound
   | TenRound
   | SportRound
-  | BidRound;
+  | BidRound
+  | ScaleRound;
+
+export interface ScaleRound {
+  kind: "skalan";
+  /** En tur per lag: vem som ger ledtråden, vilken skala och det hemliga talet. */
+  turns: { teamId: string; giver: string | null; scaleId: string; target: number }[];
+  index: number;
+  /** "clue": ledtråd sägs högt och laget gissar. "counter": motståndarna säger högre eller lägre. */
+  step: "clue" | "counter" | "result" | "done";
+  guess: number | null;
+  counter: Record<string, "higher" | "lower">;
+  /** Poäng på den senaste turen. */
+  gained: Record<string, number>;
+  points: Record<string, number>;
+}
 
 export interface BidRound {
   kind: "budkrig";
@@ -618,6 +645,8 @@ export type Action =
   | { type: "flockAnswer"; option: number }
   | { type: "tenAnswer"; item: number; option: number }
   | { type: "tenStop" }
+  | { type: "scaleGuess"; value: number }
+  | { type: "scaleCounter"; dir: "higher" | "lower" }
   | { type: "bidRaise"; bid: number }
   | { type: "bidCount"; delta: 1 | -1 }
   | { type: "useBooster"; booster: BoosterType; target?: string }
@@ -691,7 +720,26 @@ export type RoundView =
   | FlockView
   | SportView
   | BidView
+  | ScaleView
   | TenView;
+
+export type ScaleView = {
+  kind: "skalan";
+  step: ScaleRound["step"];
+  index: number;
+  total: number;
+  teamId: string;
+  /** Den som ger ledtråden (null om laget delar telefon). */
+  giver: string | null;
+  left: string;
+  right: string;
+  /** Bara ledtrådsgivaren (eller lagets delade telefon) ser talet innan resultatet. */
+  target?: number;
+  guess: number | null;
+  counter: Record<string, "higher" | "lower">;
+  gained?: Record<string, number>;
+  points: Record<string, number>;
+};
 
 export type BidView = {
   kind: "budkrig";

@@ -16,6 +16,7 @@ import { MusicView } from "./rounds/Musik";
 import { FlockView } from "./rounds/Flocken";
 import { SportView } from "./rounds/Sport";
 import { BidView } from "./rounds/Budkrig";
+import { ScaleView } from "./rounds/Skalan";
 import { Boosters } from "./Boosters";
 import { TenView } from "./rounds/Tiokampen";
 import { CATEGORY_ICON, RoundIntro, ScoreBox } from "./effects";
@@ -141,6 +142,8 @@ function Phase({ ctx }: { ctx: Ctx }) {
           return <SportView ctx={ctx} r={r} />;
         case "budkrig":
           return <BidView ctx={ctx} r={r} />;
+        case "skalan":
+          return <ScaleView ctx={ctx} r={r} />;
       }
       return null;
     }

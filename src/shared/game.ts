@@ -8,6 +8,7 @@ import { startTen, tenAnswer, tenDeadline, tenStop, tenView } from "./categories
 import { musicBuzz, musicDeadline, musicJudge, musicView, parseCustomLyrics, startMusic } from "./categories/musik";
 import { nearDeadline, nearPin, nearView, startNear } from "./categories/narmast";
 import { bidCount, bidDeadline, bidRaise, bidView, startBid } from "./categories/budkrig";
+import { scaleCounter, scaleDeadline, scaleGuess, scaleView, startScale } from "./categories/skalan";
 import { sportAnswer, sportDeadline, sportNext, sportView, startSport } from "./categories/sport";
 import { pingAnswer, pingDeadline, pingJudge, pingView, startPing } from "./categories/pingpong";
 import {
@@ -71,6 +72,9 @@ export const SECONDS = {
   bidTurn: 60,
   /** Leveransen i Budkrig är 30 sekunder, enligt reglerna. */
   bidDeliver: 30,
+  /** Skalan: ledtråden sägs högt och laget diskuterar. */
+  scaleClue: 120,
+  scaleCounter: 60,
 };
 
 const TEAM_PRESETS = [
@@ -190,6 +194,9 @@ export function blockedReason(s: GameState, c: CategoryId): string | null {
     const players = teamIds(s).reduce((sum, id) => sum + teamSize(s, id), 0);
     if (players <= 2) return "Flocken behöver minst tre spelare, annars kan ingen flock bildas.";
   }
+  if (c === "skalan" && teamIds(s).some((id) => teamSize(s, id) < 2)) {
+    return "Skalan kräver minst två spelare i varje lag: en ger ledtråden och resten gissar.";
+  }
   return null;
 }
 
@@ -284,6 +291,10 @@ function handle(s: GameState, playerId: string, a: Action, ctx: Ctx): void {
       return tenAnswer(s, playerId, a.item, a.option, ctx);
     case "tenStop":
       return tenStop(s, playerId, ctx);
+    case "scaleGuess":
+      return scaleGuess(s, playerId, a.value, ctx);
+    case "scaleCounter":
+      return scaleCounter(s, playerId, a.dir, ctx);
     case "bidRaise":
       return bidRaise(s, playerId, a.bid, ctx);
     case "bidCount":
@@ -404,6 +415,7 @@ function startRound(s: GameState, category: CategoryId, ctx: Ctx): void {
   if (category === "tiokampen") return startTen(s, ctx);
   if (category === "sport") return startSport(s, ctx);
   if (category === "budkrig") return startBid(s, ctx);
+  if (category === "skalan") return startScale(s, ctx);
   if (category === "resan") {
     const trip = pick(ctx.bank.trips, s, ctx);
     s.round = { kind: "resan", tripId: trip.id, clueIndex: 0, step: "clues", answers: {} };
@@ -943,6 +955,7 @@ export function isSkippable(s: GameState): boolean {
     case "tiokampen":
     case "sport":
     case "budkrig":
+    case "skalan":
       return r.step === "result" || r.step === "done";
     default:
       return r.step === "done";
@@ -995,6 +1008,8 @@ function onDeadline(s: GameState, ctx: Ctx): void {
           return sportDeadline(s, r, ctx);
         case "budkrig":
           return bidDeadline(s, r, ctx);
+        case "skalan":
+          return scaleDeadline(s, r, ctx);
       }
       return;
     }
@@ -1091,6 +1106,8 @@ function roundView(
       return sportView(s, r, myTeam, bank);
     case "budkrig":
       return bidView(r, myTeam, bank);
+    case "skalan":
+      return scaleView(s, r, playerId, bank);
   }
   if (r.kind === "resan") {
     const trip = byId(bank.trips, r.tripId);

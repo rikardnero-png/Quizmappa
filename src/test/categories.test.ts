@@ -2,10 +2,11 @@ import { describe, expect, it } from "vitest";
 import { bank } from "../shared/bank";
 import { SECONDS, viewFor } from "../shared/game";
 import { isPercentCorrect } from "../shared/categories/procenten";
-import type { BidRound, BidView, SportRound, SportView, TenRound, FlockRound, MusicRound, BrainRound, DuelRound, NearRound, PercentRound, PingRound, TrustRound } from "../shared/types";
+import type { BidRound, BidView, ScaleRound, ScaleView, SportRound, SportView, TenRound, FlockRound, MusicRound, BrainRound, DuelRound, NearRound, PercentRound, PingRound, TrustRound } from "../shared/types";
 import { distanceKm } from "../shared/categories/narmast";
 import { Harness } from "./harness";
 import { formatRecord, parseRecord } from "../shared/sportFormat";
+import { scalePoints } from "../shared/categories/skalan";
 
 const score = (h: Harness, id: string) => h.s.teams.find((t) => t.id === id)!.score;
 
@@ -632,5 +633,50 @@ describe("Ospelbara kategorier", () => {
     // Med tre spelare (delad telefon räknas) går det.
     const h3 = Harness.started();
     expect(viewFor(h3.s, "a1", bank, h3.now).categories.find((c) => c.id === "flocken")!.blocked).toBeUndefined();
+  });
+});
+
+describe("Skalan", () => {
+  it("ledtrådsgivaren ser talet, laget gissar, motståndarna säger högre eller lägre", () => {
+    const h = Harness.started();
+    // Lag t2 behöver två spelare.
+    h.s.teams.find((t) => t.id === "t2")!.size = 2;
+    h.choose("skalan");
+    const r = () => h.s.round as ScaleRound;
+    expect(r().turns).toHaveLength(2);
+    const t1 = r().turns.find((t) => t.teamId === "t1")!;
+    expect(t1.giver).toBeTruthy();
+    expect(r().turns.find((t) => t.teamId === "t2")!.giver).toBeNull(); // delad telefon
+    // Spela tills det är t1:s tur.
+    if (r().turns[0].teamId !== "t1") {
+      h.act("b1", { type: "scaleGuess", value: 50 });
+      h.act("a1", { type: "scaleCounter", dir: "higher" });
+      h.next();
+    }
+    const giver = t1.giver!;
+    const mate = giver === "a1" ? "a2" : "a1";
+    expect((viewFor(h.s, giver, bank, h.now).round as ScaleView).target).toBe(t1.target);
+    expect((viewFor(h.s, mate, bank, h.now).round as ScaleView).target).toBeUndefined();
+    expect((viewFor(h.s, "b1", bank, h.now).round as ScaleView).target).toBeUndefined();
+    expect(() => h.act(giver, { type: "scaleGuess", value: 50 })).toThrow();
+    expect(() => h.act("b1", { type: "scaleGuess", value: 50 })).toThrow();
+    const guess = t1.target <= 97 ? t1.target + 3 : t1.target - 3;
+    h.act(mate, { type: "scaleGuess", value: guess });
+    expect(r().step).toBe("counter");
+    expect(() => h.act(mate, { type: "scaleCounter", dir: "lower" })).toThrow();
+    h.act("b1", { type: "scaleCounter", dir: guess > t1.target ? "lower" : "higher" });
+    expect(r().step).toBe("result");
+    expect(r().gained.t1).toBe(4);
+    expect(r().gained.t2).toBe(1);
+  });
+
+  it("poängzoner och spärr när ett lag bara har en spelare", () => {
+    expect(scalePoints(50, 53)).toBe(4);
+    expect(scalePoints(50, 42)).toBe(3);
+    expect(scalePoints(50, 64)).toBe(2);
+    expect(scalePoints(50, 65)).toBe(0);
+    const h = Harness.started(); // t2 har en spelare
+    expect(viewFor(h.s, "a1", bank, h.now).categories.find((c) => c.id === "skalan")!.blocked).toBeTruthy();
+    expect(() => h.choose("skalan")).toThrow();
   });
 });

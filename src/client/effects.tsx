@@ -18,6 +18,7 @@ export const CATEGORY_ICON: Record<CategoryId, string> = {
   tiokampen: "🎯",
   sport: "⚽",
   budkrig: "💰",
+  skalan: "🎚️",
 };
 
 /** Kort intro när en ny omgång börjar: stor symbol och kategorinamn. */
