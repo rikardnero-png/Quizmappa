@@ -965,7 +965,7 @@ function roundView(
     case "litar":
       return trustView(r, myTeam, playerId, bank);
     case "duellen":
-      return duelView(r, bank);
+      return duelView(s, r, bank);
     case "pingpong":
       return pingView(s, r, bank);
     case "narmast":

@@ -7,23 +7,47 @@ export function DuelView({ ctx, r }: { ctx: Ctx; r: R }) {
   const myTeam = me.teamId;
   const iDuel = !!myTeam && r.duelists[myTeam] === me.id;
   const lockedOut = !!myTeam && r.locked.includes(myTeam);
+  const myShared = myTeam ? r.shared[myTeam] : undefined;
+  const duelOver = r.duelWinner !== undefined;
+  const name = (teamId: string) =>
+    r.shared[teamId] ? `${ctx.teamName(teamId)}s spelare ${r.shared[teamId].player}` : ctx.playerName(r.duelists[teamId]);
 
   return (
     <section>
       <h2 className="title">Duellen</h2>
-      <div className="duel-board">
+      <p className="hint">
+        Duell {r.duel + 1} av {r.duels} · först till två rätt
+      </p>
+      <div className="duel-board" key={r.duel}>
         {view.teams.map((t) => (
           <div key={t.id} className={`duelist ${r.locked.includes(t.id) ? "locked" : ""}`} style={{ background: t.color }}>
-            <span>{ctx.playerName(r.duelists[t.id])}</span>
-            <strong>{r.wins[t.id]}</strong>
+            <span>{name(t.id)}</span>
+            <strong>{r.hits[t.id] ?? 0}</strong>
+            <small>vunna dueller: {r.wins[t.id] ?? 0}</small>
           </div>
         ))}
       </div>
+      {myShared && iDuel && r.step === "question" && (
+        <p className="pass-phone">📱 Spelare {myShared.player} av {myShared.of} i ert lag håller i telefonen och svarar.</p>
+      )}
       {r.step !== "done" && (
         <>
-          <p className="hint">
-            Fråga {r.index + 1} av {r.total} · snabbast rätt vinner
-          </p>
+          {r.step === "result" && (
+            <p className={`feed ${r.winner ? "correct" : "wrong"}`}>
+              {r.winner ? `${name(r.winner)} var snabbast!` : "Ingen svarade rätt."}
+            </p>
+          )}
+          {r.step === "result" && duelOver && (
+            <p className="answer-reveal">
+              {r.duelWinner ? (
+                <>
+                  <strong>{name(r.duelWinner[0])}</strong> vinner duell {r.duel + 1} (+2)
+                </>
+              ) : (
+                `Duell ${r.duel + 1} blev oavgjord.`
+              )}
+            </p>
+          )}
           <p className="question">{r.question}</p>
           <div className="options">
             {r.options.map((o, i) => (
@@ -39,28 +63,29 @@ export function DuelView({ ctx, r }: { ctx: Ctx; r: R }) {
           </div>
           {r.step === "question" && !iDuel && <p className="hint">Bara duellanterna svarar. Håll tyst!</p>}
           {r.step === "question" && lockedOut && <p className="feed wrong">Fel! Du får inte svara igen på den här frågan.</p>}
-          {r.step === "result" && (
-            <p className={`feed ${r.winner ? "correct" : "wrong"}`}>
-              {r.winner ? `${ctx.playerName(r.duelists[r.winner])} var snabbast!` : "Ingen svarade rätt."}
-            </p>
-          )}
-          {r.step === "result" && <HostSkip ctx={ctx} label="Nästa fråga" />}
+          {r.step === "result" && <HostSkip ctx={ctx} label={duelOver ? "Nästa duell" : "Nästa fråga"} />}
         </>
       )}
       {r.step === "done" && (
         <div className="reveal">
           <p className="answer-reveal">
-            {(() => {
-              const best = Math.max(...Object.values(r.wins));
-              const winners = Object.keys(r.wins).filter((id) => r.wins[id] === best && best > 0);
-              if (!winners.length) return "Ingen vann duellen.";
-              return (
-                <>
-                  Duellen vanns av <strong>{winners.map((id) => ctx.playerName(r.duelists[id])).join(" och ")}</strong> (+3)
-                </>
-              );
-            })()}
+            {r.duelWinner ? (
+              <>
+                <strong>{name(r.duelWinner[0])}</strong> vinner sista duellen!
+              </>
+            ) : (
+              "Sista duellen blev oavgjord."
+            )}
           </p>
+          <ul className="results">
+            {view.teams.map((t) => (
+              <li key={t.id} style={{ borderColor: t.color }}>
+                <span className="name">{t.name}</span>
+                <span className="given">vann {r.wins[t.id] ?? 0} dueller</span>
+                <strong>+{(r.wins[t.id] ?? 0) * 2}</strong>
+              </li>
+            ))}
+          </ul>
           <HostSkip ctx={ctx} />
         </div>
       )}

@@ -54,7 +54,7 @@ export const CATEGORY_INFO: Record<CategoryId, { name: string; short: string }> 
   },
   duellen: {
     name: "Duellen",
-    short: "Lagens kaptener möts. Snabbast rätt vinner frågan, bäst av fem.",
+    short: "Spelare 1 mot spelare 1, sedan 2 mot 2 och så vidare. Snabbast rätt vinner frågan, först till två vinner duellen (+2).",
   },
   pingpong: {
     name: "Ping-pong",
@@ -343,8 +343,21 @@ export interface DuelRound {
   questions: string[];
   index: number;
   step: "question" | "result" | "done";
+  /** Vilken duell (0-baserat) och hur många det blir: lika många som spelarna i det största laget. */
+  duel: number;
+  duels: number;
+  /** Duellanten per lag och duell. Mindre lag låter någon spela flera gånger. */
+  lineup: Record<string, string[]>;
+  /** Aktuella duellanter (lineup för aktuell duell). */
   duelists: Record<string, string>;
+  /** Vunna frågor i aktuell duell. */
+  hits: Record<string, number>;
+  /** Vunna dueller i omgången. */
   wins: Record<string, number>;
+  /** Frågor spelade i aktuell duell. */
+  asked: number;
+  /** Vinnaren av den senast avgjorda duellen (null = oavgjord). */
+  duelWinner?: string[] | null;
   locked: string[];
   winner: string | null;
 }
@@ -715,8 +728,15 @@ export type DuelView = {
   question: string;
   options: string[];
   correct?: number;
+  duel: number;
+  duels: number;
   duelists: Record<string, string>;
+  hits: Record<string, number>;
   wins: Record<string, number>;
+  /** Satt när en duell just har avgjorts. */
+  duelWinner?: string[] | null;
+  /** Lag som delar telefon: vilken spelare i laget som ska hålla i telefonen (1-baserat) och hur många de är. */
+  shared: Record<string, { player: number; of: number }>;
   locked: string[];
   winner: string | null;
 };

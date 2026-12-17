@@ -157,26 +157,50 @@ describe("Litar ni på mig? med delad telefon", () => {
 });
 
 describe("Duellen", () => {
-  it("snabbast rätt vinner frågan, fel låser ute, först till tre vinner", () => {
+  it("spelare 1 mot 1, sedan 2 mot 2; antalet dueller följer största laget", () => {
     const h = started();
     h.choose("duellen");
     const r = () => h.s.round as DuelRound;
     const q = () => bank.trivia.find((x) => x.id === r().questions[r().index])!;
+    // Lag 1 har två spelare, lag 2 en: två dueller, Bertil spelar båda.
+    expect(r().duels).toBe(2);
+    expect(r().lineup.t1[0]).not.toBe(r().lineup.t1[1]);
+    expect(r().lineup.t2).toEqual(["b1", "b1"]);
     const d1 = r().duelists.t1;
-    const d2 = r().duelists.t2;
-    h.act(d2, { type: "duelAnswer", option: (q().correct + 1) % 4 });
-    expect(() => h.act(d2, { type: "duelAnswer", option: q().correct })).toThrow();
+    // Duell 1: fel låser ute, lag 1 tar två rätt.
+    h.act("b1", { type: "duelAnswer", option: (q().correct + 1) % 4 });
+    expect(() => h.act("b1", { type: "duelAnswer", option: q().correct })).toThrow();
     h.act(d1, { type: "duelAnswer", option: q().correct });
-    expect(r().winner).toBe("t1");
-    for (let i = 0; i < 2; i++) {
-      h.next();
-      h.act(d1, { type: "duelAnswer", option: q().correct });
-    }
+    expect(r().duelWinner).toBeUndefined();
+    h.next();
+    h.act(d1, { type: "duelAnswer", option: q().correct });
+    expect(r().duelWinner).toEqual(["t1"]);
+    h.next();
+    // Duell 2: den andra spelaren i lag 1.
+    expect(r().duel).toBe(1);
+    expect(r().duelists.t1).not.toBe(d1);
+    expect(() => h.act(d1, { type: "duelAnswer", option: q().correct })).toThrow();
+    h.act("b1", { type: "duelAnswer", option: q().correct });
+    h.next();
+    h.act("b1", { type: "duelAnswer", option: q().correct });
+    expect(r().duelWinner).toEqual(["t2"]);
     h.next();
     expect(r().step).toBe("done");
     h.next();
-    expect(score(h, "t1")).toBe(3);
-    expect(score(h, "t2")).toBe(0);
+    expect(score(h, "t1")).toBe(2);
+    expect(score(h, "t2")).toBe(2);
+  });
+
+  it("delad telefon räknas som flera spelare", () => {
+    const h = new Harness();
+    h.act("a1", { type: "join", name: "Anna", create: true });
+    h.act("b1", { type: "join", name: "Bertil" });
+    h.act("b1", { type: "setTeamSize", teamId: "t2", size: 3 });
+    h.act("a1", { type: "start" });
+    h.choose("duellen");
+    const r = h.s.round as DuelRound;
+    expect(r.duels).toBe(3);
+    expect((viewFor(h.s, "b1", bank, h.now).round as any).shared.t2).toEqual({ player: 1, of: 3 });
   });
 });
 

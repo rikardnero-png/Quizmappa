@@ -1,26 +1,64 @@
-import { byId, captainOf, endRound, fail, ms, pick, player, SECONDS, teamIds, type Ctx } from "../game";
+import { byId, captainOf, endRound, fail, ms, pick, player, SECONDS, teamIds, teamMembers, type Ctx } from "../game";
+import { teamSize } from "./flocken";
 import type { Bank, DuelRound, DuelView, GameState } from "../types";
 
-export const DUEL_QUESTIONS = 5;
-export const DUEL_POINTS = 3;
+/** Varje duell: först till två rätt, högst tre frågor. */
+export const DUEL_TO_WIN = 2;
+export const DUEL_MAX_QUESTIONS = 3;
+/** Poäng per vunnen duell. */
+export const DUEL_POINTS = 2;
 
 function round(s: GameState): DuelRound {
   if (s.phase !== "round" || s.round?.kind !== "duellen") fail("Det är ingen duell just nu.");
   return s.round;
 }
 
-/** Lagens kaptener i den här omgången möts i duellen. */
+/**
+ * Spelare 1 mot spelare 1, sedan 2 mot 2 och så vidare. Antalet dueller följer det största laget,
+ * så i ett mindre lag får någon spela flera gånger. Kaptenen börjar.
+ */
 export function startDuel(s: GameState, ctx: Ctx): void {
-  const questions: string[] = [];
-  for (let i = 0; i < DUEL_QUESTIONS; i++) questions.push(pick(ctx.bank.trivia, s, ctx, questions).id);
-  const duelists: Record<string, string> = {};
+  const ids = teamIds(s);
+  const duels = Math.max(1, ...ids.map((id) => teamSize(s, id)));
+  const lineup: Record<string, string[]> = {};
   const wins: Record<string, number> = {};
-  for (const id of teamIds(s)) {
-    duelists[id] = captainOf(s, id)!;
+  for (const id of ids) {
+    const members = teamMembers(s, id);
+    const ci = Math.max(0, members.findIndex((m) => m.id === captainOf(s, id)));
+    lineup[id] = Array.from({ length: duels }, (_, k) => members[(ci + k) % members.length].id);
     wins[id] = 0;
   }
-  s.round = { kind: "duellen", questions, index: 0, step: "question", duelists, wins, locked: [], winner: null };
+  const questions: string[] = [];
+  for (let i = 0; i < duels * DUEL_MAX_QUESTIONS; i++) questions.push(pick(ctx.bank.trivia, s, ctx, questions).id);
+  s.round = {
+    kind: "duellen",
+    questions,
+    index: 0,
+    step: "question",
+    duel: 0,
+    duels,
+    lineup,
+    duelists: {},
+    hits: {},
+    wins,
+    asked: 0,
+    duelWinner: undefined,
+    locked: [],
+    winner: null,
+  };
+  beginDuel(s.round);
   s.deadline = ctx.now + ms(SECONDS.duelQuestion);
+}
+
+function beginDuel(r: DuelRound): void {
+  r.duelists = {};
+  r.hits = {};
+  for (const [id, line] of Object.entries(r.lineup)) {
+    r.duelists[id] = line[r.duel];
+    r.hits[id] = 0;
+  }
+  r.asked = 0;
+  r.duelWinner = undefined;
 }
 
 export function duelAnswer(s: GameState, playerId: string, option: number, ctx: Ctx): void {
@@ -33,7 +71,7 @@ export function duelAnswer(s: GameState, playerId: string, option: number, ctx: 
   if (!Number.isInteger(option) || option < 0 || option >= q.options.length) fail("Ogiltigt svar.");
   if (option === q.correct) {
     r.winner = teamId;
-    r.wins[teamId]++;
+    r.hits[teamId]++;
     return result(s, r);
   }
   r.locked.push(teamId);
@@ -42,30 +80,31 @@ export function duelAnswer(s: GameState, playerId: string, option: number, ctx: 
 }
 
 function result(s: GameState, r: DuelRound): void {
+  r.asked++;
   r.step = "result";
   s.deadline = null;
-}
-
-/** Klart när alla frågor är spelade, eller när ingen längre kan komma ikapp ledaren. */
-function decided(r: DuelRound): boolean {
-  const left = r.questions.length - (r.index + 1);
-  const scores = Object.values(r.wins).sort((a, b) => b - a);
-  return left === 0 || (scores.length > 1 && scores[0] > scores[1] + left);
-}
-
-export function duelWinners(r: DuelRound): string[] {
-  const best = Math.max(...Object.values(r.wins));
-  if (best === 0) return [];
-  return Object.keys(r.wins).filter((id) => r.wins[id] === best);
+  // Avgjord? Någon har två rätt, eller alla frågor i duellen är spelade.
+  const best = Math.max(...Object.values(r.hits));
+  if (best >= DUEL_TO_WIN || r.asked >= DUEL_MAX_QUESTIONS) {
+    const top = best > 0 ? Object.keys(r.hits).filter((id) => r.hits[id] === best) : [];
+    // Bara en ensam ledare vinner duellen.
+    r.duelWinner = top.length === 1 ? top : null;
+    if (top.length === 1) r.wins[top[0]]++;
+  }
 }
 
 export function duelDeadline(s: GameState, r: DuelRound, ctx: Ctx): void {
   if (r.step === "question") return result(s, r);
   if (r.step === "result") {
-    if (decided(r)) {
+    const duelOver = r.duelWinner !== undefined;
+    if (duelOver && r.duel + 1 >= r.duels) {
       r.step = "done";
       s.deadline = null;
       return;
+    }
+    if (duelOver) {
+      r.duel++;
+      beginDuel(r);
     }
     r.index++;
     r.locked = [];
@@ -75,12 +114,17 @@ export function duelDeadline(s: GameState, r: DuelRound, ctx: Ctx): void {
     return;
   }
   const deltas: Record<string, number> = {};
-  for (const id of duelWinners(r)) deltas[id] = DUEL_POINTS;
+  for (const [id, w] of Object.entries(r.wins)) if (w) deltas[id] = w * DUEL_POINTS;
   endRound(s, "duellen", deltas, ctx);
 }
 
-export function duelView(r: DuelRound, bank: Bank): DuelView {
+export function duelView(s: GameState, r: DuelRound, bank: Bank): DuelView {
   const q = byId(bank.trivia, r.questions[r.index]);
+  const shared: DuelView["shared"] = {};
+  for (const id of Object.keys(r.lineup)) {
+    const size = teamSize(s, id);
+    if (size > teamMembers(s, id).length) shared[id] = { player: (r.duel % size) + 1, of: size };
+  }
   return {
     kind: "duellen",
     step: r.step,
@@ -89,8 +133,13 @@ export function duelView(r: DuelRound, bank: Bank): DuelView {
     question: q.question,
     options: q.options,
     correct: r.step === "question" ? undefined : q.correct,
+    duel: r.duel,
+    duels: r.duels,
     duelists: r.duelists,
+    hits: r.hits,
     wins: r.wins,
+    duelWinner: r.duelWinner,
+    shared,
     locked: r.locked,
     winner: r.winner,
   };
