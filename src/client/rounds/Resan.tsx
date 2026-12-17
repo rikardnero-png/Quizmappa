@@ -29,7 +29,6 @@ export function ResanView({ ctx, r }: { ctx: Ctx; r: R }) {
             alt=""
             style={{ filter: `blur(${BLUR[Math.min(r.clues.length - 1, BLUR.length - 1)]}px) saturate(1.2)` }}
           />
-          <span>Bilden blir skarpare för varje ledtråd</span>
         </div>
       )}
       <ol className="clues">

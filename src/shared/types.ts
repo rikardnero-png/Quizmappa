@@ -62,7 +62,7 @@ export const CATEGORY_INFO: Record<CategoryId, { name: string; short: string }> 
   },
   narmast: {
     name: "Närmast vinner",
-    short: "Tio frågor på jordgloben: platser, flaggor och foton. Varje fråga ger placeringspoäng (närmast mest), och slutplaceringen ger spelpoäng.",
+    short: "Tio frågor på jordgloben: platser, flaggor och foton. Varje fråga ger placeringspoäng, och slutplaceringen ger 6, 3 eller 1 poäng.",
   },
   musik: {
     name: "Musik",

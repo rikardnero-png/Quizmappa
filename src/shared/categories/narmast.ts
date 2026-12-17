@@ -120,14 +120,19 @@ export function nearWins(r: NearRound, bank: Bank, upTo: number): Record<string,
   return sum;
 }
 
-/** Slutplacering i omgången ger spelpoäng: N för bäst, N−1 för tvåan osv. Lika delar. */
+/**
+ * Spelpoäng efter slutplaceringen i omgången. Skalan är vald för att ligga i nivå med andra
+ * kategorier (en bra omgång ger där ungefär 3–8 poäng). Lika placering delar den högre poängen.
+ */
+export const NEAR_PLACE_POINTS = [6, 3, 1, 0];
+
 export function nearRoundPoints(r: NearRound, bank: Bank): Record<string, number> {
   const sum = nearWins(r, bank, r.places.length);
   const ids = Object.keys(sum);
   const out: Record<string, number> = {};
   for (const id of ids) {
     const better = ids.filter((x) => sum[x] > sum[id]).length;
-    out[id] = sum[id] > 0 ? ids.length - better : 0;
+    out[id] = sum[id] > 0 ? (NEAR_PLACE_POINTS[better] ?? 0) : 0;
   }
   return out;
 }

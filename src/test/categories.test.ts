@@ -267,8 +267,8 @@ describe("Närmast vinner", () => {
     }
     expect(r().step).toBe("done");
     h.next();
-    expect(score(h, "t1")).toBe(2);
-    expect(score(h, "t2")).toBe(1);
+    expect(score(h, "t1")).toBe(6);
+    expect(score(h, "t2")).toBe(3);
   });
 
   it("flaggor: alla lag som prickar rätt land vinner, och landet syns först efteråt", () => {
