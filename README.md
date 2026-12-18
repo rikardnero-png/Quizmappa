@@ -27,7 +27,7 @@ Regelutkastet finns i projektets SPELREGLER.md. Den här versionen är den förs
 
 **Boosters**: varje lag har Joker (dubbla poäng i nästa kategori), Sabotage (ett annat lag får hälften av sina pluspoäng) och Stöldrundan (sno hälften av ett annat lags pluspoäng), en av varje per spel och högst en per kategori. Kaptenen aktiverar dem på ställningen eller medan kategorin väljs, inte inför finalen.
   - **Antal spelare per lag** anges i lobbyn; lag kan dela en telefon.
-  - **Närmast vinner**: tio frågor per omgång, blandat platser, flaggor och foton på sevärdheter. Kaptenen snurrar en jordglob och sätter lagets nål (60 s per fråga). Platser och foton: närmast vinner. Flaggor: alla lag som prickar rätt land vinner (oavgjort). Varje fråga ger placeringspoäng (med N lag får närmast N, tvåan N−1 osv., rätt land i flaggfrågor delar förstaplatsen). Slutplaceringen i omgången ger spelpoäng 6, 3, 1, 0 (lika delar den högre). Landsgränserna kommer från world-atlas (`src/content/flagshapes.json`, byggs med `scripts/flag-shapes.mjs`) och fotona från Wikimedia Commons med fotograf och licens.
+  - **Närmast vinner**: tio frågor per omgång, blandat platser, flaggor och foton på sevärdheter. Kaptenen snurrar en jordglob och sätter lagets nål (45 s per fråga). Platser och foton: närmast vinner. Flaggor: alla lag som prickar rätt land vinner (oavgjort). Varje fråga ger placeringspoäng (med N lag får närmast N, tvåan N−1 osv., rätt land i flaggfrågor delar förstaplatsen). Slutplaceringen i omgången ger spelpoäng 6, 3, 1, 0 (lika delar den högre). Landsgränserna kommer från world-atlas (`src/content/flagshapes.json`, byggs med `scripts/flag-shapes.mjs`) och fotona från Wikimedia Commons med fotograf och licens.
 - Finalen Allt eller inget med hemliga satsningar och en flervalsfråga, och utslagsfråga (närmast vinner) vid oavgjort.
 - Återanslutning: tappar en mobil nätet kommer spelaren tillbaka till sin plats automatiskt.
 
@@ -36,8 +36,8 @@ Inte med än: boosters, Musikrundan, tv-läge, engelska.
 ## Tolkningar av regelutkastet
 
 - Resan och Tidslinjen spelas av alla lag samtidigt. I Topp 10 turas lagen om.
-- Allt där laget ska svara eller välja har minst en minut. Resultatskärmar har ingen tid: värden trycker Fortsätt (har värden tappat anslutningen kan vem som helst trycka).
-- Fritextsvar snälltolkas: versaler, accenter, vanliga stavningsvarianter (c/k, w/v, z/s, dubbelbokstäver) och ungefär ett stavfel per fyra bokstäver godkänns. I Resan avgör ett annat lag svar som appen är osäker på. Svar som inte döms inom en minut räknas som fel.
+- Svarstiden är högst 45 sekunder (kortare där reglerna säger det, t.ex. Resan och Budkrigets leverans). Kategorivalet har en minut. Resultatskärmar har ingen tid: värden trycker Fortsätt (har värden tappat anslutningen kan vem som helst trycka).
+- Fritextsvar snälltolkas: versaler, accenter, vanliga stavningsvarianter (c/k, w/v, z/s, dubbelbokstäver) och ungefär ett stavfel per fyra bokstäver godkänns. I Resan avgör ett annat lag svar som appen är osäker på. Svar som inte döms inom 45 sekunder räknas som fel.
 - Väljer laget inte kategori inom en minut slumpas en.
 
 ## Frågebanken
