@@ -8,7 +8,7 @@ import { startTen, tenAnswer, tenDeadline, tenStop, tenView } from "./categories
 import { musicBuzz, musicDeadline, musicJudge, musicView, parseCustomLyrics, startMusic } from "./categories/musik";
 import { nearDeadline, nearPin, nearView, startNear } from "./categories/narmast";
 import { bidCount, bidDeadline, bidRaise, bidView, startBid } from "./categories/budkrig";
-import { scaleCounter, scaleDeadline, scaleGuess, scaleView, startScale } from "./categories/skalan";
+import { scaleClueGiven, scaleCounter, scaleDeadline, scaleGuess, scaleView, startScale } from "./categories/skalan";
 import { sportAnswer, sportDeadline, sportNext, sportView, startSport } from "./categories/sport";
 import { pingAnswer, pingDeadline, pingJudge, pingView, startPing } from "./categories/pingpong";
 import {
@@ -74,6 +74,7 @@ export const SECONDS = {
   bidDeliver: 30,
   /** Skalan: ledtråden sägs högt och laget diskuterar. */
   scaleClue: 45,
+  scaleGuess: 45,
   scaleCounter: 45,
 };
 
@@ -304,6 +305,8 @@ function handle(s: GameState, playerId: string, a: Action, ctx: Ctx): void {
       return tenAnswer(s, playerId, a.item, a.option, ctx);
     case "tenStop":
       return tenStop(s, playerId, ctx);
+    case "scaleClueGiven":
+      return scaleClueGiven(s, playerId, ctx);
     case "scaleGuess":
       return scaleGuess(s, playerId, a.value, ctx);
     case "scaleCounter":

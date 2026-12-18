@@ -87,37 +87,62 @@ export function ScaleView({ ctx, r }: { ctx: Ctx; r: R }) {
         Tur {r.index + 1} av {r.total} · <TeamDot color={color} /> {ctx.teamName(r.teamId)}
       </p>
 
-      <ScaleBar r={r} target={showTarget ? r.target : undefined} guess={r.step === "clue" && myTurn && !iGive ? value : r.guess} color={color} />
+      <ScaleBar r={r} target={showTarget ? r.target : undefined} guess={r.step === "guess" && myTurn && !iGive ? value : r.guess} color={color} />
 
       {r.step === "clue" && (
         <>
           {iGive && (
-            <p className="pass-phone">
-              🤫 Ditt hemliga tal är <strong>{r.target}</strong>. Säg en ledtråd högt som ligger där mellan {r.left.toLowerCase()} och{" "}
-              {r.right.toLowerCase()}. Ditt lag gissar.
+            <>
+              <p className="pass-phone">
+                🤫 Spelet har valt talet <strong>{r.target}</strong>. Säg en ledtråd högt som ligger där mellan {r.left.toLowerCase()} och{" "}
+                {r.right.toLowerCase()}. Visa inte skärmen!
+              </p>
+              <button className="primary big" onClick={() => send({ type: "scaleClueGiven" })}>
+                Jag har sagt min ledtråd
+              </button>
+            </>
+          )}
+          {shared && !peek && (
+            <>
+              <p className="pass-phone">📱 Ge telefonen till {giverName}. Bara hen får se talet.</p>
+              <button className="primary big" onClick={() => setPeek(true)}>
+                Jag är {giverName}: visa talet
+              </button>
+            </>
+          )}
+          {shared && peek && (
+            <>
+              <p className="pass-phone">
+                🤫 Spelet har valt talet <strong>{r.target}</strong>. Säg en ledtråd högt som ligger där mellan {r.left.toLowerCase()} och{" "}
+                {r.right.toLowerCase()}.
+              </p>
+              <button className="primary big" onClick={() => send({ type: "scaleClueGiven" })}>
+                Ledtråden är sagd: dölj talet och lämna över
+              </button>
+            </>
+          )}
+          {myTurn && !iGive && !shared && <p className="locked">{giverName} tittar på det hemliga talet och ger snart en ledtråd. Lyssna!</p>}
+          {!myTurn && (
+            <p className="locked">
+              {giverName} i {ctx.teamName(r.teamId)} ger en ledtråd. Lyssna! Sedan får ni säga högre eller lägre.
             </p>
           )}
-          {shared && (
-            <button className="big" onClick={() => setPeek(!peek)}>
-              {peek ? `Talet är ${r.target}. Dölj det och lämna över` : `${giverName}: visa det hemliga talet (ingen annan tittar!)`}
-            </button>
-          )}
-          {myTurn && !iGive && !peek && (
+        </>
+      )}
+
+      {r.step === "guess" && (
+        <>
+          {myTurn && !iGive && (
             <div className="scale-guess">
-              <p className="hint">
-                {shared ? "Lyssna på ledtråden och dra reglaget dit ni tror att talet är." : `Lyssna på ${giverName}s ledtråd och dra reglaget.`}
-              </p>
+              <p className="hint">Dra reglaget dit ni tror att talet ligger, utifrån ledtråden.</p>
               <input type="range" min={1} max={100} value={value} onChange={(e) => setValue(Number(e.target.value))} />
               <button className="primary big" onClick={() => send({ type: "scaleGuess", value })}>
                 Lås gissningen på {value}
               </button>
             </div>
           )}
-          {!myTurn && (
-            <p className="locked">
-              {giverName} i {ctx.teamName(r.teamId)} ger en ledtråd. Lyssna! Sedan får ni säga högre eller lägre.
-            </p>
-          )}
+          {iGive && <p className="locked">Ditt lag gissar nu. Inga fler ledtrådar!</p>}
+          {!myTurn && <p className="locked">{ctx.teamName(r.teamId)} gissar…</p>}
         </>
       )}
 

@@ -511,8 +511,8 @@ export interface ScaleRound {
   /** En tur per lag: vem som ger ledtråden, vilken skala och det hemliga talet. */
   turns: { teamId: string; giver: string | null; scaleId: string; target: number }[];
   index: number;
-  /** "clue": ledtråd sägs högt och laget gissar. "counter": motståndarna säger högre eller lägre. */
-  step: "clue" | "counter" | "result" | "done";
+  /** "clue": ledtrådsgivaren ser talet och säger ledtråden. "guess": medspelarna drar reglaget. "counter": motståndarna säger högre eller lägre. */
+  step: "clue" | "guess" | "counter" | "result" | "done";
   guess: number | null;
   counter: Record<string, "higher" | "lower">;
   /** Poäng på den senaste turen. */
@@ -649,6 +649,7 @@ export type Action =
   | { type: "flockAnswer"; option: number }
   | { type: "tenAnswer"; item: number; option: number }
   | { type: "tenStop" }
+  | { type: "scaleClueGiven" }
   | { type: "scaleGuess"; value: number }
   | { type: "scaleCounter"; dir: "higher" | "lower" }
   | { type: "bidRaise"; bid: number }

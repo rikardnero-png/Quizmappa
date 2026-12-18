@@ -666,6 +666,7 @@ describe("Skalan", () => {
     expect(r().turns.find((t) => t.teamId === "t2")!.giver).toBeNull(); // delad telefon
     // Spela tills det är t1:s tur.
     if (r().turns[0].teamId !== "t1") {
+      h.act("b1", { type: "scaleClueGiven" });
       h.act("b1", { type: "scaleGuess", value: 50 });
       h.act("a1", { type: "scaleCounter", dir: "higher" });
       h.next();
@@ -675,6 +676,11 @@ describe("Skalan", () => {
     expect((viewFor(h.s, giver, bank, h.now).round as ScaleView).target).toBe(t1.target);
     expect((viewFor(h.s, mate, bank, h.now).round as ScaleView).target).toBeUndefined();
     expect((viewFor(h.s, "b1", bank, h.now).round as ScaleView).target).toBeUndefined();
+    // Först ledtråden: ingen kan gissa förrän ledtrådsgivaren tryckt.
+    expect(() => h.act(mate, { type: "scaleGuess", value: 50 })).toThrow();
+    expect(() => h.act(mate, { type: "scaleClueGiven" })).toThrow();
+    h.act(giver, { type: "scaleClueGiven" });
+    expect(r().step).toBe("guess");
     expect(() => h.act(giver, { type: "scaleGuess", value: 50 })).toThrow();
     expect(() => h.act("b1", { type: "scaleGuess", value: 50 })).toThrow();
     const guess = t1.target <= 97 ? t1.target + 3 : t1.target - 3;

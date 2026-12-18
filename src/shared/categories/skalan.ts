@@ -38,10 +38,24 @@ export function startScale(s: GameState, ctx: Ctx): void {
   s.deadline = ctx.now + ms(SECONDS.scaleClue);
 }
 
+/** Ledtrådsgivaren (eller lagets delade telefon) har sagt sin ledtråd: dags för medspelarna att gissa. */
+export function scaleClueGiven(s: GameState, playerId: string, ctx: Ctx): void {
+  const r = round(s);
+  if (r.step !== "clue") fail("Ledtråden är redan given.");
+  const turn = r.turns[r.index];
+  if (player(s, playerId).teamId !== turn.teamId || (turn.giver && turn.giver !== playerId)) fail("Det är ledtrådsgivaren som trycker.");
+  toGuess(s, r, ctx);
+}
+
+function toGuess(s: GameState, r: ScaleRound, ctx: Ctx): void {
+  r.step = "guess";
+  s.deadline = ctx.now + ms(SECONDS.scaleGuess);
+}
+
 /** Laget (inte den som gav ledtråden) låser sin gissning. */
 export function scaleGuess(s: GameState, playerId: string, value: number, ctx: Ctx): void {
   const r = round(s);
-  if (r.step !== "clue") fail("Det är inte dags att gissa.");
+  if (r.step !== "guess") fail("Det är inte dags att gissa.");
   const turn = r.turns[r.index];
   if (player(s, playerId).teamId !== turn.teamId) fail("Det är ett annat lag som gissar.");
   if (turn.giver === playerId) fail("Du gav ledtråden. Låt laget gissa.");
@@ -80,7 +94,8 @@ function result(s: GameState, r: ScaleRound): void {
 }
 
 export function scaleDeadline(s: GameState, r: ScaleRound, ctx: Ctx): void {
-  if (r.step === "clue" || r.step === "counter") return result(s, r);
+  if (r.step === "clue") return toGuess(s, r, ctx);
+  if (r.step === "guess" || r.step === "counter") return result(s, r);
   if (r.step === "result") {
     if (r.index + 1 >= r.turns.length) {
       r.step = "done";
