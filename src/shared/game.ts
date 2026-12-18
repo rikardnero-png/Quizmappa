@@ -38,43 +38,43 @@ export const RESAN_POINTS = [10, 8, 6, 4, 2];
 export const TIMELINE_EVENTS_PER_ROUND = 6;
 
 /**
- * Allt där laget ska svara eller välja har minst en minut.
+ * Svarstiden är högst 45 sekunder (kortare där reglerna säger det). Kategorivalet har en minut.
  * Resultatskärmar har ingen tid: man trycker Fortsätt när alla sett svaren.
  */
 export const SECONDS = {
   choose: 60,
   resanClue: 30,
-  resanJudging: 60,
-  topp10Answer: 60,
-  topp10Decide: 60,
-  timelinePlace: 60,
-  timelineDecide: 60,
-  finalBet: 60,
-  finalQuestion: 60,
-  tiebreakQuestion: 60,
-  percentLevel: 60,
-  percentAnswer: 60,
-  brainQuestion: 60,
-  trustAnswer: 60,
-  duelQuestion: 60,
-  pingAnswer: 60,
-  pingJudge: 60,
-  nearPlace: 60,
-  musicListen: 60,
+  resanJudging: 45,
+  topp10Answer: 45,
+  topp10Decide: 45,
+  timelinePlace: 45,
+  timelineDecide: 45,
+  finalBet: 45,
+  finalQuestion: 45,
+  tiebreakQuestion: 45,
+  percentLevel: 45,
+  percentAnswer: 45,
+  brainQuestion: 45,
+  trustAnswer: 45,
+  duelQuestion: 45,
+  pingAnswer: 45,
+  pingJudge: 45,
+  nearPlace: 45,
+  musicListen: 45,
   musicAnswer: 10,
-  musicJudge: 60,
-  flockAnswer: 90,
-  tenTurn: 60,
-  sportAnswer: 60,
-  sportLineup: 90,
+  musicJudge: 45,
+  flockAnswer: 45,
+  tenTurn: 45,
+  sportAnswer: 45,
+  sportLineup: 45,
   /** Gissa idrottaren: 30 sekunder per ledtråd, som Resan. */
   sportClue: 30,
-  bidTurn: 60,
+  bidTurn: 45,
   /** Leveransen i Budkrig är 30 sekunder, enligt reglerna. */
   bidDeliver: 30,
   /** Skalan: ledtråden sägs högt och laget diskuterar. */
-  scaleClue: 120,
-  scaleCounter: 60,
+  scaleClue: 45,
+  scaleCounter: 45,
 };
 
 const TEAM_PRESETS = [
