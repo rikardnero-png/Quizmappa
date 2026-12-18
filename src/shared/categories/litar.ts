@@ -1,4 +1,4 @@
-import { byId, captainOf, endRound, fail, ms, player, SECONDS, teamIds, teamMembers, type Ctx } from "../game";
+import { pick, byId, captainOf, endRound, fail, ms, player, SECONDS, teamIds, teamMembers, type Ctx } from "../game";
 import { teamSize } from "./flocken";
 import type { Bank, GameState, TrustRound, TrustView } from "../types";
 
@@ -22,11 +22,7 @@ export function startTrust(s: GameState, ctx: Ctx): void {
     const shared = members.length < 2 && teamSize(s, id) > 1;
     const solo = members.length < 2 && !shared;
     const answerer = members.length < 2 ? captain : members[(ci + 1) % members.length].id;
-    const pool = ctx.bank.trivia.filter((q) => !taken.includes(q.id));
-    const fresh = pool.filter((q) => !s.used.includes(q.id));
-    const choices = fresh.length ? fresh : pool;
-    const q = choices[Math.floor(ctx.rand() * choices.length)];
-    s.used.push(q.id);
+    const q = pick(ctx.bank.trivia, s, ctx, taken);
     taken.push(q.id);
     teams[id] = { answererId: answerer, questionId: q.id, answer: null, guess: null, solo, ...(shared ? { shared } : {}) };
   }

@@ -8,8 +8,14 @@
     "run_worker_first": ["/api/*", "/parties/*"]
   },
   "durable_objects": {
-    "bindings": [{ "name": "Game", "class_name": "Game" }]
+    "bindings": [
+      { "name": "Game", "class_name": "Game" },
+      { "name": "History", "class_name": "History" }
+    ]
   },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Game"] }],
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["Game"] },
+    { "tag": "v2", "new_sqlite_classes": ["History"] }
+  ],
   "observability": { "enabled": true }
 }

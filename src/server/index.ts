@@ -1,3 +1,4 @@
+import { DurableObject } from "cloudflare:workers";
 import { routePartykitRequest, Server, type Connection } from "partyserver";
 import { bank } from "../shared/bank";
 import { applyAction, createGame, GameError, tick, viewFor, type Ctx } from "../shared/game";
@@ -5,7 +6,30 @@ import type { Action, GameState, ServerMessage } from "../shared/types";
 
 interface Env {
   Game: DurableObjectNamespace<Game>;
+  History: DurableObjectNamespace<History>;
 }
+
+/**
+ * Minnet över alla spel: vilka frågor som spelats och när. Frågor som spelats
+ * nyligen hamnar sist i slumpningen i nästa spel. En enda instans ("alla").
+ */
+export class History extends DurableObject<Env> {
+  private async played(): Promise<Record<string, number>> {
+    return (await this.ctx.storage.get<Record<string, number>>("played")) ?? {};
+  }
+  async recent(): Promise<Record<string, number>> {
+    return this.played();
+  }
+  async add(ids: string[], at: number): Promise<void> {
+    if (!ids.length) return;
+    const played = await this.played();
+    for (const id of ids) played[id] = at;
+    await this.ctx.storage.put("played", played);
+  }
+}
+
+/** Hur länge spelrummet återanvänder sin kopia av historiken. */
+const HISTORY_REFRESH_MS = 60 * 1000;
 
 const STORAGE_KEY = "game";
 /** Spel som inte rörts på ett dygn rensas bort. */
@@ -14,13 +38,43 @@ const IDLE_CLEANUP_MS = 24 * 60 * 60 * 1000;
 /** Ett spelrum per spelkod. Rummet äger hela spelets tillstånd, timers och hemliga svar. */
 export class Game extends Server<Env> {
   state: GameState | null = null;
+  private recent: Record<string, number> = {};
+  private recentAt = 0;
 
   async onStart() {
     this.state = (await this.ctx.storage.get<GameState>(STORAGE_KEY)) ?? null;
   }
 
+  private history() {
+    return this.env.History.get(this.env.History.idFromName("alla"));
+  }
+
+  /** Hämtar vilka frågor som spelats i tidigare spel (fel här får aldrig stoppa spelet). */
+  private async loadRecent() {
+    if (Date.now() - this.recentAt < HISTORY_REFRESH_MS) return;
+    try {
+      this.recent = await this.history().recent();
+      this.recentAt = Date.now();
+    } catch {
+      // Spela vidare utan historik.
+    }
+  }
+
+  /** Sparar frågor som just valts i det här spelet. */
+  private async saveRecent(before: number) {
+    const fresh = this.state?.used.slice(before) ?? [];
+    if (!fresh.length) return;
+    const now = Date.now();
+    for (const id of fresh) this.recent[id] = now;
+    try {
+      await this.history().add(fresh, now);
+    } catch {
+      // Inte kritiskt.
+    }
+  }
+
   private ctxNow(): Ctx {
-    return { now: Date.now(), rand: Math.random, bank };
+    return { now: Date.now(), rand: Math.random, bank, recent: this.recent };
   }
 
   private send(conn: Connection, msg: ServerMessage) {
@@ -79,12 +133,15 @@ export class Game extends Server<Env> {
     }
     if (!this.state) return this.send(conn, { type: "notFound" });
 
+    await this.loadRecent();
+    const before = this.state.used.length;
     try {
-      this.state = applyAction(this.state, conn.id, action, ctx);
+      this.state = applyAction(this.state, conn.id, action, { ...ctx, recent: this.recent });
     } catch (e) {
       if (e instanceof GameError) return this.send(conn, { type: "error", message: e.message });
       throw e;
     }
+    await this.saveRecent(Math.min(before, this.state.used.length));
     await this.save();
     this.broadcastState();
   }
@@ -106,7 +163,10 @@ export class Game extends Server<Env> {
       this.state = null;
       return;
     }
+    await this.loadRecent();
+    const before = this.state.used.length;
     this.state = tick(this.state, this.ctxNow());
+    await this.saveRecent(Math.min(before, this.state.used.length));
     await this.save();
     this.broadcastState();
   }

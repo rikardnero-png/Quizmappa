@@ -64,7 +64,7 @@ export const CATEGORY_INFO: Record<CategoryId, { name: string; short: string }> 
   },
   pingpong: {
     name: "Ping-pong",
-    short: "Lagen turas om att ge svar inom ett ämne tills någon tar slut.",
+    short: "Lagen turas om att ge svar inom ett ämne tills någon tar slut. Vinnaren får 4 poäng, tvåan 2 och trean 1.",
   },
   narmast: {
     name: "Närmast vinner",
@@ -397,7 +397,10 @@ export interface DuelRound {
   kind: "duellen";
   questions: string[];
   index: number;
-  step: "question" | "result" | "done";
+  /** "ready": paus innan varje duell så att rätt spelare hinner ta telefonen. */
+  step: "ready" | "question" | "result" | "done";
+  /** Lag vars duellant tryckt Redo. */
+  ready?: string[];
   /** Vilken duell (0-baserat) och hur många det blir: lika många som spelarna i det största laget. */
   duel: number;
   duels: number;
@@ -635,6 +638,7 @@ export type Action =
   | { type: "trustAnswer"; option: number }
   | { type: "trustGuess"; guess: "right" | "wrong" }
   | { type: "duelAnswer"; option: number }
+  | { type: "duelReady" }
   | { type: "pingAnswer"; text: string }
   | { type: "pingJudge"; ok: boolean }
   | { type: "mapPin"; lat: number; lon: number }
@@ -941,6 +945,7 @@ export type DuelView = {
   shared: Record<string, { player: number; of: number }>;
   locked: string[];
   winner: string | null;
+  ready: string[];
 };
 
 export type PingView = {
@@ -953,7 +958,7 @@ export type PingView = {
   out: PingRound["out"];
   validCount: number;
   winner?: string;
-  points?: number;
+  points?: Record<string, number>;
 };
 
 export interface View {

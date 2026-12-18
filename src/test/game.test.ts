@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { bank } from "../shared/bank";
-import { createGame, isCorrectPlacement, SECONDS, viewFor } from "../shared/game";
+import { createGame, isCorrectPlacement, pick, SECONDS, viewFor } from "../shared/game";
 import type { ResanRound, TimelineRound, Topp10Round } from "../shared/types";
 import { Harness } from "./harness";
 
@@ -350,5 +350,17 @@ describe("Resan: nästa nivå", () => {
     h.act(h.captain("t1"), { type: "resanAnswer", text: "Paris" });
     h.act(h.captain("t2"), { type: "resanNext" });
     expect(r().clueIndex).toBe(2);
+  });
+});
+
+describe("Nyligen spelade frågor", () => {
+  it("hamnar sist i slumpningen, och bland dem tas den som spelades längst sedan", () => {
+    const h = Harness.started();
+    const items = [{ id: "x1" }, { id: "x2" }, { id: "x3" }];
+    const ctx = { ...h.ctx(), recent: { x1: 5, x2: 9 } };
+    expect(pick(items, h.s, ctx).id).toBe("x3");
+    const ctx2 = { ...h.ctx(), recent: { x1: 5, x2: 3, x3: 9 } };
+    h.s.used = [];
+    expect(pick(items, h.s, ctx2).id).toBe("x2");
   });
 });

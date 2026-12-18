@@ -11,6 +11,48 @@ export function DuelView({ ctx, r }: { ctx: Ctx; r: R }) {
   const duelOver = r.duelWinner !== undefined;
   const name = (teamId: string) =>
     r.shared[teamId] ? `${ctx.teamName(teamId)}s spelare ${r.shared[teamId].player}` : ctx.playerName(r.duelists[teamId]);
+  const holder = (teamId: string) =>
+    r.shared[teamId] ? `spelare ${r.shared[teamId].player} av ${r.shared[teamId].of}` : ctx.playerName(r.duelists[teamId]);
+
+  if (r.step === "ready") {
+    const iReady = !!myTeam && r.ready.includes(myTeam);
+    return (
+      <section>
+        <h2 className="title">Duellen</h2>
+        <p className="answer-reveal">
+          Duell {r.duel + 1} av {r.duels}
+        </p>
+        <p className="question big-q">{view.teams.map((t) => name(t.id)).join(" mot ")}</p>
+        <ul className="duel-handover">
+          {view.teams.map((t) => (
+            <li key={t.id} style={{ borderColor: t.color }}>
+              <span>
+                📱 {t.name}: <strong>{holder(t.id)}</strong> ska ha telefonen
+              </span>
+              <span>{r.ready.includes(t.id) ? "✓ redo" : "…"}</span>
+            </li>
+          ))}
+        </ul>
+        {iDuel && !iReady && (
+          <>
+            <p className="pass-phone">
+              {myShared
+                ? `Ge telefonen till spelare ${myShared.player} i ert lag. Tryck Redo när hen har den.`
+                : "Det är du som duellerar nu! Tryck Redo när du är beredd."}
+            </p>
+            <button className="primary big" onClick={() => send({ type: "duelReady" })}>
+              Jag är redo
+            </button>
+          </>
+        )}
+        {iDuel && iReady && <p className="locked">Redo! Väntar på motståndaren…</p>}
+        {!iDuel && myTeam && (
+          <p className="pass-phone">Du är inte med i den här duellen. {name(myTeam)} duellerar för ert lag.</p>
+        )}
+        {!(iDuel && !iReady) && <HostSkip ctx={ctx} label="Starta duellen" />}
+      </section>
+    );
+  }
 
   return (
     <section>
@@ -27,9 +69,14 @@ export function DuelView({ ctx, r }: { ctx: Ctx; r: R }) {
           </div>
         ))}
       </div>
-      {myShared && iDuel && r.step === "question" && (
-        <p className="pass-phone">📱 Spelare {myShared.player} av {myShared.of} i ert lag håller i telefonen och svarar.</p>
-      )}
+      {r.step === "question" &&
+        (iDuel ? (
+          <p className="duel-me">
+            🎯 {myShared ? `Spelare ${myShared.player} av ${myShared.of} i ert lag duellerar och håller telefonen` : "Du duellerar nu!"}
+          </p>
+        ) : (
+          <p className="duel-watch">👀 Du tittar bara. {myTeam ? `${name(myTeam)} svarar för ert lag.` : ""}</p>
+        ))}
       {r.step !== "done" && (
         <>
           {r.step === "result" && (
@@ -61,7 +108,6 @@ export function DuelView({ ctx, r }: { ctx: Ctx; r: R }) {
               </button>
             ))}
           </div>
-          {r.step === "question" && !iDuel && <p className="hint">Bara duellanterna svarar. Håll tyst!</p>}
           {r.step === "question" && lockedOut && <p className="feed wrong">Fel! Du får inte svara igen på den här frågan.</p>}
           {r.step === "result" && <HostSkip ctx={ctx} label={duelOver ? "Nästa duell" : "Nästa fråga"} />}
         </>

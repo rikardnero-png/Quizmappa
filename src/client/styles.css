@@ -455,3 +455,9 @@ button.host-skip { position: fixed; left: max(1rem, calc(50vw - 250px)); right: 
 .scale-mark.guess { border: 2px solid #fff; width: 10px; margin-left: -5px; }
 .scale-guess { display: grid; gap: 0.5rem; }
 .scale-guess input[type=range] { width: 100%; accent-color: var(--accent); height: 2rem; }
+
+/* Duellen: byte av spelare */
+.duel-handover { list-style: none; padding: 0; margin: 0.6rem 0; display: grid; gap: 0.4rem; }
+.duel-handover li { display: flex; justify-content: space-between; gap: 0.5rem; padding: 0.6rem 0.8rem; border-left: 5px solid; border-radius: 10px; background: var(--bg2); }
+.duel-me { text-align: center; font-weight: 800; font-size: 1.05rem; color: #2fb171; margin: 0.4rem 0; }
+.duel-watch { text-align: center; color: var(--muted); margin: 0.4rem 0; }

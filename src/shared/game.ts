@@ -2,7 +2,7 @@ import { bestMatch, matches } from "./text";
 import { percentAnswer, percentDeadline, percentLevel, percentView, startProcenten } from "./categories/procenten";
 import { brainAnswer, brainDeadline, brainView, startBrain } from "./categories/hjarnslappet";
 import { startTrust, trustAnswer, trustDeadline, trustGuess, trustView } from "./categories/litar";
-import { duelAnswer, duelDeadline, duelView, startDuel } from "./categories/duellen";
+import { duelAnswer, duelDeadline, duelReady, duelView, startDuel } from "./categories/duellen";
 import { flockAnswer, flockDeadline, flockView, startFlock, teamSize } from "./categories/flocken";
 import { startTen, tenAnswer, tenDeadline, tenStop, tenView } from "./categories/tiokampen";
 import { musicBuzz, musicDeadline, musicJudge, musicView, parseCustomLyrics, startMusic } from "./categories/musik";
@@ -88,6 +88,8 @@ export interface Ctx {
   now: number;
   rand: () => number;
   bank: Bank;
+  /** Frågor som spelats i tidigare spel (id → när). Hamnar sist i slumpningen. */
+  recent?: Record<string, number>;
 }
 
 export class GameError extends Error {}
@@ -166,7 +168,12 @@ export function pick<T extends { id: string }>(items: T[], s: GameState, ctx: Ct
   let pool = items.filter((i) => !avoid.has(i.id));
   if (!pool.length) pool = items.filter((i) => !exclude.includes(i.id));
   if (!pool.length) fail("Frågebanken är tom.");
-  const item = pool[Math.floor(ctx.rand() * pool.length)];
+  // Frågor som inte spelats nyligen (i något spel) först. Är alla nyligen spelade tas den som spelades längst sedan.
+  const recent = ctx.recent ?? {};
+  const fresh = pool.filter((i) => !(i.id in recent));
+  const item = fresh.length
+    ? fresh[Math.floor(ctx.rand() * fresh.length)]
+    : pool.reduce((a, b) => (recent[b.id] < recent[a.id] ? b : a));
   s.used.push(item.id);
   return item;
 }
@@ -280,6 +287,8 @@ function handle(s: GameState, playerId: string, a: Action, ctx: Ctx): void {
       return trustGuess(s, playerId, a.guess, ctx);
     case "duelAnswer":
       return duelAnswer(s, playerId, a.option, ctx);
+    case "duelReady":
+      return duelReady(s, playerId, ctx);
     case "mapPin":
       return nearPin(s, playerId, a.lat, a.lon, ctx);
     case "setTeamSize": {
@@ -950,6 +959,7 @@ export function isSkippable(s: GameState): boolean {
     case "litar":
       return r.step === "reveal";
     case "duellen":
+      return r.step === "ready" || r.step === "result" || r.step === "done";
     case "narmast":
       return r.step === "result" || r.step === "done";
     case "musik":

@@ -59,7 +59,12 @@ export function PingView({ ctx, r }: { ctx: Ctx; r: R }) {
           <p className="answer-reveal">
             {r.winner ? (
               <>
-                <strong>{ctx.teamName(r.winner)}</strong> vinner och får {r.points} poäng
+                <strong>{ctx.teamName(r.winner)}</strong> vinner!{" "}
+                {view.teams
+                  .filter((t) => r.points?.[t.id])
+                  .sort((a, b) => (r.points![b.id] ?? 0) - (r.points![a.id] ?? 0))
+                  .map((t) => `${t.name} +${r.points![t.id]}`)
+                  .join(" · ")}
               </>
             ) : (
               "Ingen vinnare."

@@ -183,6 +183,15 @@ describe("Duellen", () => {
     expect(r().lineup.t2).toEqual(["b1", "b1"]);
     const d1 = r().duelists.t1;
     expect(r().questions).toHaveLength(10);
+    // Paus innan duellen: bara duellanterna trycker Redo, och frågan syns inte än.
+    expect(r().step).toBe("ready");
+    expect((viewFor(h.s, "b1", bank, h.now).round as any).question).toBe("");
+    const other = d1 === "a1" ? "a2" : "a1";
+    expect(() => h.act(other, { type: "duelReady" })).toThrow();
+    h.act(d1, { type: "duelReady" });
+    expect(r().step).toBe("ready");
+    h.act("b1", { type: "duelReady" });
+    expect(r().step).toBe("question");
     // Duell 1: fel låser ute; lag 1 tar tre av fem.
     h.act("b1", { type: "duelAnswer", option: (q().correct + 1) % 4 });
     expect(() => h.act("b1", { type: "duelAnswer", option: q().correct })).toThrow();
@@ -194,6 +203,10 @@ describe("Duellen", () => {
     }
     expect(r().duelWinner).toEqual(["t1"]);
     h.next();
+    // Paus igen innan duell 2; värden kan starta den.
+    expect(r().step).toBe("ready");
+    h.next();
+    expect(r().step).toBe("question");
     // Duell 2: den andra spelaren i lag 1.
     expect(r().duel).toBe(1);
     expect(r().duelists.t1).not.toBe(d1);
@@ -240,7 +253,9 @@ describe("Ping-pong", () => {
     h.act(h.captain(first), { type: "pingAnswer", text: topic.answers[0].text });
     expect(r().step).toBe("done");
     h.next();
-    expect(score(h, second)).toBe(3);
+    // Placeringspoäng: vinnaren 4, tvåan 2.
+    expect(score(h, second)).toBe(4);
+    expect(score(h, first)).toBe(2);
   });
 
   it("tiden ute åker ut", () => {

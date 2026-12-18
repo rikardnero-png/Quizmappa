@@ -482,5 +482,731 @@
       "Argon"
     ],
     "correct": 1
+  },
+  {
+    "id": "fraga-45",
+    "question": "Vilket land har flest tidszoner (inklusive sina territorier)?",
+    "options": [
+      "Ryssland",
+      "USA",
+      "Frankrike",
+      "Kina"
+    ],
+    "correct": 2
+  },
+  {
+    "id": "fraga-46",
+    "question": "Vad heter Australiens huvudstad?",
+    "options": [
+      "Sydney",
+      "Melbourne",
+      "Canberra",
+      "Perth"
+    ],
+    "correct": 2
+  },
+  {
+    "id": "fraga-47",
+    "question": "Vilken är världens längsta flod enligt de flesta källor?",
+    "options": [
+      "Amazonas",
+      "Nilen",
+      "Mississippi",
+      "Jangtse"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "fraga-48",
+    "question": "Hur många ben har en spindel?",
+    "options": [
+      "Sex",
+      "Åtta",
+      "Tio",
+      "Tolv"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "fraga-49",
+    "question": "Vilket år mördades Olof Palme?",
+    "options": [
+      "1982",
+      "1984",
+      "1986",
+      "1988"
+    ],
+    "correct": 2
+  },
+  {
+    "id": "fraga-50",
+    "question": "Vem skrev Harry Potter-böckerna?",
+    "options": [
+      "J.R.R. Tolkien",
+      "J.K. Rowling",
+      "Roald Dahl",
+      "C.S. Lewis"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "fraga-51",
+    "question": "Vilken är den hårdaste naturliga substansen?",
+    "options": [
+      "Granit",
+      "Kvarts",
+      "Diamant",
+      "Järn"
+    ],
+    "correct": 2
+  },
+  {
+    "id": "fraga-52",
+    "question": "Vilket djur är störst av dessa landdjur?",
+    "options": [
+      "Giraff",
+      "Flodhäst",
+      "Afrikansk elefant",
+      "Noshörning"
+    ],
+    "correct": 2
+  },
+  {
+    "id": "fraga-53",
+    "question": "Vilket datum är Sveriges nationaldag?",
+    "options": [
+      "6 juni",
+      "1 maj",
+      "24 juni",
+      "6 juli"
+    ],
+    "correct": 0
+  },
+  {
+    "id": "fraga-54",
+    "question": "Hur många landskap har Sverige?",
+    "options": [
+      "21",
+      "25",
+      "29",
+      "31"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "fraga-55",
+    "question": "Vilken svensk popgrupp vann Eurovision 1974?",
+    "options": [
+      "Roxette",
+      "ABBA",
+      "Ace of Base",
+      "Europe"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "fraga-56",
+    "question": "Vad heter den största öknen i Afrika?",
+    "options": [
+      "Kalahari",
+      "Namib",
+      "Sahara",
+      "Gobi"
+    ],
+    "correct": 2
+  },
+  {
+    "id": "fraga-57",
+    "question": "Vilket är det vanligaste grundämnet i jordens atmosfär?",
+    "options": [
+      "Syre",
+      "Kväve",
+      "Koldioxid",
+      "Argon"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "fraga-58",
+    "question": "Vem upptäckte penicillinet?",
+    "options": [
+      "Louis Pasteur",
+      "Alexander Fleming",
+      "Marie Curie",
+      "Robert Koch"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "fraga-59",
+    "question": "I vilken stad ligger Eiffeltornet?",
+    "options": [
+      "Lyon",
+      "Paris",
+      "Marseille",
+      "Bryssel"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "fraga-60",
+    "question": "Vilket år började första världskriget?",
+    "options": [
+      "1905",
+      "1914",
+      "1918",
+      "1939"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "fraga-61",
+    "question": "Hur många hjärtkammare har en människa?",
+    "options": [
+      "Två",
+      "Tre",
+      "Fyra",
+      "Fem"
+    ],
+    "correct": 2
+  },
+  {
+    "id": "fraga-62",
+    "question": "Vilket land kommer pizzan Margherita ifrån?",
+    "options": [
+      "Spanien",
+      "Grekland",
+      "Italien",
+      "Frankrike"
+    ],
+    "correct": 2
+  },
+  {
+    "id": "fraga-63",
+    "question": "Vad kallas en hona av häst?",
+    "options": [
+      "Sto",
+      "Kviga",
+      "Tacka",
+      "Hind"
+    ],
+    "correct": 0
+  },
+  {
+    "id": "fraga-64",
+    "question": "Vilket hav ligger mellan Sverige och Finland i norr?",
+    "options": [
+      "Skagerrak",
+      "Bottenviken",
+      "Kattegatt",
+      "Rigabukten"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "fraga-65",
+    "question": "Vem målade Skriet?",
+    "options": [
+      "Vincent van Gogh",
+      "Edvard Munch",
+      "Carl Larsson",
+      "Pablo Picasso"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "fraga-66",
+    "question": "Vilket är världens mest talade modersmål?",
+    "options": [
+      "Engelska",
+      "Spanska",
+      "Mandarin",
+      "Hindi"
+    ],
+    "correct": 2
+  },
+  {
+    "id": "fraga-67",
+    "question": "Vad heter Japans huvudstad?",
+    "options": [
+      "Kyoto",
+      "Osaka",
+      "Tokyo",
+      "Seoul"
+    ],
+    "correct": 2
+  },
+  {
+    "id": "fraga-68",
+    "question": "Hur många sidor har en hexagon?",
+    "options": [
+      "Fem",
+      "Sex",
+      "Sju",
+      "Åtta"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "fraga-69",
+    "question": "Vilken svensk uppfann skiftnyckeln (den ställbara)?",
+    "options": [
+      "Johan Petter Johansson",
+      "Alfred Nobel",
+      "Gustaf de Laval",
+      "Lars Magnus Ericsson"
+    ],
+    "correct": 0
+  },
+  {
+    "id": "fraga-70",
+    "question": "Vilken planet har flest kända månar (2026)?",
+    "options": [
+      "Jupiter",
+      "Saturnus",
+      "Uranus",
+      "Neptunus"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "fraga-71",
+    "question": "Vilken stad höll sommar-OS 2024?",
+    "options": [
+      "London",
+      "Paris",
+      "Los Angeles",
+      "Tokyo"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "fraga-72",
+    "question": "Vilket djur är känt som världens snabbaste landdjur?",
+    "options": [
+      "Lejon",
+      "Gepard",
+      "Antilop",
+      "Struts"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "fraga-73",
+    "question": "Vad heter den svenska kungens äldsta barn?",
+    "options": [
+      "Carl Philip",
+      "Madeleine",
+      "Victoria",
+      "Estelle"
+    ],
+    "correct": 2
+  },
+  {
+    "id": "fraga-74",
+    "question": "Vilket år invigdes Öresundsbron?",
+    "options": [
+      "1995",
+      "2000",
+      "2005",
+      "2010"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "fraga-75",
+    "question": "Vilken är Sveriges största stad till invånarantal efter Stockholm?",
+    "options": [
+      "Malmö",
+      "Uppsala",
+      "Göteborg",
+      "Västerås"
+    ],
+    "correct": 2
+  },
+  {
+    "id": "fraga-76",
+    "question": "Vad heter tecknet @ på svenska i vardagligt tal?",
+    "options": [
+      "Snabel-a",
+      "Kanel-a",
+      "Snigel-a",
+      "Kringel-a"
+    ],
+    "correct": 0
+  },
+  {
+    "id": "fraga-77",
+    "question": "Hur många minuter har ett dygn?",
+    "options": [
+      "1 240",
+      "1 440",
+      "1 640",
+      "2 400"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "fraga-78",
+    "question": "Vilken färg får man om man blandar blått och gult?",
+    "options": [
+      "Lila",
+      "Orange",
+      "Grön",
+      "Brun"
+    ],
+    "correct": 2
+  },
+  {
+    "id": "fraga-79",
+    "question": "Vem var Sveriges statsminister under större delen av andra världskriget?",
+    "options": [
+      "Tage Erlander",
+      "Per Albin Hansson",
+      "Olof Palme",
+      "Hjalmar Branting"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "fraga-80",
+    "question": "Vad heter Kanadas huvudstad?",
+    "options": [
+      "Toronto",
+      "Vancouver",
+      "Ottawa",
+      "Montreal"
+    ],
+    "correct": 2
+  },
+  {
+    "id": "fraga-81",
+    "question": "Vilket grundämne har det kemiska tecknet O?",
+    "options": [
+      "Guld",
+      "Syre",
+      "Osmium",
+      "Väte"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "fraga-82",
+    "question": "Vilken sport utövar man i Wimbledon?",
+    "options": [
+      "Golf",
+      "Tennis",
+      "Cricket",
+      "Rodd"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "fraga-83",
+    "question": "Vad kallas en baby-känguru?",
+    "options": [
+      "Joey",
+      "Kid",
+      "Pup",
+      "Cub"
+    ],
+    "correct": 0
+  },
+  {
+    "id": "fraga-84",
+    "question": "Hur många färger har en regnbåge enligt den klassiska indelningen?",
+    "options": [
+      "Fem",
+      "Sex",
+      "Sju",
+      "Åtta"
+    ],
+    "correct": 2
+  },
+  {
+    "id": "fraga-85",
+    "question": "Har Sverige någon gång arrangerat vinter-OS?",
+    "options": [
+      "Nej, aldrig",
+      "Ja, 1952",
+      "Ja, 1972",
+      "Ja, 1994"
+    ],
+    "correct": 0
+  },
+  {
+    "id": "fraga-86",
+    "question": "Vilken är världens högsta byggnad (2026)?",
+    "options": [
+      "Shanghai Tower",
+      "Burj Khalifa",
+      "One World Trade Center",
+      "Taipei 101"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "fraga-87",
+    "question": "Vad heter den gröna figuren som stal julen i Dr. Seuss-boken?",
+    "options": [
+      "Shrek",
+      "Grinchen",
+      "Yoda",
+      "Kermit"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "fraga-88",
+    "question": "Vilken svensk stad kallas Lilla London?",
+    "options": [
+      "Göteborg",
+      "Malmö",
+      "Norrköping",
+      "Gävle"
+    ],
+    "correct": 0
+  },
+  {
+    "id": "fraga-89",
+    "question": "Hur många dagar har ett skottår?",
+    "options": [
+      "364",
+      "365",
+      "366",
+      "367"
+    ],
+    "correct": 2
+  },
+  {
+    "id": "fraga-90",
+    "question": "Vilken mynt- och valutaenhet används i Storbritannien?",
+    "options": [
+      "Euro",
+      "Pund",
+      "Dollar",
+      "Krona"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "fraga-91",
+    "question": "Vilket land har flaggan med en röd lönnlöv?",
+    "options": [
+      "USA",
+      "Kanada",
+      "Schweiz",
+      "Japan"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "fraga-92",
+    "question": "Vilken av dessa är inte en ädelgas?",
+    "options": [
+      "Neon",
+      "Helium",
+      "Klor",
+      "Argon"
+    ],
+    "correct": 2
+  },
+  {
+    "id": "fraga-93",
+    "question": "Vem skrev Nils Holgerssons underbara resa genom Sverige?",
+    "options": [
+      "Astrid Lindgren",
+      "Selma Lagerlöf",
+      "August Strindberg",
+      "Elsa Beskow"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "fraga-94",
+    "question": "Vilken är jordens största kontinent till ytan?",
+    "options": [
+      "Afrika",
+      "Asien",
+      "Nordamerika",
+      "Antarktis"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "fraga-95",
+    "question": "Vad är fryspunkten för vatten i grader Fahrenheit?",
+    "options": [
+      "0",
+      "32",
+      "100",
+      "212"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "fraga-96",
+    "question": "Vilket land har huvudstaden Kairo?",
+    "options": [
+      "Marocko",
+      "Egypten",
+      "Tunisien",
+      "Saudiarabien"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "fraga-97",
+    "question": "Hur många spelare har ett ishockeylag på isen samtidigt (inklusive målvakt)?",
+    "options": [
+      "Fem",
+      "Sex",
+      "Sju",
+      "Elva"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "fraga-98",
+    "question": "Vilken är den största planeten i vårt solsystem?",
+    "options": [
+      "Saturnus",
+      "Jupiter",
+      "Neptunus",
+      "Jorden"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "fraga-99",
+    "question": "Vilket djur finns på Gotlands landskapsvapen?",
+    "options": [
+      "Ett lejon",
+      "Ett lamm (Gutalammet)",
+      "En örn",
+      "En varg"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "fraga-100",
+    "question": "Vilket år införde Sverige högertrafik?",
+    "options": [
+      "1955",
+      "1967",
+      "1972",
+      "1980"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "fraga-101",
+    "question": "Vem regisserade filmen Jurassic Park?",
+    "options": [
+      "George Lucas",
+      "Steven Spielberg",
+      "James Cameron",
+      "Ridley Scott"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "fraga-102",
+    "question": "Vad heter skelettets längsta ben?",
+    "options": [
+      "Överarmsbenet",
+      "Lårbenet",
+      "Skenbenet",
+      "Bäckenbenet"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "fraga-103",
+    "question": "Vilket land har flest invånare i Norden?",
+    "options": [
+      "Norge",
+      "Danmark",
+      "Finland",
+      "Sverige"
+    ],
+    "correct": 3
+  },
+  {
+    "id": "fraga-104",
+    "question": "Hur många ägg ryms i ett dussin?",
+    "options": [
+      "Tio",
+      "Tolv",
+      "Fjorton",
+      "Tjugo"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "fraga-105",
+    "question": "Vilken stad var värd för sommar-OS 1912?",
+    "options": [
+      "Oslo",
+      "Stockholm",
+      "London",
+      "Helsingfors"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "fraga-106",
+    "question": "Vilket vitamin bildar huden när solen lyser på den?",
+    "options": [
+      "A-vitamin",
+      "C-vitamin",
+      "D-vitamin",
+      "K-vitamin"
+    ],
+    "correct": 2
+  },
+  {
+    "id": "fraga-107",
+    "question": "Vem sjöng Like a Prayer (1989)?",
+    "options": [
+      "Cher",
+      "Madonna",
+      "Whitney Houston",
+      "Cyndi Lauper"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "fraga-108",
+    "question": "Vad heter Sveriges längsta älv?",
+    "options": [
+      "Torne älv",
+      "Dalälven",
+      "Klarälven–Göta älv",
+      "Ångermanälven"
+    ],
+    "correct": 2
+  },
+  {
+    "id": "fraga-109",
+    "question": "Vilket land byggde Kinesiska muren?",
+    "options": [
+      "Japan",
+      "Mongoliet",
+      "Kina",
+      "Korea"
+    ],
+    "correct": 2
+  },
+  {
+    "id": "fraga-110",
+    "question": "Vad heter gruppen av stjärnor som också kallas Karlavagnen?",
+    "options": [
+      "Stora björnen",
+      "Orion",
+      "Lilla björnen",
+      "Kassiopeja"
+    ],
+    "correct": 0
   }
 ]

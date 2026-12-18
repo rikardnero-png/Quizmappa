@@ -2,7 +2,8 @@ import { byId, captainTeam, endRound, fail, ms, pick, SECONDS, teamIds, type Ctx
 import { bestMatch, matches } from "../text";
 import type { Bank, GameState, PingRound, PingView } from "../types";
 
-export const PING_WIN_POINTS = 3;
+/** Placeringspoäng: vinnaren 4, tvåan 2, trean 1. Två lag ger alltså 4–2. */
+export const PING_PLACE_POINTS = [4, 2, 1, 0];
 
 function round(s: GameState): PingRound {
   if (s.phase !== "round" || s.round?.kind !== "pingpong") fail("Det är ingen ping-pong just nu.");
@@ -87,18 +88,21 @@ export function pingJudge(s: GameState, playerId: string, ok: boolean, ctx: Ctx)
   else knockOut(s, r, p.teamId, "wrong", ctx);
 }
 
-export function pingResult(s: GameState, r: PingRound): { winner: string | undefined; points: number } {
+/** Placering efter när lagen åkte ut: sist ute (eller kvar) vinner. */
+export function pingResult(s: GameState, r: PingRound): { winner: string | undefined; points: Record<string, number> } {
   const left = inGame(s, r);
   const winner = left.length === 1 ? left[0] : undefined;
-  return { winner, points: winner ? PING_WIN_POINTS + Math.floor(r.said.length / 5) : 0 };
+  const ranking = [...left, ...r.out.map((o) => o.teamId).reverse()];
+  const points: Record<string, number> = {};
+  ranking.forEach((id, i) => (points[id] = PING_PLACE_POINTS[i] ?? 0));
+  return { winner, points };
 }
 
 export function pingDeadline(s: GameState, r: PingRound, ctx: Ctx): void {
   if (r.step === "answer") return knockOut(s, r, r.turnTeamId, "time", ctx);
   // Snälltolkning: svar som ingen hann döma räknas som godkända.
   if (r.step === "judge" && r.pending) return accept(s, r, r.pending.teamId, r.pending.text, null, ctx);
-  const { winner, points } = pingResult(s, r);
-  endRound(s, "pingpong", winner ? { [winner]: points } : {}, ctx);
+  endRound(s, "pingpong", pingResult(s, r).points, ctx);
 }
 
 export function pingView(s: GameState, r: PingRound, bank: Bank): PingView {

@@ -33,7 +33,7 @@ export function startDuel(s: GameState, ctx: Ctx): void {
     kind: "duellen",
     questions,
     index: 0,
-    step: "question",
+    step: "ready",
     duel: 0,
     duels,
     lineup,
@@ -46,7 +46,7 @@ export function startDuel(s: GameState, ctx: Ctx): void {
     winner: null,
   };
   beginDuel(s.round);
-  s.deadline = ctx.now + ms(SECONDS.duelQuestion);
+  s.deadline = null;
 }
 
 function beginDuel(r: DuelRound): void {
@@ -58,6 +58,23 @@ function beginDuel(r: DuelRound): void {
   }
   r.asked = 0;
   r.duelWinner = undefined;
+  r.ready = [];
+}
+
+/** Duellanten har telefonen och är redo. När alla är redo börjar duellen (värden kan också starta den). */
+export function duelReady(s: GameState, playerId: string, ctx: Ctx): void {
+  const r = round(s);
+  if (r.step !== "ready") fail("Duellen har redan börjat.");
+  const teamId = player(s, playerId).teamId;
+  if (!teamId || r.duelists[teamId] !== playerId) fail("Det är bara duellanterna som trycker Redo.");
+  r.ready ??= [];
+  if (!r.ready.includes(teamId)) r.ready.push(teamId);
+  if (Object.keys(r.duelists).every((id) => r.ready!.includes(id))) startQuestion(s, r, ctx);
+}
+
+function startQuestion(s: GameState, r: DuelRound, ctx: Ctx): void {
+  r.step = "question";
+  s.deadline = ctx.now + ms(SECONDS.duelQuestion);
 }
 
 export function duelAnswer(s: GameState, playerId: string, option: number, ctx: Ctx): void {
@@ -93,6 +110,7 @@ function result(s: GameState, r: DuelRound): void {
 }
 
 export function duelDeadline(s: GameState, r: DuelRound, ctx: Ctx): void {
+  if (r.step === "ready") return startQuestion(s, r, ctx);
   if (r.step === "question") return result(s, r);
   if (r.step === "result") {
     const duelOver = r.duelWinner !== undefined;
@@ -101,16 +119,18 @@ export function duelDeadline(s: GameState, r: DuelRound, ctx: Ctx): void {
       s.deadline = null;
       return;
     }
-    if (duelOver) {
-      r.duel++;
-      beginDuel(r);
-    }
     r.index++;
     r.locked = [];
     r.winner = null;
-    r.step = "question";
-    s.deadline = ctx.now + ms(SECONDS.duelQuestion);
-    return;
+    if (duelOver) {
+      // Paus innan nästa duell: nya spelare tar telefonerna.
+      r.duel++;
+      beginDuel(r);
+      r.step = "ready";
+      s.deadline = null;
+      return;
+    }
+    return startQuestion(s, r, ctx);
   }
   const deltas: Record<string, number> = {};
   for (const [id, w] of Object.entries(r.wins)) if (w) deltas[id] = w * DUEL_POINTS;
@@ -129,9 +149,9 @@ export function duelView(s: GameState, r: DuelRound, bank: Bank): DuelView {
     step: r.step,
     index: r.index,
     total: r.questions.length,
-    question: q.question,
-    options: q.options,
-    correct: r.step === "question" ? undefined : q.correct,
+    question: r.step === "ready" ? "" : q.question,
+    options: r.step === "ready" ? [] : q.options,
+    correct: r.step === "question" || r.step === "ready" ? undefined : q.correct,
     duel: r.duel,
     duels: r.duels,
     duelists: r.duelists,
@@ -141,5 +161,6 @@ export function duelView(s: GameState, r: DuelRound, bank: Bank): DuelView {
     shared,
     locked: r.locked,
     winner: r.winner,
+    ready: r.ready ?? [],
   };
 }
