@@ -35,7 +35,8 @@ export function BidView({ ctx, r }: { ctx: Ctx; r: R }) {
 
   const answererName = (teamId: string) => {
     const id = r.answerer[teamId];
-    return id ? ctx.playerName(id) : null;
+    if (id) return ctx.playerName(id);
+    return r.answererNum[teamId] ? `spelare ${r.answererNum[teamId]}` : null;
   };
   const myTeamObj = view.teams.find((t) => t.id === myTeam);
   const phones = view.players.filter((p) => p.teamId === myTeam).length;
@@ -49,9 +50,48 @@ export function BidView({ ctx, r }: { ctx: Ctx; r: R }) {
       <p className="hint">
         Ämne {r.index + 1} av {r.total}
       </p>
-      <p className="question big-q" key={r.index}>
-        {r.topic}
-      </p>
+      {r.step !== "pick" && (
+        <p className="question big-q" key={r.index}>
+          {r.topic}
+        </p>
+      )}
+
+      {r.step === "pick" && (
+        <>
+          <p className="question big-q">Vem i laget ska svara?</p>
+          <p className="hint">Ämnet visas när alla lag har valt. Sedan bjuder någon annan i laget på hur många hen klarar.</p>
+          {myTeam && !r.picked.includes(myTeam) && (
+            <div className="options">
+              {phones >= 2
+                ? view.players
+                    .filter((p) => p.teamId === myTeam)
+                    .map((p) => (
+                      <button key={p.id} className="option" onClick={() => send({ type: "bidPick", playerId: p.id })}>
+                        {p.name}
+                        {p.id === me.id ? " (jag)" : ""}
+                      </button>
+                    ))
+                : Array.from({ length: myTeamObj?.size ?? 1 }, (_, i) => (
+                    <button key={i} className="option" onClick={() => send({ type: "bidPick", num: i + 1 })}>
+                      Spelare {i + 1}
+                    </button>
+                  ))}
+            </div>
+          )}
+          {myTeam && r.picked.includes(myTeam) && (
+            <p className="locked">
+              {answererName(myTeam) ? `${answererName(myTeam)} svarar för er.` : "Klart!"} Väntar på de andra lagen…
+            </p>
+          )}
+          <ul className="status-list">
+            {r.order.map((id) => (
+              <li key={id}>
+                <TeamDot color={ctx.teamColor(id)} /> {ctx.teamName(id)}: {r.picked.includes(id) ? "har valt ✓" : "väljer…"}
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
 
       {r.step === "bid" && (
         <>
@@ -75,7 +115,7 @@ export function BidView({ ctx, r }: { ctx: Ctx; r: R }) {
             <div className="bid-box">
               <p className="hint">
                 {sharedPhone
-                  ? "Spelare 2 bjuder: hur många tror du att spelare 1 klarar på 30 sekunder? Visa inte de andra lagen!"
+                  ? `Någon annan än ${answererName(myTeam!) ?? "den som svarar"} bjuder: hur många klarar hen på 30 sekunder? Visa inte de andra lagen!`
                   : answererName(myTeam)
                     ? `Hur många tror du att ${answererName(myTeam)} klarar på 30 sekunder?`
                     : "Hur många klarar du på 30 sekunder?"}

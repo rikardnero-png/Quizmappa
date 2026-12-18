@@ -524,8 +524,12 @@ export interface BidRound {
   kind: "budkrig";
   topics: string[];
   index: number;
-  /** "bid": alla lag bjuder samtidigt i hemlighet. "deliver": högsta budet säger svaren högt. */
-  step: "bid" | "deliver" | "result" | "done";
+  /** "pick": varje lag väljer vem som ska svara (ämnet är dolt). "bid": alla lag bjuder samtidigt i hemlighet. "deliver": högsta budet säger svaren högt. */
+  step: "pick" | "bid" | "deliver" | "result" | "done";
+  /** Lag som valt vem som svarar. */
+  picked?: string[];
+  /** Lag som delar telefon: vilken spelare (1-baserat) som svarar. */
+  answererNum?: Record<string, number>;
   order: string[];
   /** Dolda bud. */
   bids: Record<string, { bid: number; at: number }>;
@@ -652,6 +656,7 @@ export type Action =
   | { type: "scaleClueGiven" }
   | { type: "scaleGuess"; value: number }
   | { type: "scaleCounter"; dir: "higher" | "lower" }
+  | { type: "bidPick"; playerId?: string; num?: number }
   | { type: "bidRaise"; bid: number }
   | { type: "bidCount"; delta: 1 | -1 }
   | { type: "useBooster"; booster: BoosterType; target?: string }
@@ -761,6 +766,8 @@ export type BidView = {
   myBid?: number;
   high: BidRound["high"];
   answerer: Record<string, string | null>;
+  answererNum: Record<string, number>;
+  picked: string[];
   judge: string | null;
   count: number;
   success: boolean | null;

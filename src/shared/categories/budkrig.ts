@@ -1,4 +1,5 @@
 import { endRound, fail, ms, pick, player, SECONDS, teamIds, teamMembers, byId, type Ctx } from "../game";
+import { teamSize } from "./flocken";
 import type { Bank, BidRound, BidView, GameState } from "../types";
 
 export const BID_TOPICS = 3;
@@ -36,7 +37,7 @@ export function startBid(s: GameState, ctx: Ctx): void {
     kind: "budkrig",
     topics,
     index: 0,
-    step: "bid",
+    step: "pick",
     order: [],
     bids: {},
     high: null,
@@ -59,12 +60,47 @@ function beginTopic(s: GameState, r: BidRound, ctx: Ctx): void {
   r.firstAt = {};
   r.high = null;
   r.answerer = {};
-  for (const id of ids) r.answerer[id] = answererFor(s, id, r.index);
+  r.answererNum = {};
+  r.picked = [];
+  for (const id of ids) {
+    r.answerer[id] = answererFor(s, id, r.index);
+    // Ensam i laget: inget att välja.
+    if (teamSize(s, id) < 2) r.picked.push(id);
+    else if (teamMembers(s, id).length < 2) r.answererNum[id] = (r.index % teamSize(s, id)) + 1;
+  }
   r.judge = null;
   r.count = 0;
   r.success = null;
+  r.step = "pick";
+  s.deadline = ctx.now + ms(SECONDS.bidPick);
+  if (ids.every((id) => r.picked!.includes(id))) startBidding(s, r, ctx);
+}
+
+function startBidding(s: GameState, r: BidRound, ctx: Ctx): void {
   r.step = "bid";
   s.deadline = ctx.now + ms(SECONDS.bidTurn);
+}
+
+/** Laget väljer vem som ska svara innan ämnet visas. */
+export function bidPick(s: GameState, playerId: string, a: { playerId?: string; num?: number }, ctx: Ctx): void {
+  const r = round(s);
+  if (r.step !== "pick") fail("Det är inte dags att välja vem som svarar.");
+  const teamId = player(s, playerId).teamId;
+  if (!teamId) fail("Du är inte med i något lag.");
+  r.picked ??= [];
+  if (r.picked.includes(teamId)) fail("Ert lag har redan valt.");
+  const members = teamMembers(s, teamId);
+  if (members.length >= 2) {
+    if (!a.playerId || !members.some((m) => m.id === a.playerId)) fail("Välj någon i laget.");
+    r.answerer[teamId] = a.playerId;
+  } else {
+    const n = Number(a.num);
+    if (!Number.isInteger(n) || n < 1 || n > teamSize(s, teamId)) fail("Välj en spelare.");
+    r.answererNum ??= {};
+    r.answererNum[teamId] = n;
+  }
+  r.picked.push(teamId);
+  if (teamIds(s).every((id) => r.picked!.includes(id))) startBidding(s, r, ctx);
 }
 
 /** Lagen som bjuder just nu: alla, eller bara de som hade lika högsta bud. */
@@ -149,6 +185,8 @@ function result(s: GameState, r: BidRound, success: boolean): void {
 }
 
 export function bidDeadline(s: GameState, r: BidRound, ctx: Ctx): void {
+  // Tiden ute när lagen väljer: förvalet (turordning i laget) gäller.
+  if (r.step === "pick") return startBidding(s, r, ctx);
   if (r.step === "bid") return closeBidding(s, r, ctx);
   if (r.step === "deliver") return result(s, r, r.count >= r.high!.bid);
   if (r.step === "result") {
@@ -172,7 +210,7 @@ export function bidView(r: BidRound, myTeam: string | null, bank: Bank): BidView
     step: r.step,
     index: r.index,
     total: r.topics.length,
-    topic: byId(bank.bids, r.topics[r.index]).topic,
+    topic: r.step === "pick" ? "" : byId(bank.bids, r.topics[r.index]).topic,
     order: r.order,
     bidded: Object.keys(r.bids).filter((id) => !r.tied || r.tied.includes(id)),
     tied: r.tied,
@@ -181,6 +219,8 @@ export function bidView(r: BidRound, myTeam: string | null, bank: Bank): BidView
     myBid: myTeam ? r.bids[myTeam]?.bid : undefined,
     high: r.high,
     answerer: r.answerer,
+    answererNum: r.answererNum ?? {},
+    picked: r.picked ?? [],
     judge: r.judge,
     count: r.count,
     success: r.success,

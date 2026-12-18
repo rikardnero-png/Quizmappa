@@ -447,7 +447,14 @@ export function WorldMap({
     let pinchDist = 0;
 
     const down = (e: PointerEvent) => {
-      c.setPointerCapture?.(e.pointerId);
+      // Första fingret: släng eventuella gamla fingrar vars "släpp" aldrig kom fram.
+      // Annars kan ett kvarglömt finger göra att varje dragning tolkas som nyp (globen går inte att snurra).
+      if (e.isPrimary) pointers.clear();
+      try {
+        c.setPointerCapture?.(e.pointerId);
+      } catch {
+        // Vissa webbläsare vägrar fånga; det går bra ändå.
+      }
       pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
       cancelAnimationFrame(frame.current);
       if (pointers.size === 1) {
@@ -500,6 +507,14 @@ export function WorldMap({
         if (ll) onTapRef.current({ lon: ll[0], lat: ll[1] });
       }
     };
+    const lost = (e: PointerEvent) => {
+      if (!pointers.has(e.pointerId)) return;
+      pointers.delete(e.pointerId);
+      if (pointers.size === 0) {
+        moving.current = false;
+        requestDraw();
+      }
+    };
     const wheel = (e: WheelEvent) => {
       e.preventDefault();
       const v = view.current;
@@ -510,12 +525,14 @@ export function WorldMap({
     c.addEventListener("pointermove", move);
     c.addEventListener("pointerup", up);
     c.addEventListener("pointercancel", up);
+    c.addEventListener("lostpointercapture", lost);
     c.addEventListener("wheel", wheel, { passive: false });
     return () => {
       c.removeEventListener("pointerdown", down);
       c.removeEventListener("pointermove", move);
       c.removeEventListener("pointerup", up);
       c.removeEventListener("pointercancel", up);
+      c.removeEventListener("lostpointercapture", lost);
       c.removeEventListener("wheel", wheel);
     };
   }, [projection, requestDraw]);

@@ -557,6 +557,14 @@ describe("Budkrig", () => {
     const h = Harness.started();
     h.choose("budkrig");
     const r = () => h.s.round as BidRound;
+    // Först väljer laget vem som svarar; ämnet är dolt. Lag t2 är ensamt och behöver inte välja.
+    expect(r().step).toBe("pick");
+    expect((viewFor(h.s, "b1", bank, h.now).round as BidView).topic).toBe("");
+    expect(r().picked).toEqual(["t2"]);
+    expect(() => h.act("b1", { type: "bidPick", num: 1 })).toThrow();
+    h.act("a1", { type: "bidPick", playerId: "a2" });
+    expect(r().step).toBe("bid");
+    expect(r().answerer.t1).toBe("a2");
     // I lag t1 (två telefoner) svarar en spelare och den andra bjuder.
     const t1Answerer = r().answerer.t1!;
     expect(t1Answerer).toBeTruthy();
@@ -590,6 +598,8 @@ describe("Budkrig", () => {
     h.next();
     // Nästa ämne: bara t2 bjuder innan tiden går ut, och klarar sitt bud.
     expect(r().index).toBe(1);
+    h.wait(SECONDS.bidPick); // ingen väljer: förvalet gäller
+    expect(r().step).toBe("bid");
     h.act("b1", { type: "bidRaise", bid: 1 });
     h.wait(SECONDS.bidTurn);
     expect(r().step).toBe("deliver");
@@ -598,6 +608,7 @@ describe("Budkrig", () => {
     expect(r().success).toBe(true);
     expect(r().points).toEqual({ t1: 0, t2: 5 });
     h.next();
+    h.wait(SECONDS.bidPick);
     // Lika igen och ingen höjer (tiden går ut): den som bjöd först vinner.
     h.act("b1", { type: "bidRaise", bid: 3 });
     h.now += 1000;

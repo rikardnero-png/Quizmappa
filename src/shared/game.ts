@@ -7,7 +7,7 @@ import { flockAnswer, flockDeadline, flockView, startFlock, teamSize } from "./c
 import { startTen, tenAnswer, tenDeadline, tenStop, tenView } from "./categories/tiokampen";
 import { musicBuzz, musicDeadline, musicJudge, musicView, parseCustomLyrics, startMusic } from "./categories/musik";
 import { nearDeadline, nearPin, nearView, startNear } from "./categories/narmast";
-import { bidCount, bidDeadline, bidRaise, bidView, startBid } from "./categories/budkrig";
+import { bidCount, bidDeadline, bidPick, bidRaise, bidView, startBid } from "./categories/budkrig";
 import { scaleClueGiven, scaleCounter, scaleDeadline, scaleGuess, scaleView, startScale } from "./categories/skalan";
 import { sportAnswer, sportDeadline, sportNext, sportView, startSport } from "./categories/sport";
 import { pingAnswer, pingDeadline, pingJudge, pingView, startPing } from "./categories/pingpong";
@@ -70,6 +70,7 @@ export const SECONDS = {
   /** Gissa idrottaren: 30 sekunder per ledtråd, som Resan. */
   sportClue: 30,
   bidTurn: 45,
+  bidPick: 45,
   /** Leveransen i Budkrig är 30 sekunder, enligt reglerna. */
   bidDeliver: 30,
   /** Skalan: ledtråden sägs högt och laget diskuterar. */
@@ -311,6 +312,8 @@ function handle(s: GameState, playerId: string, a: Action, ctx: Ctx): void {
       return scaleGuess(s, playerId, a.value, ctx);
     case "scaleCounter":
       return scaleCounter(s, playerId, a.dir, ctx);
+    case "bidPick":
+      return bidPick(s, playerId, a, ctx);
     case "bidRaise":
       return bidRaise(s, playerId, a.bid, ctx);
     case "bidCount":
