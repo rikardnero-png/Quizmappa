@@ -630,6 +630,8 @@ describe("Ospelbara kategorier", () => {
     const cats = viewFor(h.s, "a1", bank, h.now).categories;
     expect(cats.find((c) => c.id === "flocken")!.blocked).toBeTruthy();
     expect(() => h.choose("flocken")).toThrow();
+    expect(cats.find((c) => c.id === "litar")!.blocked).toBeTruthy();
+    expect(() => h.choose("litar")).toThrow();
     // Med tre spelare (delad telefon räknas) går det.
     const h3 = Harness.started();
     expect(viewFor(h3.s, "a1", bank, h3.now).categories.find((c) => c.id === "flocken")!.blocked).toBeUndefined();

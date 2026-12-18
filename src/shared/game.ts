@@ -194,6 +194,10 @@ export function blockedReason(s: GameState, c: CategoryId): string | null {
     const players = teamIds(s).reduce((sum, id) => sum + teamSize(s, id), 0);
     if (players <= 2) return "Flocken behöver minst tre spelare, annars kan ingen flock bildas.";
   }
+  if (c === "litar") {
+    const players = teamIds(s).reduce((sum, id) => sum + teamSize(s, id), 0);
+    if (players <= 2) return "Litar ni på mig? behöver minst tre spelare.";
+  }
   if (c === "skalan" && teamIds(s).some((id) => teamSize(s, id) < 2)) {
     return "Skalan kräver minst två spelare i varje lag: en ger ledtråden och resten gissar.";
   }
