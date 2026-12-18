@@ -36,7 +36,7 @@ export function BidView({ ctx, r }: { ctx: Ctx; r: R }) {
   const answererName = (teamId: string) => {
     const id = r.answerer[teamId];
     if (id) return ctx.playerName(id);
-    return r.answererNum[teamId] ? `spelare ${r.answererNum[teamId]}` : null;
+    return r.answererNum[teamId] ? ctx.slotName(teamId, r.answererNum[teamId] - 1) : null;
   };
   const myTeamObj = view.teams.find((t) => t.id === myTeam);
   const phones = view.players.filter((p) => p.teamId === myTeam).length;
@@ -73,7 +73,7 @@ export function BidView({ ctx, r }: { ctx: Ctx; r: R }) {
                     ))
                 : Array.from({ length: myTeamObj?.size ?? 1 }, (_, i) => (
                     <button key={i} className="option" onClick={() => send({ type: "bidPick", num: i + 1 })}>
-                      Spelare {i + 1}
+                      {ctx.slotName(myTeam, i)}
                     </button>
                   ))}
             </div>

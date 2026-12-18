@@ -714,3 +714,25 @@ describe("Skalan", () => {
     expect(() => h.choose("skalan")).toThrow();
   });
 });
+
+describe("Namn i lag som delar telefon", () => {
+  it("högst fyra per lag, namn sparas och syns i Flocken", () => {
+    const h = new Harness();
+    h.act("a1", { type: "join", name: "Anna", create: true });
+    h.act("b1", { type: "join", name: "Bertil" });
+    expect(() => h.act("b1", { type: "setTeamSize", teamId: "t2", size: 5 })).toThrow();
+    h.act("b1", { type: "setTeamSize", teamId: "t2", size: 2 });
+    h.act("b1", { type: "setPlayerNames", teamId: "t2", names: ["Bertil", "Cecilia"] });
+    h.act("a1", { type: "start" });
+    h.choose("flocken");
+    h.act("b1", { type: "flockAnswer", option: 0 });
+    h.act("b1", { type: "flockAnswer", option: 1 });
+    h.act("a1", { type: "flockAnswer", option: 1 });
+    const v = viewFor(h.s, "a1", bank, h.now).round as any;
+    expect(v.result.voters.t2).toEqual([
+      { option: 0, name: "Bertil" },
+      { option: 1, name: "Cecilia" },
+    ]);
+    expect(v.result.voters.t1).toEqual([{ option: 1, name: "Anna" }]);
+  });
+});

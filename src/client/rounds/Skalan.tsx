@@ -76,7 +76,7 @@ export function ScaleView({ ctx, r }: { ctx: Ctx; r: R }) {
   const myTurn = myTeam === r.teamId;
   const iGive = r.giver === me.id;
   const shared = myTurn && r.giver === null;
-  const giverName = r.giver ? ctx.playerName(r.giver) : "Spelare 1";
+  const giverName = r.giver ? ctx.playerName(r.giver) : ctx.slotName(r.teamId, 0);
   const color = ctx.teamColor(r.teamId);
   const showTarget = r.step === "result" || iGive || (shared && peek);
 

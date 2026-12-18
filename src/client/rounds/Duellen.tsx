@@ -10,9 +10,9 @@ export function DuelView({ ctx, r }: { ctx: Ctx; r: R }) {
   const myShared = myTeam ? r.shared[myTeam] : undefined;
   const duelOver = r.duelWinner !== undefined;
   const name = (teamId: string) =>
-    r.shared[teamId] ? `${ctx.teamName(teamId)}s spelare ${r.shared[teamId].player}` : ctx.playerName(r.duelists[teamId]);
+    r.shared[teamId] ? ctx.slotName(teamId, r.shared[teamId].player - 1) : ctx.playerName(r.duelists[teamId]);
   const holder = (teamId: string) =>
-    r.shared[teamId] ? `spelare ${r.shared[teamId].player} av ${r.shared[teamId].of}` : ctx.playerName(r.duelists[teamId]);
+    r.shared[teamId] ? ctx.slotName(teamId, r.shared[teamId].player - 1) : ctx.playerName(r.duelists[teamId]);
 
   if (r.step === "ready") {
     const iReady = !!myTeam && r.ready.includes(myTeam);
@@ -37,7 +37,7 @@ export function DuelView({ ctx, r }: { ctx: Ctx; r: R }) {
           <>
             <p className="pass-phone">
               {myShared
-                ? `Ge telefonen till spelare ${myShared.player} i ert lag. Tryck Redo när hen har den.`
+                ? `Ge telefonen till ${ctx.slotName(myTeam!, myShared.player - 1)}. Tryck Redo när hen har den.`
                 : "Det är du som duellerar nu! Tryck Redo när du är beredd."}
             </p>
             <button className="primary big" onClick={() => send({ type: "duelReady" })}>
@@ -72,7 +72,7 @@ export function DuelView({ ctx, r }: { ctx: Ctx; r: R }) {
       {r.step === "question" &&
         (iDuel ? (
           <p className="duel-me">
-            🎯 {myShared ? `Spelare ${myShared.player} av ${myShared.of} i ert lag duellerar och håller telefonen` : "Du duellerar nu!"}
+            🎯 {myShared ? `${ctx.slotName(myTeam!, myShared.player - 1)} duellerar och håller telefonen` : "Du duellerar nu!"}
           </p>
         ) : (
           <p className="duel-watch">👀 Du tittar bara. {myTeam ? `${name(myTeam)} svarar för ert lag.` : ""}</p>

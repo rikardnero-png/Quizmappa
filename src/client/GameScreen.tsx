@@ -37,6 +37,8 @@ export interface Ctx {
   teamColor: (id: string) => string;
   captainName: (teamId: string) => string;
   playerName: (playerId: string) => string;
+  /** Namn på spelare nr i (0-baserat) i ett lag som delar telefon. */
+  slotName: (teamId: string, i: number) => string;
   amCaptainOf: (teamId: string) => boolean;
 }
 
@@ -74,6 +76,10 @@ export function GameScreen(props: Props) {
       return view.players.find((p) => p.id === cid)?.name ?? "kaptenen";
     },
     playerName: (id) => view.players.find((p) => p.id === id)?.name ?? "?",
+    slotName: (teamId, i) =>
+      view.teams.find((t) => t.id === teamId)?.names?.[i]?.trim() ||
+      view.players.filter((p) => p.teamId === teamId)[i]?.name ||
+      `Spelare ${i + 1}`,
     amCaptainOf: (teamId) => view.me?.teamId === teamId && !!view.me?.isCaptain,
   };
 
@@ -245,6 +251,7 @@ function Lobby({ ctx, onLeave }: { ctx: Ctx; onLeave: () => void }) {
                   <strong>{Math.max(t.size ?? 1, members.length, 1)}</strong>
                   <button
                     className="tiny"
+                    disabled={Math.max(t.size ?? 1, members.length, 1) >= 4}
                     onClick={() => send({ type: "setTeamSize", teamId: t.id, size: Math.max(t.size ?? 1, members.length, 1) + 1 })}
                   >
                     +
@@ -252,7 +259,10 @@ function Lobby({ ctx, onLeave }: { ctx: Ctx; onLeave: () => void }) {
                 </div>
               )}
               {members.length > 0 && members.length < Math.max(t.size ?? 1, 1) && (
-                <p className="hint small">Laget delar telefon</p>
+                <>
+                  <p className="hint small">Laget delar telefon. Skriv allas namn:</p>
+                  {(mine || me.isHost) && <PlayerNames team={t} members={members.map((m) => m.name)} send={send} />}
+                </>
               )}
               {!mine && members.length < 4 && (
                 <button className="secondary small" onClick={() => send({ type: "setTeam", teamId: t.id })}>
@@ -539,6 +549,30 @@ function CustomLyrics({ count, onSave }: { count: number; onSave: (text: string)
         </button>
       </div>
       {count > 0 && <p className="hint">{count} rader sparade. Spara en tom ruta för att ta bort dem.</p>}
+    </div>
+  );
+}
+
+/** Namnfält för alla i ett lag som delar telefon. Sparas när man lämnar fältet. */
+function PlayerNames({ team, members, send }: { team: View["teams"][number]; members: string[]; send: (a: Action) => void }) {
+  const size = Math.min(4, Math.max(team.size ?? 1, members.length, 1));
+  const initial = Array.from({ length: size }, (_, i) => team.names?.[i] ?? (i === 0 ? (members[0] ?? "") : ""));
+  const [names, setNames] = useState(initial);
+  useEffect(() => setNames(initial), [size, (team.names ?? []).join("|")]); // eslint-disable-line react-hooks/exhaustive-deps
+  const save = (next: string[]) => send({ type: "setPlayerNames", teamId: team.id, names: next });
+  return (
+    <div className="player-names">
+      {names.map((n, i) => (
+        <input
+          key={i}
+          value={n}
+          maxLength={20}
+          placeholder={`Spelare ${i + 1}`}
+          onChange={(e) => setNames(names.map((x, j) => (j === i ? e.target.value : x)))}
+          onBlur={() => save(names)}
+          autoComplete="off"
+        />
+      ))}
     </div>
   );
 }

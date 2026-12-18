@@ -42,7 +42,7 @@ export function FlockView({ ctx, r }: { ctx: Ctx; r: R }) {
         <>
           {sharing && !r.iAnswered && (
             <p className="pass-phone">
-              📱 Spelare {prog!.given + 1} av {prog!.needed} i laget svarar. Ingen annan får titta!
+              📱 {ctx.slotName(myTeam!, prog!.given)} svarar ({prog!.given + 1} av {prog!.needed} i laget). Ingen annan får titta!
             </p>
           )}
           {r.iAnswered ? (
@@ -84,9 +84,13 @@ export function FlockView({ ctx, r }: { ctx: Ctx; r: R }) {
                   </span>
                   <span className="bar">
                     {view.teams.map((t) =>
-                      Array.from({ length: r.result!.counts[t.id]?.[i] ?? 0 }, (_, k) => (
-                        <i key={`${t.id}-${k}`} style={{ background: t.color, width: `${100 / max}%` }} />
-                      )),
+                      (r.result!.voters?.[t.id] ?? [])
+                        .filter((v) => v.option === i)
+                        .map((v, k) => (
+                          <i key={`${t.id}-${k}`} style={{ background: t.color, width: `${100 / max}%` }} title={v.name}>
+                            {v.name.slice(0, 2)}
+                          </i>
+                        )),
                     )}
                   </span>
                   <strong>{total}</strong>

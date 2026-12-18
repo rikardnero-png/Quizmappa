@@ -284,6 +284,8 @@ export interface Team {
   score: number;
   /** Antal spelare i laget (sätts i lobbyn, viktigt när laget delar en telefon). */
   size?: number;
+  /** Namn på lagets spelare (för lag som delar telefon). */
+  names?: string[];
 }
 
 export type Phase = "lobby" | "choose" | "round" | "standings" | "final" | "tiebreak" | "finished";
@@ -469,6 +471,8 @@ export interface FlockRound {
   answers: Record<string, number[]>;
   /** Vilka telefoner som svarat (när alla har egen telefon). */
   answeredBy: string[];
+  /** Vem som gav varje svar (namn), i samma ordning som answers. */
+  answerNames?: Record<string, string[]>;
   points: Record<string, number>;
 }
 
@@ -650,6 +654,7 @@ export type Action =
   | { type: "musicJudge"; ok: boolean }
   | { type: "setCustomLyrics"; text: string }
   | { type: "setTeamSize"; teamId: string; size: number }
+  | { type: "setPlayerNames"; teamId: string; names: string[] }
   | { type: "flockAnswer"; option: number }
   | { type: "tenAnswer"; item: number; option: number }
   | { type: "tenStop" }
@@ -805,7 +810,7 @@ export type FlockView = {
   progress: Record<string, { given: number; needed: number }>;
   iAnswered: boolean;
   /** Efter frågan: antal svar per alternativ och lag, och vilka alternativ som var flocken. */
-  result?: { counts: Record<string, number[]>; flock: number[]; gained: Record<string, number> };
+  result?: { counts: Record<string, number[]>; flock: number[]; gained: Record<string, number>; voters?: Record<string, { option: number; name: string }[]> };
   points: Record<string, number>;
 };
 

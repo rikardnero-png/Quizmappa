@@ -1,4 +1,4 @@
-import { byId, endRound, fail, ms, pick, player, SECONDS, teamIds, teamMembers, type Ctx } from "../game";
+import { byId, endRound, slotName, fail, ms, pick, player, SECONDS, teamIds, teamMembers, type Ctx } from "../game";
 import type { Bank, FlockRound, FlockView, GameState } from "../types";
 
 export const FLOCK_QUESTIONS = 4;
@@ -42,6 +42,10 @@ export function flockAnswer(s: GameState, playerId: string, option: number, ctx:
   r.answers[teamId] ??= [];
   if (r.answers[teamId].length >= teamSize(s, teamId)) fail("Alla i ert lag har redan svarat.");
   if (!sharesPhone(s, teamId) && r.answeredBy.includes(playerId)) fail("Du har redan svarat.");
+  r.answerNames ??= {};
+  r.answerNames[teamId] ??= [];
+  const who = sharesPhone(s, teamId) ? slotName(s, teamId, r.answers[teamId].length) : player(s, playerId).name;
+  r.answerNames[teamId].push(who);
   r.answers[teamId].push(option);
   r.answeredBy.push(playerId);
   if (teamIds(s).every((id) => (r.answers[id]?.length ?? 0) >= teamSize(s, id))) result(s, r, ctx);
@@ -84,6 +88,7 @@ export function flockDeadline(s: GameState, r: FlockRound, ctx: Ctx): void {
     r.index++;
     for (const id of Object.keys(r.answers)) r.answers[id] = [];
     r.answeredBy = [];
+    r.answerNames = {};
     r.step = "answer";
     s.deadline = ctx.now + ms(SECONDS.flockAnswer);
     return;
@@ -107,7 +112,14 @@ export function flockView(s: GameState, r: FlockRound, playerId: string | null, 
     options: q.options,
     progress,
     iAnswered,
-    result: r.step !== "answer" ? flockScore(r, q.options.length) : undefined,
+    result: r.step !== "answer" ? { ...flockScore(r, q.options.length), voters: flockVoters(r) } : undefined,
     points: r.points,
   };
+}
+
+/** Vem som svarade vad, per lag (visas efter frågan). */
+function flockVoters(r: FlockRound): Record<string, { option: number; name: string }[]> {
+  const out: Record<string, { option: number; name: string }[]> = {};
+  for (const [id, a] of Object.entries(r.answers)) out[id] = a.map((option, i) => ({ option, name: r.answerNames?.[id]?.[i] ?? "" }));
+  return out;
 }

@@ -184,6 +184,12 @@ export function byId<T extends { id: string }>(items: T[], id: string): T {
   return items.find((i) => i.id === id) ?? fail(`Hittar inte fråga ${id}.`);
 }
 
+/** Namnet på spelare nr i (0-baserat) i laget: inskrivet namn, telefonens namn eller "Spelare N". */
+export function slotName(s: GameState, teamId: string, i: number): string {
+  const t = s.teams.find((x) => x.id === teamId);
+  return t?.names?.[i]?.trim() || teamMembers(s, teamId)[i]?.name || `Spelare ${i + 1}`;
+}
+
 export function teamIds(s: GameState): string[] {
   return s.teams.map((t) => t.id);
 }
@@ -296,8 +302,15 @@ function handle(s: GameState, playerId: string, a: Action, ctx: Ctx): void {
     case "setTeamSize": {
       if (s.phase !== "lobby") fail("Antal spelare kan bara ändras innan spelet startar.");
       if (me.teamId !== a.teamId && !isHost) fail("Du kan bara ändra ditt eget lag.");
-      if (!Number.isInteger(a.size) || a.size < 1 || a.size > 12) fail("Ogiltigt antal.");
+      if (!Number.isInteger(a.size) || a.size < 1 || a.size > MAX_PLAYERS_PER_TEAM) fail(`Högst ${MAX_PLAYERS_PER_TEAM} spelare per lag.`);
       team(s, a.teamId).size = a.size;
+      return;
+    }
+    case "setPlayerNames": {
+      if (s.phase !== "lobby") fail("Namnen kan bara ändras innan spelet startar.");
+      if (me.teamId !== a.teamId && !isHost) fail("Du kan bara ändra ditt eget lag.");
+      if (!Array.isArray(a.names)) fail("Ogiltiga namn.");
+      team(s, a.teamId).names = a.names.slice(0, MAX_PLAYERS_PER_TEAM).map((n) => String(n ?? "").trim().slice(0, 20));
       return;
     }
     case "flockAnswer":

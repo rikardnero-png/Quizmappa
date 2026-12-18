@@ -163,5 +163,357 @@
       "1517"
     ],
     "correct": 1
+  },
+  {
+    "id": "final-16",
+    "question": "Vilket är det enda däggdjuret som kan flyga på riktigt?",
+    "options": [
+      "Flygekorre",
+      "Fladdermus",
+      "Flygande lemur",
+      "Sockerglidare"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "final-17",
+    "question": "Vilket år grundades Stockholm enligt den första skriftliga källan?",
+    "options": [
+      "1187",
+      "1252",
+      "1323",
+      "1397"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "final-18",
+    "question": "Vilket land har världens högsta vattenfall, Angelfallet?",
+    "options": [
+      "Brasilien",
+      "Venezuela",
+      "Colombia",
+      "Peru"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "final-19",
+    "question": "Vad heter den längsta floden i Europa?",
+    "options": [
+      "Donau",
+      "Rhen",
+      "Volga",
+      "Dnepr"
+    ],
+    "correct": 2
+  },
+  {
+    "id": "final-20",
+    "question": "Vilket grundämne har atomnummer 1?",
+    "options": [
+      "Helium",
+      "Väte",
+      "Litium",
+      "Syre"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "final-21",
+    "question": "Vem var den förste att nå Sydpolen (1911)?",
+    "options": [
+      "Robert Scott",
+      "Roald Amundsen",
+      "Ernest Shackleton",
+      "Fridtjof Nansen"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "final-22",
+    "question": "Vilket år avskaffades dödsstraffet i Sverige i fredstid?",
+    "options": [
+      "1891",
+      "1921",
+      "1946",
+      "1973"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "final-23",
+    "question": "Vilket är världens minsta land till ytan?",
+    "options": [
+      "Monaco",
+      "San Marino",
+      "Vatikanstaten",
+      "Liechtenstein"
+    ],
+    "correct": 2
+  },
+  {
+    "id": "final-24",
+    "question": "Hur många ben har en vuxen människa ungefär?",
+    "options": [
+      "156",
+      "206",
+      "256",
+      "306"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "final-25",
+    "question": "Vilken kompositör blev döv men fortsatte att komponera?",
+    "options": [
+      "Mozart",
+      "Beethoven",
+      "Bach",
+      "Chopin"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "final-26",
+    "question": "Vad heter huvudstaden i Kazakstan (2026)?",
+    "options": [
+      "Almaty",
+      "Astana",
+      "Tasjkent",
+      "Bisjkek"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "final-27",
+    "question": "Vilken av dessa planeter roterar 'baklänges' (retrograd)?",
+    "options": [
+      "Mars",
+      "Venus",
+      "Jupiter",
+      "Merkurius"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "final-28",
+    "question": "Vilket land har flest pyramider?",
+    "options": [
+      "Egypten",
+      "Mexiko",
+      "Sudan",
+      "Peru"
+    ],
+    "correct": 2
+  },
+  {
+    "id": "final-29",
+    "question": "Hur lång är ett maratonlopp?",
+    "options": [
+      "40,000 km",
+      "42,195 km",
+      "43,500 km",
+      "41,195 km"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "final-30",
+    "question": "Vilken stad var Sveriges första med elektrisk gatubelysning (1885)?",
+    "options": [
+      "Stockholm",
+      "Göteborg",
+      "Härnösand",
+      "Norrköping"
+    ],
+    "correct": 2
+  },
+  {
+    "id": "final-31",
+    "question": "Vilket år invigdes Globen i Stockholm?",
+    "options": [
+      "1985",
+      "1989",
+      "1992",
+      "1995"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "final-32",
+    "question": "Vem målade taket i Sixtinska kapellet?",
+    "options": [
+      "Leonardo da Vinci",
+      "Rafael",
+      "Michelangelo",
+      "Donatello"
+    ],
+    "correct": 2
+  },
+  {
+    "id": "final-33",
+    "question": "Vad mäter Richterskalan?",
+    "options": [
+      "Vindstyrka",
+      "Jordbävningars styrka",
+      "Ljudnivå",
+      "Lufttryck"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "final-34",
+    "question": "Vilken gas utgör ungefär 21 procent av luften?",
+    "options": [
+      "Kväve",
+      "Syre",
+      "Argon",
+      "Koldioxid"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "final-35",
+    "question": "Vilket land vann det första fotbolls-VM 1930?",
+    "options": [
+      "Brasilien",
+      "Argentina",
+      "Uruguay",
+      "Italien"
+    ],
+    "correct": 2
+  },
+  {
+    "id": "final-36",
+    "question": "Vad heter världens djupaste sjö?",
+    "options": [
+      "Tanganyikasjön",
+      "Bajkalsjön",
+      "Kaspiska havet",
+      "Vänern"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "final-37",
+    "question": "Vilket år kröntes Gustav Vasa till kung (kröningen i Uppsala)?",
+    "options": [
+      "1523",
+      "1528",
+      "1544",
+      "1560"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "final-38",
+    "question": "Vilket ämne har kokpunkten 100 °C vid normalt lufttryck?",
+    "options": [
+      "Etanol",
+      "Vatten",
+      "Kvicksilver",
+      "Olja"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "final-39",
+    "question": "Vilken är den mest sålda bilmodellen genom tiderna?",
+    "options": [
+      "Volkswagen Bubbla",
+      "Toyota Corolla",
+      "Ford T",
+      "Volvo 240"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "final-40",
+    "question": "Hur många hörn har en kub?",
+    "options": [
+      "Sex",
+      "Åtta",
+      "Tio",
+      "Tolv"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "final-41",
+    "question": "Vilket land har formen av en lång smal remsa längs Sydamerikas västkust?",
+    "options": [
+      "Peru",
+      "Chile",
+      "Ecuador",
+      "Bolivia"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "final-42",
+    "question": "Vilken stad ligger på två kontinenter?",
+    "options": [
+      "Kairo",
+      "Istanbul",
+      "Moskva",
+      "Aten"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "final-43",
+    "question": "Vem skrev Utvandrarna?",
+    "options": [
+      "Vilhelm Moberg",
+      "Ivar Lo-Johansson",
+      "Pär Lagerkvist",
+      "Harry Martinson"
+    ],
+    "correct": 0
+  },
+  {
+    "id": "final-44",
+    "question": "Vilket år sköts John F. Kennedy?",
+    "options": [
+      "1961",
+      "1963",
+      "1965",
+      "1968"
+    ],
+    "correct": 1
+  },
+  {
+    "id": "final-45",
+    "question": "Vilken av dessa är ett primtal?",
+    "options": [
+      "21",
+      "27",
+      "29",
+      "33"
+    ],
+    "correct": 2
+  },
+  {
+    "id": "final-46",
+    "question": "Vad heter den del av hjärnan som styr balans och koordination?",
+    "options": [
+      "Lillhjärnan",
+      "Hjärnstammen",
+      "Pannloben",
+      "Hippocampus"
+    ],
+    "correct": 0
+  },
+  {
+    "id": "final-47",
+    "question": "Hur många år är ett sekel?",
+    "options": [
+      "10",
+      "50",
+      "100",
+      "1000"
+    ],
+    "correct": 2
   }
 ]
