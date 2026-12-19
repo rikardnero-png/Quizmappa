@@ -31,7 +31,11 @@ Regelutkastet finns i projektets SPELREGLER.md. Den här versionen är den förs
   - **Antal spelare per lag** anges i lobbyn; lag kan dela en telefon.
   - **Närmast vinner**: fem frågor med blandat städer och sevärdheter (foto som visas helt, tryck för helskärm), sedan en sista fråga med tre flaggor på en gång. Kaptenen snurrar en jordglob och sätter lagets nål (45 s per fråga). Närmast vinner varje fråga och får placeringspoäng (med N lag får närmast N, tvåan N−1 osv.); slutplaceringen efter de fem frågorna ger spelpoäng 6, 3, 1, 0 (lika delar den högre). I flaggfrågan väljer kaptenen en flagga i taget och sätter en nål per flagga; varje nål i rätt land ger 1 spelpoäng. Landsgränserna kommer från world-atlas (`src/content/flagshapes.json`, byggs med `scripts/flag-shapes.mjs`) och fotona från Wikimedia Commons med fotograf och licens.
 - Finalen Allt eller inget med hemliga satsningar och en flervalsfråga, och utslagsfråga (närmast vinner) vid oavgjort.
-- Återanslutning: tappar en mobil nätet kommer spelaren tillbaka till sin plats automatiskt.
+- Återanslutning: tappar en mobil nätet kommer spelaren tillbaka till sin plats automatiskt. Laddas sidan om (t.ex. efter skärmlås) går man direkt tillbaka in i spelet (sparas i 12 timmar). Kommer någon in mitt i spelet utan lag kan hen välja "Jag är …" bland frånkopplade spelare och ta över den platsen (byte av telefon), eller gå med i ett lag. Poängen ligger alltid kvar hos laget.
+- Ljud och vibration: tick de sista fem sekunderna, en signal när tiden är slut och en signal när det blir ens tur (kategorival, Topp 10, Ping-pong, Tiokampen, Skalan, Duellen, Budkrigets leverans). Ljudknapp 🔊/🔇 i lobbyn och överst. Vibration fungerar på Android men inte på iPhone.
+- Barnläge (värden slår på i lobbyn): lättare frågor från `src/content/barn.json` och bara kända platser, sevärdheter och flaggor i Närmast vinner (`"kids": true` i `narmast.json`). Resan, Topp 10, Musik och Sport är avstängda i barnläget.
+- Slutskärm med höjdpunkter: största poängrycket, tuffaste stunden, snabbaste rätta svaret i Hjärnsläppet, comeback, ledarbyten, jämnaste omgången och varje lags bästa kategori, plus poäng omgång för omgång.
+- Röster: efter spelet ger varje spelare tumme upp eller ner för kategorierna som spelades. Rösterna sparas för alla spel (i Durable Object `History`) och "Visa alla röster hittills" listar kategorierna från mest till minst omtyckt.
 
 Inte med än: boosters, Musikrundan, tv-läge, engelska.
 

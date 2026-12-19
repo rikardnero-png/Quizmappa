@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Confetti } from "../effects";
+import { CATEGORY_ICON, Confetti } from "../effects";
+import { CATEGORY_INFO, type CategoryId, type RoundLog, type View } from "../../shared/types";
 import { HostSkip, type Ctx } from "../GameScreen";
 import { TeamDot } from "./common";
 
@@ -175,6 +176,9 @@ export function FinishedView({ ctx }: { ctx: Ctx }) {
       {winners.length === 1 && sorted.length > 1 && sorted[0].score === sorted[1].score && (
         <p className="hint">Avgjort på utslagsfrågan.</p>
       )}
+      <Highlights ctx={ctx} />
+      <RoundTable ctx={ctx} />
+      <Votes ctx={ctx} />
       {view.me!.isHost ? (
         <button className="primary big" onClick={() => send({ type: "newGame" })}>
           Spela igen med samma lag
@@ -184,4 +188,203 @@ export function FinishedView({ ctx }: { ctx: Ctx }) {
       )}
     </section>
   );
+}
+
+function catName(c: RoundLog["category"]): string {
+  return c === "final" ? "finalen" : CATEGORY_INFO[c].name;
+}
+
+function signed(n: number): string {
+  return n > 0 ? `+${n}` : String(n);
+}
+
+interface Highlight {
+  icon: string;
+  title: string;
+  text: string;
+  color?: string;
+}
+
+/** Höjdpunkter ur poänghistoriken. */
+export function highlights(view: Pick<View, "teams" | "log" | "fastest" | "winners">, teamName: (id: string) => string): Highlight[] {
+  const log = view.log ?? [];
+  const ids = view.teams.map((t) => t.id);
+  const color = (id: string) => view.teams.find((t) => t.id === id)?.color;
+  const out: Highlight[] = [];
+  if (!log.length) return out;
+
+  // Största och tuffaste enskilda omgången.
+  let best: { id: string; n: number; c: RoundLog["category"] } | null = null;
+  let worst: { id: string; n: number; c: RoundLog["category"] } | null = null;
+  for (const l of log)
+    for (const id of ids) {
+      const n = l.deltas[id] ?? 0;
+      if (!best || n > best.n) best = { id, n, c: l.category };
+      if (!worst || n < worst.n) worst = { id, n, c: l.category };
+    }
+  if (best && best.n > 0)
+    out.push({ icon: "🚀", title: "Största poängrycket", text: `${teamName(best.id)} tog ${signed(best.n)} i ${catName(best.c)}`, color: color(best.id) });
+  if (worst && worst.n < 0)
+    out.push({ icon: "💥", title: "Tuffaste stunden", text: `${teamName(worst.id)} fick ${worst.n} i ${catName(worst.c)}`, color: color(worst.id) });
+
+  if (view.fastest)
+    out.push({
+      icon: "⚡",
+      title: "Snabbaste svaret",
+      text: `${teamName(view.fastest.teamId)} svarade rätt på ${(view.fastest.ms / 1000).toFixed(1).replace(".", ",")} s i Hjärnsläppet`,
+      color: color(view.fastest.teamId),
+    });
+
+  // Ledarbyten och comeback, utifrån ställningen efter varje omgång.
+  const totals: Record<string, number> = Object.fromEntries(ids.map((id) => [id, 0]));
+  let leader: string | null = null;
+  let changes = 0;
+  const wasLast = new Set<string>();
+  for (const l of log) {
+    for (const id of ids) totals[id] += l.deltas[id] ?? 0;
+    const max = Math.max(...ids.map((id) => totals[id]));
+    const min = Math.min(...ids.map((id) => totals[id]));
+    const tops = ids.filter((id) => totals[id] === max);
+    if (tops.length === 1 && tops[0] !== leader) {
+      if (leader !== null) changes++;
+      leader = tops[0];
+    }
+    if (max > min) ids.filter((id) => totals[id] === min).forEach((id) => wasLast.add(id));
+  }
+  const winner = view.winners?.length === 1 ? view.winners[0] : null;
+  if (winner && wasLast.has(winner) && ids.length > 1)
+    out.push({ icon: "🔥", title: "Comeback", text: `${teamName(winner)} låg sist en gång men vann ändå!`, color: color(winner) });
+  if (changes > 0) out.push({ icon: "🔄", title: "Ledarbyten", text: `Ledningen bytte ägare ${changes} ${changes === 1 ? "gång" : "gånger"}.` });
+
+  // Jämnaste omgången (minst skillnad, där någon fick poäng).
+  let tight: { c: RoundLog["category"]; spread: number } | null = null;
+  for (const l of log) {
+    const ns = ids.map((id) => l.deltas[id] ?? 0);
+    if (!ns.some((n) => n !== 0)) continue;
+    const spread = Math.max(...ns) - Math.min(...ns);
+    if (!tight || spread < tight.spread) tight = { c: l.category, spread };
+  }
+  if (tight && tight.spread <= 1 && ids.length > 1)
+    out.push({ icon: "🤝", title: "Jämnaste omgången", text: `${catName(tight.c)[0].toUpperCase()}${catName(tight.c).slice(1)}: bara ${tight.spread === 0 ? "lika" : "1 poäng skilde"}.` });
+
+  // Varje lags bästa kategori.
+  for (const id of ids) {
+    let top: { n: number; c: RoundLog["category"] } | null = null;
+    for (const l of log) if (l.category !== "final" && (!top || (l.deltas[id] ?? 0) > top.n)) top = { n: l.deltas[id] ?? 0, c: l.category };
+    if (top && top.n > 0) out.push({ icon: "⭐", title: `${possessive(teamName(id))} bästa`, text: `${catName(top.c)} (${signed(top.n)})`, color: color(id) });
+  }
+  return out;
+}
+
+function Highlights({ ctx }: { ctx: Ctx }) {
+  const list = highlights(ctx.view, ctx.teamName);
+  if (!list.length) return null;
+  return (
+    <div className="highlights">
+      <h3>Höjdpunkter</h3>
+      {list.map((h, i) => (
+        <div key={i} className="highlight" style={{ borderColor: h.color ?? "rgba(255,255,255,.25)", animationDelay: `${0.3 + i * 0.15}s` }}>
+          <span className="highlight-icon">{h.icon}</span>
+          <div>
+            <strong>{h.title}</strong>
+            <p>{h.text}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/** Poäng per omgång, en rad per kategori. */
+function RoundTable({ ctx }: { ctx: Ctx }) {
+  const { view } = ctx;
+  const log = view.log ?? [];
+  if (!log.length) return null;
+  return (
+    <details className="round-table">
+      <summary>Poäng omgång för omgång</summary>
+      <table>
+        <thead>
+          <tr>
+            <th />
+            {view.teams.map((t) => (
+              <th key={t.id} style={{ color: t.color }}>
+                {t.name}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {log.map((l, i) => (
+            <tr key={i}>
+              <td>
+                {l.category === "final" ? "🏁" : CATEGORY_ICON[l.category]} {l.category === "final" ? "Finalen" : CATEGORY_INFO[l.category].name}
+              </td>
+              {view.teams.map((t) => (
+                <td key={t.id} className={(l.deltas[t.id] ?? 0) < 0 ? "neg" : ""}>
+                  {signed(l.deltas[t.id] ?? 0)}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </details>
+  );
+}
+
+/** Tumme upp eller ner för kategorierna som spelades. Rösterna sparas från alla spel. */
+function Votes({ ctx }: { ctx: Ctx }) {
+  const { view, send } = ctx;
+  const played = [...new Set((view.log ?? []).flatMap((l) => (l.category === "final" ? [] : [l.category])))] as CategoryId[];
+  const [all, setAll] = useState(false);
+  if (!played.length) return null;
+  const totals = view.voteTotals ?? {};
+  const mine = view.myVotes ?? {};
+  const ranked = (Object.keys(CATEGORY_INFO) as CategoryId[])
+    .map((c) => ({ c, up: totals[c]?.up ?? 0, down: totals[c]?.down ?? 0 }))
+    .sort((a, b) => b.up - b.down - (a.up - a.down) || b.up - a.up);
+  return (
+    <div className="votes">
+      <h3>Vad tyckte du om kategorierna?</h3>
+      <p className="hint small">Rösterna sparas från alla spel, så att det syns vilka kategorier som är roligast.</p>
+      <ul>
+        {played.map((c) => (
+          <li key={c}>
+            <span className="vote-name">
+              {CATEGORY_ICON[c]} {CATEGORY_INFO[c].name}
+            </span>
+            <button className={`vote ${mine[c] === 1 ? "on up" : ""}`} onClick={() => send({ type: "voteCategory", category: c, vote: mine[c] === 1 ? 0 : 1 })} aria-label="Tumme upp">
+              👍
+            </button>
+            <button className={`vote ${mine[c] === -1 ? "on down" : ""}`} onClick={() => send({ type: "voteCategory", category: c, vote: mine[c] === -1 ? 0 : -1 })} aria-label="Tumme ner">
+              👎
+            </button>
+          </li>
+        ))}
+      </ul>
+      <button className="link" onClick={() => setAll(!all)}>
+        {all ? "Dölj alla röster" : "Visa alla röster hittills"}
+      </button>
+      {all && (
+        <ol className="vote-totals">
+          {ranked.map(({ c, up, down }) => (
+            <li key={c}>
+              <span>
+                {CATEGORY_ICON[c]} {CATEGORY_INFO[c].name}
+              </span>
+              <span>
+                👍 {up} · 👎 {down}
+              </span>
+            </li>
+          ))}
+        </ol>
+      )}
+    </div>
+  );
+}
+
+/** "Röda laget" → "Röda lagets", "Mats" → "Mats". */
+function possessive(name: string): string {
+  return /[sxz]$/i.test(name) ? name : `${name}s`;
 }

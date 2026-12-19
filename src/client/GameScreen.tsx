@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import QRCode from "qrcode";
 import type { Action, CategoryId, View } from "../shared/types";
-import { useCountdown, useGame } from "./useGame";
+import { adoptPlayerId, useCountdown, useGame } from "./useGame";
+import { clearSession } from "./session";
+import { useMuted, useTimerSounds, useTurnSound } from "./sound";
 import { ResanView } from "./rounds/Resan";
 import { Topp10View } from "./rounds/Topp10";
 import { TidslinjenView } from "./rounds/Tidslinjen";
@@ -45,6 +47,10 @@ export interface Ctx {
 export function GameScreen(props: Props) {
   const game = useGame(props.code, props.name, props.create, props.onCodeTaken);
   const { view, status, error } = game;
+  useTurnSound(view);
+  useEffect(() => {
+    if (status === "notFound") clearSession();
+  }, [status]);
 
   if (status === "notFound") {
     return (
@@ -94,7 +100,7 @@ export function GameScreen(props: Props) {
           <Timer deadline={view.deadline} clockOffset={game.clockOffset} />
           <main className="stage">
             <div className="screen-in" key={`${view.phase}-${view.roundNo}`}>
-              <Phase ctx={ctx} />
+              {view.me.teamId || view.phase === "finished" ? <Phase ctx={ctx} /> : <LateJoin ctx={ctx} />}
             </div>
           </main>
           {view.phase === "round" && view.round && (
@@ -166,6 +172,50 @@ function Phase({ ctx }: { ctx: Ctx }) {
   }
 }
 
+/**
+ * Någon som kommer in mitt i spelet utan lag: antingen tar man tillbaka sin plats
+ * (bytt eller laddat om telefonen) eller går med i ett lag. Poängen ligger kvar hos laget.
+ */
+function LateJoin({ ctx }: { ctx: Ctx }) {
+  const { view, send } = ctx;
+  const me = view.me!;
+  const away = view.players.filter((p) => p.teamId && !p.connected);
+  return (
+    <section>
+      <h2 className="title">Spelet är igång</h2>
+      {away.length > 0 && (
+        <>
+          <p className="hint">Har du tappat anslutningen eller bytt telefon? Välj vem du är, så får du tillbaka din plats.</p>
+          <div className="late-seats">
+            {away.map((p) => (
+              <button
+                key={p.id}
+                className="secondary big"
+                style={{ borderColor: ctx.teamColor(p.teamId!) }}
+                onClick={() => {
+                  send({ type: "leaveGame" });
+                  adoptPlayerId(p.id);
+                  setTimeout(() => location.reload(), 300);
+                }}
+              >
+                Jag är {p.name} ({ctx.teamName(p.teamId!)})
+              </button>
+            ))}
+          </div>
+        </>
+      )}
+      <p className="hint">{away.length ? "Eller gå med i ett lag:" : `Hej ${me.name}! Välj ett lag att spela med:`}</p>
+      <div className="late-seats">
+        {view.teams.map((t) => (
+          <button key={t.id} className="primary big" style={{ background: t.color }} onClick={() => send({ type: "setTeam", teamId: t.id })}>
+            Gå med i {t.name}
+          </button>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 // ---------- Lobby ----------
 
 function Lobby({ ctx, onLeave }: { ctx: Ctx; onLeave: () => void }) {
@@ -184,6 +234,9 @@ function Lobby({ ctx, onLeave }: { ctx: Ctx; onLeave: () => void }) {
 
   return (
     <main className="lobby">
+      <div className="lobby-sound">
+        <MuteButton />
+      </div>
       <div className="code-box">
         <span>Spelkod</span>
         <strong>{view.code}</strong>
@@ -293,6 +346,13 @@ function Lobby({ ctx, onLeave }: { ctx: Ctx; onLeave: () => void }) {
               </button>
             ))}
           </div>
+          <label className="kids-toggle">
+            <input type="checkbox" checked={!!view.settings.kids} onChange={(e) => send({ type: "setKids", kids: e.target.checked })} />
+            <span>
+              <strong>🧸 Barnläge</strong>
+              <small>Lättare frågor. Resan, Topp 10, Musik och Sport är avstängda.</small>
+            </span>
+          </label>
           <CustomLyrics count={view.customLyrics ?? 0} onSave={(text) => send({ type: "setCustomLyrics", text })} />
           <button className="primary big" disabled={filledTeams < 2} onClick={() => send({ type: "start" })}>
             Starta spelet
@@ -300,7 +360,10 @@ function Lobby({ ctx, onLeave }: { ctx: Ctx; onLeave: () => void }) {
           {filledTeams < 2 && <p className="hint">Det behövs minst två lag med spelare.</p>}
         </div>
       ) : (
-        <p className="waiting">Väntar på att värden startar spelet…</p>
+        <>
+          {view.settings.kids && <p className="kids-on">🧸 Barnläge: lättare frågor</p>}
+          <p className="waiting">Väntar på att värden startar spelet…</p>
+        </>
       )}
       <p className="hint">Spela individuellt? Lägg en person i varje lag (upp till fyra).</p>
       <button className="link" onClick={onLeave}>
@@ -327,7 +390,10 @@ function TopBar({ ctx, onLeave }: { ctx: Ctx; onLeave: () => void }) {
       <button className="back-btn" onClick={() => setMenu(true)} aria-label="Tillbaka">
         ‹ Tillbaka
       </button>
-      <span className="round-label">{label}</span>
+      <span className="round-label">
+        {label}
+        <MuteButton />
+      </span>
       {me.teamId && (
         <span className="me" style={{ background: ctx.teamColor(me.teamId) }}>
           {me.name}
@@ -367,8 +433,18 @@ function TopBar({ ctx, onLeave }: { ctx: Ctx; onLeave: () => void }) {
   );
 }
 
+function MuteButton() {
+  const [muted, toggle] = useMuted();
+  return (
+    <button className="mute-btn" onClick={toggle} aria-label={muted ? "Slå på ljud" : "Stäng av ljud"}>
+      {muted ? "🔇" : "🔊"}
+    </button>
+  );
+}
+
 function Timer({ deadline, clockOffset }: { deadline: number | null; clockOffset: number }) {
   const left = useCountdown(deadline, clockOffset);
+  useTimerSounds(left, deadline);
   const total = useRef<{ deadline: number | null; seconds: number }>({ deadline: null, seconds: 1 });
   if (deadline !== total.current.deadline && left !== null) {
     total.current = { deadline, seconds: Math.max(left, 1) };

@@ -5,6 +5,11 @@ import type { Action, ServerMessage, View } from "../shared/types";
 const ID_KEY = "quizmappa-spelare";
 const CODE_LETTERS = "ABCDEFGHJKLMNPQRSTUVWXYZ";
 
+/** Tar över en annan spelares plats (t.ex. efter byte av telefon). */
+export function adoptPlayerId(id: string) {
+  localStorage.setItem(ID_KEY, id);
+}
+
 export function playerId(): string {
   let id = localStorage.getItem(ID_KEY);
   if (!id) {
@@ -66,7 +71,17 @@ export function useGame(code: string, name: string, create: boolean, onCodeTaken
         else setError(msg.message);
       }
     });
-    return () => socket.close();
+    // Mobilen kan ha sovit med en död anslutning: anslut direkt när sidan syns igen.
+    const wake = () => {
+      if (document.visibilityState === "visible" && socket.readyState !== WebSocket.OPEN) socket.reconnect();
+    };
+    document.addEventListener("visibilitychange", wake);
+    window.addEventListener("online", wake);
+    return () => {
+      document.removeEventListener("visibilitychange", wake);
+      window.removeEventListener("online", wake);
+      socket.close();
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [code]);
 

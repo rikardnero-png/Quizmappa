@@ -1,8 +1,8 @@
 import { DurableObject } from "cloudflare:workers";
 import { routePartykitRequest, Server, type Connection } from "partyserver";
-import { bank } from "../shared/bank";
+import { bankFor } from "../shared/bank";
 import { applyAction, createGame, GameError, tick, viewFor, type Ctx } from "../shared/game";
-import type { Action, GameState, ServerMessage } from "../shared/types";
+import type { Action, GameState, ServerMessage, View } from "../shared/types";
 
 interface Env {
   Game: DurableObjectNamespace<Game>;
@@ -20,12 +20,35 @@ export class History extends DurableObject<Env> {
   async recent(): Promise<Record<string, number>> {
     return this.played();
   }
+  /** Röster på kategorierna: en per spelare, kategori och spel. */
+  async vote(key: string, value: number): Promise<Record<string, { up: number; down: number }>> {
+    const votes = (await this.ctx.storage.get<Record<string, number>>("votes")) ?? {};
+    if (value === 1 || value === -1) votes[key] = value;
+    else delete votes[key];
+    await this.ctx.storage.put("votes", votes);
+    return tally(votes);
+  }
+  async voteTotals(): Promise<Record<string, { up: number; down: number }>> {
+    return tally((await this.ctx.storage.get<Record<string, number>>("votes")) ?? {});
+  }
   async add(ids: string[], at: number): Promise<void> {
     if (!ids.length) return;
     const played = await this.played();
     for (const id of ids) played[id] = at;
     await this.ctx.storage.put("played", played);
   }
+}
+
+/** Räknar ihop röster per kategori (nyckeln slutar på ":kategori"). */
+function tally(votes: Record<string, number>): Record<string, { up: number; down: number }> {
+  const out: Record<string, { up: number; down: number }> = {};
+  for (const [key, v] of Object.entries(votes)) {
+    const cat = key.slice(key.lastIndexOf(":") + 1);
+    out[cat] ??= { up: 0, down: 0 };
+    if (v > 0) out[cat].up++;
+    else out[cat].down++;
+  }
+  return out;
 }
 
 /** Hur länge spelrummet återanvänder sin kopia av historiken. */
@@ -40,6 +63,7 @@ export class Game extends Server<Env> {
   state: GameState | null = null;
   private recent: Record<string, number> = {};
   private recentAt = 0;
+  private voteTotals: View["voteTotals"] = undefined;
 
   async onStart() {
     this.state = (await this.ctx.storage.get<GameState>(STORAGE_KEY)) ?? null;
@@ -74,18 +98,39 @@ export class Game extends Server<Env> {
   }
 
   private ctxNow(): Ctx {
-    return { now: Date.now(), rand: Math.random, bank, recent: this.recent };
+    return { now: Date.now(), rand: Math.random, bank: bankFor(this.state), recent: this.recent };
   }
 
   private send(conn: Connection, msg: ServerMessage) {
     conn.send(JSON.stringify(msg));
   }
 
+  private viewFor(playerId: string, now: number): View {
+    const view = viewFor(this.state!, playerId, bankFor(this.state), now);
+    if (this.state!.phase === "finished") view.voteTotals = this.voteTotals ?? {};
+    return view;
+  }
+
   private broadcastState() {
     if (!this.state) return;
     const now = Date.now();
     for (const conn of this.getConnections()) {
-      this.send(conn, { type: "state", view: viewFor(this.state, conn.id, bank, now) });
+      this.send(conn, { type: "state", view: this.viewFor(conn.id, now) });
+    }
+  }
+
+  /** Hämtar eller uppdaterar rösterna från alla spel (fel här får aldrig stoppa spelet). */
+  private async syncVotes(action: Action | null, playerId: string) {
+    if (this.state?.phase !== "finished") return;
+    try {
+      if (action?.type === "voteCategory") {
+        const key = `${this.state.code}-${this.state.startedAt ?? 0}:${playerId}:${action.category}`;
+        this.voteTotals = await this.history().vote(key, action.vote);
+      } else if (!this.voteTotals) {
+        this.voteTotals = await this.history().voteTotals();
+      }
+    } catch {
+      // Spela vidare utan röstsiffror.
     }
   }
 
@@ -109,7 +154,8 @@ export class Game extends Server<Env> {
       await this.save();
       this.broadcastState();
     } else {
-      this.send(conn, { type: "state", view: viewFor(this.state, conn.id, bank, Date.now()) });
+      await this.syncVotes(null, conn.id);
+      this.send(conn, { type: "state", view: this.viewFor(conn.id, Date.now()) });
     }
   }
 
@@ -142,6 +188,8 @@ export class Game extends Server<Env> {
       throw e;
     }
     await this.saveRecent(Math.min(before, this.state.used.length));
+    if (this.state.phase !== "finished") this.voteTotals = undefined;
+    await this.syncVotes(action, conn.id);
     await this.save();
     this.broadcastState();
   }
@@ -167,6 +215,7 @@ export class Game extends Server<Env> {
     const before = this.state.used.length;
     this.state = tick(this.state, this.ctxNow());
     await this.saveRecent(Math.min(before, this.state.used.length));
+    await this.syncVotes(null, "");
     await this.save();
     this.broadcastState();
   }
@@ -177,6 +226,7 @@ export class Game extends Server<Env> {
  * innehåller resmålets namn) inte syns i mobilen.
  */
 async function tripImage(id: string): Promise<Response> {
+  const bank = bankFor(null);
   const trip = bank.trips.find((t) => t.id === id) ?? bank.places.find((p) => p.id === id);
   if (!trip?.image) return new Response("Hittades inte", { status: 404 });
   const res = await fetch(trip.image.url, {

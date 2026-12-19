@@ -205,7 +205,11 @@ function availableCategories(s: GameState): CategoryId[] {
 }
 
 /** Kategorier som inte går att spela med just det här sällskapet. */
+/** Kategorier som inte finns i barnläget (för svåra eller utan barnfrågor). */
+export const KIDS_BLOCKED: CategoryId[] = ["resan", "topp10", "musik", "sport"];
+
 export function blockedReason(s: GameState, c: CategoryId): string | null {
+  if (s.settings.kids && KIDS_BLOCKED.includes(c)) return "Den här kategorin finns inte i barnläget.";
   if (c === "flocken") {
     const players = teamIds(s).reduce((sum, id) => sum + teamSize(s, id), 0);
     if (players <= 2) return "Flocken behöver minst tre spelare, annars kan ingen flock bildas.";
@@ -236,6 +240,26 @@ function handle(s: GameState, playerId: string, a: Action, ctx: Ctx): void {
   const isHost = s.hostId === playerId;
 
   switch (a.type) {
+    case "leaveGame": {
+      if (me.teamId && s.phase !== "lobby") fail("Du är med i ett lag.");
+      s.players = s.players.filter((p) => p.id !== playerId);
+      if (s.hostId === playerId) s.hostId = s.players[0]?.id ?? null;
+      return;
+    }
+    case "setKids": {
+      if (!isHost) fail("Bara värden kan ändra det.");
+      if (s.phase !== "lobby") fail("Spelet har redan startat.");
+      s.settings.kids = !!a.kids;
+      return;
+    }
+    case "voteCategory": {
+      if (s.phase !== "finished") fail("Man röstar när spelet är slut.");
+      if (!(s.log ?? []).some((l) => l.category === a.category)) fail("Den kategorin spelades inte.");
+      const mine = ((s.votes ??= {})[playerId] ??= {});
+      if (a.vote === 1 || a.vote === -1) mine[a.category] = a.vote;
+      else delete mine[a.category];
+      return;
+    }
     case "setTeam": {
       if (s.phase !== "lobby" && me.teamId) fail("Du kan bara byta lag innan spelet startar.");
       team(s, a.teamId);
@@ -382,6 +406,9 @@ function handle(s: GameState, playerId: string, a: Action, ctx: Ctx): void {
         final: null,
         tiebreak: null,
         winners: null,
+        log: [],
+        fastest: null,
+        votes: {},
       } satisfies Partial<GameState>);
       return;
     }
@@ -418,6 +445,10 @@ function start(s: GameState, isHost: boolean, ctx: Ctx): void {
   for (const p of s.players) if (!p.teamId) p.teamId = filled[0].id;
   s.teams = filled;
   s.roundNo = 1;
+  s.startedAt = ctx.now;
+  s.log = [];
+  s.fastest = null;
+  s.votes = {};
   s.chooserIndex = Math.floor(ctx.rand() * s.teams.length);
   beginChoose(s, ctx);
 }
@@ -487,10 +518,24 @@ function startRound(s: GameState, category: CategoryId, ctx: Ctx): void {
   }
 }
 
+/** Sparar det snabbaste rätta svaret i Hjärnsläppet till slutskärmen. */
+function noteFastest(s: GameState, r: BrainRound, bank: Bank): void {
+  r.questions.forEach((qid, i) => {
+    const q = byId(bank.brain, qid);
+    for (const [teamId, times] of Object.entries(r.times ?? {})) {
+      const ms = times[i];
+      if (ms == null || r.answers[teamId]?.[i] !== q.correct) continue;
+      if (!s.fastest || ms < s.fastest.ms) s.fastest = { teamId, ms };
+    }
+  });
+}
+
 export function endRound(s: GameState, category: CategoryId, raw: Record<string, number>, ctx: Ctx): void {
+  if (s.round?.kind === "hjarnslappet") noteFastest(s, s.round, ctx.bank);
   const { deltas, notes } = applyBoosters(s, raw);
   for (const t of s.teams) t.score += deltas[t.id] ?? 0;
   s.lastRoundResult = { category, deltas, notes };
+  (s.log ??= []).push({ category, deltas });
   s.round = null;
   s.phase = "standings";
   s.deadline = null;
@@ -912,6 +957,7 @@ function finalReveal(s: GameState, ctx: Ctx): void {
     f.deltas[t.id] = delta;
     t.score += delta;
   }
+  (s.log ??= []).push({ category: "final", deltas: { ...f.deltas } });
   f.step = "reveal";
   s.deadline = null;
 }
@@ -1109,6 +1155,9 @@ export function viewFor(s: GameState, playerId: string | null, bank: Bank, now: 
     final: finalView(s, myTeam, bank),
     tiebreak: tiebreakView(s, myTeam, bank),
     winners: s.winners,
+    log: s.phase === "finished" ? s.log : undefined,
+    fastest: s.phase === "finished" ? (s.fastest ?? null) : undefined,
+    myVotes: s.phase === "finished" && playerId ? (s.votes?.[playerId] ?? {}) : undefined,
   };
 }
 

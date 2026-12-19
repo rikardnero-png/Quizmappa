@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { bank } from "../shared/bank";
-import { createGame, isCorrectPlacement, pick, SECONDS, viewFor } from "../shared/game";
-import type { ResanRound, TimelineRound, Topp10Round } from "../shared/types";
+import { bank, kidsBank } from "../shared/bank";
+import { createGame, isCorrectPlacement, KIDS_BLOCKED, pick, SECONDS, viewFor } from "../shared/game";
+import type { CategoryId, ResanRound, TimelineRound, Topp10Round } from "../shared/types";
 import { Harness } from "./harness";
 
 describe("textmatchning via spel", () => {
@@ -362,5 +362,87 @@ describe("Nyligen spelade frågor", () => {
     const ctx2 = { ...h.ctx(), recent: { x1: 5, x2: 3, x3: 9 } };
     h.s.used = [];
     expect(pick(items, h.s, ctx2).id).toBe("x2");
+  });
+});
+
+describe("barnläge", () => {
+  it("värden slår på barnläge; svåra kategorier spärras och frågorna kommer från barnbanken", () => {
+    const h = new Harness();
+    h.act("a1", { type: "join", name: "Anna", create: true });
+    h.act("b1", { type: "join", name: "Bertil" });
+    expect(() => h.act("b1", { type: "setKids", kids: true })).toThrow();
+    h.act("a1", { type: "setKids", kids: true });
+    h.act("a1", { type: "start" });
+    expect(() => h.act("a1", { type: "setKids", kids: false })).toThrow();
+    const v = viewFor(h.s, "a1", kidsBank, h.now);
+    for (const c of KIDS_BLOCKED) expect(v.categories.find((x) => x.id === c)?.blocked).toBeTruthy();
+    expect(() => h.choose("resan")).toThrow();
+    h.runUntil("finished");
+    expect(h.s.used.length).toBeGreaterThan(0);
+    const kidsIds = new Set(
+      [...kidsBank.trivia, ...kidsBank.brain, ...kidsBank.events, ...kidsBank.finals, ...kidsBank.tiebreaks, ...kidsBank.topics, ...kidsBank.bids, ...kidsBank.ten, ...kidsBank.puzzles, ...kidsBank.places, ...kidsBank.flock, ...kidsBank.scales].map((x) => x.id),
+    );
+    for (const id of h.s.used) expect(kidsIds.has(id), id).toBe(true);
+    for (const c of KIDS_BLOCKED) expect(h.s.categoryUses[c] ?? 0).toBe(0);
+  });
+
+  it("varje barnkategori går att spela igenom", () => {
+    for (const c of ["tidslinjen", "procenten", "hjarnslappet", "duellen", "pingpong", "narmast", "tiokampen", "budkrig"] as const) {
+      const h = new Harness();
+      h.act("a1", { type: "join", name: "Anna", create: true });
+      h.act("b1", { type: "join", name: "Bertil" });
+      h.act("a1", { type: "setKids", kids: true });
+      h.act("a1", { type: "start" });
+      h.choose(c);
+      h.runUntil("standings");
+      expect(h.s.phase, c).toBe("standings");
+    }
+  });
+});
+
+describe("slutskärmen", () => {
+  it("sparar poäng per omgång och finalen, och spelarna kan rösta på spelade kategorier", () => {
+    const h = Harness.started();
+    h.runUntil("finished");
+    const log = h.s.log!;
+    expect(log).toHaveLength(6);
+    expect(log[5].category).toBe("final");
+    // Summan av omgångarna stämmer med slutpoängen.
+    for (const t of h.s.teams) expect(log.reduce((sum, l) => sum + (l.deltas[t.id] ?? 0), 0)).toBe(t.score);
+    const played = log[0].category as CategoryId;
+    const notPlayed = (["resan", "topp10", "tidslinjen", "procenten", "hjarnslappet", "litar"] as CategoryId[]).find((c) => !log.some((l) => l.category === c))!;
+    h.act("b1", { type: "voteCategory", category: played, vote: 1 });
+    expect(viewFor(h.s, "b1", bank, h.now).myVotes).toEqual({ [played]: 1 });
+    h.act("b1", { type: "voteCategory", category: played, vote: 0 });
+    expect(viewFor(h.s, "b1", bank, h.now).myVotes).toEqual({});
+    expect(() => h.act("b1", { type: "voteCategory", category: notPlayed, vote: 1 })).toThrow();
+    h.act("a1", { type: "newGame" });
+    expect(h.s.log).toEqual([]);
+  });
+
+  it("snabbaste rätta svaret i Hjärnsläppet sparas", () => {
+    const h = Harness.started();
+    h.choose("hjarnslappet");
+    for (let i = 0; i < 5; i++) {
+      const r = h.s.round as any;
+      const q = bank.brain.find((b) => b.id === r.questions[r.index])!;
+      h.now += 1000 + i * 500;
+      h.act(h.captain("t1"), { type: "brainAnswer", option: q.correct } as any);
+      h.act(h.captain("t2"), { type: "brainAnswer", option: 1 - q.correct } as any);
+    }
+    h.next();
+    expect(h.s.phase).toBe("standings");
+    expect(h.s.fastest).toEqual({ teamId: "t1", ms: 1000 });
+  });
+});
+
+describe("återanslutning", () => {
+  it("den som kommer in mitt i spelet utan lag kan lämna (för att ta över en plats)", () => {
+    const h = Harness.started();
+    h.act("x9", { type: "join", name: "Nytt namn" });
+    expect(h.s.players.find((p) => p.id === "x9")?.teamId).toBeNull();
+    h.act("x9", { type: "leaveGame" });
+    expect(h.s.players.some((p) => p.id === "x9")).toBe(false);
+    expect(() => h.act("a2", { type: "leaveGame" })).toThrow();
   });
 });

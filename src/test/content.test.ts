@@ -1,6 +1,6 @@
 import { inCountry } from "../shared/countries";
 import { describe, expect, it } from "vitest";
-import { bank } from "../shared/bank";
+import { bank, kidsBank } from "../shared/bank";
 import { bestMatch, matches, normalize } from "../shared/text";
 
 describe("frågebanken", () => {
@@ -94,5 +94,21 @@ describe("frågebanken för de nya kategorierna", () => {
     }
     for (const r of bank.sport.records) expect(r.answer, r.id).toBeGreaterThan(0);
     for (const a of bank.sport.athletes) expect(a.clues, a.id).toHaveLength(3);
+  });
+});
+
+describe("barnfrågorna", () => {
+  it("har unika id:n, giltiga svar och räcker till en omgång i varje kategori", () => {
+    const k = kidsBank;
+    const ids = [...k.trivia, ...k.brain, ...k.events, ...k.finals, ...k.tiebreaks, ...k.topics, ...k.bids, ...k.ten, ...k.puzzles].map((x) => x.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const q of [...k.trivia, ...k.brain, ...k.finals]) expect(q.options[q.correct], q.id).toBeDefined();
+    for (const t of k.ten) expect(t.items, t.id).toHaveLength(10);
+    for (const level of [90, 50, 10, 1]) expect(k.puzzles.filter((p) => p.level === level).length).toBeGreaterThanOrEqual(3);
+    expect(k.places.filter((p) => p.type === "flag").length).toBeGreaterThanOrEqual(6);
+    expect(k.places.filter((p) => p.type === "sight").length).toBeGreaterThanOrEqual(4);
+    expect(k.places.filter((p) => !p.type).length).toBeGreaterThanOrEqual(6);
+    expect(k.trivia.length).toBeGreaterThanOrEqual(40);
+    expect(k.events.length).toBeGreaterThanOrEqual(20);
   });
 });

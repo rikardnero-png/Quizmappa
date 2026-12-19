@@ -1,4 +1,4 @@
-import { bank } from "../shared/bank";
+import { bankFor } from "../shared/bank";
 import { applyAction, captainOf, createGame, isSkippable, tick, type Ctx } from "../shared/game";
 import type { Action, CategoryId, GameState } from "../shared/types";
 
@@ -14,7 +14,7 @@ export class Harness {
   rand = seeded(7);
   s: GameState = createGame("ABCD", this.now);
   ctx(): Ctx {
-    return { now: this.now, rand: this.rand, bank };
+    return { now: this.now, rand: this.rand, bank: bankFor(this.s) };
   }
   act(playerId: string, action: Action) {
     this.s = applyAction(this.s, playerId, action, this.ctx());

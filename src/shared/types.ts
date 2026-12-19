@@ -169,6 +169,8 @@ export interface PingTopic {
 export interface MapPlace {
   id: string;
   name: string;
+  /** Med i barnläget (känd plats, flagga eller sevärdhet). */
+  kids?: boolean;
   /** Kort förtydligande, t.ex. land, så att platsen inte går att förväxla. */
   hint?: string;
   lat: number;
@@ -607,7 +609,7 @@ export interface GameState {
   hostId: string | null;
   players: Player[];
   teams: Team[];
-  settings: { rounds: number };
+  settings: { rounds: number; kids?: boolean };
   phase: Phase;
   roundNo: number;
   chooserIndex: number;
@@ -624,12 +626,30 @@ export interface GameState {
   updatedAt: number;
   /** Värdens egna textrader till Musik (visas aldrig för spelarna i förväg). */
   customLyrics?: { text: string; song: string; by: string }[];
+  /** När spelet startade (för röster och höjdpunkter). */
+  startedAt?: number;
+  /** Poängen per omgång, i ordning (till slutskärmens höjdpunkter). */
+  log?: RoundLog[];
+  /** Snabbaste rätta svaret i Hjärnsläppet. */
+  fastest?: { teamId: string; ms: number } | null;
+  /** Spelarnas tummar upp/ner för kategorierna efter spelet. */
+  votes?: Record<string, Partial<Record<CategoryId, 1 | -1>>>;
+}
+
+export interface RoundLog {
+  category: CategoryId | "final";
+  deltas: Record<string, number>;
 }
 
 // ---------- Meddelanden från mobilen ----------
 
 export type Action =
   | { type: "join"; name: string; create?: boolean }
+  /** En spelare utan lag lämnar spelet (t.ex. för att ta över en annan plats). */
+  | { type: "leaveGame" }
+  | { type: "setKids"; kids: boolean }
+  /** Tumme upp (1), ner (−1) eller ta bort (0) för en spelad kategori. */
+  | { type: "voteCategory"; category: CategoryId; vote: 1 | -1 | 0 }
   | { type: "setTeam"; teamId: string }
   | { type: "addTeam" }
   | { type: "renameTeam"; teamId: string; name: string }
@@ -997,7 +1017,7 @@ export interface View {
   hostId: string | null;
   players: { id: string; name: string; teamId: string | null; connected: boolean }[];
   teams: (Team & { captainId: string | null })[];
-  settings: { rounds: number };
+  settings: { rounds: number; kids?: boolean };
   /** Bara för värden: hur många egna textrader som är sparade till Musik. */
   customLyrics?: number;
   roundNo: number;
@@ -1027,6 +1047,12 @@ export interface View {
       }
     | null;
   winners: string[] | null;
+  /** Slutskärmen: poäng per omgång och snabbaste svaret. */
+  log?: RoundLog[];
+  fastest?: { teamId: string; ms: number } | null;
+  myVotes?: Partial<Record<CategoryId, 1 | -1>>;
+  /** Alla röster hittills, från alla spel (fylls i av servern). */
+  voteTotals?: Partial<Record<CategoryId, { up: number; down: number }>>;
 }
 
 export type ServerMessage =

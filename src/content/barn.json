@@ -1,0 +1,2749 @@
+{
+ "trivia": [
+  {
+   "id": "barn-fraga-01",
+   "question": "Hur många ben har en spindel?",
+   "options": [
+    "Sex",
+    "Åtta",
+    "Tio",
+    "Fyra"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "barn-fraga-02",
+   "question": "Vilken färg får man om man blandar blått och gult?",
+   "options": [
+    "Lila",
+    "Orange",
+    "Grön",
+    "Brun"
+   ],
+   "correct": 2
+  },
+  {
+   "id": "barn-fraga-03",
+   "question": "Vad heter Sveriges huvudstad?",
+   "options": [
+    "Göteborg",
+    "Malmö",
+    "Uppsala",
+    "Stockholm"
+   ],
+   "correct": 3
+  },
+  {
+   "id": "barn-fraga-04",
+   "question": "Vilket djur säger \"mu\"?",
+   "options": [
+    "Ko",
+    "Får",
+    "Gris",
+    "Häst"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "barn-fraga-05",
+   "question": "Hur många dagar har en vecka?",
+   "options": [
+    "Fem",
+    "Sex",
+    "Sju",
+    "Åtta"
+   ],
+   "correct": 2
+  },
+  {
+   "id": "barn-fraga-06",
+   "question": "Vilken planet bor vi på?",
+   "options": [
+    "Mars",
+    "Jorden",
+    "Venus",
+    "Jupiter"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "barn-fraga-07",
+   "question": "Vad dricker en kalv?",
+   "options": [
+    "Vatten",
+    "Saft",
+    "Mjölk",
+    "Juice"
+   ],
+   "correct": 2
+  },
+  {
+   "id": "barn-fraga-08",
+   "question": "Vilket är världens största djur?",
+   "options": [
+    "Elefant",
+    "Blåval",
+    "Giraff",
+    "Haj"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "barn-fraga-09",
+   "question": "Hur många månader har ett år?",
+   "options": [
+    "10",
+    "11",
+    "12",
+    "13"
+   ],
+   "correct": 2
+  },
+  {
+   "id": "barn-fraga-10",
+   "question": "Vad heter en baby-hund?",
+   "options": [
+    "Kattunge",
+    "Kalv",
+    "Valp",
+    "Föl"
+   ],
+   "correct": 2
+  },
+  {
+   "id": "barn-fraga-11",
+   "question": "Vilket djur har en lång snabel?",
+   "options": [
+    "Noshörning",
+    "Elefant",
+    "Flodhäst",
+    "Zebra"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "barn-fraga-12",
+   "question": "Vilken årstid kommer efter vintern?",
+   "options": [
+    "Hösten",
+    "Sommaren",
+    "Våren",
+    "Vintern igen"
+   ],
+   "correct": 2
+  },
+  {
+   "id": "barn-fraga-13",
+   "question": "Vad gör ett bi?",
+   "options": [
+    "Mjölk",
+    "Honung",
+    "Ost",
+    "Sylt"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "barn-fraga-14",
+   "question": "Hur många hörn har en triangel?",
+   "options": [
+    "Två",
+    "Tre",
+    "Fyra",
+    "Fem"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "barn-fraga-15",
+   "question": "Vilken frukt är gul och böjd?",
+   "options": [
+    "Äpple",
+    "Banan",
+    "Päron",
+    "Plommon"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "barn-fraga-16",
+   "question": "Vad heter Sveriges största sjö?",
+   "options": [
+    "Vättern",
+    "Mälaren",
+    "Vänern",
+    "Siljan"
+   ],
+   "correct": 2
+  },
+  {
+   "id": "barn-fraga-17",
+   "question": "Vilket djur är känt för att vara långsamt och bära sitt hus?",
+   "options": [
+    "Snigel",
+    "Mus",
+    "Ekorre",
+    "Igelkott"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "barn-fraga-18",
+   "question": "Vad använder fiskar för att andas?",
+   "options": [
+    "Lungor",
+    "Gälar",
+    "Fenor",
+    "Fjäll"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "barn-fraga-19",
+   "question": "Vilken färg har en fullvuxen isbjörns päls?",
+   "options": [
+    "Brun",
+    "Svart",
+    "Vit",
+    "Grå"
+   ],
+   "correct": 2
+  },
+  {
+   "id": "barn-fraga-20",
+   "question": "Hur många tår har en människa på en fot?",
+   "options": [
+    "Fyra",
+    "Fem",
+    "Sex",
+    "Tio"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "barn-fraga-21",
+   "question": "Vad heter den högtid då vi letar ägg?",
+   "options": [
+    "Jul",
+    "Midsommar",
+    "Påsk",
+    "Lucia"
+   ],
+   "correct": 2
+  },
+  {
+   "id": "barn-fraga-22",
+   "question": "Vilket land har en flagga med en röd lönnlöv?",
+   "options": [
+    "Kanada",
+    "Japan",
+    "Schweiz",
+    "Danmark"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "barn-fraga-23",
+   "question": "Vad heter det stora vattnet mellan Sverige och Finland?",
+   "options": [
+    "Kattegatt",
+    "Bottniska viken",
+    "Skagerrak",
+    "Medelhavet"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "barn-fraga-24",
+   "question": "Vilken är den största planeten i vårt solsystem?",
+   "options": [
+    "Jorden",
+    "Saturnus",
+    "Jupiter",
+    "Mars"
+   ],
+   "correct": 2
+  },
+  {
+   "id": "barn-fraga-25",
+   "question": "Vad blir en larv när den växer upp?",
+   "options": [
+    "Fjäril",
+    "Spindel",
+    "Myra",
+    "Mask"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "barn-fraga-26",
+   "question": "Hur många sidor har en kub?",
+   "options": [
+    "Fyra",
+    "Sex",
+    "Åtta",
+    "Tolv"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "barn-fraga-27",
+   "question": "Vilket djur är störst?",
+   "options": [
+    "Katt",
+    "Häst",
+    "Hund",
+    "Kanin"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "barn-fraga-28",
+   "question": "Vad är 5 + 7?",
+   "options": [
+    "11",
+    "12",
+    "13",
+    "14"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "barn-fraga-29",
+   "question": "Vilken färg har himlen en solig dag?",
+   "options": [
+    "Grön",
+    "Blå",
+    "Röd",
+    "Gul"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "barn-fraga-30",
+   "question": "Vad kallas en hona till hästen?",
+   "options": [
+    "Sto",
+    "Hingst",
+    "Tjur",
+    "Kviga"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "barn-fraga-31",
+   "question": "Vad heter vår närmaste stjärna?",
+   "options": [
+    "Månen",
+    "Solen",
+    "Polstjärnan",
+    "Mars"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "barn-fraga-32",
+   "question": "Vilken sport spelas med klubba och puck?",
+   "options": [
+    "Fotboll",
+    "Tennis",
+    "Ishockey",
+    "Basket"
+   ],
+   "correct": 2
+  },
+  {
+   "id": "barn-fraga-33",
+   "question": "Vad heter tomtens djur som drar släden?",
+   "options": [
+    "Hästar",
+    "Renar",
+    "Hundar",
+    "Älgar"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "barn-fraga-34",
+   "question": "Vilken av de här är en grönsak?",
+   "options": [
+    "Morot",
+    "Jordgubbe",
+    "Banan",
+    "Apelsin"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "barn-fraga-35",
+   "question": "Hur många minuter är en timme?",
+   "options": [
+    "30",
+    "60",
+    "100",
+    "24"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "barn-fraga-36",
+   "question": "Vilket djur kan flyga?",
+   "options": [
+    "Pingvin",
+    "Struts",
+    "Fladdermus",
+    "Kiwi"
+   ],
+   "correct": 2
+  },
+  {
+   "id": "barn-fraga-37",
+   "question": "I vilken världsdel ligger Sverige?",
+   "options": [
+    "Asien",
+    "Afrika",
+    "Europa",
+    "Amerika"
+   ],
+   "correct": 2
+  },
+  {
+   "id": "barn-fraga-38",
+   "question": "Vad är is gjort av?",
+   "options": [
+    "Salt",
+    "Vatten",
+    "Socker",
+    "Glas"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "barn-fraga-39",
+   "question": "Vilken form har en fotboll?",
+   "options": [
+    "Kub",
+    "Rund",
+    "Trekant",
+    "Fyrkant"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "barn-fraga-40",
+   "question": "I vilken månad firar Sverige nationaldagen?",
+   "options": [
+    "Maj",
+    "Juni",
+    "Juli",
+    "Augusti"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "barn-fraga-41",
+   "question": "Vilket djur har ränder?",
+   "options": [
+    "Zebra",
+    "Lejon",
+    "Björn",
+    "Varg"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "barn-fraga-42",
+   "question": "Hur många vingar har en fågel?",
+   "options": [
+    "En",
+    "Två",
+    "Tre",
+    "Fyra"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "barn-fraga-43",
+   "question": "Vad är 10 − 4?",
+   "options": [
+    "5",
+    "6",
+    "7",
+    "8"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "barn-fraga-44",
+   "question": "Vilket instrument har vita och svarta tangenter?",
+   "options": [
+    "Gitarr",
+    "Trumma",
+    "Piano",
+    "Flöjt"
+   ],
+   "correct": 2
+  },
+  {
+   "id": "barn-fraga-45",
+   "question": "Vad heter ungen till en ko?",
+   "options": [
+    "Lamm",
+    "Kalv",
+    "Kid",
+    "Föl"
+   ],
+   "correct": 1
+  }
+ ],
+ "brain": [
+  {
+   "id": "barn-brain-01",
+   "question": "Vilket väger mest: ett kilo fjädrar eller ett kilo stenar?",
+   "options": [
+    "Stenarna",
+    "Lika mycket"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "barn-brain-02",
+   "question": "Kan en struts flyga?",
+   "options": [
+    "Ja",
+    "Nej"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "barn-brain-03",
+   "question": "Är en tomat en frukt eller en grönsak, enligt botaniker?",
+   "options": [
+    "Frukt",
+    "Grönsak"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "barn-brain-04",
+   "question": "Är en val en fisk?",
+   "options": [
+    "Ja",
+    "Nej"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "barn-brain-05",
+   "question": "Har en spindel sex ben?",
+   "options": [
+    "Ja",
+    "Nej"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "barn-brain-06",
+   "question": "Vilken är tyngst: en elefant eller en blåval?",
+   "options": [
+    "Elefant",
+    "Blåval"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "barn-brain-07",
+   "question": "Lever pingviner på Nordpolen?",
+   "options": [
+    "Ja",
+    "Nej"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "barn-brain-08",
+   "question": "Är solen en stjärna?",
+   "options": [
+    "Ja",
+    "Nej"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "barn-brain-09",
+   "question": "Hur många djur av varje sort tog Mose med sig på arken?",
+   "options": [
+    "Två",
+    "Inga"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "barn-brain-10",
+   "question": "Vilken är längst: en meter eller hundra centimeter?",
+   "options": [
+    "En meter",
+    "Lika långa"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "barn-brain-11",
+   "question": "Kan fiskar blunda?",
+   "options": [
+    "Ja, alla fiskar",
+    "Nej, de flesta har inga ögonlock"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "barn-brain-12",
+   "question": "Är en fladdermus en fågel?",
+   "options": [
+    "Ja",
+    "Nej"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "barn-brain-13",
+   "question": "Vilken månad har 28 dagar?",
+   "options": [
+    "Bara februari",
+    "Alla månader"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "barn-brain-14",
+   "question": "Smälter is snabbare i varmt eller kallt vatten?",
+   "options": [
+    "Varmt",
+    "Kallt"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "barn-brain-15",
+   "question": "Är en jordgubbe ett bär enligt botaniker?",
+   "options": [
+    "Ja",
+    "Nej"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "barn-brain-16",
+   "question": "Är jorden platt?",
+   "options": [
+    "Ja",
+    "Nej"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "barn-brain-17",
+   "question": "Vilket är större: hälften av 10 eller en tredjedel av 12?",
+   "options": [
+    "Hälften av 10",
+    "En tredjedel av 12"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "barn-brain-18",
+   "question": "Har en katt fler tår på framtassarna än på baktassarna?",
+   "options": [
+    "Ja",
+    "Nej"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "barn-brain-19",
+   "question": "Är månen större än jorden?",
+   "options": [
+    "Ja",
+    "Nej"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "barn-brain-20",
+   "question": "Lägger en orm ägg ibland?",
+   "options": [
+    "Ja",
+    "Nej"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "barn-brain-21",
+   "question": "Är en igelkott ett däggdjur?",
+   "options": [
+    "Ja",
+    "Nej"
+   ],
+   "correct": 0
+  }
+ ],
+ "events": [
+  {
+   "id": "barn-h-001",
+   "text": "Pyramiderna i Giza byggs",
+   "year": -2560
+  },
+  {
+   "id": "barn-h-002",
+   "text": "Vikingatiden börjar",
+   "year": 793
+  },
+  {
+   "id": "barn-h-003",
+   "text": "Christofer Columbus kommer till Amerika",
+   "year": 1492
+  },
+  {
+   "id": "barn-h-004",
+   "text": "Astrid Lindgren föds",
+   "year": 1907
+  },
+  {
+   "id": "barn-h-005",
+   "text": "Pippi Långstrump kommer ut som bok",
+   "year": 1945
+  },
+  {
+   "id": "barn-h-006",
+   "text": "Människan landar på månen",
+   "year": 1969
+  },
+  {
+   "id": "barn-h-007",
+   "text": "Första iPhonen säljs",
+   "year": 2007
+  },
+  {
+   "id": "barn-h-008",
+   "text": "Titanic sjunker",
+   "year": 1912
+  },
+  {
+   "id": "barn-h-009",
+   "text": "Gustav Vasa blir kung av Sverige",
+   "year": 1523
+  },
+  {
+   "id": "barn-h-010",
+   "text": "Sverige vinner Eurovision med ABBA",
+   "year": 1974
+  },
+  {
+   "id": "barn-h-011",
+   "text": "Glödlampan blir känd tack vare Edison",
+   "year": 1879
+  },
+  {
+   "id": "barn-h-012",
+   "text": "Första bilen med bensinmotor (Benz)",
+   "year": 1886
+  },
+  {
+   "id": "barn-h-013",
+   "text": "Bröderna Wright flyger det första motorflygplanet",
+   "year": 1903
+  },
+  {
+   "id": "barn-h-014",
+   "text": "Stockholms tunnelbana öppnar",
+   "year": 1950
+  },
+  {
+   "id": "barn-h-015",
+   "text": "Öresundsbron öppnar",
+   "year": 2000
+  },
+  {
+   "id": "barn-h-016",
+   "text": "Första moderna olympiska spelen hålls i Aten",
+   "year": 1896
+  },
+  {
+   "id": "barn-h-017",
+   "text": "Sverige blir medlem i EU",
+   "year": 1995
+  },
+  {
+   "id": "barn-h-018",
+   "text": "Berlinmuren faller",
+   "year": 1989
+  },
+  {
+   "id": "barn-h-019",
+   "text": "Kinesiska muren börjar byggas i stor skala",
+   "year": -220
+  },
+  {
+   "id": "barn-h-020",
+   "text": "Internet blir öppet för alla (webben)",
+   "year": 1991
+  },
+  {
+   "id": "barn-h-021",
+   "text": "Sverige börjar köra på högersidan",
+   "year": 1967
+  },
+  {
+   "id": "barn-h-022",
+   "text": "Första Nobelpriset delas ut",
+   "year": 1901
+  },
+  {
+   "id": "barn-h-023",
+   "text": "Första filmen om Harry Potter går på bio",
+   "year": 2001
+  },
+  {
+   "id": "barn-h-024",
+   "text": "Andra världskriget tar slut",
+   "year": 1945
+  },
+  {
+   "id": "barn-h-025",
+   "text": "Vasaskeppet sjunker",
+   "year": 1628
+  },
+  {
+   "id": "barn-h-026",
+   "text": "Romarriket börjar (Rom grundas enligt sägnen)",
+   "year": -753
+  },
+  {
+   "id": "barn-h-027",
+   "text": "Första människan i rymden (Gagarin)",
+   "year": 1961
+  },
+  {
+   "id": "barn-h-028",
+   "text": "Telefonen uppfinns (Bell)",
+   "year": 1876
+  },
+  {
+   "id": "barn-h-029",
+   "text": "Eiffeltornet blir klart",
+   "year": 1889
+  },
+  {
+   "id": "barn-h-030",
+   "text": "Sverige får sin första kvinnliga statsminister",
+   "year": 2021
+  },
+  {
+   "id": "barn-h-031",
+   "text": "Fotbolls-VM spelas i Sverige",
+   "year": 1958
+  }
+ ],
+ "finals": [
+  {
+   "id": "barn-final-01",
+   "question": "Vilket djur är känt som djungelns konung?",
+   "options": [
+    "Tiger",
+    "Lejon",
+    "Gorilla",
+    "Elefant"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "barn-final-02",
+   "question": "Vilken planet kallas den röda planeten?",
+   "options": [
+    "Venus",
+    "Mars",
+    "Saturnus",
+    "Merkurius"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "barn-final-03",
+   "question": "Hur många ben har en insekt?",
+   "options": [
+    "Fyra",
+    "Sex",
+    "Åtta",
+    "Tio"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "barn-final-04",
+   "question": "Vilket är Sveriges högsta berg?",
+   "options": [
+    "Kebnekaise",
+    "Åreskutan",
+    "Sarek",
+    "Helags"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "barn-final-05",
+   "question": "Vad heter den största världsdelen?",
+   "options": [
+    "Afrika",
+    "Europa",
+    "Asien",
+    "Amerika"
+   ],
+   "correct": 2
+  },
+  {
+   "id": "barn-final-06",
+   "question": "Vilket hav ligger väster om Sverige?",
+   "options": [
+    "Östersjön",
+    "Kattegatt",
+    "Medelhavet",
+    "Röda havet"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "barn-final-07",
+   "question": "Vad heter Pippi Långstrumps häst?",
+   "options": [
+    "Lilla Gubben",
+    "Herr Nilsson",
+    "Svarten",
+    "Blixten"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "barn-final-08",
+   "question": "Hur många färger har en regnbåge brukar man säga?",
+   "options": [
+    "Fem",
+    "Sex",
+    "Sju",
+    "Tio"
+   ],
+   "correct": 2
+  },
+  {
+   "id": "barn-final-09",
+   "question": "Vilket djur är snabbast på land?",
+   "options": [
+    "Lejon",
+    "Gepard",
+    "Häst",
+    "Struts"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "barn-final-10",
+   "question": "Vad heter vår galax?",
+   "options": [
+    "Vintergatan",
+    "Andromeda",
+    "Stjärnhopen",
+    "Solsystemet"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "barn-final-11",
+   "question": "Vilket land kommer pizzan från?",
+   "options": [
+    "Frankrike",
+    "Spanien",
+    "Italien",
+    "Grekland"
+   ],
+   "correct": 2
+  },
+  {
+   "id": "barn-final-12",
+   "question": "Vilken fågel kan härma människors tal?",
+   "options": [
+    "Papegoja",
+    "Uggla",
+    "Mås",
+    "Duva"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "barn-final-13",
+   "question": "Hur många spelare har ett fotbollslag på planen?",
+   "options": [
+    "9",
+    "10",
+    "11",
+    "12"
+   ],
+   "correct": 2
+  },
+  {
+   "id": "barn-final-14",
+   "question": "Vilket är det största havet?",
+   "options": [
+    "Atlanten",
+    "Indiska oceanen",
+    "Stilla havet",
+    "Norra ishavet"
+   ],
+   "correct": 2
+  },
+  {
+   "id": "barn-final-15",
+   "question": "Vad heter Emils lillasyster i Lönneberga?",
+   "options": [
+    "Ida",
+    "Lisa",
+    "Anna",
+    "Kajsa"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "barn-final-16",
+   "question": "Vilken metall är magnetisk?",
+   "options": [
+    "Guld",
+    "Järn",
+    "Silver",
+    "Koppar"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "barn-final-17",
+   "question": "Var bor inuiterna traditionellt?",
+   "options": [
+    "Sahara",
+    "Arktis",
+    "Amazonas",
+    "Australien"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "barn-final-18",
+   "question": "Vilket djur sover hela vintern?",
+   "options": [
+    "Björn",
+    "Räv",
+    "Älg",
+    "Hare"
+   ],
+   "correct": 0
+  }
+ ],
+ "tiebreaks": [
+  {
+   "id": "barn-utslag-01",
+   "question": "Hur många tänder har en vuxen människa?",
+   "answer": 32,
+   "unit": "tänder"
+  },
+  {
+   "id": "barn-utslag-02",
+   "question": "Hur många dagar är det på ett år?",
+   "answer": 365,
+   "unit": "dagar"
+  },
+  {
+   "id": "barn-utslag-03",
+   "question": "Hur lång är en vuxen giraff ungefär, i meter?",
+   "answer": 5,
+   "unit": "meter"
+  },
+  {
+   "id": "barn-utslag-04",
+   "question": "Hur många landskap har Sverige?",
+   "answer": 25,
+   "unit": "landskap"
+  },
+  {
+   "id": "barn-utslag-05",
+   "question": "Hur många länder finns det i Europa ungefär?",
+   "answer": 44,
+   "unit": "länder"
+  },
+  {
+   "id": "barn-utslag-06",
+   "question": "Hur många år blir en elefant som äldst ungefär?",
+   "answer": 70,
+   "unit": "år"
+  },
+  {
+   "id": "barn-utslag-07",
+   "question": "Hur många knappar (tangenter) har ett vanligt piano?",
+   "answer": 88,
+   "unit": "tangenter"
+  },
+  {
+   "id": "barn-utslag-08",
+   "question": "Hur många minuter är ett dygn?",
+   "answer": 1440,
+   "unit": "minuter"
+  },
+  {
+   "id": "barn-utslag-09",
+   "question": "Hur gammal blev Astrid Lindgren?",
+   "answer": 94,
+   "unit": "år"
+  }
+ ],
+ "topics": [
+  {
+   "id": "barn-amne-01",
+   "topic": "Djur på bondgården",
+   "open": true,
+   "answers": [
+    {
+     "text": "Ko"
+    },
+    {
+     "text": "Häst"
+    },
+    {
+     "text": "Gris"
+    },
+    {
+     "text": "Får"
+    },
+    {
+     "text": "Get"
+    },
+    {
+     "text": "Höna"
+    },
+    {
+     "text": "Tupp",
+     "accept": []
+    },
+    {
+     "text": "Anka"
+    },
+    {
+     "text": "Gås"
+    },
+    {
+     "text": "Kalkon"
+    },
+    {
+     "text": "Katt"
+    },
+    {
+     "text": "Hund"
+    },
+    {
+     "text": "Kanin"
+    },
+    {
+     "text": "Åsna"
+    },
+    {
+     "text": "Kyckling"
+    },
+    {
+     "text": "Kalv"
+    },
+    {
+     "text": "Lamm"
+    },
+    {
+     "text": "Kid"
+    },
+    {
+     "text": "Föl"
+    },
+    {
+     "text": "Mus"
+    },
+    {
+     "text": "Råtta"
+    },
+    {
+     "text": "Lama"
+    },
+    {
+     "text": "Alpacka"
+    },
+    {
+     "text": "Oxe"
+    },
+    {
+     "text": "Tjur"
+    },
+    {
+     "text": "Kviga"
+    },
+    {
+     "text": "Sugga"
+    },
+    {
+     "text": "Galt"
+    },
+    {
+     "text": "Bagge"
+    },
+    {
+     "text": "Tacka"
+    },
+    {
+     "text": "Bock"
+    },
+    {
+     "text": "Påfågel"
+    },
+    {
+     "text": "Duva"
+    },
+    {
+     "text": "Svala"
+    },
+    {
+     "text": "Vaktel"
+    }
+   ]
+  },
+  {
+   "id": "barn-amne-02",
+   "topic": "Frukter",
+   "open": true,
+   "answers": [
+    {
+     "text": "Äpple"
+    },
+    {
+     "text": "Päron"
+    },
+    {
+     "text": "Banan"
+    },
+    {
+     "text": "Apelsin"
+    },
+    {
+     "text": "Citron"
+    },
+    {
+     "text": "Lime"
+    },
+    {
+     "text": "Mango"
+    },
+    {
+     "text": "Ananas"
+    },
+    {
+     "text": "Kiwi"
+    },
+    {
+     "text": "Druva"
+    },
+    {
+     "text": "Melon"
+    },
+    {
+     "text": "Vattenmelon"
+    },
+    {
+     "text": "Persika"
+    },
+    {
+     "text": "Nektarin"
+    },
+    {
+     "text": "Plommon"
+    },
+    {
+     "text": "Körsbär"
+    },
+    {
+     "text": "Aprikos"
+    },
+    {
+     "text": "Fikon"
+    },
+    {
+     "text": "Dadel"
+    },
+    {
+     "text": "Granatäpple"
+    },
+    {
+     "text": "Papaya"
+    },
+    {
+     "text": "Passionsfrukt"
+    },
+    {
+     "text": "Mandarin"
+    },
+    {
+     "text": "Clementin"
+    },
+    {
+     "text": "Grapefrukt"
+    },
+    {
+     "text": "Kokosnöt"
+    },
+    {
+     "text": "Litchi"
+    },
+    {
+     "text": "Avokado"
+    },
+    {
+     "text": "Physalis"
+    },
+    {
+     "text": "Sharon"
+    },
+    {
+     "text": "Kaki"
+    },
+    {
+     "text": "Kumquat"
+    },
+    {
+     "text": "Guava"
+    },
+    {
+     "text": "Drakfrukt"
+    },
+    {
+     "text": "Stjärnfrukt"
+    },
+    {
+     "text": "Pomelo"
+    },
+    {
+     "text": "Satsuma"
+    },
+    {
+     "text": "Krusbär"
+    },
+    {
+     "text": "Jordgubbe"
+    },
+    {
+     "text": "Hallon"
+    },
+    {
+     "text": "Blåbär"
+    },
+    {
+     "text": "Lingon"
+    },
+    {
+     "text": "Vinbär"
+    },
+    {
+     "text": "Björnbär"
+    },
+    {
+     "text": "Hjortron"
+    },
+    {
+     "text": "Tranbär"
+    },
+    {
+     "text": "Smultron"
+    },
+    {
+     "text": "Rabarber"
+    },
+    {
+     "text": "Nypon"
+    },
+    {
+     "text": "Oliv"
+    }
+   ]
+  },
+  {
+   "id": "barn-amne-03",
+   "topic": "Färger",
+   "open": true,
+   "answers": [
+    {
+     "text": "Röd"
+    },
+    {
+     "text": "Blå"
+    },
+    {
+     "text": "Gul"
+    },
+    {
+     "text": "Grön"
+    },
+    {
+     "text": "Svart"
+    },
+    {
+     "text": "Vit"
+    },
+    {
+     "text": "Grå"
+    },
+    {
+     "text": "Brun"
+    },
+    {
+     "text": "Rosa"
+    },
+    {
+     "text": "Lila"
+    },
+    {
+     "text": "Orange"
+    },
+    {
+     "text": "Turkos"
+    },
+    {
+     "text": "Beige"
+    },
+    {
+     "text": "Guld"
+    },
+    {
+     "text": "Silver"
+    },
+    {
+     "text": "Marinblå"
+    },
+    {
+     "text": "Ljusblå"
+    },
+    {
+     "text": "Mörkblå"
+    },
+    {
+     "text": "Ljusgrön"
+    },
+    {
+     "text": "Mörkgrön"
+    },
+    {
+     "text": "Vinröd"
+    },
+    {
+     "text": "Cerise"
+    },
+    {
+     "text": "Magenta"
+    },
+    {
+     "text": "Cyan"
+    },
+    {
+     "text": "Violett"
+    },
+    {
+     "text": "Indigo"
+    },
+    {
+     "text": "Ockra"
+    },
+    {
+     "text": "Olivgrön"
+    },
+    {
+     "text": "Korall"
+    },
+    {
+     "text": "Aprikos"
+    },
+    {
+     "text": "Lavendel"
+    },
+    {
+     "text": "Mint"
+    },
+    {
+     "text": "Senapsgul"
+    },
+    {
+     "text": "Benvit"
+    },
+    {
+     "text": "Kopparröd"
+    },
+    {
+     "text": "Brons"
+    },
+    {
+     "text": "Petrol"
+    },
+    {
+     "text": "Cinnober"
+    },
+    {
+     "text": "Purpur"
+    },
+    {
+     "text": "Smaragdgrön"
+    }
+   ]
+  },
+  {
+   "id": "barn-amne-04",
+   "topic": "Djur som lever i Afrika",
+   "open": true,
+   "answers": [
+    {
+     "text": "Lejon"
+    },
+    {
+     "text": "Elefant"
+    },
+    {
+     "text": "Giraff"
+    },
+    {
+     "text": "Zebra"
+    },
+    {
+     "text": "Noshörning"
+    },
+    {
+     "text": "Flodhäst"
+    },
+    {
+     "text": "Gepard"
+    },
+    {
+     "text": "Leopard"
+    },
+    {
+     "text": "Gorilla"
+    },
+    {
+     "text": "Schimpans"
+    },
+    {
+     "text": "Krokodil"
+    },
+    {
+     "text": "Struts"
+    },
+    {
+     "text": "Hyena"
+    },
+    {
+     "text": "Gnu"
+    },
+    {
+     "text": "Antilop"
+    },
+    {
+     "text": "Gasell"
+    },
+    {
+     "text": "Kamel"
+    },
+    {
+     "text": "Babian"
+    },
+    {
+     "text": "Vårtsvin"
+    },
+    {
+     "text": "Flamingo"
+    },
+    {
+     "text": "Pelikan"
+    },
+    {
+     "text": "Surikat"
+    },
+    {
+     "text": "Lemur"
+    },
+    {
+     "text": "Kobra"
+    },
+    {
+     "text": "Mamba"
+    },
+    {
+     "text": "Okapi"
+    },
+    {
+     "text": "Bonobo"
+    },
+    {
+     "text": "Vildhund"
+    },
+    {
+     "text": "Schakal"
+    },
+    {
+     "text": "Buffel"
+    },
+    {
+     "text": "Impala"
+    },
+    {
+     "text": "Kudu"
+    },
+    {
+     "text": "Pytonorm"
+    },
+    {
+     "text": "Sköldpadda"
+    },
+    {
+     "text": "Marabou"
+    },
+    {
+     "text": "Örn"
+    },
+    {
+     "text": "Gam"
+    },
+    {
+     "text": "Papegoja"
+    },
+    {
+     "text": "Mandrill"
+    },
+    {
+     "text": "Serval"
+    }
+   ]
+  },
+  {
+   "id": "barn-amne-05",
+   "topic": "Saker som finns i ett kök",
+   "open": true,
+   "answers": [
+    {
+     "text": "Spis"
+    },
+    {
+     "text": "Ugn"
+    },
+    {
+     "text": "Kylskåp"
+    },
+    {
+     "text": "Frys"
+    },
+    {
+     "text": "Diskmaskin"
+    },
+    {
+     "text": "Mikrovågsugn"
+    },
+    {
+     "text": "Vattenkokare"
+    },
+    {
+     "text": "Brödrost"
+    },
+    {
+     "text": "Kastrull"
+    },
+    {
+     "text": "Stekpanna"
+    },
+    {
+     "text": "Kniv"
+    },
+    {
+     "text": "Gaffel"
+    },
+    {
+     "text": "Sked"
+    },
+    {
+     "text": "Tallrik"
+    },
+    {
+     "text": "Glas"
+    },
+    {
+     "text": "Kopp"
+    },
+    {
+     "text": "Mugg"
+    },
+    {
+     "text": "Skål"
+    },
+    {
+     "text": "Skärbräda"
+    },
+    {
+     "text": "Diskbänk"
+    },
+    {
+     "text": "Kran"
+    },
+    {
+     "text": "Handduk"
+    },
+    {
+     "text": "Grytlapp"
+    },
+    {
+     "text": "Visp"
+    },
+    {
+     "text": "Slev"
+    },
+    {
+     "text": "Stekspade"
+    },
+    {
+     "text": "Durkslag"
+    },
+    {
+     "text": "Sil"
+    },
+    {
+     "text": "Kaffebryggare"
+    },
+    {
+     "text": "Mixer"
+    },
+    {
+     "text": "Elvisp"
+    },
+    {
+     "text": "Brödkniv"
+    },
+    {
+     "text": "Osthyvel"
+    },
+    {
+     "text": "Rivjärn"
+    },
+    {
+     "text": "Kavel"
+    },
+    {
+     "text": "Bakplåt"
+    },
+    {
+     "text": "Ugnsform"
+    },
+    {
+     "text": "Termos"
+    },
+    {
+     "text": "Sopborste"
+    },
+    {
+     "text": "Diskmedel"
+    },
+    {
+     "text": "Disktrasa"
+    },
+    {
+     "text": "Bord"
+    },
+    {
+     "text": "Stol"
+    },
+    {
+     "text": "Lampa"
+    },
+    {
+     "text": "Fläkt"
+    },
+    {
+     "text": "Kryddhylla"
+    },
+    {
+     "text": "Saltkar"
+    },
+    {
+     "text": "Pepparkvarn"
+    },
+    {
+     "text": "Äggklocka"
+    },
+    {
+     "text": "Våg"
+    }
+   ]
+  },
+  {
+   "id": "barn-amne-06",
+   "topic": "Sporter",
+   "open": true,
+   "answers": [
+    {
+     "text": "Fotboll"
+    },
+    {
+     "text": "Ishockey"
+    },
+    {
+     "text": "Handboll"
+    },
+    {
+     "text": "Basket"
+    },
+    {
+     "text": "Tennis"
+    },
+    {
+     "text": "Golf"
+    },
+    {
+     "text": "Simning"
+    },
+    {
+     "text": "Skidåkning"
+    },
+    {
+     "text": "Längdskidor"
+    },
+    {
+     "text": "Slalom"
+    },
+    {
+     "text": "Skidskytte"
+    },
+    {
+     "text": "Friidrott"
+    },
+    {
+     "text": "Löpning"
+    },
+    {
+     "text": "Cykling"
+    },
+    {
+     "text": "Ridning"
+    },
+    {
+     "text": "Gymnastik"
+    },
+    {
+     "text": "Bandy"
+    },
+    {
+     "text": "Innebandy"
+    },
+    {
+     "text": "Volleyboll"
+    },
+    {
+     "text": "Badminton"
+    },
+    {
+     "text": "Bordtennis"
+    },
+    {
+     "text": "Boxning"
+    },
+    {
+     "text": "Brottning"
+    },
+    {
+     "text": "Judo"
+    },
+    {
+     "text": "Karate"
+    },
+    {
+     "text": "Taekwondo"
+    },
+    {
+     "text": "Curling"
+    },
+    {
+     "text": "Konståkning"
+    },
+    {
+     "text": "Skridsko"
+    },
+    {
+     "text": "Segling"
+    },
+    {
+     "text": "Kanot"
+    },
+    {
+     "text": "Rodd"
+    },
+    {
+     "text": "Klättring"
+    },
+    {
+     "text": "Skateboard"
+    },
+    {
+     "text": "Surfing"
+    },
+    {
+     "text": "Dans"
+    },
+    {
+     "text": "Bowling"
+    },
+    {
+     "text": "Dart"
+    },
+    {
+     "text": "Biljard"
+    },
+    {
+     "text": "Rugby"
+    },
+    {
+     "text": "Amerikansk fotboll"
+    },
+    {
+     "text": "Baseboll"
+    },
+    {
+     "text": "Brännboll"
+    },
+    {
+     "text": "Fäktning"
+    },
+    {
+     "text": "Skytte"
+    },
+    {
+     "text": "Orientering"
+    },
+    {
+     "text": "Triathlon"
+    },
+    {
+     "text": "Snowboard"
+    },
+    {
+     "text": "Squash"
+    },
+    {
+     "text": "Padel"
+    }
+   ]
+  },
+  {
+   "id": "barn-amne-07",
+   "topic": "Djur i havet",
+   "open": true,
+   "answers": [
+    {
+     "text": "Val"
+    },
+    {
+     "text": "Delfin"
+    },
+    {
+     "text": "Haj"
+    },
+    {
+     "text": "Säl"
+    },
+    {
+     "text": "Valross"
+    },
+    {
+     "text": "Bläckfisk"
+    },
+    {
+     "text": "Manet"
+    },
+    {
+     "text": "Krabba"
+    },
+    {
+     "text": "Hummer"
+    },
+    {
+     "text": "Räka"
+    },
+    {
+     "text": "Sjöstjärna"
+    },
+    {
+     "text": "Sjöhäst"
+    },
+    {
+     "text": "Sköldpadda"
+    },
+    {
+     "text": "Torsk"
+    },
+    {
+     "text": "Sill"
+    },
+    {
+     "text": "Makrill"
+    },
+    {
+     "text": "Lax"
+    },
+    {
+     "text": "Tonfisk"
+    },
+    {
+     "text": "Rocka"
+    },
+    {
+     "text": "Ål"
+    },
+    {
+     "text": "Clownfisk"
+    },
+    {
+     "text": "Späckhuggare"
+    },
+    {
+     "text": "Narval"
+    },
+    {
+     "text": "Sjöborre"
+    },
+    {
+     "text": "Mussla"
+    },
+    {
+     "text": "Ostron"
+    },
+    {
+     "text": "Sjöko"
+    },
+    {
+     "text": "Pingvin"
+    },
+    {
+     "text": "Kofferfisk"
+    },
+    {
+     "text": "Blåsfisk"
+    },
+    {
+     "text": "Svärdfisk"
+    },
+    {
+     "text": "Plattfisk"
+    },
+    {
+     "text": "Rödspotta"
+    },
+    {
+     "text": "Piraya"
+    },
+    {
+     "text": "Kaskelot"
+    },
+    {
+     "text": "Knölval"
+    },
+    {
+     "text": "Blåval"
+    },
+    {
+     "text": "Kalmar"
+    },
+    {
+     "text": "Korall"
+    },
+    {
+     "text": "Sjögurka"
+    }
+   ]
+  },
+  {
+   "id": "barn-amne-08",
+   "topic": "Grönsaker",
+   "open": true,
+   "answers": [
+    {
+     "text": "Morot"
+    },
+    {
+     "text": "Potatis"
+    },
+    {
+     "text": "Gurka"
+    },
+    {
+     "text": "Tomat"
+    },
+    {
+     "text": "Sallad"
+    },
+    {
+     "text": "Broccoli"
+    },
+    {
+     "text": "Blomkål"
+    },
+    {
+     "text": "Vitkål"
+    },
+    {
+     "text": "Rödkål"
+    },
+    {
+     "text": "Lök"
+    },
+    {
+     "text": "Purjolök"
+    },
+    {
+     "text": "Vitlök"
+    },
+    {
+     "text": "Paprika"
+    },
+    {
+     "text": "Majs"
+    },
+    {
+     "text": "Ärtor"
+    },
+    {
+     "text": "Bönor"
+    },
+    {
+     "text": "Spenat"
+    },
+    {
+     "text": "Squash"
+    },
+    {
+     "text": "Zucchini"
+    },
+    {
+     "text": "Aubergine"
+    },
+    {
+     "text": "Rädisa"
+    },
+    {
+     "text": "Rödbeta"
+    },
+    {
+     "text": "Selleri"
+    },
+    {
+     "text": "Sparris"
+    },
+    {
+     "text": "Pumpa"
+    },
+    {
+     "text": "Kålrot"
+    },
+    {
+     "text": "Palsternacka"
+    },
+    {
+     "text": "Grönkål"
+    },
+    {
+     "text": "Brysselkål"
+    },
+    {
+     "text": "Fänkål"
+    },
+    {
+     "text": "Ruccola"
+    },
+    {
+     "text": "Chili"
+    },
+    {
+     "text": "Sockerärtor"
+    },
+    {
+     "text": "Rotselleri"
+    },
+    {
+     "text": "Haricots verts"
+    },
+    {
+     "text": "Kronärtskocka"
+    },
+    {
+     "text": "Sötpotatis"
+    },
+    {
+     "text": "Jordärtskocka"
+    },
+    {
+     "text": "Mangold"
+    },
+    {
+     "text": "Pak choi"
+    }
+   ]
+  }
+ ],
+ "bids": [
+  {
+   "id": "barn-bud-01",
+   "topic": "Djur som börjar på bokstaven K"
+  },
+  {
+   "id": "barn-bud-02",
+   "topic": "Saker som är röda"
+  },
+  {
+   "id": "barn-bud-03",
+   "topic": "Frukter"
+  },
+  {
+   "id": "barn-bud-04",
+   "topic": "Djur som kan flyga"
+  },
+  {
+   "id": "barn-bud-05",
+   "topic": "Saker man har i skolväskan"
+  },
+  {
+   "id": "barn-bud-06",
+   "topic": "Sagofigurer"
+  },
+  {
+   "id": "barn-bud-07",
+   "topic": "Saker som är kalla"
+  },
+  {
+   "id": "barn-bud-08",
+   "topic": "Djur med fyra ben"
+  },
+  {
+   "id": "barn-bud-09",
+   "topic": "Länder i Europa"
+  },
+  {
+   "id": "barn-bud-10",
+   "topic": "Saker i ett badrum"
+  },
+  {
+   "id": "barn-bud-11",
+   "topic": "Leksaker"
+  },
+  {
+   "id": "barn-bud-12",
+   "topic": "Saker man kan äta till frukost"
+  },
+  {
+   "id": "barn-bud-13",
+   "topic": "Yrken"
+  },
+  {
+   "id": "barn-bud-14",
+   "topic": "Fordon (saker man åker i)"
+  },
+  {
+   "id": "barn-bud-15",
+   "topic": "Saker som finns i en skog"
+  },
+  {
+   "id": "barn-bud-16",
+   "topic": "Kroppsdelar"
+  }
+ ],
+ "ten": [
+  {
+   "id": "barn-tio-01",
+   "question": "Däggdjur eller inte?",
+   "options": [
+    "Däggdjur",
+    "Inte däggdjur"
+   ],
+   "items": [
+    {
+     "text": "Hund",
+     "answer": 0
+    },
+    {
+     "text": "Haj",
+     "answer": 1
+    },
+    {
+     "text": "Delfin",
+     "answer": 0
+    },
+    {
+     "text": "Örn",
+     "answer": 1
+    },
+    {
+     "text": "Fladdermus",
+     "answer": 0
+    },
+    {
+     "text": "Krokodil",
+     "answer": 1
+    },
+    {
+     "text": "Val",
+     "answer": 0
+    },
+    {
+     "text": "Groda",
+     "answer": 1
+    },
+    {
+     "text": "Igelkott",
+     "answer": 0
+    },
+    {
+     "text": "Pingvin",
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "barn-tio-02",
+   "question": "Frukt eller grönsak (som man brukar säga)?",
+   "options": [
+    "Frukt",
+    "Grönsak"
+   ],
+   "items": [
+    {
+     "text": "Äpple",
+     "answer": 0
+    },
+    {
+     "text": "Morot",
+     "answer": 1
+    },
+    {
+     "text": "Banan",
+     "answer": 0
+    },
+    {
+     "text": "Broccoli",
+     "answer": 1
+    },
+    {
+     "text": "Päron",
+     "answer": 0
+    },
+    {
+     "text": "Gurka",
+     "answer": 1
+    },
+    {
+     "text": "Apelsin",
+     "answer": 0
+    },
+    {
+     "text": "Potatis",
+     "answer": 1
+    },
+    {
+     "text": "Mango",
+     "answer": 0
+    },
+    {
+     "text": "Lök",
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "barn-tio-03",
+   "question": "Lever djuret i vattnet eller på land?",
+   "options": [
+    "Vatten",
+    "Land"
+   ],
+   "items": [
+    {
+     "text": "Säl",
+     "answer": 0
+    },
+    {
+     "text": "Ko",
+     "answer": 1
+    },
+    {
+     "text": "Bläckfisk",
+     "answer": 0
+    },
+    {
+     "text": "Elefant",
+     "answer": 1
+    },
+    {
+     "text": "Haj",
+     "answer": 0
+    },
+    {
+     "text": "Räv",
+     "answer": 1
+    },
+    {
+     "text": "Manet",
+     "answer": 0
+    },
+    {
+     "text": "Häst",
+     "answer": 1
+    },
+    {
+     "text": "Torsk",
+     "answer": 0
+    },
+    {
+     "text": "Kanin",
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "barn-tio-04",
+   "question": "Varmt eller kallt?",
+   "options": [
+    "Varmt",
+    "Kallt"
+   ],
+   "items": [
+    {
+     "text": "Solen",
+     "answer": 0
+    },
+    {
+     "text": "Glass",
+     "answer": 1
+    },
+    {
+     "text": "Lava",
+     "answer": 0
+    },
+    {
+     "text": "Snö",
+     "answer": 1
+    },
+    {
+     "text": "Varm choklad",
+     "answer": 0
+    },
+    {
+     "text": "Isbit",
+     "answer": 1
+    },
+    {
+     "text": "Bastu",
+     "answer": 0
+    },
+    {
+     "text": "Nordpolen",
+     "answer": 1
+    },
+    {
+     "text": "Brasa",
+     "answer": 0
+    },
+    {
+     "text": "Frysen",
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "barn-tio-05",
+   "question": "Finns det i Sverige?",
+   "options": [
+    "Ja",
+    "Nej"
+   ],
+   "items": [
+    {
+     "text": "Älg",
+     "answer": 0
+    },
+    {
+     "text": "Lejon",
+     "answer": 1
+    },
+    {
+     "text": "Räv",
+     "answer": 0
+    },
+    {
+     "text": "Känguru",
+     "answer": 1
+    },
+    {
+     "text": "Igelkott",
+     "answer": 0
+    },
+    {
+     "text": "Zebra",
+     "answer": 1
+    },
+    {
+     "text": "Ekorre",
+     "answer": 0
+    },
+    {
+     "text": "Giraff",
+     "answer": 1
+    },
+    {
+     "text": "Björn",
+     "answer": 0
+    },
+    {
+     "text": "Panda",
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "barn-tio-06",
+   "question": "Större eller mindre än en katt?",
+   "options": [
+    "Större",
+    "Mindre"
+   ],
+   "items": [
+    {
+     "text": "Häst",
+     "answer": 0
+    },
+    {
+     "text": "Mus",
+     "answer": 1
+    },
+    {
+     "text": "Elefant",
+     "answer": 0
+    },
+    {
+     "text": "Myra",
+     "answer": 1
+    },
+    {
+     "text": "Björn",
+     "answer": 0
+    },
+    {
+     "text": "Hamster",
+     "answer": 1
+    },
+    {
+     "text": "Ko",
+     "answer": 0
+    },
+    {
+     "text": "Nyckelpiga",
+     "answer": 1
+    },
+    {
+     "text": "Giraff",
+     "answer": 0
+    },
+    {
+     "text": "Fjäril",
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "barn-tio-07",
+   "question": "Stämmer det?",
+   "options": [
+    "Sant",
+    "Falskt"
+   ],
+   "items": [
+    {
+     "text": "2 + 2 = 4",
+     "answer": 0
+    },
+    {
+     "text": "En vecka har 8 dagar",
+     "answer": 1
+    },
+    {
+     "text": "Snö är vitt",
+     "answer": 0
+    },
+    {
+     "text": "Fiskar kan gå",
+     "answer": 1
+    },
+    {
+     "text": "Solen är varm",
+     "answer": 0
+    },
+    {
+     "text": "Katter skäller",
+     "answer": 1
+    },
+    {
+     "text": "Ett år har 12 månader",
+     "answer": 0
+    },
+    {
+     "text": "Kor kan flyga",
+     "answer": 1
+    },
+    {
+     "text": "Is är fruset vatten",
+     "answer": 0
+    },
+    {
+     "text": "Bananer är blå",
+     "answer": 1
+    }
+   ]
+  }
+ ],
+ "puzzles": [
+  {
+   "id": "barn-logik-90-01",
+   "level": 90,
+   "question": "Vilket tal kommer härnäst: 2, 4, 6, 8, …?",
+   "answer": "10"
+  },
+  {
+   "id": "barn-logik-90-02",
+   "level": 90,
+   "question": "Vilken bokstav kommer härnäst: A, B, C, D, …?",
+   "answer": "E"
+  },
+  {
+   "id": "barn-logik-90-03",
+   "level": 90,
+   "question": "Hur många ben har två hundar tillsammans?",
+   "answer": "8",
+   "accept": [
+    "åtta"
+   ]
+  },
+  {
+   "id": "barn-logik-90-04",
+   "level": 90,
+   "question": "Vilket tal kommer härnäst: 10, 20, 30, …?",
+   "answer": "40",
+   "accept": [
+    "fyrtio"
+   ]
+  },
+  {
+   "id": "barn-logik-50-05",
+   "level": 50,
+   "question": "Vilket tal kommer härnäst: 1, 3, 5, 7, …?",
+   "answer": "9",
+   "accept": [
+    "nio"
+   ]
+  },
+  {
+   "id": "barn-logik-50-06",
+   "level": 50,
+   "question": "Lisa har 3 äpplen och får 4 till. Sedan äter hon 2. Hur många har hon kvar?",
+   "answer": "5",
+   "accept": [
+    "fem"
+   ]
+  },
+  {
+   "id": "barn-logik-50-07",
+   "level": 50,
+   "question": "Vilken veckodag kommer två dagar efter fredag?",
+   "answer": "Söndag"
+  },
+  {
+   "id": "barn-logik-50-08",
+   "level": 50,
+   "question": "Vilket tal kommer härnäst: 5, 10, 15, 20, …?",
+   "answer": "25",
+   "accept": [
+    "tjugofem"
+   ]
+  },
+  {
+   "id": "barn-logik-10-09",
+   "level": 10,
+   "question": "Vilket tal kommer härnäst: 1, 2, 4, 8, …?",
+   "answer": "16",
+   "accept": [
+    "sexton"
+   ]
+  },
+  {
+   "id": "barn-logik-10-10",
+   "level": 10,
+   "question": "En bonde har 5 hönor och 2 kor. Hur många ben har djuren tillsammans?",
+   "answer": "18",
+   "accept": [
+    "arton"
+   ]
+  },
+  {
+   "id": "barn-logik-10-11",
+   "level": 10,
+   "question": "Om igår var måndag, vilken dag är det i övermorgon?",
+   "answer": "Torsdag"
+  },
+  {
+   "id": "barn-logik-10-12",
+   "level": 10,
+   "question": "Vilket tal kommer härnäst: 1, 4, 9, 16, …?",
+   "answer": "25",
+   "accept": [
+    "tjugofem"
+   ]
+  },
+  {
+   "id": "barn-logik-1-13",
+   "level": 1,
+   "question": "Vilket tal kommer härnäst: 1, 1, 2, 3, 5, 8, …?",
+   "answer": "13",
+   "accept": [
+    "tretton"
+   ]
+  },
+  {
+   "id": "barn-logik-1-14",
+   "level": 1,
+   "question": "Pappa är 30 år och tre gånger så gammal som sin son. Hur gammal är pappan när sonen fyller 20?",
+   "answer": "40",
+   "accept": [
+    "fyrtio"
+   ]
+  },
+  {
+   "id": "barn-logik-1-15",
+   "level": 1,
+   "question": "Vilken bokstav kommer härnäst: M, T, O, T, F, L, …? (Tips: veckan)",
+   "answer": "S",
+   "accept": [
+    "söndag"
+   ]
+  },
+  {
+   "id": "barn-logik-1-16",
+   "level": 1,
+   "question": "Ett tåg har 4 vagnar med 12 personer i varje. Vid stationen går hälften av. Hur många är kvar?",
+   "answer": "24",
+   "accept": [
+    "tjugofyra"
+   ]
+  }
+ ]
+}

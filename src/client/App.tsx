@@ -1,8 +1,20 @@
 import { useState } from "react";
 import { GameScreen } from "./GameScreen";
 import { newCode } from "./useGame";
+import { clearSession, saveSession, SESSION_KEY, SESSION_MAX_AGE_MS } from "./session";
 
 const NAME_KEY = "quizmappa-namn";
+function savedSession(): Session | null {
+  try {
+    const raw = JSON.parse(localStorage.getItem(SESSION_KEY) ?? "null") as { code: string; name: string; at: number } | null;
+    if (!raw || Date.now() - raw.at > SESSION_MAX_AGE_MS) return null;
+    const urlCode = codeFromUrl();
+    if (urlCode && urlCode !== raw.code) return null;
+    return { code: raw.code, name: raw.name, create: false };
+  } catch {
+    return null;
+  }
+}
 
 interface Session {
   code: string;
@@ -15,7 +27,7 @@ function codeFromUrl(): string {
 }
 
 export function App() {
-  const [session, setSession] = useState<Session | null>(null);
+  const [session, setSession] = useState<Session | null>(savedSession);
 
   if (session) {
     return (
@@ -23,10 +35,16 @@ export function App() {
         key={session.code}
         {...session}
         onLeave={() => {
+          clearSession();
           history.replaceState(null, "", "/");
           setSession(null);
         }}
-        onCodeTaken={() => setSession({ ...session, code: newCode() })}
+        onCodeTaken={() => {
+          const code = newCode();
+          saveSession(code, session.name);
+          history.replaceState(null, "", `/?kod=${code}`);
+          setSession({ ...session, code });
+        }}
       />
     );
   }
@@ -43,6 +61,7 @@ function Home({ onStart }: { onStart: (s: Session) => void }) {
     localStorage.setItem(NAME_KEY, cleanName);
     const c = create ? newCode() : code.trim().toUpperCase();
     history.replaceState(null, "", `/?kod=${c}`);
+    saveSession(c, cleanName);
     onStart({ code: c, name: cleanName, create });
   }
 
