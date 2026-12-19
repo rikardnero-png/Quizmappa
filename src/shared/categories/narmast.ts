@@ -2,9 +2,10 @@ import { byId, captainTeam, endRound, fail, ms, pick, SECONDS, teamIds, type Ctx
 import { inCountry } from "../countries";
 import type { Bank, GameState, MapPin, MapPlace, NearRound, NearView } from "../types";
 
-export const NEAR_PLACES = 10;
-/** Blandningen i en omgång: platser, flaggor och foton på sevärdheter. */
-export const NEAR_MIX: Record<"place" | "flag" | "sight", number> = { place: 4, flag: 3, sight: 3 };
+export const NEAR_PLACES = 5;
+/** Blandningen i en omgång: städer och foton på sevärdheter. Sist kommer en fråga med tre flaggor. */
+export const NEAR_MIX: Record<"place" | "sight", number> = { place: 3, sight: 2 };
+export const NEAR_FLAGS = 3;
 
 const typeOf = (p: MapPlace) => p.type ?? "place";
 
@@ -34,16 +35,59 @@ export function startNear(s: GameState, ctx: Ctx): void {
     const j = Math.floor(ctx.rand() * (i + 1));
     [places[i], places[j]] = [places[j], places[i]];
   }
+  const flagPool = ctx.bank.places.filter((p) => typeOf(p) === "flag");
+  const flags: string[] = [];
+  for (let i = 0; i < NEAR_FLAGS && flagPool.length; i++) flags.push(pick(flagPool, s, ctx, flags).id);
   const pins: NearRound["pins"] = {};
-  for (const id of teamIds(s)) pins[id] = places.map(() => null);
-  s.round = { kind: "narmast", places, index: 0, step: "place", pins };
+  const flagPins: NonNullable<NearRound["flagPins"]> = {};
+  for (const id of teamIds(s)) {
+    pins[id] = places.map(() => null);
+    flagPins[id] = null;
+  }
+  s.round = { kind: "narmast", places, index: 0, step: "place", pins, flags, flagPins };
   s.deadline = ctx.now + ms(SECONDS.nearPlace);
+}
+
+const total = (r: NearRound) => r.places.length + (r.flags?.length ? 1 : 0);
+/** Är det flaggfrågan (sist i omgången)? */
+export const isFlagStep = (r: NearRound) => !!r.flags?.length && r.index >= r.places.length;
+
+const validPin = (p: MapPin) => Number.isFinite(p.lat) && Number.isFinite(p.lon) && Math.abs(p.lat) <= 90 && Math.abs(p.lon) <= 180;
+
+/** Flaggfrågan: kaptenen skickar en nål per flagga på en gång. */
+export function nearFlagPins(s: GameState, playerId: string, pins: (MapPin | null)[], ctx: Ctx): void {
+  const r = round(s);
+  if (r.step !== "place" || !isFlagStep(r)) fail("Det är inte flaggfrågan nu.");
+  const teamId = captainTeam(s, playerId);
+  r.flagPins ??= {};
+  if (r.flagPins[teamId]) fail("Ni har redan låst era nålar.");
+  if (!Array.isArray(pins) || pins.length !== r.flags!.length) fail("En nål per flagga.");
+  const clean = pins.map((p) => (p && validPin(p) ? { lat: p.lat, lon: p.lon } : null));
+  if (!clean.some(Boolean)) fail("Sätt minst en nål.");
+  r.flagPins[teamId] = clean;
+  if (teamIds(s).every((id) => r.flagPins?.[id])) result(s, r);
+  void ctx;
+}
+
+/** Rätt satta flaggnålar per lag. */
+export function flagHits(r: NearRound, bank: Bank): Record<string, number> {
+  const out: Record<string, number> = {};
+  for (const id of Object.keys(r.pins)) {
+    const pins = r.flagPins?.[id] ?? [];
+    out[id] = (r.flags ?? []).filter((fid, k) => {
+      const f = byId(bank.places, fid);
+      const p = pins[k];
+      return !!p && !!f.country && inCountry(f.country, p.lat, p.lon);
+    }).length;
+  }
+  return out;
 }
 
 /** Kaptenen sätter lagets nål. Nålen låses direkt. */
 export function nearPin(s: GameState, playerId: string, lat: number, lon: number, ctx: Ctx): void {
   const r = round(s);
   if (r.step !== "place") fail("Det är inte dags att sätta nålen.");
+  if (isFlagStep(r)) fail("Sätt en nål per flagga.");
   const teamId = captainTeam(s, playerId);
   if (!r.pins[teamId]) r.pins[teamId] = r.places.map(() => null);
   if (r.pins[teamId][r.index]) fail("Ni har redan satt er nål.");
@@ -116,7 +160,7 @@ export function placePoints(r: NearRound, i: number, bank: Bank): Record<string,
 export function nearWins(r: NearRound, bank: Bank, upTo: number): Record<string, number> {
   const sum: Record<string, number> = {};
   for (const id of Object.keys(r.pins)) sum[id] = 0;
-  for (let i = 0; i < upTo; i++) for (const [id, p] of Object.entries(placePoints(r, i, bank))) sum[id] += p;
+  for (let i = 0; i < Math.min(upTo, r.places.length); i++) for (const [id, p] of Object.entries(placePoints(r, i, bank))) sum[id] += p;
   return sum;
 }
 
@@ -126,13 +170,15 @@ export function nearWins(r: NearRound, bank: Bank, upTo: number): Record<string,
  */
 export const NEAR_PLACE_POINTS = [6, 3, 1, 0];
 
+/** Slutplaceringen på stad- och fotofrågorna ger 6/3/1/0, plus 1 poäng per rätt satt flaggnål. */
 export function nearRoundPoints(r: NearRound, bank: Bank): Record<string, number> {
   const sum = nearWins(r, bank, r.places.length);
+  const hits = flagHits(r, bank);
   const ids = Object.keys(sum);
   const out: Record<string, number> = {};
   for (const id of ids) {
     const better = ids.filter((x) => sum[x] > sum[id]).length;
-    out[id] = sum[id] > 0 ? (NEAR_PLACE_POINTS[better] ?? 0) : 0;
+    out[id] = (sum[id] > 0 ? (NEAR_PLACE_POINTS[better] ?? 0) : 0) + (hits[id] ?? 0);
   }
   return out;
 }
@@ -146,7 +192,7 @@ export function nearRoundWinners(r: NearRound, bank: Bank): string[] {
 export function nearDeadline(s: GameState, r: NearRound, ctx: Ctx): void {
   if (r.step === "place") return result(s, r);
   if (r.step === "result") {
-    if (r.index + 1 >= r.places.length) {
+    if (r.index + 1 >= total(r)) {
       r.step = "done";
       s.deadline = null;
       return;
@@ -160,7 +206,8 @@ export function nearDeadline(s: GameState, r: NearRound, ctx: Ctx): void {
 }
 
 export function nearView(r: NearRound, myTeam: string | null, bank: Bank): NearView {
-  const place = byId(bank.places, r.places[r.index]);
+  if (isFlagStep(r) && r.step !== "done") return flagView(r, myTeam, bank);
+  const place = byId(bank.places, r.places[Math.min(r.index, r.places.length - 1)]);
   const placed: Record<string, boolean> = {};
   for (const [id, pins] of Object.entries(r.pins)) placed[id] = !!pins[r.index];
   const shown = r.step !== "place";
@@ -181,7 +228,7 @@ export function nearView(r: NearRound, myTeam: string | null, bank: Bank): NearV
     kind: "narmast",
     step: r.step,
     index: r.index,
-    total: r.places.length,
+    total: total(r),
     place: {
       type: typeOf(place),
       name: typeOf(place) === "place" || shown ? place.name : undefined,
@@ -195,6 +242,38 @@ export function nearView(r: NearRound, myTeam: string | null, bank: Bank): NearV
     result: shown ? { target: { lat: place.lat, lon: place.lon }, pins, winners: placeWinners(r, r.index, bank), points: placePoints(r, r.index, bank) } : undefined,
     wins: nearWins(r, bank, shown ? r.index + 1 : r.index),
     roundWinners: r.step === "done" ? nearRoundWinners(r, bank) : undefined,
+    flagHits: r.step === "done" ? flagHits(r, bank) : undefined,
     roundPoints: r.step === "done" ? nearRoundPoints(r, bank) : undefined,
+  };
+}
+
+function flagView(r: NearRound, myTeam: string | null, bank: Bank): NearView {
+  const shown = r.step === "result";
+  const flags = (r.flags ?? []).map((id) => byId(bank.places, id));
+  const placed: Record<string, boolean> = {};
+  for (const id of Object.keys(r.pins)) placed[id] = !!r.flagPins?.[id];
+  let flagResult: NearView["flagResult"];
+  if (shown) {
+    const pins: NonNullable<NearView["flagResult"]>["pins"] = {};
+    for (const id of Object.keys(r.pins)) {
+      pins[id] = flags.map((f, k) => {
+        const p = r.flagPins?.[id]?.[k];
+        return p ? { pin: p, inCountry: !!f.country && inCountry(f.country, p.lat, p.lon) } : null;
+      });
+    }
+    flagResult = { targets: flags.map((f) => ({ lat: f.lat, lon: f.lon })), pins, hits: flagHits(r, bank) };
+  }
+  return {
+    kind: "narmast",
+    step: r.step,
+    index: r.index,
+    total: total(r),
+    place: { type: "flag" },
+    placed,
+    myPin: null,
+    wins: nearWins(r, bank, r.places.length),
+    flags: flags.map((f) => ({ flag: f.flag ?? "🏳️", name: shown ? f.name : undefined })),
+    myFlagPins: myTeam ? (r.flagPins?.[myTeam] ?? null) : null,
+    flagResult,
   };
 }

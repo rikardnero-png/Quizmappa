@@ -6,7 +6,7 @@ import { duelAnswer, duelDeadline, duelReady, duelView, startDuel } from "./cate
 import { flockAnswer, flockDeadline, flockView, startFlock, teamSize } from "./categories/flocken";
 import { startTen, tenAnswer, tenDeadline, tenStop, tenView } from "./categories/tiokampen";
 import { musicBuzz, musicDeadline, musicJudge, musicView, parseCustomLyrics, startMusic } from "./categories/musik";
-import { nearDeadline, nearPin, nearView, startNear } from "./categories/narmast";
+import { nearDeadline, nearFlagPins, nearPin, nearView, startNear } from "./categories/narmast";
 import { bidCount, bidDeadline, bidPick, bidRaise, bidView, startBid } from "./categories/budkrig";
 import { scaleClueGiven, scaleCounter, scaleDeadline, scaleGuess, scaleView, startScale } from "./categories/skalan";
 import { sportAnswer, sportDeadline, sportNext, sportView, startSport } from "./categories/sport";
@@ -75,8 +75,9 @@ export const SECONDS = {
   bidDeliver: 30,
   /** Skalan: ledtråden sägs högt och laget diskuterar. */
   scaleClue: 45,
-  scaleGuess: 45,
-  scaleCounter: 45,
+  // Skalan: 1 minut för de som svarar (Rikards beslut, undantag från 45 s-taket).
+  scaleGuess: 60,
+  scaleCounter: 60,
 };
 
 const TEAM_PRESETS = [
@@ -297,6 +298,8 @@ function handle(s: GameState, playerId: string, a: Action, ctx: Ctx): void {
       return duelAnswer(s, playerId, a.option, ctx);
     case "duelReady":
       return duelReady(s, playerId, ctx);
+    case "mapFlagPins":
+      return nearFlagPins(s, playerId, a.pins, ctx);
     case "mapPin":
       return nearPin(s, playerId, a.lat, a.lon, ctx);
     case "setTeamSize": {

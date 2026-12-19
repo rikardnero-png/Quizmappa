@@ -189,6 +189,8 @@ export interface MapMarker {
   color: string;
   kind: "pin" | "target";
   label?: string;
+  /** Linjer dras bara mellan nål och mål i samma grupp (flera mål samtidigt). */
+  group?: number;
 }
 
 interface ViewState {
@@ -313,10 +315,10 @@ export function WorldMap({
     const ms = markersRef.current;
     const center: [number, number] = [v.lon, v.lat];
     const visible = (p: MapPin) => geoDistance([p.lon, p.lat], center) < Math.PI / 2 - 0.01;
-    const target = ms.find((m) => m.kind === "target");
     // Linjer längs storcirkeln, alltså samma väg som avståndet mäts.
-    if (target) {
-      for (const m of ms.filter((x) => x.kind === "pin")) {
+    for (const m of ms.filter((x) => x.kind === "pin")) {
+      const target = ms.find((t) => t.kind === "target" && t.group === m.group);
+      if (target) {
         ctx.beginPath();
         path({ type: "LineString", coordinates: [[m.pin.lon, m.pin.lat], [target.pin.lon, target.pin.lat]] });
         ctx.setLineDash([6 * dpr, 4 * dpr]);

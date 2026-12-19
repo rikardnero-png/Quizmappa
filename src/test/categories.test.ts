@@ -274,52 +274,51 @@ describe("Närmast vinner", () => {
     expect(distanceKm({ lat: 59.33, lon: 18.07 }, { lat: 57.71, lon: 11.97 })).toBeLessThan(420);
   });
 
-  it("tio blandade frågor, placeringspoäng per fråga och slutplacering ger spelpoäng", () => {
+  it("fem frågor med städer och sevärdheter, sist tre flaggor med 1 poäng per rätt nål", () => {
     const h = started();
     h.choose("narmast");
     const r = () => h.s.round as NearRound;
     const place = () => bank.places.find((p) => p.id === r().places[r().index])!;
-    expect(r().places).toHaveLength(10);
+    expect(r().places).toHaveLength(5);
+    expect(r().flags).toHaveLength(3);
     const types = r().places.map((id) => bank.places.find((p) => p.id === id)!.type ?? "place");
-    expect(types.filter((t) => t === "flag").length).toBe(3);
-    expect(types.filter((t) => t === "place").length).toBeGreaterThanOrEqual(4);
-    for (let i = 0; i < 10; i++) {
+    expect(types.filter((t) => t === "sight").length).toBe(2);
+    expect(types.filter((t) => t === "place").length).toBe(3);
+    expect((viewFor(h.s, "b1", bank, h.now).round as any).total).toBe(6);
+    for (let i = 0; i < 5; i++) {
       const p = place();
-      // Lag 1 vinner de sex första frågorna, lag 2 de fyra sista.
+      if (p.type === "sight") expect((viewFor(h.s, "b1", bank, h.now).round as any).place.name).toBeUndefined();
+      // Lag 1 vinner de tre första frågorna, lag 2 de två sista.
       const near = { lat: p.lat, lon: p.lon };
       const far = { lat: p.lat, lon: p.lon > 0 ? p.lon - 90 : p.lon + 90 };
-      h.act(h.captain("t1"), { type: "mapPin", ...(i < 6 ? near : far) });
+      h.act(h.captain("t1"), { type: "mapPin", ...(i < 3 ? near : far) });
       expect(() => h.act(h.captain("t1"), { type: "mapPin", ...near })).toThrow();
-      expect(r().step).toBe("place");
-      h.act(h.captain("t2"), { type: "mapPin", ...(i < 6 ? far : near) });
+      h.act(h.captain("t2"), { type: "mapPin", ...(i < 3 ? far : near) });
       expect(r().step).toBe("result");
       h.next();
     }
+    // Flaggfrågan: namnen döljs tills resultatet.
+    expect(r().step).toBe("place");
+    const flags = r().flags!.map((id) => bank.places.find((p) => p.id === id)!);
+    const v = viewFor(h.s, "b1", bank, h.now).round as any;
+    expect(v.flags.map((f: any) => f.flag)).toEqual(flags.map((f) => f.flag));
+    expect(v.flags.every((f: any) => f.name === undefined)).toBe(true);
+    expect(() => h.act(h.captain("t1"), { type: "mapPin", lat: 0, lon: 0 })).toThrow();
+    expect(() => h.act(h.captain("t1"), { type: "mapFlagPins", pins: [null, null, null] })).toThrow();
+    // Lag 1 prickar alla tre, lag 2 bara den första (de andra hamnar i havet).
+    h.act(h.captain("t1"), { type: "mapFlagPins", pins: flags.map((f) => ({ lat: f.lat, lon: f.lon })) });
+    expect(r().step).toBe("place");
+    h.act(h.captain("t2"), { type: "mapFlagPins", pins: [{ lat: flags[0].lat, lon: flags[0].lon }, { lat: -50, lon: -140 }, null] });
+    expect(r().step).toBe("result");
+    const after = viewFor(h.s, "b1", bank, h.now).round as any;
+    expect(after.flags.map((f: any) => f.name)).toEqual(flags.map((f) => f.name));
+    expect(after.flagResult.hits).toEqual({ t1: 3, t2: 1 });
+    h.next();
     expect(r().step).toBe("done");
     h.next();
-    expect(score(h, "t1")).toBe(6);
-    expect(score(h, "t2")).toBe(3);
-  });
-
-  it("flaggor: alla lag som prickar rätt land vinner, och landet syns först efteråt", () => {
-    const h = started();
-    h.choose("narmast");
-    const r = () => h.s.round as NearRound;
-    const i = r().places.findIndex((id) => bank.places.find((p) => p.id === id)!.type === "flag");
-    for (let k = 0; k < i; k++) {
-      h.wait(60);
-      h.next();
-    }
-    const flag = bank.places.find((p) => p.id === r().places[i])!;
-    const v = viewFor(h.s, "b1", bank, h.now).round as any;
-    expect(v.place.name).toBeUndefined();
-    expect(v.place.flag).toBe(flag.flag);
-    // Båda i landet, olika långt från mitten: oavgjort.
-    h.act(h.captain("t1"), { type: "mapPin", lat: flag.lat, lon: flag.lon });
-    h.act(h.captain("t2"), { type: "mapPin", lat: flag.lat + 0.3, lon: flag.lon + 0.3 });
-    const after = viewFor(h.s, "b1", bank, h.now).round as any;
-    expect(after.place.name).toBe(flag.name);
-    expect(after.result.winners.sort()).toEqual(["t1", "t2"]);
+    // Slutplacering: lag 1 vann 3 frågor (6 p), lag 2 två (3 p), plus flaggnålarna.
+    expect(score(h, "t1")).toBe(6 + 3);
+    expect(score(h, "t2")).toBe(3 + 1);
   });
 
   it("lag utan nål när tiden går ut kan inte vinna platsen", () => {

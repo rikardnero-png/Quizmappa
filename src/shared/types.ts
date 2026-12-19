@@ -68,7 +68,7 @@ export const CATEGORY_INFO: Record<CategoryId, { name: string; short: string }> 
   },
   narmast: {
     name: "Närmast vinner",
-    short: "Tio frågor på jordgloben: platser, flaggor och foton. Varje fråga ger placeringspoäng, och slutplaceringen ger 6, 3 eller 1 poäng.",
+    short: "Fem frågor på jordgloben, städer och sevärdheter: slutplaceringen ger 6, 3 eller 1 poäng. Sist tre flaggor på en gång: 1 poäng per nål i rätt land.",
   },
   musik: {
     name: "Musik",
@@ -444,6 +444,9 @@ export interface NearRound {
   step: "place" | "result" | "done";
   /** pins[lagId][platsindex] */
   pins: Record<string, (MapPin | null)[]>;
+  /** Sista frågan: tre flaggor samtidigt, en nål per flagga (1 poäng per nål i rätt land). */
+  flags?: string[];
+  flagPins?: Record<string, (MapPin | null)[] | null>;
 }
 
 export interface MusicRound {
@@ -650,6 +653,7 @@ export type Action =
   | { type: "pingAnswer"; text: string }
   | { type: "pingJudge"; ok: boolean }
   | { type: "mapPin"; lat: number; lon: number }
+  | { type: "mapFlagPins"; pins: (MapPin | null)[] }
   | { type: "musicBuzz" }
   | { type: "musicJudge"; ok: boolean }
   | { type: "setCustomLyrics"; text: string }
@@ -868,6 +872,16 @@ export type NearView = {
     points: Record<string, number>;
   };
   wins: Record<string, number>;
+  /** Sista frågan med tre flaggor (namnen syns efteråt). */
+  flags?: { flag: string; name?: string }[];
+  myFlagPins?: (MapPin | null)[] | null;
+  flagResult?: {
+    targets: MapPin[];
+    pins: Record<string, ({ pin: MapPin; inCountry: boolean } | null)[]>;
+    hits: Record<string, number>;
+  };
+  /** Rätt satta flaggnålar (1 poäng var). */
+  flagHits?: Record<string, number>;
   /** Visas när alla frågor är spelade. */
   roundWinners?: string[];
   /** Spelpoäng efter slutplacering. */

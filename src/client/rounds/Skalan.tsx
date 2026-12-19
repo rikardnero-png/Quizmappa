@@ -47,9 +47,11 @@ export function ScaleView({ ctx, r }: { ctx: Ctx; r: R }) {
   const myTeam = me.teamId;
   const [value, setValue] = useState(50);
   const [peek, setPeek] = useState(false);
+  const [handed, setHanded] = useState(false);
   useEffect(() => {
     setValue(50);
     setPeek(false);
+    setHanded(false);
   }, [r.index]);
 
   const pointsRow = (
@@ -87,7 +89,7 @@ export function ScaleView({ ctx, r }: { ctx: Ctx; r: R }) {
         Tur {r.index + 1} av {r.total} · <TeamDot color={color} /> {ctx.teamName(r.teamId)}
       </p>
 
-      <ScaleBar r={r} target={showTarget ? r.target : undefined} guess={r.step === "guess" && myTurn && !iGive ? value : r.guess} color={color} />
+      <ScaleBar r={r} target={showTarget ? r.target : undefined} guess={r.step === "guess" && myTurn && !iGive ? (shared && !handed ? null : value) : r.guess} color={color} />
 
       {r.step === "clue" && (
         <>
@@ -104,7 +106,13 @@ export function ScaleView({ ctx, r }: { ctx: Ctx; r: R }) {
           )}
           {shared && !peek && (
             <>
-              <p className="pass-phone">📱 Ge telefonen till {giverName}. Bara hen får se talet.</p>
+              <ol className="scale-steps">
+                <li className="now">
+                  <strong>{giverName}</strong> tar telefonen först, tittar på det hemliga talet och säger en ledtråd högt.
+                </li>
+                <li>Sedan går telefonen över till resten av laget, som drar reglaget.</li>
+              </ol>
+              <p className="pass-phone">📱 Ge telefonen till {giverName}. Ingen annan får titta!</p>
               <button className="primary big" onClick={() => setPeek(true)}>
                 Jag är {giverName}: visa talet
               </button>
@@ -113,11 +121,11 @@ export function ScaleView({ ctx, r }: { ctx: Ctx; r: R }) {
           {shared && peek && (
             <>
               <p className="pass-phone">
-                🤫 Spelet har valt talet <strong>{r.target}</strong>. Säg en ledtråd högt som ligger där mellan {r.left.toLowerCase()} och{" "}
-                {r.right.toLowerCase()}.
+                🤫 Bara för {giverName}: spelet har valt talet <strong>{r.target}</strong>. Tänk ut en ledtråd som ligger där mellan{" "}
+                {r.left.toLowerCase()} och {r.right.toLowerCase()} och säg den högt. Ge inte bort telefonen än!
               </p>
               <button className="primary big" onClick={() => send({ type: "scaleClueGiven" })}>
-                Ledtråden är sagd: dölj talet och lämna över
+                Jag har sagt ledtråden: dölj talet
               </button>
             </>
           )}
@@ -132,7 +140,15 @@ export function ScaleView({ ctx, r }: { ctx: Ctx; r: R }) {
 
       {r.step === "guess" && (
         <>
-          {myTurn && !iGive && (
+          {shared && !handed && (
+            <>
+              <p className="pass-phone">📱 Talet är dolt. {giverName}, lämna nu telefonen till resten av laget!</p>
+              <button className="primary big" onClick={() => setHanded(true)}>
+                Vi har telefonen: gissa
+              </button>
+            </>
+          )}
+          {myTurn && !iGive && (!shared || handed) && (
             <div className="scale-guess">
               <p className="hint">Dra reglaget dit ni tror att talet ligger, utifrån ledtråden.</p>
               <input type="range" min={1} max={100} value={value} onChange={(e) => setValue(Number(e.target.value))} />
