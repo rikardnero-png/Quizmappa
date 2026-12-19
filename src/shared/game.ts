@@ -12,6 +12,7 @@ import { scaleClueGiven, scaleCounter, scaleDeadline, scaleGuess, scaleView, sta
 import { sportAnswer, sportDeadline, sportNext, sportView, startSport } from "./categories/sport";
 import { pingAnswer, pingDeadline, pingJudge, pingView, startPing } from "./categories/pingpong";
 import {
+  type BrainRound,
   CATEGORY_IDS,
   CATEGORY_INFO,
   type Action,
