@@ -274,7 +274,7 @@ button.danger { background: #e5484d; color: #fff; }
 
 /* ---------- Kategorikort ---------- */
 .cat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; }
-.cat-card { aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.3rem; padding: 0.4rem; background: linear-gradient(160deg, #2c2752, #1d1a36); border: 1px solid var(--line); border-radius: 16px; position: relative; animation: card-in 0.45s backwards cubic-bezier(.2,1.4,.4,1); transition: transform 0.15s; }
+.cat-card { aspect-ratio: 1.2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.3rem; padding: 0.4rem; background: linear-gradient(160deg, #2c2752, #1d1a36); border: 1px solid var(--line); border-radius: 16px; position: relative; animation: card-in 0.45s backwards cubic-bezier(.2,1.4,.4,1); transition: transform 0.15s; }
 .cat-card:active { transform: scale(0.94); }
 .cat-card.active { outline: 2px solid var(--accent); }
 .cat-card-icon { font-size: 2.2rem; line-height: 1; }
@@ -518,3 +518,15 @@ button.vote.on.down { border-color: #e5484d; background: rgba(229,72,77,.25); }
 .kids-toggle span { display: flex; flex-direction: column; }
 .kids-toggle small { opacity: .7; font-size: 0.75rem; }
 .kids-on { text-align: center; font-weight: 700; color: #f2b705; }
+
+/* ---------- Girig ---------- */
+.greed-numbers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; margin: 0.6rem 0; }
+.greed-numbers span, .greed-numbers button { display: flex; align-items: center; justify-content: center; min-height: 5.5rem; font-size: 2.2rem; font-weight: 800; border-radius: 16px; background: linear-gradient(160deg, #2c2752, #1d1a36); border: 2px solid var(--line); color: var(--accent2); }
+.greed-numbers button { width: 100%; min-width: 0; padding: 0; }
+.greed-numbers button:active { transform: scale(0.94); }
+.greed-numbers span:last-child, .greed-numbers button:last-child { border-color: var(--accent2); }
+.greed-result { list-style: none; padding: 0; margin: 0.4rem 0; display: flex; flex-direction: column; gap: 0.4rem; }
+.greed-result li { display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: 0.5rem; background: var(--bg2); border-radius: var(--radius); padding: 0.6rem 0.8rem; animation: pop-in 0.45s cubic-bezier(.2,1.8,.4,1); }
+.greed-result strong { font-size: 1.4rem; }
+.greed-result li.ok span { color: #7be3ad; font-weight: 700; }
+.greed-result li.bad span { color: #ff9ca0; font-weight: 700; }

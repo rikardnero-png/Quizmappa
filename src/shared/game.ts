@@ -10,6 +10,7 @@ import { nearDeadline, nearFlagPins, nearPin, nearView, startNear } from "./cate
 import { bidCount, bidDeadline, bidPick, bidRaise, bidView, startBid } from "./categories/budkrig";
 import { scaleClueGiven, scaleCounter, scaleDeadline, scaleGuess, scaleView, startScale } from "./categories/skalan";
 import { sportAnswer, sportDeadline, sportNext, sportView, startSport } from "./categories/sport";
+import { greedDeadline, greedPick, greedView, startGreed } from "./categories/girig";
 import { pingAnswer, pingDeadline, pingJudge, pingView, startPing } from "./categories/pingpong";
 import {
   type BrainRound,
@@ -79,6 +80,9 @@ export const SECONDS = {
   // Skalan: 1 minut för de som svarar (Rikards beslut, undantag från 45 s-taket).
   scaleGuess: 60,
   scaleCounter: 60,
+  /** Girig: 30 sekunders prat och bluff före varje låsning. */
+  greedTalk: 30,
+  greedLock: 45,
 };
 
 const TEAM_PRESETS = [
@@ -215,6 +219,7 @@ export function blockedReason(s: GameState, c: CategoryId): string | null {
     const players = teamIds(s).reduce((sum, id) => sum + teamSize(s, id), 0);
     if (players <= 2) return "Flocken behöver minst tre spelare, annars kan ingen flock bildas.";
   }
+  if (c === "girig" && teamIds(s).length <= 2) return "Girig behöver minst tre lag, annars blir det för lätt att undvika varandra.";
   if (c === "litar") {
     const players = teamIds(s).reduce((sum, id) => sum + teamSize(s, id), 0);
     if (players <= 2) return "Litar ni på mig? behöver minst tre spelare.";
@@ -343,6 +348,8 @@ function handle(s: GameState, playerId: string, a: Action, ctx: Ctx): void {
     }
     case "flockAnswer":
       return flockAnswer(s, playerId, a.option, ctx);
+    case "greedPick":
+      return greedPick(s, playerId, a.option, ctx);
     case "tenAnswer":
       return tenAnswer(s, playerId, a.item, a.option, ctx);
     case "tenStop":
@@ -483,6 +490,7 @@ function startRound(s: GameState, category: CategoryId, ctx: Ctx): void {
   if (category === "sport") return startSport(s, ctx);
   if (category === "budkrig") return startBid(s, ctx);
   if (category === "skalan") return startScale(s, ctx);
+  if (category === "girig") return startGreed(s, ctx);
   if (category === "resan") {
     const trip = pick(ctx.bank.trips, s, ctx);
     s.round = { kind: "resan", tripId: trip.id, clueIndex: 0, step: "clues", answers: {} };
@@ -1040,6 +1048,8 @@ export function isSkippable(s: GameState): boolean {
     case "budkrig":
     case "skalan":
       return r.step === "result" || r.step === "done";
+    case "girig":
+      return r.step === "talk" || r.step === "result" || r.step === "done";
     default:
       return r.step === "done";
   }
@@ -1093,6 +1103,8 @@ function onDeadline(s: GameState, ctx: Ctx): void {
           return bidDeadline(s, r, ctx);
         case "skalan":
           return scaleDeadline(s, r, ctx);
+        case "girig":
+          return greedDeadline(s, r, ctx);
       }
       return;
     }
@@ -1194,6 +1206,8 @@ function roundView(
       return bidView(r, myTeam, bank);
     case "skalan":
       return scaleView(s, r, playerId, bank);
+    case "girig":
+      return greedView(s, r, myTeam);
   }
   if (r.kind === "resan") {
     const trip = byId(bank.trips, r.tripId);

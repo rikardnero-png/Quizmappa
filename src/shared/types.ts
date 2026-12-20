@@ -13,7 +13,8 @@ export type CategoryId =
   | "tiokampen"
   | "sport"
   | "budkrig"
-  | "skalan";
+  | "skalan"
+  | "girig";
 
 export const CATEGORY_IDS: CategoryId[] = [
   "resan",
@@ -31,6 +32,7 @@ export const CATEGORY_IDS: CategoryId[] = [
   "sport",
   "budkrig",
   "skalan",
+  "girig",
 ];
 
 export const CATEGORY_INFO: Record<CategoryId, { name: string; short: string }> = {
@@ -91,6 +93,10 @@ export const CATEGORY_INFO: Record<CategoryId, { name: string; short: string }> 
   },  skalan: {
     name: "Skalan",
     short: "En i laget ser ett hemligt tal 1–100 på en skala, t.ex. kallt–varmt, och ger en ledtråd. Laget gissar var på skalan, och motståndarna säger högre eller lägre. Kräver minst två i varje lag.",
+  },
+  girig: {
+    name: "Girig",
+    short: "Fem rundor med tre tal. Lagen pratar och bluffar, sedan låser alla i hemlighet. Bara den som är ensam om sitt tal får det i potten. Störst pott 4 poäng, tvåan 2, trean 1.",
   },
 };
 
@@ -513,7 +519,20 @@ export type RoundState =
   | TenRound
   | SportRound
   | BidRound
-  | ScaleRound;
+  | ScaleRound
+  | GreedRound;
+
+export interface GreedRound {
+  kind: "girig";
+  index: number;
+  /** "talk": 30 s prat och bluff. "lock": kaptenerna låser i hemlighet. */
+  step: "talk" | "lock" | "result" | "done";
+  /** Lagets låsta tal (index i rundans tal), null = inte låst. */
+  picks: Record<string, number | null>;
+  /** Vad varje lag fick i den senaste rundan. */
+  gained: Record<string, number>;
+  pots: Record<string, number>;
+}
 
 export interface ScaleRound {
   kind: "skalan";
@@ -680,6 +699,7 @@ export type Action =
   | { type: "setTeamSize"; teamId: string; size: number }
   | { type: "setPlayerNames"; teamId: string; names: string[] }
   | { type: "flockAnswer"; option: number }
+  | { type: "greedPick"; option: number }
   | { type: "tenAnswer"; item: number; option: number }
   | { type: "tenStop" }
   | { type: "scaleClueGiven" }
@@ -760,7 +780,25 @@ export type RoundView =
   | SportView
   | BidView
   | ScaleView
+  | GreedView
   | TenView;
+
+export type GreedView = {
+  kind: "girig";
+  step: GreedRound["step"];
+  index: number;
+  total: number;
+  numbers: number[];
+  locked: Record<string, boolean>;
+  /** Mitt lags låsta tal (index), bara för mitt lag. */
+  myPick: number | null;
+  /** Alla lags tal, först när alla låst. */
+  picks?: Record<string, number | null>;
+  gained?: Record<string, number>;
+  pots: Record<string, number>;
+  /** Placeringspoäng när alla fem rundor är spelade. */
+  placement?: Record<string, number>;
+};
 
 export type ScaleView = {
   kind: "skalan";

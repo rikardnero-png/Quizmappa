@@ -129,6 +129,8 @@ export function turnKey(view: View): string | null {
       return r.step === "turn" && r.turn === team ? `${base}-${r.index}-${r.items.filter((i) => i.taken).length}` : null;
     case "skalan":
       return r.teamId === team && (r.step === "clue" || r.step === "guess") ? `${base}-${r.index}-${r.step}` : null;
+    case "girig":
+      return r.step === "lock" && !r.locked[team] && view.teams.find((t) => t.id === team)?.captainId === me.id ? `${base}-${r.index}` : null;
     case "duellen":
       return r.step === "ready" && r.duelists[team] === me.id && !r.ready.includes(team) ? `${base}-${r.duel}` : null;
     case "budkrig":
