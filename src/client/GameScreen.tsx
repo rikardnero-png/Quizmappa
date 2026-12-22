@@ -140,7 +140,7 @@ function Phase({ ctx }: { ctx: Ctx }) {
         case "hjarnslappet":
           return <BrainView ctx={ctx} r={r} />;
         case "litar":
-          return <TrustView ctx={ctx} r={r} />;
+          return <TrustView key={r.index} ctx={ctx} r={r} />;
         case "duellen":
           return <DuelView ctx={ctx} r={r} />;
         case "pingpong":

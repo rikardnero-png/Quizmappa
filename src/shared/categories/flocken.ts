@@ -69,6 +69,24 @@ export function flockScore(r: FlockRound, optionCount: number) {
   return { counts, flock, gained };
 }
 
+/** Antal spelare i det största laget, om lagen är olika stora. */
+function unevenSize(s: GameState): number | undefined {
+  const sizes = teamIds(s).map((id) => teamSize(s, id));
+  const max = Math.max(...sizes);
+  return sizes.some((n) => n < max) ? max : undefined;
+}
+
+/**
+ * Omgångens poäng. Är lagen lika stora ger varje svar i flocken 1 poäng. Annars räknas mindre lag upp
+ * som om de vore lika många som det största laget (2 av 2 blir lika mycket som 3 av 3), avrundat i slutet.
+ */
+export function flockPoints(s: GameState, hits: Record<string, number>): Record<string, number> {
+  const max = unevenSize(s);
+  const out: Record<string, number> = {};
+  for (const id of teamIds(s)) out[id] = max ? Math.round(((hits[id] ?? 0) * max) / teamSize(s, id)) : (hits[id] ?? 0);
+  return out;
+}
+
 function result(s: GameState, r: FlockRound, ctx: Ctx): void {
   const q = byId(ctx.bank.flock, r.questions[r.index]);
   const { gained } = flockScore(r, q.options.length);
@@ -93,7 +111,7 @@ export function flockDeadline(s: GameState, r: FlockRound, ctx: Ctx): void {
     s.deadline = ctx.now + ms(SECONDS.flockAnswer);
     return;
   }
-  endRound(s, "flocken", { ...r.points }, ctx);
+  endRound(s, "flocken", flockPoints(s, r.points), ctx);
 }
 
 export function flockView(s: GameState, r: FlockRound, playerId: string | null, bank: Bank): FlockView {
@@ -114,6 +132,8 @@ export function flockView(s: GameState, r: FlockRound, playerId: string | null, 
     iAnswered,
     result: r.step !== "answer" ? { ...flockScore(r, q.options.length), voters: flockVoters(r) } : undefined,
     points: r.points,
+    finalPoints: flockPoints(s, r.points),
+    scaledTo: unevenSize(s),
   };
 }
 

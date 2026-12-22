@@ -16,6 +16,9 @@ export function TrustView({ ctx, r }: { ctx: Ctx; r: R }) {
     return (
       <section>
         <h2 className="title">Litar ni på mig?</h2>
+        <p className="hint">
+          Fråga {r.index + 1} av {r.total}
+        </p>
         <ul className="results">
           {view.teams.map((team) => {
             const x = r.teams[team.id];
@@ -40,7 +43,14 @@ export function TrustView({ ctx, r }: { ctx: Ctx; r: R }) {
             );
           })}
         </ul>
-        <HostSkip ctx={ctx} />
+        <div className="near-wins">
+          {view.teams.map((team) => (
+            <span key={team.id} style={{ background: team.color }}>
+              {team.name}: {r.points[team.id] ?? 0}
+            </span>
+          ))}
+        </div>
+        <HostSkip ctx={ctx} label={r.index + 1 < r.total ? "Nästa fråga" : "Fortsätt"} />
       </section>
     );
   }
@@ -49,6 +59,9 @@ export function TrustView({ ctx, r }: { ctx: Ctx; r: R }) {
     return (
       <section>
         <h2 className="title">Litar ni på mig?</h2>
+        <p className="hint">
+          Fråga {r.index + 1} av {r.total}
+        </p>
         {!t.hasAnswered && !phoneWithAnswerer && (
           <div className="pass-phone">
             <p className="lead">📱 Välj vem i laget som ska svara och ge telefonen till hen. Ni andra tittar bort!</p>
@@ -106,6 +119,9 @@ export function TrustView({ ctx, r }: { ctx: Ctx; r: R }) {
   return (
     <section>
       <h2 className="title">Litar ni på mig?</h2>
+      <p className="hint">
+        Fråga {r.index + 1} av {r.total}
+      </p>
       {t && (
         <>
           <p className="lead">

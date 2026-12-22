@@ -5,7 +5,7 @@ import type { Bank, GameState, PercentLevel, PercentPuzzle, PercentRound, Percen
 export const PERCENT_QUESTIONS = 2;
 /** Bonus till det lag som svarar rätt snabbast på varje fråga. */
 export const PERCENT_FIRST_BONUS = 1;
-export const PERCENT_POINTS: Record<PercentLevel, number> = { 90: 1, 50: 2, 10: 4, 1: 8 };
+export const PERCENT_POINTS: Record<PercentLevel, number> = { 90: 1, 50: 2, 10: 3, 1: 6 };
 const LEVELS: PercentLevel[] = [90, 50, 10, 1];
 
 function round(s: GameState): PercentRound {

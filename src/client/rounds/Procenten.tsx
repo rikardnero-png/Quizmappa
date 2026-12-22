@@ -5,8 +5,8 @@ import { AnswerForm, TeamDot } from "./common";
 const LEVELS: { level: PercentLevel; points: number }[] = [
   { level: 90, points: 1 },
   { level: 50, points: 2 },
-  { level: 10, points: 4 },
-  { level: 1, points: 8 },
+  { level: 10, points: 3 },
+  { level: 1, points: 6 },
 ];
 
 export function ProcentenView({ ctx, r }: { ctx: Ctx; r: PercentView }) {
