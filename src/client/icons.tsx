@@ -57,34 +57,33 @@ export function Icon({ name, size = 22, strokeWidth = 2, className }: { name: Ic
 
 /** En egen färg per kategori, för ikonrutan. */
 export const CATEGORY_COLOR: Record<CategoryId | "final", string> = {
-  resan: "#8a7cff",
-  topp10: "#ffc93c",
-  tidslinjen: "#ff6b6b",
-  procenten: "#3ddc97",
-  hjarnslappet: "#4da3ff",
-  litar: "#ff7ac6",
-  duellen: "#ff9f43",
-  pingpong: "#2dd4bf",
-  narmast: "#8a7cff",
-  musik: "#ffc93c",
-  flocken: "#ff6b6b",
-  tiokampen: "#3ddc97",
-  sport: "#4da3ff",
-  budkrig: "#ff7ac6",
-  skalan: "#ff9f43",
-  girig: "#2dd4bf",
-  final: "#ffc93c",
+  resan: "#ff6fb5",
+  topp10: "#ffd23f",
+  tidslinjen: "#2fd9a0",
+  procenten: "#ff9f43",
+  hjarnslappet: "#b69cff",
+  litar: "#6fd3ff",
+  duellen: "#ff7a7e",
+  pingpong: "#3ee0c8",
+  narmast: "#2fd9a0",
+  musik: "#ff6fb5",
+  flocken: "#ffd23f",
+  tiokampen: "#ff9f43",
+  sport: "#6fd3ff",
+  budkrig: "#b69cff",
+  skalan: "#ff7a7e",
+  girig: "#3ee0c8",
+  final: "#ffd23f",
 };
 
 /** Kategoriikonen i en färgad ruta. */
 export function CategoryIcon({ id, size = 40, className = "" }: { id: CategoryId | "final"; size?: number; className?: string }) {
-  const color = CATEGORY_COLOR[id];
   return (
     <span
       className={`cat-icon ${className}`}
-      style={{ width: size, height: size, color, background: `${color}26`, borderRadius: Math.round(size * 0.3) }}
+      style={{ width: size, height: size, color: "#14224d", background: CATEGORY_COLOR[id], borderRadius: Math.round(size * 0.32) }}
     >
-      <Icon name={id} size={Math.round(size * 0.55)} />
+      <Icon name={id} size={Math.round(size * 0.55)} strokeWidth={2.2} />
     </span>
   );
 }

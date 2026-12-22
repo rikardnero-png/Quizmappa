@@ -116,14 +116,14 @@ function Home({ onStart }: { onStart: (s: Session) => void }) {
 }
 
 /** Logotypen: en mapp med ett frågetecken. Samma som appikonen. */
-export function Logo({ size = 76 }: { size?: number }) {
+export function Logo({ size = 64 }: { size?: number }) {
   return (
     <svg className="logo" width={size} height={size} viewBox="0 0 76 76" role="img" aria-label="Quizmappa">
-      <rect x="4" y="14" width="68" height="56" rx="16" fill="#8a7cff" />
-      <path d="M4 26 V22 a12 12 0 0 1 12 -12 h14 l8 8 h22 a12 12 0 0 1 12 12" fill="#6b5cf0" />
-      <path d="M30 36 a8 8 0 1 1 11 7.4 c-2 .9 -3 2.4 -3 4.6" fill="none" stroke="#0d0f1f" strokeWidth="5" strokeLinecap="round" />
-      <circle cx="38" cy="57" r="3.4" fill="#0d0f1f" />
-      <circle cx="62" cy="20" r="7" fill="#ffc93c" />
+      <rect x="4" y="14" width="68" height="56" rx="16" fill="#ffd23f" />
+      <path d="M4 26 V22 a12 12 0 0 1 12 -12 h14 l8 8 h22 a12 12 0 0 1 12 12" fill="#f0b800" />
+      <path d="M30 36 a8 8 0 1 1 11 7.4 c-2 .9 -3 2.4 -3 4.6" fill="none" stroke="#14224d" strokeWidth="5" strokeLinecap="round" />
+      <circle cx="38" cy="57" r="3.4" fill="#14224d" />
+      <circle cx="62" cy="20" r="7" fill="#ff6fb5" />
     </svg>
   );
 }
