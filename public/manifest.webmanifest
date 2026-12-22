@@ -3,7 +3,7 @@
   "short_name": "Quizmappa",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#3b6cff",
-  "theme_color": "#3b6cff",
+  "background_color": "#0d0f1f",
+  "theme_color": "#0d0f1f",
   "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
 }

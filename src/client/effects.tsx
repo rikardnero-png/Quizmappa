@@ -29,7 +29,7 @@ export function Confetti({ count = 60 }: { count?: number }) {
       left: Math.random() * 100,
       delay: Math.random() * 1.2,
       duration: 2.2 + Math.random() * 1.8,
-      color: ["#ff5a5f", "#ffffff", "#2fd9a0", "#ffd23f", "#b69cff", "#ff6fb5"][i % 6],
+      color: ["#e978c8", "#6fd6e4", "#b9e07a", "#eeaa6c", "#8a7cff", "#ffffff"][i % 6],
       rotate: Math.random() * 360,
       size: 6 + Math.random() * 6,
     })),
