@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { bank } from "../shared/bank";
 import { SECONDS, viewFor } from "../shared/game";
+import { flockPoints } from "../shared/categories/flocken";
 import { isPercentCorrect } from "../shared/categories/procenten";
 import type { BidRound, BidView, ScaleRound, ScaleView, SportRound, SportView, TenRound, FlockRound, MusicRound, BrainRound, DuelRound, NearRound, PercentRound, PingRound, TrustRound } from "../shared/types";
 import { distanceKm } from "../shared/categories/narmast";
@@ -35,7 +36,7 @@ describe("Procenten", () => {
     h.act(h.captain("t2"), { type: "percentAnswer", text: "nej" });
     expect(r().step).toBe("reveal");
     // Bara ett lag rätt: ingen snabbhetsbonus.
-    expect(r().teams.t1.total).toBe(4);
+    expect(r().teams.t1.total).toBe(3);
     h.next();
     expect(r().step).toBe("level");
     expect((viewFor(h.s, "b1", bank, h.now).round as any).chooser).toBe(other);
@@ -43,7 +44,7 @@ describe("Procenten", () => {
     h.wait(SECONDS.percentAnswer);
     h.next();
     expect(h.s.phase).toBe("standings");
-    expect(score(h, "t1")).toBe(4);
+    expect(score(h, "t1")).toBe(3);
   });
 
   it("laget som svarar rätt först får en bonuspoäng", () => {
@@ -133,9 +134,20 @@ describe("Litar ni på mig?", () => {
     const q2 = bank.trivia.find((q) => q.id === r().teams.t2.questionId)!;
     h.act("b1", { type: "trustAnswer", option: q2.correct });
     expect(r().step).toBe("reveal");
+    expect(r().points).toEqual({ t1: 3, t2: 2 });
     h.next();
-    expect(score(h, "t1")).toBe(3);
-    expect(score(h, "t2")).toBe(2);
+    // Fråga två: nya frågor, poängen läggs ihop.
+    expect(r().step).toBe("answer");
+    expect(r().index).toBe(1);
+    expect(r().teams.t1.questionId).not.toBe(t1.questionId);
+    const correct = (id: string) => bank.trivia.find((q) => q.id === r().teams[id].questionId)!.correct;
+    h.act(r().teams.t1.answererId, { type: "trustAnswer", option: correct("t1") });
+    h.act(h.captain("t1"), { type: "trustGuess", guess: "right" });
+    h.act("b1", { type: "trustAnswer", option: correct("t2") });
+    h.next();
+    expect(h.s.phase).toBe("standings");
+    expect(score(h, "t1")).toBe(6);
+    expect(score(h, "t2")).toBe(4);
   });
 });
 
@@ -165,9 +177,7 @@ describe("Litar ni på mig? med delad telefon", () => {
     h.act(t1.answererId, { type: "trustAnswer", option: q1.correct });
     h.act(h.captain("t1"), { type: "trustGuess", guess: "wrong" });
     expect(r().step).toBe("reveal");
-    h.next();
-    expect(score(h, "t2")).toBe(2);
-    expect(score(h, "t1")).toBe(0);
+    expect(r().points).toEqual({ t1: 0, t2: 2 });
   });
 });
 
@@ -419,6 +429,25 @@ describe("Flocken", () => {
     expect(r().step).toBe("result");
     // Alternativ 0 valdes av tre (flocken): lag 1 får 1, lag 2 får 2.
     expect(r().points).toEqual({ t1: 1, t2: 2 });
+  });
+
+  it("räknar upp mindre lag när lagen är olika stora", () => {
+    const h = Harness.started();
+    expect(flockPoints(h.s, { t1: 8, t2: 4 })).toEqual({ t1: 8, t2: 8 });
+    h.s.teams[0].size = 3;
+    h.s.teams[1].size = 2;
+    expect(flockPoints(h.s, { t1: 7, t2: 5 })).toEqual({ t1: 7, t2: 8 });
+    h.s.teams[1].size = 3;
+    expect(flockPoints(h.s, { t1: 7, t2: 5 })).toEqual({ t1: 7, t2: 5 });
+    // Hela omgången: ingen flock på de tre sista frågorna.
+    const g = Harness.started();
+    g.choose("flocken");
+    g.act("a1", { type: "flockAnswer", option: 0 });
+    g.act("a2", { type: "flockAnswer", option: 1 });
+    g.act("b1", { type: "flockAnswer", option: 0 });
+    g.runUntil("standings");
+    expect(score(g, "t1")).toBe(1);
+    expect(score(g, "t2")).toBe(2);
   });
 
   it("ingen flock om alla svarar olika", () => {

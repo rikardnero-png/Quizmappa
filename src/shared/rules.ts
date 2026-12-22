@@ -6,6 +6,8 @@ export interface RulesContext {
   teams: number;
   /** Finns det något lag med bara en spelare? */
   soloTeam: boolean;
+  /** Har lagen olika många spelare? */
+  unevenTeams?: boolean;
 }
 
 export interface CategoryRules {
@@ -27,7 +29,7 @@ function places(points: number[], teams: number, first: string): [string, string
  * Reglerna som visas inför varje kategori. Poängen ska stämma med konstanterna i
  * src/shared/categories/ och game.ts, vilket kontrolleras i src/test/rules.test.ts.
  */
-export function categoryRules(category: CategoryId, { teams, soloTeam }: RulesContext): CategoryRules {
+export function categoryRules(category: CategoryId, { teams, soloTeam, unevenTeams }: RulesContext): CategoryRules {
   switch (category) {
     case "resan":
       return {
@@ -76,8 +78,8 @@ export function categoryRules(category: CategoryId, { teams, soloTeam }: RulesCo
         points: [
           ["Rätt på 90 %", "+1"],
           ["Rätt på 50 %", "+2"],
-          ["Rätt på 10 %", "+4"],
-          ["Rätt på 1 %", "+8"],
+          ["Rätt på 10 %", "+3"],
+          ["Rätt på 1 %", "+6"],
           ["Snabbast, om minst två lag har rätt", "+1 extra"],
           ["Fel svar", "0"],
         ],
@@ -95,7 +97,7 @@ export function categoryRules(category: CategoryId, { teams, soloTeam }: RulesCo
     case "litar":
       return {
         how: [
-          "En i varje lag svarar på en fråga i hemlighet.",
+          "Två frågor per lag. En i laget svarar i hemlighet.",
           "Kaptenen gissar sedan: var svaret rätt eller fel?",
           ...(soloTeam ? ["Är du ensam i laget svarar du bara på frågan."] : []),
         ],
@@ -162,6 +164,7 @@ export function categoryRules(category: CategoryId, { teams, soloTeam }: RulesCo
           ["Varje spelare i laget som är med i flocken", "+1"],
           ["Utanför flocken", "0"],
         ],
+        ...(unevenTeams ? { note: "Lagen är olika stora, så mindre lag får sina poäng uppräknade som om de vore lika många som det största." } : {}),
       };
     case "tiokampen":
       return {

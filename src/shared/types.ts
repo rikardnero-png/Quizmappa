@@ -389,6 +389,10 @@ export interface BrainRound {
 export interface TrustRound {
   kind: "litar";
   step: "answer" | "reveal";
+  /** Vilken fråga i omgången (0-baserat). */
+  index: number;
+  /** Poängen hittills i omgången. */
+  points: Record<string, number>;
   teams: Record<
     string,
     {
@@ -484,6 +488,7 @@ export interface FlockRound {
   answeredBy: string[];
   /** Vem som gav varje svar (namn), i samma ordning som answers. */
   answerNames?: Record<string, string[]>;
+  /** Antal svar i flocken per lag. Räknas om i slutet om lagen är olika stora. */
   points: Record<string, number>;
 }
 
@@ -875,7 +880,12 @@ export type FlockView = {
   iAnswered: boolean;
   /** Efter frågan: antal svar per alternativ och lag, och vilka alternativ som var flocken. */
   result?: { counts: Record<string, number[]>; flock: number[]; gained: Record<string, number>; voters?: Record<string, { option: number; name: string }[]> };
+  /** Antal svar i flocken hittills. */
   points: Record<string, number>;
+  /** Omgångens poäng, omräknade om lagen är olika stora. */
+  finalPoints: Record<string, number>;
+  /** Antal spelare i det största laget, om lagen är olika stora. */
+  scaledTo?: number;
 };
 
 export type TenView = {
@@ -995,6 +1005,9 @@ export type BrainView = {
 export type TrustView = {
   kind: "litar";
   step: TrustRound["step"];
+  index: number;
+  total: number;
+  points: Record<string, number>;
   teams: Record<
     string,
     {

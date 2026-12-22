@@ -13,7 +13,11 @@ export function IntroView({ ctx, category }: { ctx: Ctx; category: CategoryId })
     window.scrollTo(0, 0);
   }, []);
   const sizes = view.teams.map((t) => Math.max(t.size ?? 1, view.players.filter((p) => p.teamId === t.id).length));
-  const rules = categoryRules(category, { teams: view.teams.length, soloTeam: sizes.some((n) => n < 2) });
+  const rules = categoryRules(category, {
+    teams: view.teams.length,
+    soloTeam: sizes.some((n) => n < 2),
+    unevenTeams: sizes.some((n) => n !== sizes[0]),
+  });
   return (
     <section className="intro">
       <div className="intro-head">
