@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import type { CategoryId } from "../shared/types";
-import { CATEGORY_INFO } from "../shared/types";
 
 /** En symbol per kategori, används i kategorivalet och i introt. */
 export const CATEGORY_ICON: Record<CategoryId, string> = {
@@ -21,23 +20,6 @@ export const CATEGORY_ICON: Record<CategoryId, string> = {
   skalan: "🎚️",
   girig: "🤑",
 };
-
-/** Kort intro när en ny omgång börjar: stor symbol och kategorinamn. */
-export function RoundIntro({ category, roundKey }: { category: CategoryId; roundKey: string }) {
-  const [shown, setShown] = useState<string | null>(roundKey);
-  useEffect(() => {
-    setShown(roundKey);
-    const t = setTimeout(() => setShown(null), 1700);
-    return () => clearTimeout(t);
-  }, [roundKey]);
-  if (shown !== roundKey) return null;
-  return (
-    <div className="round-intro" onClick={() => setShown(null)}>
-      <div className="round-intro-icon">{CATEGORY_ICON[category]}</div>
-      <div className="round-intro-name">{CATEGORY_INFO[category].name}</div>
-    </div>
-  );
-}
 
 /** Konfetti i ren CSS, några dussin bitar. */
 export function Confetti({ count = 60 }: { count?: number }) {
