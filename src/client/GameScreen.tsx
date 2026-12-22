@@ -467,6 +467,8 @@ function roundTitle(view: View): string {
   switch (view.phase) {
     case "choose":
       return "Kategorival";
+    case "intro":
+      return view.currentCategory ? CATEGORY_INFO[view.currentCategory].name : "Regler";
     case "round":
       return view.round ? CATEGORY_INFO[view.round.kind].name : "Omgång";
     case "standings":
