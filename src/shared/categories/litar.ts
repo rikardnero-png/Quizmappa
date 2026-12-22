@@ -2,6 +2,9 @@ import { pick, byId, captainOf, endRound, fail, ms, player, SECONDS, teamIds, te
 import { teamSize } from "./flocken";
 import type { Bank, GameState, TrustRound, TrustView } from "../types";
 
+/** Varje lag får två frågor per omgång. */
+export const TRUST_QUESTIONS = 2;
+
 function round(s: GameState): TrustRound {
   if (s.phase !== "round" || s.round?.kind !== "litar") fail("Det är ingen Litar ni på mig? just nu.");
   return s.round;
@@ -9,24 +12,35 @@ function round(s: GameState): TrustRound {
 
 /**
  * Den som svarar är nästa person i laget efter kaptenen, så att kaptenen kan gissa.
+ * På fråga två svarar någon annan än på fråga ett, om laget har minst tre telefoner.
  * Ett lag som delar en telefon skickar den till svararen och sedan tillbaka till laget.
  * Ett lag med bara en spelare svarar själv och får poäng för rätt svar.
  */
 export function startTrust(s: GameState, ctx: Ctx): void {
+  const points: Record<string, number> = {};
+  for (const id of teamIds(s)) points[id] = 0;
+  s.round = { kind: "litar", step: "answer", index: 0, points, teams: {} };
+  beginQuestion(s, s.round, ctx);
+}
+
+function beginQuestion(s: GameState, r: TrustRound, ctx: Ctx): void {
   const teams: TrustRound["teams"] = {};
   const taken: string[] = [];
   for (const id of teamIds(s)) {
     const members = teamMembers(s, id);
     const captain = captainOf(s, id)!;
-    const ci = members.findIndex((m) => m.id === captain);
     const shared = members.length < 2 && teamSize(s, id) > 1;
     const solo = members.length < 2 && !shared;
-    const answerer = members.length < 2 ? captain : members[(ci + 1) % members.length].id;
+    // Lagkamraterna i turordning efter kaptenen.
+    const ci = members.findIndex((m) => m.id === captain);
+    const others = [...members.slice(ci + 1), ...members.slice(0, ci)];
+    const answerer = members.length < 2 ? captain : others[r.index % others.length].id;
     const q = pick(ctx.bank.trivia, s, ctx, taken);
     taken.push(q.id);
     teams[id] = { answererId: answerer, questionId: q.id, answer: null, guess: null, solo, ...(shared ? { shared } : {}) };
   }
-  s.round = { kind: "litar", step: "answer", teams };
+  r.teams = teams;
+  r.step = "answer";
   s.deadline = ctx.now + ms(SECONDS.trustAnswer);
 }
 
@@ -44,7 +58,7 @@ export function trustAnswer(s: GameState, playerId: string, option: number, ctx:
   const q = byId(ctx.bank.trivia, t.questionId);
   if (!Number.isInteger(option) || option < 0 || option >= q.options.length) fail("Ogiltigt svar.");
   t.answer = option;
-  if (Object.values(r.teams).every(teamDone)) reveal(s, r);
+  if (Object.values(r.teams).every(teamDone)) reveal(s, r, ctx);
 }
 
 export function trustGuess(s: GameState, playerId: string, guess: "right" | "wrong", ctx: Ctx): void {
@@ -58,11 +72,13 @@ export function trustGuess(s: GameState, playerId: string, guess: "right" | "wro
   } else if (t.answererId === playerId) fail("Du som svarar får inte gissa.");
   if (captainOf(s, me.teamId!) !== playerId) fail("Bara kaptenen skickar in lagets gissning.");
   t.guess = guess;
-  if (Object.values(r.teams).every(teamDone)) reveal(s, r);
-  void ctx;
+  if (Object.values(r.teams).every(teamDone)) reveal(s, r, ctx);
 }
 
-function reveal(s: GameState, r: TrustRound): void {
+function reveal(s: GameState, r: TrustRound, ctx: Ctx): void {
+  for (const [id, t] of Object.entries(r.teams)) {
+    r.points[id] = (r.points[id] ?? 0) + trustPoints(t, byId(ctx.bank.trivia, t.questionId).correct);
+  }
   r.step = "reveal";
   s.deadline = null;
 }
@@ -76,10 +92,12 @@ export function trustPoints(t: TrustRound["teams"][string], correctOption: numbe
 }
 
 export function trustDeadline(s: GameState, r: TrustRound, ctx: Ctx): void {
-  if (r.step === "answer") return reveal(s, r);
-  const deltas: Record<string, number> = {};
-  for (const [id, t] of Object.entries(r.teams)) deltas[id] = trustPoints(t, byId(ctx.bank.trivia, t.questionId).correct);
-  endRound(s, "litar", deltas, ctx);
+  if (r.step === "answer") return reveal(s, r, ctx);
+  if (r.index + 1 < TRUST_QUESTIONS) {
+    r.index++;
+    return beginQuestion(s, r, ctx);
+  }
+  endRound(s, "litar", { ...r.points }, ctx);
 }
 
 export function trustView(r: TrustRound, myTeam: string | null, playerId: string | null, bank: Bank): TrustView {
@@ -102,5 +120,5 @@ export function trustView(r: TrustRound, myTeam: string | null, playerId: string
       points: reveal ? trustPoints(t, q.correct) : undefined,
     };
   }
-  return { kind: "litar", step: r.step, teams };
+  return { kind: "litar", step: r.step, index: r.index, total: TRUST_QUESTIONS, points: r.points, teams };
 }

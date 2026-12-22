@@ -7,11 +7,12 @@ export function FlockView({ ctx, r }: { ctx: Ctx; r: R }) {
   const myTeam = view.me!.teamId;
   const prog = myTeam ? r.progress[myTeam] : undefined;
   const sharing = !!prog && prog.needed > view.players.filter((p) => p.teamId === myTeam).length;
+  const done = r.step === "done";
   const pointsRow = (
     <div className="near-wins">
       {view.teams.map((t) => (
         <span key={t.id} style={{ background: t.color }}>
-          {t.name}: {r.points[t.id] ?? 0}
+          {t.name}: {(done ? r.finalPoints : r.points)[t.id] ?? 0}
         </span>
       ))}
     </div>
@@ -23,6 +24,12 @@ export function FlockView({ ctx, r }: { ctx: Ctx; r: R }) {
         <h2 className="title">Flocken</h2>
         <p className="answer-reveal">Flocken är slut! 🐑</p>
         {pointsRow}
+        {r.scaledTo && (
+          <p className="hint">
+            Lagen är olika stora, så poängen är omräknade som om alla lag hade {r.scaledTo} spelare. Svar i flocken:{" "}
+            {view.teams.map((t) => `${t.name} ${r.points[t.id] ?? 0}`).join(", ")}.
+          </p>
+        )}
         <HostSkip ctx={ctx} />
       </section>
     );
@@ -107,6 +114,7 @@ export function FlockView({ ctx, r }: { ctx: Ctx; r: R }) {
               : "Ingen flock den här gången, alla svarade olika!"}
           </p>
           {pointsRow}
+          {r.scaledTo && <p className="hint">Lagen är olika stora. Poängen räknas om efter sista frågan.</p>}
           <HostSkip ctx={ctx} label={r.index + 1 < r.total ? "Nästa fråga" : "Fortsätt"} />
         </>
       )}
