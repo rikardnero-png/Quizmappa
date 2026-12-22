@@ -1,26 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { CategoryId } from "../shared/types";
 import { CATEGORY_INFO } from "../shared/types";
-
-/** En symbol per kategori, används i kategorivalet och i introt. */
-export const CATEGORY_ICON: Record<CategoryId, string> = {
-  resan: "🚂",
-  topp10: "🔟",
-  tidslinjen: "⏳",
-  procenten: "🧮",
-  hjarnslappet: "🧠",
-  litar: "🤝",
-  duellen: "⚔️",
-  pingpong: "🏓",
-  narmast: "🌍",
-  musik: "🎵",
-  flocken: "🐑",
-  tiokampen: "🎯",
-  sport: "⚽",
-  budkrig: "💰",
-  skalan: "🎚️",
-  girig: "🤑",
-};
+import { CategoryIcon } from "./icons";
 
 /** Kort intro när en ny omgång börjar: stor symbol och kategorinamn. */
 export function RoundIntro({ category, roundKey }: { category: CategoryId; roundKey: string }) {
@@ -33,7 +14,9 @@ export function RoundIntro({ category, roundKey }: { category: CategoryId; round
   if (shown !== roundKey) return null;
   return (
     <div className="round-intro" onClick={() => setShown(null)}>
-      <div className="round-intro-icon">{CATEGORY_ICON[category]}</div>
+      <div className="round-intro-icon">
+        <CategoryIcon id={category} size={112} />
+      </div>
       <div className="round-intro-name">{CATEGORY_INFO[category].name}</div>
     </div>
   );
@@ -46,7 +29,7 @@ export function Confetti({ count = 60 }: { count?: number }) {
       left: Math.random() * 100,
       delay: Math.random() * 1.2,
       duration: 2.2 + Math.random() * 1.8,
-      color: ["#e5484d", "#3e7bfa", "#2fb171", "#f2b705", "#a78bfa", "#ff8fab"][i % 6],
+      color: ["#ff6b6b", "#4da3ff", "#3ddc97", "#ffc93c", "#8a7cff", "#ff7ac6"][i % 6],
       rotate: Math.random() * 360,
       size: 6 + Math.random() * 6,
     })),
@@ -84,7 +67,8 @@ export function ScoreBox({ name, score, color }: { name: string; score: number; 
     }
   }, [score]);
   return (
-    <div className={`score ${delta ? "bump" : ""}`} key={delta?.key} style={{ background: color }}>
+    <div className={`score ${delta ? "bump" : ""}`} key={delta?.key} style={{ background: `${color}1f` }}>
+      <i className="score-dot" style={{ background: color }} />
       <span>{name}</span>
       <strong>{score}</strong>
       {delta && <em className={`score-delta ${delta.n < 0 ? "neg" : ""}`}>{delta.n > 0 ? `+${delta.n}` : delta.n}</em>}
