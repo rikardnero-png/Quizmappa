@@ -9,6 +9,16 @@ const INFO: Record<BoosterType, { name: string; icon: string; text: string; targ
 };
 const TYPES: BoosterType[] = ["joker", "sabotage", "stold"];
 
+/** Vilka boosters som gäller i nästa kategori. */
+export function BoosterNotes({ ctx }: { ctx: Ctx }) {
+  return (ctx.view.boosters?.pending ?? []).map((p, i) => (
+    <p key={i} className="booster-note">
+      {INFO[p.type].icon} {ctx.teamName(p.teamId)} spelar {INFO[p.type].name}
+      {p.target ? ` mot ${ctx.teamName(p.target)}` : ""} i {ctx.view.phase === "intro" ? "den här kategorin" : "nästa kategori"}!
+    </p>
+  ));
+}
+
 /** Boosters: en av varje per lag och spel. Används mellan omgångarna och medan kategorin väljs. */
 export function Boosters({ ctx }: { ctx: Ctx }) {
   const { view, send } = ctx;
@@ -22,12 +32,7 @@ export function Boosters({ ctx }: { ctx: Ctx }) {
   const info = open ? INFO[open] : null;
   return (
     <div className="boosters">
-      {b.pending.map((p, i) => (
-        <p key={i} className="booster-note">
-          {INFO[p.type].icon} {ctx.teamName(p.teamId)} spelar {INFO[p.type].name}
-          {p.target ? ` mot ${ctx.teamName(p.target)}` : ""} i nästa kategori!
-        </p>
-      ))}
+      <BoosterNotes ctx={ctx} />
       {myTeam && (
         <div className="booster-row">
           {TYPES.map((t) => (

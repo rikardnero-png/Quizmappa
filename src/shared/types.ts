@@ -296,7 +296,7 @@ export interface Team {
   names?: string[];
 }
 
-export type Phase = "lobby" | "choose" | "round" | "standings" | "final" | "tiebreak" | "finished";
+export type Phase = "lobby" | "choose" | "intro" | "round" | "standings" | "final" | "tiebreak" | "finished";
 
 export type Verdict = "correct" | "wrong" | "pending";
 
@@ -635,6 +635,8 @@ export interface GameState {
   categoryUses: Record<CategoryId, number>;
   used: string[];
   deadline: number | null;
+  /** Vald kategori som förklaras innan omgången börjar (fasen intro). */
+  introCategory?: CategoryId | null;
   round: RoundState | null;
   lastRoundResult: { category: CategoryId; deltas: Record<string, number>; notes?: string[] } | null;
   boosters?: Boosters;
@@ -1061,6 +1063,7 @@ export interface View {
   roundNo: number;
   chooserTeamId: string | null;
   categories: { id: CategoryId; name: string; short: string; usesLeft: number; blocked?: string }[];
+  /** Kategorin som spelas, eller som förklaras i introt. */
   currentCategory: CategoryId | null;
   round: RoundView | null;
   lastRoundResult: GameState["lastRoundResult"];
