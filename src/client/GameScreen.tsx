@@ -22,8 +22,9 @@ import { BidView } from "./rounds/Budkrig";
 import { ScaleView } from "./rounds/Skalan";
 import { GreedView } from "./rounds/Girig";
 import { Boosters } from "./Boosters";
+import { IntroView } from "./Intro";
 import { TenView } from "./rounds/Tiokampen";
-import { RoundIntro, ScoreBox } from "./effects";
+import { ScoreBox } from "./effects";
 import { CategoryIcon, Icon } from "./icons";
 
 export interface Props {
@@ -106,9 +107,6 @@ export function GameScreen(props: Props) {
               {view.me.teamId || view.phase === "finished" ? <Phase ctx={ctx} /> : <LateJoin ctx={ctx} />}
             </div>
           </main>
-          {view.phase === "round" && view.round && (
-            <RoundIntro category={view.round.kind} roundKey={`${view.roundNo}-${view.round.kind}`} />
-          )}
           <Scoreboard ctx={ctx} />
         </>
       )}
@@ -126,6 +124,8 @@ function Phase({ ctx }: { ctx: Ctx }) {
   switch (view.phase) {
     case "choose":
       return <Choose ctx={ctx} />;
+    case "intro":
+      return <IntroView ctx={ctx} category={view.currentCategory!} />;
     case "round": {
       const r = view.round!;
       switch (r.kind) {
@@ -632,7 +632,7 @@ export function HostSkip({ ctx, label = "Fortsätt" }: { ctx: Ctx; label?: strin
   const { view } = ctx;
   const host = view.players.find((p) => p.id === view.hostId);
   const canPress = view.me?.isHost || !host?.connected;
-  if (!canPress) return <p className="hint">Väntar på att {host?.name ?? "värden"} trycker Fortsätt…</p>;
+  if (!canPress) return <p className="hint">Väntar på att {host?.name ?? "värden"} trycker {label}…</p>;
   // Knappen ligger fast ovanför poängraden så att den alltid nås utan att scrolla.
   return (
     <>

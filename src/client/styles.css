@@ -324,12 +324,19 @@ button.danger { background: var(--bad); color: #fff; }
 .screen-in { animation: screen-in 0.35s ease-out; }
 @keyframes screen-in { from { opacity: 0; transform: translateY(10px); } }
 
-.round-intro { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.6rem; background: radial-gradient(circle, rgba(138,124,255,.45), rgba(13,15,31,.96) 70%); animation: intro-out 1.7s forwards; }
-.round-intro-icon { font-size: 6rem; animation: intro-icon 0.8s cubic-bezier(.2,1.6,.4,1); }
-.round-intro-name { font-size: 2rem; font-weight: 800; color: #fff; animation: intro-name 0.6s 0.15s backwards ease-out; }
+.intro-head { display: flex; align-items: center; justify-content: center; gap: 0.6rem; }
+.intro-head .title { margin: 0; font-size: 1.8rem; }
+.intro-icon { font-size: 2.4rem; line-height: 1.15; animation: intro-icon 0.8s cubic-bezier(.2,1.6,.4,1); }
+.intro-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 0.75rem 1rem; }
+.intro-card h3 { margin: 0 0 0.4rem; font-size: 1.05rem; }
+.intro-card ol { margin: 0; padding-left: 1.3rem; display: grid; gap: 0.35rem; line-height: 1.35; }
+.intro-card dl { margin: 0; }
+.intro-card dl > div { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.35rem 0; }
+.intro-card dl > div + div { border-top: 1px solid var(--line); }
+.intro-card dt { line-height: 1.3; }
+.intro-card dd { margin: 0; font-weight: 800; text-align: right; flex: 0 0 auto; max-width: 50%; }
+.intro-note { margin: 0.4rem 0 0; color: var(--muted); font-size: 0.92rem; }
 @keyframes intro-icon { from { transform: scale(0) rotate(-30deg); } }
-@keyframes intro-name { from { opacity: 0; transform: translateY(20px); } }
-@keyframes intro-out { 0%, 75% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
 
 .score { position: relative; }
 .score.bump strong { animation: bump 0.6s cubic-bezier(.2,1.8,.4,1); display: inline-block; }
@@ -799,10 +806,6 @@ button.host-skip { bottom: 5.4rem; }
 .scale-guess input[type=range] { accent-color: var(--accent2); }
 
 /* Omgångsintro */
-.round-intro { background: var(--bg); gap: 1rem; }
-.round-intro-icon { font-size: 0; }
-.round-intro-icon .cat-icon { box-shadow: 0 10px 0 rgba(0, 0, 0, 0.4); }
-.round-intro-name { font-family: var(--font-display); font-size: 2.6rem; text-shadow: 0 4px 0 rgba(0, 0, 0, 0.4); }
 .option.picked:nth-child(4n + 1) { background: var(--pink); }
 .option.picked:nth-child(4n + 2) { background: var(--green); }
 .option.picked:nth-child(4n + 3) { background: var(--lime); }
@@ -877,11 +880,21 @@ button.link { color: var(--cyan); }
 .say-now, .duel-me, .kids-on { color: var(--lime); }
 .lyric .note { color: var(--magenta); }
 .modal-backdrop { background: rgba(5, 6, 14, 0.72); }
-.round-intro { background: radial-gradient(circle, rgba(233, 120, 200, 0.18), rgba(13, 15, 31, 0.97) 65%); }
-.round-intro-name { font-family: var(--font-logo); font-weight: 400; font-size: 2.1rem; color: var(--magenta); text-shadow: 0 0 4px rgba(233, 120, 200, 0.5), 0 0 18px rgba(233, 120, 200, 0.3), 2px 2px 0 #3f8f9c; }
-.round-intro-icon .cat-icon { box-shadow: 0 8px 0 rgba(0, 0, 0, 0.4); }
 .toast { background: var(--card); color: var(--ink); }
 .custom-lyrics textarea { background: var(--surface2); color: var(--ink); }
 .card.join-card { background: none; box-shadow: none; }
 .buzzer { background: radial-gradient(circle at 30% 30%, #f58a92, #e0606b); box-shadow: 0 8px 0 #9c3a44, 0 12px 26px rgba(240, 106, 116, 0.3); }
 .buzzer.stop { background: radial-gradient(circle at 30% 30%, #d5ec9f, #9cc75c); box-shadow: 0 8px 0 #6e8f3a; color: #17220a; }
+
+/* ---- Kvällsneon: regelintrot före varje kategori ---- */
+.intro { gap: 1rem; }
+.intro-head { flex-direction: column; gap: 0.5rem; padding-top: 0.4rem; }
+.intro-head .title { font-size: 2rem; }
+.intro-icon { animation: intro-icon 0.8s cubic-bezier(.2,1.6,.4,1); box-shadow: 0 6px 0 rgba(0, 0, 0, 0.4); }
+.intro-card { background: var(--bg2); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 1rem 1.1rem; box-shadow: 0 6px 0 rgba(0, 0, 0, 0.4); }
+.intro-card h3 { font-family: var(--font-display); font-size: 1.15rem; color: var(--cyan); margin-bottom: 0.5rem; }
+.intro-card ol { gap: 0.45rem; }
+.intro-card ol li::marker { color: var(--magenta); font-weight: 800; }
+.intro-card dd { font-family: var(--font-display); color: var(--lime); font-size: 1.05rem; }
+.intro-note { color: var(--muted); }
+.intro-head .title { font-family: var(--font-logo); font-weight: 400; font-size: 1.7rem; color: var(--magenta); text-shadow: 0 0 4px rgba(233, 120, 200, 0.5), 0 0 18px rgba(233, 120, 200, 0.3), 2px 2px 0 #3f8f9c; text-align: center; }

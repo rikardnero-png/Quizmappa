@@ -408,6 +408,7 @@ function handle(s: GameState, playerId: string, a: Action, ctx: Ctx): void {
         chooserIndex: 0,
         categoryUses: emptyUses(),
         deadline: null,
+        introCategory: null,
         round: null,
         lastRoundResult: null,
         boosters: { used: {}, pending: [] },
@@ -472,12 +473,20 @@ function chooseCategory(s: GameState, playerId: string, category: CategoryId, ct
   const teamId = captainTeam(s, playerId);
   if (teamId !== chooserTeamId(s)) fail("Det är inte ert lag som väljer.");
   if (!availableCategories(s).includes(category)) fail("Den kategorin är redan förbrukad.");
-  startRound(s, category, ctx);
+  beginIntro(s, category);
+}
+
+/** Reglerna visas utan tidsgräns. Omgången, och klockan, börjar när värden trycker Starta. */
+function beginIntro(s: GameState, category: CategoryId): void {
+  s.phase = "intro";
+  s.introCategory = category;
+  s.deadline = null;
 }
 
 function startRound(s: GameState, category: CategoryId, ctx: Ctx): void {
   s.categoryUses[category] = (s.categoryUses[category] ?? 0) + 1;
   s.phase = "round";
+  s.introCategory = null;
   if (category === "procenten") return startProcenten(s, ctx);
   if (category === "hjarnslappet") return startBrain(s, ctx);
   if (category === "litar") return startTrust(s, ctx);
@@ -1023,7 +1032,7 @@ function tiebreakReveal(s: GameState, ctx: Ctx): void {
 // ---------- Tid ----------
 
 export function isSkippable(s: GameState): boolean {
-  if (s.phase === "standings") return true;
+  if (s.phase === "standings" || s.phase === "intro") return true;
   if (s.phase === "final") return s.final?.step === "reveal";
   if (s.phase === "tiebreak") return s.tiebreak?.step === "reveal";
   if (s.phase !== "round" || !s.round) return false;
@@ -1068,8 +1077,10 @@ function onDeadline(s: GameState, ctx: Ctx): void {
   switch (s.phase) {
     case "choose": {
       const options = availableCategories(s);
-      return startRound(s, options[Math.floor(ctx.rand() * options.length)], ctx);
+      return beginIntro(s, options[Math.floor(ctx.rand() * options.length)]);
     }
+    case "intro":
+      return startRound(s, s.introCategory!, ctx);
     case "round": {
       const r = s.round!;
       switch (r.kind) {
@@ -1161,7 +1172,7 @@ export function viewFor(s: GameState, playerId: string | null, bank: Bank, now: 
       usesLeft: MAX_USES_PER_CATEGORY - (s.categoryUses[id] ?? 0),
       blocked: blockedReason(s, id) ?? undefined,
     })),
-    currentCategory: s.round?.kind ?? null,
+    currentCategory: s.round?.kind ?? s.introCategory ?? null,
     round: s.round ? roundView(s, s.round, myTeam, playerId, bank) : null,
     lastRoundResult: s.lastRoundResult,
     boosters: { used: s.boosters?.used ?? {}, pending: s.boosters?.pending ?? [], open: boostersOpen(s) },

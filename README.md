@@ -43,7 +43,7 @@ Inte med än: boosters, Musikrundan, tv-läge, engelska.
 ## Tolkningar av regelutkastet
 
 - Resan och Tidslinjen spelas av alla lag samtidigt. I Topp 10 turas lagen om.
-- Svarstiden är högst 45 sekunder (kortare där reglerna säger det, t.ex. Resan och Budkrigets leverans). Undantag: i Skalan har de som gissar och motståndarna en minut. Kategorivalet har en minut. Resultatskärmar har ingen tid: värden trycker Fortsätt (har värden tappat anslutningen kan vem som helst trycka).
+- Svarstiden är högst 45 sekunder (kortare där reglerna säger det, t.ex. Resan och Budkrigets leverans). Undantag: i Skalan har de som gissar och motståndarna en minut. Kategorivalet har en minut. Introt med regler och poäng före varje kategori har ingen tid: klockan startar när värden trycker Starta. Resultatskärmar har ingen tid: värden trycker Fortsätt (har värden tappat anslutningen kan vem som helst trycka).
 - Fritextsvar snälltolkas: versaler, accenter, vanliga stavningsvarianter (c/k, w/v, z/s, dubbelbokstäver) och ungefär ett stavfel per fyra bokstäver godkänns. I Resan avgör ett annat lag svar som appen är osäker på. Svar som inte döms inom 45 sekunder räknas som fel.
 - Väljer laget inte kategori inom en minut slumpas en.
 
@@ -69,7 +69,7 @@ Svaren skickas aldrig till mobilerna i förväg: bara spelservern läser frågeb
 
 - Webbapp i React + TypeScript, byggd med Vite.
 - Spelserver på Cloudflare Workers med Durable Objects (biblioteket PartyServer). Ett spelrum per spelkod äger spelets tillstånd, timers och hemliga svar.
-- Spelreglerna ligger i `src/shared/game.ts` och testas i `src/test/`.
+- Spelreglerna ligger i `src/shared/game.ts` och testas i `src/test/`. Texterna i introt före varje kategori ligger i `src/shared/rules.ts`: ändras en poängregel ska texten ändras där också.
 
 ## Köra lokalt
 

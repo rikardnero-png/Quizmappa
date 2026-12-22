@@ -50,8 +50,10 @@ export class Harness {
   chooser() {
     return this.s.teams[this.s.chooserIndex % this.s.teams.length].id;
   }
+  /** Väljer kategori och startar omgången direkt, förbi introt. */
   choose(category: CategoryId) {
     this.act(this.captain(this.chooser()), { type: "chooseCategory", category });
+    this.next();
   }
 }
 
