@@ -84,7 +84,7 @@ export class TagEngine {
     }
     if (e.k === "box") {
       paint.burst(at(e.id), "#b9e07a", 10, 3);
-      sound.crate();
+      sound.tagBox();
     }
     if (e.k === "swap") for (const i of [e.a, e.b]) paint.burst(at(i), "#8b7bff", 12, 3);
     if (e.k === "portal") {
@@ -93,7 +93,7 @@ export class TagEngine {
     }
     if (e.k === "jump") sound.jump();
     if (e.k === "slip") sound.slip();
-    if (e.k === "event") sound.send();
+    if (e.k === "event") sound.roomEvent();
     o.onEvent(e);
   }
 

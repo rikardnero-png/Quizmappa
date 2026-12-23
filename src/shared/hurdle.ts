@@ -1,22 +1,17 @@
 /**
  * Hinderbanans regler: bana, fart och hopp. Allt är förutsägbart utifrån banans
  * frö, så att alla mobiler kör exakt samma bana i samma fart. Används både av
- * servern (lådor och rimliga längder) och av spelvyn.
+ * servern (rimliga längder) och av spelvyn.
  */
 
 export const DT = 1 / 120;
 export const PX_PER_M = 40;
 export const PLAYER_W = 22;
 export const PLAYER_H = 36;
-export const BOX = 28;
-export const BOX_Y = 92;
 /** Så länge kan en löpning vara. Luckorna krymper så att nästan alla åker ut långt innan. */
 export const RUN_MAX_SECONDS = 57;
 
-export type Sabotage = "dimma" | "anka" | "omvand";
-export const SABOTAGES: Sabotage[] = ["dimma", "anka", "omvand"];
-
-export type HurdleKind = "bok" | "penna" | "klocka" | "hal" | "plan" | "anka";
+export type HurdleKind = "bok" | "penna" | "klocka" | "hal" | "plan";
 export interface Hurdle {
   k: HurdleKind;
   x: number;
@@ -27,12 +22,6 @@ export interface Hurdle {
   /** Färgnummer. */
   c: number;
 }
-/** Sabotagelåda. Hänger högt: håll kvar hoppet för att nå den. */
-export interface Crate {
-  x: number;
-  s: Sabotage;
-}
-
 function rng(a: number): () => number {
   return () => {
     a |= 0;
@@ -43,9 +32,9 @@ function rng(a: number): () => number {
   };
 }
 
-/** Barnläget börjar lugnare och ökar långsammare. */
+/** Farten ökar hela tiden, från första steget. Barnläget börjar lugnare och ökar långsammare. */
 function pace(easy: boolean) {
-  return easy ? { v0: 240, k: 0.015, shrinkFrom: 9000 } : { v0: 290, k: 0.027, shrinkFrom: 14000 };
+  return easy ? { v0: 240, k: 0.019, shrinkFrom: 9000 } : { v0: 290, k: 0.034, shrinkFrom: 14000 };
 }
 
 export function speed(x: number, easy: boolean): number {
@@ -95,18 +84,6 @@ export function makeTrack(seed: number, easy: boolean): Hurdle[] {
     // En bit in på banan krymper luckorna tills ingen klarar sig, så att varje löpning tar slut.
     const shrink = Math.max(0.25, 1 - Math.max(0, x - shrinkFrom) / 16000);
     x += o.w + v * (0.68 + Math.max(0.08, 0.42 - p * 0.34) + r() * (0.7 - p * 0.45)) * shrink;
-  }
-  return out;
-}
-
-export function makeCrates(seed: number, track: Hurdle[], easy: boolean): Crate[] {
-  const r = rng(seed + 7777);
-  const out: Crate[] = [];
-  let next = 900;
-  for (const o of track) {
-    if (o.x < next || o.k === "plan" || o.k === "penna") continue;
-    out.push({ x: o.x + o.w / 2 - BOX / 2, s: SABOTAGES[Math.floor(r() * SABOTAGES.length)] });
-    next = o.x + speed(o.x, easy) * (3.5 + r() * 2.5);
   }
   return out;
 }
@@ -201,21 +178,3 @@ export function jumpHeight(at: number, cut: number | null, now: number): number 
 }
 
 export const metres = (x: number) => Math.floor(x / PX_PER_M);
-
-export function hitsCrate(s: Runner, c: Crate): boolean {
-  return s.x + PLAYER_W / 2 > c.x && s.x - PLAYER_W / 2 < c.x + BOX && s.y + PLAYER_H + 4 > BOX_Y && s.y < BOX_Y + BOX;
-}
-
-/** Lägger en badanka i nästa lucka utanför bild som är stor nog att landa och hoppa igen i. */
-export function addDuck(track: Hurdle[], x: number, easy: boolean): boolean {
-  for (let i = 0; i < track.length - 1; i++) {
-    const a = track[i];
-    const b = track[i + 1];
-    const end = a.x + a.w;
-    const gap = b.x - end;
-    if (end < x + 430 || a.k === "plan" || b.k === "plan" || a.k === "anka" || b.k === "anka" || gap < speed(end, easy) * 1.05) continue;
-    track.splice(i + 1, 0, { k: "anka", x: end + gap / 2 - 16, w: 32, h: 24, b: 0, c: 0 });
-    return true;
-  }
-  return false;
-}

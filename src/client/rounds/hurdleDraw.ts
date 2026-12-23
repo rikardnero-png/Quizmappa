@@ -1,4 +1,4 @@
-import { BOX, BOX_Y, type Crate, type Hurdle } from "../../shared/hurdle";
+import type { Hurdle } from "../../shared/hurdle";
 
 /** Ritar Hinderbanan i Kvällsneons färger. Bilden är alltid 480 enheter bred, så alla ser lika långt fram. */
 export const VIEW_W = 480;
@@ -22,13 +22,8 @@ export interface Scene {
   /** Banans läge i bildens vänsterkant. */
   cam: number;
   track: Hurdle[];
-  crates: Crate[];
   flags: { x: number; color: string; label: string }[];
   figures: Figure[];
-  /** 0–1: hur tät dimman är. */
-  fog: number;
-  /** Hur mycket som är kvar av omvänd styrning (0–1). */
-  reversed: { left: number; color: string } | null;
   calm: boolean;
 }
 
@@ -196,49 +191,10 @@ function hurdle(g: G, o: Hurdle, x: number, gy: number, now: number, calm: boole
     g.lineTo(cx, cy);
     g.lineTo(cx + 6, cy + 3);
     g.stroke();
-  } else if (o.k === "anka") {
-    g.fillStyle = "#ffd23f";
-    g.beginPath();
-    g.ellipse(x + 15, gy - 9, 16, 9, 0, 0, 7);
-    g.fill();
-    shape(g, "#ffd23f", [x - 1, gy - 10, x - 3, gy - 19, x + 9, gy - 14]);
-    disc(g, x + 20, gy - 19, 8, "#ffd23f");
-    shape(g, "#e8713c", [x + 26, gy - 21, x + 34, gy - 17, x + 26, gy - 15]);
-    disc(g, x + 22, gy - 21, 1.8, DARK);
   } else if (o.k === "plan") {
     shape(g, INK, [x, y + 13, x + o.w, y, x + o.w - 9, y + 12]);
     shape(g, "#b9b8d8", [x, y + 13, x + o.w - 9, y + 12, x + o.w - 13, y + 21]);
   }
-}
-
-function crate(g: G, x: number, gy: number, now: number, calm: boolean) {
-  const y = gy - BOX_Y - BOX + (calm ? 0 : Math.sin(now / 260 + x * 0.01) * 3);
-  box(g, x - 5, y - 5, BOX + 10, BOX + 10, 11, "#e978c83d");
-  box(g, x, y, BOX, BOX, 7, "#fff");
-  box(g, x + 2, y + 2, BOX - 4, BOX - 4, 5, "#e978c8");
-  g.fillStyle = "#1c0a17";
-  g.font = "400 18px Bungee, sans-serif";
-  g.textAlign = "center";
-  g.fillText("!", x + BOX / 2, y + 21);
-}
-
-function fog(g: G, gy: number, now: number, k: number, calm: boolean) {
-  const x = 262;
-  g.save();
-  g.beginPath();
-  g.rect(0, 0, VIEW_W, gy);
-  g.clip();
-  g.globalAlpha = Math.max(0, Math.min(1, k));
-  const f = g.createLinearGradient(x - 50, 0, x + 50, 0);
-  f.addColorStop(0, "#5d5a8000");
-  f.addColorStop(1, "#5d5a80");
-  g.fillStyle = f;
-  g.fillRect(x - 50, 0, VIEW_W, gy);
-  for (let i = 0; i < 16; i++) {
-    const drift = calm ? 0 : Math.sin(now / 700 + i * 2) * 9;
-    disc(g, x + 48 + (i % 4) * 56 + drift, gy - 10 - Math.floor(i / 4) * 62, 46 + (i % 3) * 8, i % 2 ? "#77749c" : "#69668f");
-  }
-  g.restore();
 }
 
 export function drawScene(g: G, s: Scene): void {
@@ -291,7 +247,6 @@ export function drawScene(g: G, s: Scene): void {
   ground(VIEW_W);
 
   for (const o of seen) if (o.k !== "hal") hurdle(g, o, o.x - cam, gy, now, calm);
-  for (const c of s.crates) if (c.x > cam - 40 && c.x < cam + VIEW_W) crate(g, c.x - cam, gy, now, calm);
   for (const f of s.flags) {
     const x = f.x - cam;
     if (x < -40 || x > VIEW_W + 40) continue;
@@ -303,9 +258,4 @@ export function drawScene(g: G, s: Scene): void {
     g.fillText(f.label, x, gy - 137);
   }
   for (const f of s.figures) pin(g, gy, f);
-  if (s.fog > 0) fog(g, gy, now, s.fog, calm);
-  if (s.reversed) {
-    box(g, PLAYER_X - 40, gy + 22, 160, 8, 4, "#ffffff22");
-    box(g, PLAYER_X - 40, gy + 22, 160 * s.reversed.left, 8, 4, s.reversed.color);
-  }
 }
