@@ -78,14 +78,21 @@ function startRun(s: GameState, r: HurdleRound, ctx: Ctx): void {
 const elapsed = (r: HurdleRound, ctx: Ctx) => (ctx.now - r.startAt) / 1000 + SLACK_SECONDS;
 
 /** Löparen har åkt ut. Längden kan aldrig bli längre än vad tiden räcker till. */
-export function hurdleOut(s: GameState, playerId: string, m: number, ctx: Ctx): void {
+export function hurdleOut(s: GameState, playerId: string, m: number, last: boolean, ctx: Ctx): void {
   const r = round(s);
   if (r.step !== "run") fail("Löpningen är redan slut.");
   const teamId = runnerTeam(s, r, playerId);
   if (teamId in r.out) return;
   if (!Number.isFinite(m)) fail("Ogiltig längd.");
   r.out[teamId] = Math.min(Math.max(0, Math.floor(m)), metres(distanceAt(elapsed(r, ctx), r.easy)));
-  if (Object.keys(r.lineup).every((id) => id in r.out)) endHeat(s, r);
+  const left = Object.keys(r.lineup).filter((id) => !(id in r.out));
+  if (!left.length) {
+    // Den som var ensam kvar kom alltid längre än de andra, även om det bara skilde några centimeter.
+    if (last) r.out[teamId] = Math.max(r.out[teamId], 1 + Math.max(...Object.entries(r.out).map(([id, o]) => (id === teamId ? 0 : o))));
+    return endHeat(s, r);
+  }
+  // Ensam kvar: löpningen är avgjord. Mobilen skickar sin längd direkt, och svarar den inte är den borta.
+  if (left.length === 1) s.deadline = Math.min(s.deadline ?? Infinity, ctx.now + ms(SECONDS.hurdleLast));
 }
 
 function endHeat(s: GameState, r: HurdleRound): void {

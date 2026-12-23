@@ -234,7 +234,7 @@ export function categoryRules(category: CategoryId, { teams, soloTeam, unevenTea
       return {
         how: [
           "Alla lag springer samma bana samtidigt. Tryck var som helst för att hoppa, och håll kvar för att hoppa högre.",
-          "Farten ökar hela tiden. Krockar ni eller ramlar ner i ett hål är löpningen slut.",
+          "Farten ökar hela tiden. Krockar ni eller ramlar ner i ett hål är ni ute, och löpningen är slut när bara ett lag är kvar.",
           "Varje lag får två löpningar, och ni byter löpare om ni är flera. Den längsta räknas.",
         ],
         points: places([4, 2, 1, 0], teams, "Längst löpning"),

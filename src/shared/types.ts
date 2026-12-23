@@ -809,7 +809,8 @@ export type Action =
   | { type: "flockAnswer"; option: number }
   | { type: "greedPick"; option: number }
   | { type: "hurdleReady" }
-  | { type: "hurdleOut"; metres: number }
+  /** last: laget var ensamt kvar och stoppades, det krockade inte. */
+  | { type: "hurdleOut"; metres: number; last?: boolean }
   /** Ett hopp, så att de andra ser figuren hoppa. Skickas vidare direkt och sparas inte. */
   | { type: "hurdleJump"; at: number; cut: number | null }
   | { type: "filmAnswer"; text: string }
