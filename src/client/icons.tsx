@@ -19,6 +19,7 @@ const PATHS = {
   budkrig: "M14 3l7 7M10 7l7 7M12 5l-5 5M19 12l-5 5M9 12l-6 6M13 21h8",
   skalan: "M12 3v18M7 21h10M4 7h16M4 7l-2.5 6a2.5 2.5 0 0 0 5 0zM20 7l-2.5 6a2.5 2.5 0 0 0 5 0z",
   girig: "M12 4c3.9 0 7 1.3 7 3s-3.1 3-7 3-7-1.3-7-3 3.1-3 7-3zM5 7v5c0 1.7 3.1 3 7 3s7-1.3 7-3V7M5 12v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5",
+  film: "M4 5h16v14H4zM4 9h16M8 5l2 4M13 5l2 4M18 5l2 4M10 12.5v4l3.5-2z",
   final: "M5 21V4M5 4h11l-2 4 2 4H5",
   // Boosters
   joker: "M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM12 8l1.5 3 3 .5-2.2 2 .6 3-2.9-1.5-2.9 1.5.6-3-2.2-2 3-.5z",
@@ -73,6 +74,7 @@ export const CATEGORY_COLOR: Record<CategoryId | "final", string> = {
   budkrig: "#a99cf0",
   skalan: "#ee8a8f",
   girig: "#6fd6c8",
+  film: "#ee8a8f",
   final: "#e8c46a",
 };
 

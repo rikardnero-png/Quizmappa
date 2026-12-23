@@ -15,6 +15,7 @@ import ten from "../content/tiokampen.json";
 import sport from "../content/sport.json";
 import bids from "../content/budkrig.json";
 import scales from "../content/skalan.json";
+import films from "../content/film.json";
 import kids from "../content/barn.json";
 
 /** Frågebanken. Importeras bara av servern, så att svaren aldrig skickas till mobilerna. */
@@ -34,6 +35,7 @@ export const bank: Bank = {
   ten: ten as TenQuestion[],
   bids,
   scales,
+  films,
   sport: { athletes: sport.athletes, lineups: sport.lineups as SportLineup[], records: sport.records as SportRecord[] },
 };
 
@@ -50,6 +52,7 @@ export const kidsBank: Bank = {
   ten: kids.ten as TenQuestion[],
   puzzles: kids.puzzles as PercentPuzzle[],
   places: bank.places.filter((p) => p.kids),
+  films: bank.films.filter((f) => f.kids),
 };
 
 export function bankFor(s: GameState | null): Bank {
