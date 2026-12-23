@@ -11,7 +11,7 @@ import { bidCount, bidDeadline, bidPick, bidRaise, bidView, startBid } from "./c
 import { scaleClueGiven, scaleCounter, scaleDeadline, scaleGuess, scaleView, startScale } from "./categories/skalan";
 import { sportAnswer, sportDeadline, sportNext, sportView, startSport } from "./categories/sport";
 import { greedDeadline, greedPick, greedView, startGreed } from "./categories/girig";
-import { hurdleDeadline, hurdleOut, hurdleReady, hurdleSend, hurdleView, startHurdle } from "./categories/hinderbana";
+import { hurdleDeadline, hurdleOut, hurdleReady, hurdleView, startHurdle } from "./categories/hinderbana";
 import { filmAnswer, filmDeadline, filmNext, filmView, startFilm } from "./categories/film";
 import { pushDeadline, pushMoves, pushView, startPush } from "./categories/knuffrummen";
 import { pingAnswer, pingDeadline, pingJudge, pingView, startPing } from "./categories/pingpong";
@@ -372,8 +372,6 @@ function handle(s: GameState, playerId: string, a: Action, ctx: Ctx): void {
       return hurdleReady(s, playerId, ctx);
     case "hurdleOut":
       return hurdleOut(s, playerId, a.metres, ctx);
-    case "hurdleSend":
-      return hurdleSend(s, playerId, a.crate, a.target, ctx);
     case "hurdleJump":
       return; // Servern skickar bara vidare hoppen, de ändrar inget i spelet.
     case "tenAnswer":

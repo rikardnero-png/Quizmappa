@@ -1,5 +1,3 @@
-import type { Sabotage } from "./hurdle";
-
 export type CategoryId =
   | "resan"
   | "topp10"
@@ -108,7 +106,7 @@ export const CATEGORY_INFO: Record<CategoryId, { name: string; short: string }> 
   },
   hinderbana: {
     name: "Hinderbanan",
-    short: "Alla lag springer samma bana samtidigt. Tryck för att hoppa, ta lådorna och skicka sabotage på varandra. Längst löpning får 4 poäng, tvåan 2 och trean 1.",
+    short: "Alla lag springer samma bana samtidigt. Tryck för att hoppa över hindren. Farten ökar hela tiden. Längst löpning får 4 poäng, tvåan 2 och trean 1.",
   },
   film: {
     name: "Gissa filmen",
@@ -622,14 +620,6 @@ export interface GreedRound {
   pots: Record<string, number>;
 }
 
-/** Ett sabotage som skickats i Hinderbanan. */
-export interface HurdleEvent {
-  id: number;
-  s: Sabotage;
-  from: string;
-  to: string;
-}
-
 export interface HurdleRound {
   kind: "hinderbana";
   /** "ready": telefonen lämnas till löparen. "run": alla springer samtidigt. */
@@ -645,8 +635,6 @@ export interface HurdleRound {
   startAt: number;
   /** Meter för de lag som åkt ut i den här löpningen. */
   out: Record<string, number>;
-  usedCrates: Record<string, number[]>;
-  events: HurdleEvent[];
   /** Meter per löpning. */
   results: Record<string, number[]>;
 }
@@ -822,7 +810,6 @@ export type Action =
   | { type: "greedPick"; option: number }
   | { type: "hurdleReady" }
   | { type: "hurdleOut"; metres: number }
-  | { type: "hurdleSend"; crate: number; target: string }
   /** Ett hopp, så att de andra ser figuren hoppa. Skickas vidare direkt och sparas inte. */
   | { type: "hurdleJump"; at: number; cut: number | null }
   | { type: "filmAnswer"; text: string }
@@ -986,7 +973,6 @@ export type HurdleView = {
   easy: boolean;
   startAt: number;
   out: Record<string, number>;
-  events: HurdleEvent[];
   results: Record<string, number[]>;
   placement?: Record<string, number>;
 };

@@ -76,24 +76,9 @@ export const sound = {
     tone(185, 0.16, 0.35, 0.18, "triangle");
     vibrate([120, 60, 120]);
   },
-  /** Hinderbanan: hopp, låda, skickat sabotage, träffad av sabotage och utslagen. */
+  /** Hinderbanan: hopp och utslagen. */
   jump() {
     if (!muted) tone(440, 0, 0.09, 0.07, "triangle");
-  },
-  crate() {
-    if (muted) return;
-    tone(880, 0, 0.08, 0.12, "triangle");
-    tone(1320, 0.07, 0.14, 0.12, "triangle");
-  },
-  send() {
-    if (muted) return;
-    tone(620, 0, 0.08, 0.1, "square");
-    tone(310, 0.07, 0.12, 0.1, "square");
-  },
-  sabotaged() {
-    if (muted) return;
-    tone(190, 0, 0.3, 0.14, "sawtooth");
-    vibrate([60, 40, 60]);
   },
   crash() {
     if (muted) return;
