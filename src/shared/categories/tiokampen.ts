@@ -23,6 +23,7 @@ function beginQuestion(s: GameState, r: TenRound, ctx: Ctx): void {
   const shift = r.index % ids.length;
   r.order = [...ids.slice(shift), ...ids.slice(0, shift)];
   r.taken = {};
+  r.last = undefined;
   r.status = {};
   r.pots = {};
   for (const id of ids) {
@@ -69,6 +70,7 @@ export function tenAnswer(s: GameState, playerId: string, item: number, option: 
   if (!Number.isInteger(option) || option < 0 || option >= q.options.length) fail("Ogiltigt svar.");
   const correct = q.items[item].answer === option;
   r.taken[item] = { teamId, option, correct };
+  r.last = item;
   if (correct) {
     r.pots[teamId] = (r.pots[teamId] ?? 0) + 1;
     nextTurn(s, r, ctx);
@@ -123,6 +125,7 @@ export function tenView(r: TenRound, bank: Bank): TenView {
       taken: r.taken[i],
       answer: reveal || r.taken[i] ? it.answer : undefined,
     })),
+    last: r.last,
     order: r.order,
     turn: r.turn,
     status: r.status,

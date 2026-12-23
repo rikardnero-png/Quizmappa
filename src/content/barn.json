@@ -607,10 +607,10 @@
   },
   {
    "id": "barn-brain-13",
-   "question": "Vilken månad har 28 dagar?",
+   "question": "Vilken av månaderna har flest dagar?",
    "options": [
-    "Bara februari",
-    "Alla månader"
+    "Februari",
+    "Mars"
    ],
    "correct": 1
   },
