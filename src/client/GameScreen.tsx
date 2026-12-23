@@ -22,6 +22,7 @@ import { BidView } from "./rounds/Budkrig";
 import { ScaleView } from "./rounds/Skalan";
 import { GreedView } from "./rounds/Girig";
 import { FilmView } from "./rounds/Film";
+import { PushView } from "./rounds/Knuffrummen";
 import { Boosters } from "./Boosters";
 import { IntroView } from "./Intro";
 import { TenView } from "./rounds/Tiokampen";
@@ -164,6 +165,8 @@ function Phase({ ctx }: { ctx: Ctx }) {
           return <GreedView ctx={ctx} r={r} />;
         case "film":
           return <FilmView ctx={ctx} r={r} />;
+        case "knuffrummen":
+          return <PushView ctx={ctx} r={r} />;
       }
       return null;
     }
@@ -510,9 +513,14 @@ function Timer({ deadline, clockOffset }: { deadline: number | null; clockOffset
       <div className="track">
         <div className="bar" style={{ width: `${pct}%` }} />
       </div>
-      <span>{Math.ceil(left)}</span>
+      <span>{formatLeft(Math.ceil(left))}</span>
     </div>
   );
+}
+
+/** Långa tider visas som minuter och sekunder. */
+function formatLeft(sec: number): string {
+  return sec > 60 ? `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}` : String(sec);
 }
 
 function Scoreboard({ ctx }: { ctx: Ctx }) {

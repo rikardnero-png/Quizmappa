@@ -15,7 +15,8 @@ export type CategoryId =
   | "budkrig"
   | "skalan"
   | "girig"
-  | "film";
+  | "film"
+  | "knuffrummen";
 
 export const CATEGORY_IDS: CategoryId[] = [
   "resan",
@@ -35,6 +36,7 @@ export const CATEGORY_IDS: CategoryId[] = [
   "skalan",
   "girig",
   "film",
+  "knuffrummen",
 ];
 
 export const CATEGORY_INFO: Record<CategoryId, { name: string; short: string }> = {
@@ -103,6 +105,10 @@ export const CATEGORY_INFO: Record<CategoryId, { name: string; short: string }> 
   film: {
     name: "Gissa filmen",
     short: "Fyra filmer som egna affischer. Bilden ritas i tre steg och blir tydligare: svara tidigt för 3, 2 eller 1 poäng.",
+  },
+  knuffrummen: {
+    name: "Knuffrummen",
+    short: "Knuffa resväskor till rätt plattor så att dörren öppnas. Tre rum, från lätt till svårt, och alla lag löser samma rum samtidigt. Först ut får 4 poäng, tvåan 2 och trean 1.",
   },
 };
 
@@ -275,7 +281,15 @@ export interface Film {
   layers: string[];
 }
 
+/** Tre rum i Knuffrummen, från lätt till svårt. Tecknen förklaras i push.ts. */
+export interface PushSet {
+  id: string;
+  kids?: boolean;
+  rooms: { rows: string[]; /** Kortaste lösningen. */ sol: string }[];
+}
+
 export interface Bank {
+  rooms: PushSet[];
   films: Film[];
   trips: Trip[];
   lists: TopList[];
@@ -561,7 +575,18 @@ export type RoundState =
   | BidRound
   | ScaleRound
   | GreedRound
-  | FilmRound;
+  | FilmRound
+  | PushRound;
+
+export interface PushRound {
+  kind: "knuffrummen";
+  setId: string;
+  /** "count": nedräkning. "play": alla lag löser rummen samtidigt. */
+  step: "count" | "play" | "done";
+  startedAt: number;
+  /** Dragen i rummet laget är i, och när varje rum klarades (ms från start). */
+  teams: Record<string, { moves: string; at: number[] }>;
+}
 
 export interface FilmRound {
   kind: "film";
@@ -759,6 +784,7 @@ export type Action =
   | { type: "greedPick"; option: number }
   | { type: "filmAnswer"; text: string }
   | { type: "filmNext" }
+  | { type: "pushMoves"; room: number; moves: string }
   | { type: "tenAnswer"; item: number; option: number }
   | { type: "tenStop" }
   | { type: "scaleClueGiven" }
@@ -852,7 +878,21 @@ export type RoundView =
   | ScaleView
   | GreedView
   | FilmView
+  | PushView
   | TenView;
+
+export type PushView = {
+  kind: "knuffrummen";
+  step: PushRound["step"];
+  total: number;
+  /** Rummet mitt lag är i. Saknas när laget är ute ur alla. */
+  room?: { index: number; rows: string[]; moves: string };
+  /** Lösningen på rummet mitt lag fastnade i, när omgången är slut. */
+  solution?: string;
+  /** När varje lag klarade sina rum (ms från start). */
+  at: Record<string, number[]>;
+  placement?: Record<string, number>;
+};
 
 export type FilmView = {
   kind: "film";
