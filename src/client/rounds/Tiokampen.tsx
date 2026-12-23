@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import type { TenView as R } from "../../shared/types";
 import { HostSkip, type Ctx } from "../GameScreen";
 import { sound } from "../sound";
@@ -74,24 +74,45 @@ export function TenView({ ctx, r }: { ctx: Ctx; r: R }) {
     );
   }
 
+  // Vems tur det är: en rad i lagets färg överst, fylld och pulserande när det är vår tur.
+  const turnBanner = r.turn && !reveal && (
+    <div
+      className={`ten-turn ${myTurn ? "mine" : ""}`}
+      key={r.turn}
+      style={{ "--turn": ctx.teamColor(r.turn) } as CSSProperties}
+      aria-live="polite"
+    >
+      <strong>{myTurn ? "Er tur!" : `Nu spelar ${ctx.teamName(r.turn)}`}</strong>
+      <span>
+        {!myTurn
+          ? myTeam && r.status[myTeam] === "in"
+            ? "Vänta på er tur"
+            : "Ni är klara med den här frågan"
+          : captain
+            ? `Tryck på ett alternativ${myPot > 0 ? `. Ni har ${myPot} i potten` : ""}`
+            : `Prata ihop er, ${ctx.captainName(myTeam!)} trycker`}
+      </span>
+    </div>
+  );
+
   return (
     <section>
-      <h2 className="title">Tiokampen</h2>
-      <p className="hint">
-        Fråga {r.index + 1} av {r.total}
-      </p>
+      <h2 className="title ten-title">
+        Tiokampen <small>fråga {r.index + 1} av {r.total}</small>
+      </h2>
+      {turnBanner}
       {/* Raden finns alltid, så att ringen inte hoppar när ett svar kommer. */}
       <p className={`ten-last ${last?.taken?.correct ? "ok" : "bad"}`} key={lastKey ?? "tom"} aria-live="polite">
         {last?.taken &&
           `${last.taken.correct ? "✓" : "✗"} ${ctx.teamName(last.taken.teamId)}: ${last.text}, ${last.taken.correct ? "rätt!" : "fel, ute!"}`}
       </p>
-      <div className="ten-ring" key={r.index}>
+      <div className="ten-ring" key={r.index} style={{ "--turn": r.turn ? ctx.teamColor(r.turn) : undefined } as CSSProperties}>
         <div className="ten-center">{r.question}</div>
         {r.items.map((it, i) => {
-          // En oval ring, förskjuten ett halvt steg så att inget alternativ hamnar rakt upp eller ner.
-          const angle = ((i + 0.5) / r.items.length) * 2 * Math.PI - Math.PI / 2;
+          // En rund ring med ett alternativ rakt upp och ett rakt ner: då får boxarna plats utan att nudda varandra.
+          const angle = (i / r.items.length) * 2 * Math.PI - Math.PI / 2;
           const x = 50 + 39 * Math.cos(angle);
-          const y = 50 + 44 * Math.sin(angle);
+          const y = 50 + 39 * Math.sin(angle);
           const t = it.taken;
           const cls = [
             "ten-item",
@@ -147,11 +168,6 @@ export function TenView({ ctx, r }: { ctx: Ctx; r: R }) {
           </div>
         </div>
       )}
-      {canPick && sel === null && (
-        <p className="lead">
-          Er tur! Tryck på ett alternativ.{myPot > 0 && ` Ni har ${myPot} i potten.`}
-        </p>
-      )}
       {canPick && sel !== null && !feedback && !r.items[sel].taken && (
         <div className="modal-backdrop" onClick={() => !waiting && setSel(null)}>
           <div className="modal ten-modal" onClick={(e) => e.stopPropagation()}>
@@ -183,14 +199,6 @@ export function TenView({ ctx, r }: { ctx: Ctx; r: R }) {
           </div>
         </div>
       )}
-      {!reveal && r.turn && !(myTurn && captain) && (
-        <p className="hint">
-          {myTurn
-            ? `Er tur! Prata ihop er, ${ctx.captainName(myTeam!)} trycker.`
-            : `${ctx.teamName(r.turn)} väljer…`}
-        </p>
-      )}
-
       <ul className="ten-teams">
         {r.order.map((id) => (
           <li key={id} className={`${r.turn === id ? "active" : ""} ${r.status[id]}`} style={{ borderColor: ctx.teamColor(id) }}>
