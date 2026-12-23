@@ -19,10 +19,10 @@
   },
   {
     "id": "brain-03",
-    "question": "Hur många gånger kan man dra 5 från 25?",
+    "question": "Hur många kvartar går det på två timmar?",
     "options": [
-      "Fem gånger",
-      "En gång"
+      "Sex",
+      "Åtta"
     ],
     "correct": 1
   },
@@ -109,10 +109,10 @@
   },
   {
     "id": "brain-13",
-    "question": "Du har tre äpplen och tar två av dem. Hur många har du?",
+    "question": "Hur många ägg är tre dussin?",
     "options": [
-      "Ett",
-      "Två"
+      "24",
+      "36"
     ],
     "correct": 1
   },
@@ -262,7 +262,7 @@
   },
   {
     "id": "brain-30",
-    "question": "Vilket djur är snabbast?",
+    "question": "Vilket djur kan komma upp i högst fart?",
     "options": [
       "Pilgrimsfalken",
       "Geparden"
@@ -271,7 +271,7 @@
   },
   {
     "id": "brain-31",
-    "question": "Hur många tänder har en vuxen människa normalt?",
+    "question": "Hur många tänder har en vuxen människa normalt, visdomständerna inräknade?",
     "options": [
       "28",
       "32"
@@ -316,10 +316,10 @@
   },
   {
     "id": "brain-36",
-    "question": "Vad är fruset koldioxid?",
+    "question": "Vad består torris av?",
     "options": [
-      "Torris",
-      "Kolsnö"
+      "Fryst koldioxid",
+      "Fryst vatten"
     ],
     "correct": 0
   },
@@ -370,10 +370,10 @@
   },
   {
     "id": "brain-42",
-    "question": "Hur många av årets månader har 28 dagar?",
+    "question": "Vilken av månaderna har 30 dagar?",
     "options": [
-      "En",
-      "Alla tolv"
+      "Augusti",
+      "September"
     ],
     "correct": 1
   },

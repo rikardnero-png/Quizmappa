@@ -386,7 +386,7 @@ describe("barnläge", () => {
     h.runUntil("finished");
     expect(h.s.used.length).toBeGreaterThan(0);
     const kidsIds = new Set(
-      [...kidsBank.trivia, ...kidsBank.brain, ...kidsBank.events, ...kidsBank.finals, ...kidsBank.tiebreaks, ...kidsBank.topics, ...kidsBank.bids, ...kidsBank.ten, ...kidsBank.puzzles, ...kidsBank.places, ...kidsBank.flock, ...kidsBank.scales].map((x) => x.id),
+      [...kidsBank.trivia, ...kidsBank.brain, ...kidsBank.events, ...kidsBank.finals, ...kidsBank.tiebreaks, ...kidsBank.topics, ...kidsBank.bids, ...kidsBank.ten, ...kidsBank.puzzles, ...kidsBank.places, ...kidsBank.flock, ...kidsBank.scales, ...kidsBank.films].map((x) => x.id),
     );
     for (const id of h.s.used) expect(kidsIds.has(id), id).toBe(true);
     for (const c of KIDS_BLOCKED) expect(h.s.categoryUses[c] ?? 0).toBe(0);

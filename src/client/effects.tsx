@@ -19,6 +19,7 @@ export const CATEGORY_ICON: Record<CategoryId, string> = {
   budkrig: "💰",
   skalan: "🎚️",
   girig: "🤑",
+  film: "🎬",
 };
 
 /** Konfetti i ren CSS, några dussin bitar. */
