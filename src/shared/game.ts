@@ -26,6 +26,9 @@ import {
   type ResanRound,
   type RoundView,
   type Team,
+  type CardView,
+  type TimelineResult,
+  type TimelineResultView,
   type TimelineRound,
   type Topp10Round,
   type View,
@@ -537,7 +540,7 @@ function startRound(s: GameState, category: CategoryId, ctx: Ctx): void {
     }
     const teams: TimelineRound["teams"] = {};
     for (const id of teamIds(s)) {
-      teams[id] = { timeline: [startEvent.id], roundCards: [], status: "active", placement: null, last: null, decided: false };
+      teams[id] = { timeline: [startEvent.id], roundCards: [], status: "active", placement: null, result: null, decided: false };
     }
     s.round = { kind: "tidslinjen", startId: startEvent.id, events, index: 0, step: "place", teams };
     s.deadline = ctx.now + ms(SECONDS.timelinePlace);
@@ -871,15 +874,22 @@ function evaluateTimeline(s: GameState, r: TimelineRound, ctx: Ctx): void {
   for (const id of activeTeams(r)) {
     const t = r.teams[id];
     const years = t.timeline.map((e) => yearOf(ctx, e));
-    if (t.placement !== null && isCorrectPlacement(years, t.placement, year)) {
-      t.timeline.splice(t.placement, 0, eventId);
+    const correct = t.placement !== null && isCorrectPlacement(years, t.placement, year);
+    t.result = {
+      index: r.index,
+      eventId,
+      correct,
+      placement: t.placement,
+      timeline: [...t.timeline],
+      roundCards: [...t.roundCards],
+    };
+    if (correct) {
+      t.timeline.splice(t.placement!, 0, eventId);
       t.roundCards.push(eventId);
-      t.last = "correct";
     } else {
       t.timeline = t.timeline.filter((e) => !t.roundCards.includes(e));
       t.roundCards = [];
       t.status = "busted";
-      t.last = "wrong";
     }
     t.decided = false;
   }
@@ -971,7 +981,13 @@ function finalAnswer(s: GameState, playerId: string, option: number, ctx: Ctx): 
   const q = byId(ctx.bank.finals, f.questionId);
   if (!Number.isInteger(option) || option < 0 || option >= q.options.length) fail("Ogiltigt svar.");
   f.answers[teamId] = option;
-  if (teamIds(s).every((id) => id in f.answers)) finalReveal(s, ctx);
+  if (teamIds(s).every((id) => id in f.answers)) finalShowAnswers(s);
+}
+
+/** Allas svar visas. Rätt svar och poäng kommer först när värden trycker Avslöja svaret. */
+function finalShowAnswers(s: GameState): void {
+  s.final!.step = "answers";
+  s.deadline = null;
 }
 
 function finalReveal(s: GameState, ctx: Ctx): void {
@@ -1019,7 +1035,12 @@ function tiebreakAnswer(s: GameState, playerId: string, value: number, ctx: Ctx)
   if (teamId in tb.answers) fail("Ni har redan svarat.");
   if (!Number.isFinite(value)) fail("Skriv ett tal.");
   tb.answers[teamId] = value;
-  if (tb.teamIds.every((id) => id in tb.answers)) tiebreakReveal(s, ctx);
+  if (tb.teamIds.every((id) => id in tb.answers)) tiebreakShowAnswers(s);
+}
+
+function tiebreakShowAnswers(s: GameState): void {
+  s.tiebreak!.step = "answers";
+  s.deadline = null;
 }
 
 function tiebreakReveal(s: GameState, ctx: Ctx): void {
@@ -1041,8 +1062,8 @@ function tiebreakReveal(s: GameState, ctx: Ctx): void {
 
 export function isSkippable(s: GameState): boolean {
   if (s.phase === "standings" || s.phase === "intro") return true;
-  if (s.phase === "final") return s.final?.step === "reveal";
-  if (s.phase === "tiebreak") return s.tiebreak?.step === "reveal";
+  if (s.phase === "final") return s.final?.step === "answers" || s.final?.step === "reveal";
+  if (s.phase === "tiebreak") return s.tiebreak?.step === "answers" || s.tiebreak?.step === "reveal";
   if (s.phase !== "round" || !s.round) return false;
   const r = s.round;
   switch (r.kind) {
@@ -1138,12 +1159,14 @@ function onDeadline(s: GameState, ctx: Ctx): void {
     case "final": {
       const f = s.final!;
       if (f.step === "bet") return finalQuestion(s, ctx);
-      if (f.step === "question") return finalReveal(s, ctx);
+      if (f.step === "question") return finalShowAnswers(s);
+      if (f.step === "answers") return finalReveal(s, ctx);
       return afterFinal(s, ctx);
     }
     case "tiebreak": {
       const tb = s.tiebreak!;
-      if (tb.step === "question") return tiebreakReveal(s, ctx);
+      if (tb.step === "question") return tiebreakShowAnswers(s);
+      if (tb.step === "answers") return tiebreakReveal(s, ctx);
       return finish(s, s.winners ?? tb.teamIds);
     }
     default:
@@ -1270,16 +1293,25 @@ function roundView(
   const current = byId(bank.events, r.events[r.index]);
   const placing = r.step === "place";
   const teams: Extract<RoundView, { kind: "tidslinjen" }>["teams"] = {};
+  const card = (e: string, roundCards: string[]): CardView => {
+    const ev = byId(bank.events, e);
+    return { id: ev.id, text: ev.text, year: ev.year, isNew: roundCards.includes(e) };
+  };
+  const resultView = (res: TimelineResult): TimelineResultView => {
+    const timeline = res.timeline.map((e) => card(e, res.roundCards));
+    const answer = card(res.eventId, []);
+    const years = timeline.map((c) => c.year);
+    let rightPlacement = 0;
+    while (!isCorrectPlacement(years, rightPlacement, answer.year)) rightPlacement++;
+    return { index: res.index, correct: res.correct, card: answer, placement: res.placement, rightPlacement, timeline };
+  };
   for (const [id, t] of Object.entries(r.teams)) {
     teams[id] = {
-      timeline: t.timeline.map((e) => {
-        const ev = byId(bank.events, e);
-        return { id: ev.id, text: ev.text, year: ev.year, isNew: t.roundCards.includes(e) };
-      }),
+      timeline: t.timeline.map((e) => card(e, t.roundCards)),
       status: t.status,
       placed: t.placement !== null,
       placement: !placing || id === myTeam ? t.placement : null,
-      last: t.last,
+      result: id === myTeam && t.result ? resultView(t.result) : null,
       decided: t.decided,
       roundCards: t.roundCards.length,
     };
@@ -1300,14 +1332,15 @@ function finalView(s: GameState, myTeam: string | null, bank: Bank): View["final
   if (!f || s.phase !== "final") return null;
   const q = byId(bank.finals, f.questionId);
   const reveal = f.step === "reveal";
+  const open = reveal || f.step === "answers";
   const teams: NonNullable<View["final"]>["teams"] = {};
   for (const t of s.teams) {
     const mine = t.id === myTeam;
     teams[t.id] = {
       hasBet: t.id in f.bets,
-      bet: reveal || mine ? f.bets[t.id] : undefined,
+      bet: open || mine ? f.bets[t.id] : undefined,
       hasAnswered: t.id in f.answers,
-      answer: reveal || mine ? f.answers[t.id] : undefined,
+      answer: open || mine ? f.answers[t.id] : undefined,
       delta: reveal ? f.deltas[t.id] : undefined,
     };
   }
@@ -1325,9 +1358,10 @@ function tiebreakView(s: GameState, myTeam: string | null, bank: Bank): View["ti
   if (!tb || s.phase !== "tiebreak") return null;
   const q = byId(bank.tiebreaks, tb.questionId);
   const reveal = tb.step === "reveal";
+  const open = reveal || tb.step === "answers";
   const answers: NonNullable<View["tiebreak"]>["answers"] = {};
   for (const id of tb.teamIds) {
-    answers[id] = { hasAnswered: id in tb.answers, value: reveal || id === myTeam ? tb.answers[id] : undefined };
+    answers[id] = { hasAnswered: id in tb.answers, value: open || id === myTeam ? tb.answers[id] : undefined };
   }
   return { step: tb.step, question: q.question, unit: q.unit, answer: reveal ? q.answer : undefined, teamIds: tb.teamIds, answers };
 }

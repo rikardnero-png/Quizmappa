@@ -223,6 +223,19 @@ input[type="range"] { padding: 0; accent-color: var(--accent2); }
 .slot { width: 100%; padding: 0.35em; margin: 0.3rem 0; border: 1px dashed var(--accent); background: transparent; color: var(--accent); font-size: 0.9rem; }
 .slot.chosen { background: var(--accent); color: #fff; border-style: solid; }
 .slot-gap { height: 0.45rem; }
+.tl-verdict { border-radius: var(--radius); padding: 0.9rem 1rem; text-align: center; display: flex; flex-direction: column; gap: 0.25rem; font-weight: 700; margin-bottom: 0.6rem; }
+.tl-verdict.right { background: #7fe0b0; color: #08261a; animation: pop-in 0.45s cubic-bezier(.2,1.8,.4,1); }
+.tl-verdict.wrong { background: #b4303c; color: #fff; animation: shake 0.45s; }
+.tl-verdict-head { font-size: 1.7rem; line-height: 1.1; }
+.tl-verdict-year { font-size: 1.8rem; line-height: 1.15; font-weight: 800; }
+.tl-verdict-note { font-size: 0.95rem; }
+.timeline.missed { gap: 0.45rem; padding-bottom: 1rem; }
+.timeline .tl-card.right { flex-wrap: wrap; row-gap: 0.15rem; background: #7fe0b0; color: #08261a; border: 0; }
+.timeline .tl-card.right .year { color: #08261a; }
+.timeline .tl-card.right > span:last-child { flex: 1; }
+.tl-tag { flex-basis: 100%; font-size: 0.85rem; font-weight: 800; }
+.tl-mark.wrong { border: 2px dashed #ff8b93; color: #ffc2c7; background: rgba(229, 72, 77, 0.22); border-radius: 10px; padding: 0.5rem 0.7rem; font-weight: 800; }
+.tl-card.lost { opacity: 0.55; text-decoration: line-through; }
 .tl-end { text-align: center; color: var(--muted); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; margin: 0.3rem 0; }
 .slot { line-height: 1.25; }
 .sticky { position: sticky; bottom: 4.6rem; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45); }
@@ -234,7 +247,12 @@ input[type="range"] { padding: 0; accent-color: var(--accent2); }
 .options { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
 .option { background: var(--bg2); border: 2px solid var(--line); min-height: 3.6rem; }
 .option.picked { border-color: var(--accent); background: var(--card); opacity: 1; }
-.option.correct { border-color: var(--ok); background: rgba(61, 220, 151, 0.25); opacity: 1; }
+.option.correct { border-color: var(--ok); background: rgba(95, 216, 160, 0.25); opacity: 1; }
+/* Allas svar visas före facit: inget alternativ tonas ner. */
+.option.shown { opacity: 1; }
+.answer-teams { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.3rem; }
+.answer-teams:not(:empty) { margin-top: 0.4rem; }
+.answer-teams span { border-radius: 999px; padding: 0.1rem 0.6rem; font-size: 0.8rem; font-weight: 800; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.45); animation: pop-in 0.45s backwards cubic-bezier(.2,1.8,.4,1); }
 .finished { text-align: center; }
 .trophy { font-size: 4rem; text-align: center; }
 
@@ -453,22 +471,40 @@ button:active:not(:disabled) { transform: scale(0.96); }
 button.host-skip { position: fixed; left: max(1rem, calc(50vw - 250px)); right: max(1rem, calc(50vw - 250px)); width: auto; bottom: 4.8rem; z-index: 20; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.55); }
 .host-skip-space { height: 4.4rem; }
 /* Tiokampen: tio alternativ i en ring runt frågan */
-.ten-ring { position: relative; width: 100%; aspect-ratio: 5 / 6; margin: 0.4rem 0 0.6rem; }
-.ten-ring::before { content: ""; position: absolute; inset: 8% 13%; border-radius: 50%; border: 2px dashed rgba(255,255,255,.15); }
-.ten-center { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 46%; text-align: center; font-weight: 800; font-size: 1rem; line-height: 1.25; }
-.ten-item { position: absolute; transform: translate(-50%, -50%); width: 23%; min-height: 2.9rem; padding: 0.3rem; border-radius: 14px; font-size: 0.72rem; line-height: 1.15; font-weight: 700; background: var(--bg2); color: #fff; border: 2px solid rgba(255,255,255,.2); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; animation: pop-in .35s backwards; }
+.ten-ring { position: relative; width: 100%; max-width: 460px; aspect-ratio: 1; margin: 0 auto; }
+.ten-ring::before { content: ""; position: absolute; inset: 11%; border-radius: 50%; border: 3px solid var(--turn, rgba(255,255,255,.15)); opacity: .7; transition: border-color .3s; }
+.ten-title small { font-size: 0.85rem; font-weight: 600; color: var(--muted); white-space: nowrap; }
+.ten-turn { display: grid; gap: 0.1rem; text-align: center; padding: 0.5rem 0.8rem; border-radius: 14px; border: 3px solid var(--turn); background: var(--bg2); animation: pop-in .3s backwards; }
+.ten-turn strong { font-size: 1.15rem; line-height: 1.2; }
+.ten-turn span { font-size: 0.85rem; color: var(--muted); }
+.ten-turn.mine { background: var(--turn); color: #fff; animation: pop-in .3s backwards, ten-pulse 1.4s ease-in-out .3s infinite; }
+.ten-turn.mine strong { font-size: 1.6rem; }
+.ten-turn.mine span { color: #fff; }
+@keyframes ten-pulse { 50% { box-shadow: 0 0 0 5px color-mix(in srgb, var(--turn) 40%, transparent); } }
+.ten-center { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 44%; text-align: center; font-weight: 800; font-size: 1rem; line-height: 1.25; }
+.ten-item { position: absolute; transform: translate(-50%, -50%); width: 21.8%; min-height: 2.9rem; padding: 0.25rem 0.15rem; border-radius: 14px; font-size: 0.68rem; hyphens: auto; overflow-wrap: anywhere; line-height: 1.15; font-weight: 700; background: #2a2550; color: #fff; border: 2px solid rgba(255,255,255,.2); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; animation: pop-in .35s backwards; }
 .ten-item:disabled { opacity: 1; }
 .ten-item:not(:disabled) { background: var(--card); border-color: var(--accent, #8a7cff); cursor: pointer; }
-.ten-item.selected { background: var(--accent2); color: #1a1630; border-color: #fff; }
-.ten-item.ok { background: rgba(46, 179, 107, .35); }
-.ten-item.bad { background: rgba(255, 92, 108, .35); }
+.ten-item.selected { background: var(--cyan); color: #1a1630; border-color: #fff; }
+.ten-item.ok { background: rgba(95, 216, 160, .3); }
+.ten-item.bad { background: rgba(240, 106, 116, .3); }
 .ten-item.revealed { opacity: .65; }
 .ten-item small { font-size: 0.68rem; font-weight: 800; opacity: .95; }
+@media (max-width: 375px) { .ten-item, .ten-item small { font-size: 0.6rem; } .ten-item { padding: 0.15rem 0.1rem; line-height: 1.05; min-height: 2.6rem; } .ten-center { font-size: 0.9rem; } }
 .ten-teams { list-style: none; padding: 0; margin: 0.6rem 0; display: grid; gap: 0.35rem; }
 .ten-teams li { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; padding: 0.45rem 0.7rem; border-left: 5px solid; border-radius: 10px; background: rgba(255,255,255,.05); }
 .ten-teams li.active { background: rgba(255,255,255,.14); box-shadow: 0 0 0 2px rgba(255,255,255,.25); }
 .ten-teams li.out { opacity: .5; }
 .ten-teams li span { margin-left: auto; font-size: 0.85rem; }
+.ten-item.latest { box-shadow: 0 0 0 3px rgba(255,255,255,.7); }
+.ten-last { text-align: center; font-weight: 800; margin: 0.2rem 0; min-height: 1.4em; animation: pop-in .3s backwards; }
+.ten-last.ok, .ten-feedback.ok .ten-verdict { color: #4fd896; }
+.ten-last.bad, .ten-feedback.bad .ten-verdict { color: #ff7a7e; }
+.ten-verdict { font-size: 2.2rem; line-height: 1.1; text-align: center; }
+.ten-feedback { animation: pop-in .25s backwards; }
+.ten-feedback.ok { box-shadow: 0 0 0 3px #2fb171; }
+.ten-feedback.bad { box-shadow: 0 0 0 3px #e5484d; }
+.ten-sent:disabled { opacity: 1; outline: 3px solid #fff; }
 .ten-modal h3 { margin: 0; font-size: 1.5rem; text-align: center; } .ten-modal .muted { margin: 0; text-align: center; }
 
 /* Sport */
@@ -911,3 +947,14 @@ button.link { color: var(--cyan); }
 .film-next { margin-top: 0.6rem; }
 @keyframes film-draw { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .film-layer { animation: none; } }
+
+/* ---- Kvällsneon: Tidslinjen, Tiokampen och finalens svar ---- */
+.tl-verdict.right, .timeline .tl-card.right { background: var(--ok); color: #08261a; }
+.tl-verdict.wrong { background: var(--bad); color: #fff; }
+.tl-mark.wrong { border-color: var(--bad); color: #ffc2c7; background: rgba(240, 106, 116, 0.18); }
+.ten-last.ok, .ten-feedback.ok .ten-verdict { color: var(--ok); }
+.ten-last.bad, .ten-feedback.bad .ten-verdict { color: var(--bad); }
+.ten-feedback.ok { box-shadow: 0 0 0 3px var(--ok); }
+.ten-feedback.bad { box-shadow: 0 0 0 3px var(--bad); }
+.ten-turn { border-radius: var(--radius-lg); }
+.duel-me { color: var(--ok); }

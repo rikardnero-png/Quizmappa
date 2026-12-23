@@ -351,12 +351,23 @@ export interface Topp10Round {
   feed: Topp10Feed[];
 }
 
+/** Facit för lagets senaste placering. */
+export interface TimelineResult {
+  index: number; // vilken händelse i omgången
+  eventId: string;
+  correct: boolean;
+  placement: number | null; // null = hann inte placera
+  timeline: string[]; // tidslinjen som den såg ut när laget placerade
+  roundCards: string[]; // omgångens kort innan placeringen (försvinner vid fel)
+}
+
 export interface TimelineTeam {
   timeline: string[];
   roundCards: string[];
   status: "active" | "stopped" | "busted" | "finished";
   placement: number | null;
-  last: "correct" | "wrong" | null;
+  /** Saknas i spel som startade innan fältet fanns. */
+  result?: TimelineResult | null;
   decided: boolean;
 }
 
@@ -435,7 +446,7 @@ export interface DuelRound {
   step: "ready" | "question" | "result" | "done";
   /** Lag vars duellant tryckt Redo. */
   ready?: string[];
-  /** Vilken duell (0-baserat) och hur många det blir: lika många som spelarna i det största laget. */
+  /** Vilken duell (0-baserat) och hur många det blir: lika många som spelarna i det största laget, men tre vid en mot en. */
   duel: number;
   duels: number;
   /** Duellanten per lag och duell. Mindre lag låter någon spela flera gånger. */
@@ -523,6 +534,8 @@ export interface TenRound {
   turn: string | null;
   /** Tagna påståenden: vem som svarade och om det var rätt. */
   taken: Record<number, { teamId: string; option: number; correct: boolean }>;
+  /** Det senast besvarade påståendet i frågan, så att alla ser om det var rätt. */
+  last?: number;
   status: Record<string, "in" | "stopped" | "out">;
   pots: Record<string, number>;
   /** Säkrade poäng i hela omgången. */
@@ -639,7 +652,8 @@ export interface SportRound {
 }
 
 export interface FinalState {
-  step: "bet" | "question" | "reveal";
+  /** "answers": alla ser vad lagen svarat, men inte vad som är rätt. */
+  step: "bet" | "question" | "answers" | "reveal";
   questionId: string;
   bets: Record<string, number>;
   answers: Record<string, number>;
@@ -647,7 +661,7 @@ export interface FinalState {
 }
 
 export interface TiebreakState {
-  step: "question" | "reveal";
+  step: "question" | "answers" | "reveal";
   questionId: string;
   teamIds: string[];
   answers: Record<string, number>;
@@ -763,6 +777,16 @@ export type Action =
 
 // ---------- Det mobilen får se ----------
 
+export interface TimelineResultView {
+  index: number;
+  correct: boolean;
+  card: CardView;
+  placement: number | null;
+  /** Platsen där kortet hör hemma i `timeline`. */
+  rightPlacement: number;
+  timeline: CardView[];
+}
+
 export interface CardView {
   id: string;
   text: string;
@@ -806,7 +830,8 @@ export type RoundView =
           status: TimelineTeam["status"];
           placed: boolean;
           placement: number | null;
-          last: TimelineTeam["last"];
+          /** Bara för det egna laget. */
+          result: TimelineResultView | null;
           decided: boolean;
           roundCards: number;
         }
@@ -951,6 +976,8 @@ export type TenView = {
   options: string[];
   /** Påståendena; svaret syns när det är taget eller frågan är slut. */
   items: { text: string; taken?: { teamId: string; option: number; correct: boolean }; answer?: number }[];
+  /** Index för det senast besvarade påståendet. */
+  last?: number;
   order: string[];
   turn: string | null;
   status: Record<string, "in" | "stopped" | "out">;

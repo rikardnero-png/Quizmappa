@@ -13,6 +13,7 @@ export function FinalView({ ctx }: { ctx: Ctx }) {
   const myScore = Math.max(0, view.teams.find((t) => t.id === myTeam)?.score ?? 0);
   const [bet, setBet] = useState(0);
   const mine = myTeam ? f.teams[myTeam] : undefined;
+  const open = f.step === "answers" || f.step === "reveal";
 
   return (
     <section>
@@ -53,18 +54,31 @@ export function FinalView({ ctx }: { ctx: Ctx }) {
       {f.step !== "bet" && (
         <>
           <p className="question">{f.question}</p>
+          {f.step === "answers" && <p className="lead">Så här svarade lagen. Vem har rätt?</p>}
           <div className="options">
             {f.options!.map((o, i) => {
-              const picked = mine?.answer === i;
+              // När allas svar visas markeras inget alternativ, så att det inte ser ut som facit.
+              const picked = f.step !== "answers" && mine?.answer === i;
               const correct = f.correct === i;
               return (
                 <button
                   key={i}
-                  className={`option ${picked ? "picked" : ""} ${f.step === "reveal" && correct ? "correct" : ""}`}
+                  className={`option ${picked ? "picked" : ""} ${f.step === "answers" ? "shown" : ""} ${f.step === "reveal" && correct ? "correct" : ""}`}
                   disabled={f.step !== "question" || !captain || mine?.hasAnswered}
                   onClick={() => send({ type: "finalAnswer", option: i })}
                 >
                   {o}
+                  {open && (
+                    <span className="answer-teams">
+                      {view.teams
+                        .filter((t) => f.teams[t.id].answer === i)
+                        .map((t) => (
+                          <span key={t.id} style={{ background: t.color }}>
+                            {t.name}
+                          </span>
+                        ))}
+                    </span>
+                  )}
                 </button>
               );
             })}
@@ -83,17 +97,20 @@ export function FinalView({ ctx }: { ctx: Ctx }) {
               <TeamDot color={t.color} /> {t.name}:{" "}
               {f.step === "reveal"
                 ? `satsade ${x.bet}, ${x.delta! >= 0 ? "+" : ""}${x.delta}`
-                : f.step === "bet"
-                  ? x.hasBet
-                    ? "har satsat"
-                    : "funderar…"
-                  : x.hasAnswered
-                    ? "har svarat"
-                    : "funderar…"}
+                : f.step === "answers"
+                  ? `${x.answer === undefined ? "inget svar" : f.options![x.answer]}, satsar ${x.bet} p`
+                  : f.step === "bet"
+                    ? x.hasBet
+                      ? "har satsat"
+                      : "funderar…"
+                    : x.hasAnswered
+                      ? "har svarat"
+                      : "funderar…"}
             </li>
           );
         })}
       </ul>
+      {f.step === "answers" && <HostSkip ctx={ctx} label="Avslöja svaret" />}
       {f.step === "reveal" && <HostSkip ctx={ctx} />}
     </section>
   );
@@ -133,13 +150,17 @@ export function TiebreakView({ ctx }: { ctx: Ctx }) {
         ) : (
           <p className="hint">{inIt ? `${ctx.captainName(myTeam!)} svarar för laget.` : "De lag som delar ledningen svarar."}</p>
         ))}
-      {tb.step === "reveal" && (
+      {tb.step !== "question" && (
         <>
-          <p className="answer-reveal">
-            Rätt svar: <strong>
-              {tb.answer} {tb.unit}
-            </strong>
-          </p>
+          {tb.step === "answers" ? (
+            <p className="lead">Så här svarade lagen. Vem är närmast?</p>
+          ) : (
+            <p className="answer-reveal">
+              Rätt svar: <strong>
+                {tb.answer} {tb.unit}
+              </strong>
+            </p>
+          )}
           <ul className="status-list">
             {tb.teamIds.map((id) => (
               <li key={id}>
@@ -148,7 +169,7 @@ export function TiebreakView({ ctx }: { ctx: Ctx }) {
               </li>
             ))}
           </ul>
-          <HostSkip ctx={ctx} />
+          <HostSkip ctx={ctx} label={tb.step === "answers" ? "Avslöja svaret" : "Fortsätt"} />
         </>
       )}
     </section>

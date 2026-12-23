@@ -231,6 +231,33 @@ describe("Duellen", () => {
     expect(score(h, "t2")).toBe(2);
   });
 
+  it("en mot en ger tre dueller", () => {
+    const h = new Harness();
+    h.act("a1", { type: "join", name: "Anna", create: true });
+    h.act("b1", { type: "join", name: "Bertil" });
+    h.act("a1", { type: "start" });
+    h.choose("duellen");
+    const r = () => h.s.round as DuelRound;
+    const q = () => bank.trivia.find((x) => x.id === r().questions[r().index])!;
+    expect(r().duels).toBe(3);
+    expect(new Set(r().questions).size).toBe(15);
+    // Anna vinner duell 1 och 3, Bertil duell 2.
+    for (const winner of ["a1", "b1", "a1"]) {
+      expect(r().step).toBe("ready");
+      h.act("a1", { type: "duelReady" });
+      h.act("b1", { type: "duelReady" });
+      for (let i = 0; i < 5; i++) {
+        h.act(winner, { type: "duelAnswer", option: q().correct });
+        h.next();
+      }
+    }
+    expect(r().step).toBe("done");
+    h.next();
+    const team = (id: string) => h.s.players.find((p) => p.id === id)!.teamId!;
+    expect(score(h, team("a1"))).toBe(4);
+    expect(score(h, team("b1"))).toBe(2);
+  });
+
   it("delad telefon räknas som flera spelare", () => {
     const h = new Harness();
     h.act("a1", { type: "join", name: "Anna", create: true });
@@ -481,15 +508,22 @@ describe("Tiokampen", () => {
     h.act(h.captain(second), { type: "tenAnswer", item: 1, option: 1 - q().items[1].answer });
     expect(r().status[second]).toBe("out");
     expect(r().turn).toBe(first);
+    expect((viewFor(h.s, "a1", bank, h.now).round as any).last).toBe(1);
     // Första laget: rätt på 2 och stannar med 2 poäng. Ingen kvar: frågan slut.
     h.act(h.captain(first), { type: "tenAnswer", item: 2, option: q().items[2].answer });
     expect(r().turn).toBe(first);
+    // Ensamt kvar: turen byts inte, men alla får veta att svaret var rätt och laget får ny tid.
+    const alone = viewFor(h.s, "b1", bank, h.now);
+    expect((alone.round as any).last).toBe(2);
+    expect((alone.round as any).items[2].taken.correct).toBe(true);
+    expect(alone.deadline).toBe(h.now + SECONDS.tenTurn * 1000);
     h.act(h.captain(first), { type: "tenStop" });
     expect(r().step).toBe("result");
     expect(r().points[first]).toBe(2);
     expect(r().points[second]).toBe(0);
     h.next();
     // Fråga 2 börjar med det andra laget.
+    expect(r().last).toBeUndefined();
     expect(r().index).toBe(1);
     expect(r().turn).toBe(second);
     // Tiden går ut: laget stannar (med tom pott), sedan det andra.
