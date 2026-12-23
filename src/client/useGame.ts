@@ -23,6 +23,10 @@ export function newCode(): string {
   return Array.from({ length: 4 }, () => CODE_LETTERS[Math.floor(Math.random() * CODE_LETTERS.length)]).join("");
 }
 
+/** De andra löparnas hopp i Hinderbanan. Går förbi spelets tillstånd för att komma fram snabbt. */
+export type JumpMessage = Extract<ServerMessage, { type: "hurdleJump" }>;
+export const jumpListeners = new Set<(m: JumpMessage) => void>();
+
 export type Status = "connecting" | "open" | "notFound";
 
 export interface GameConnection {
@@ -61,6 +65,8 @@ export function useGame(code: string, name: string, create: boolean, onCodeTaken
         setStatus("open");
         setView(msg.view);
         setClockOffset(msg.view.serverNow - Date.now());
+      } else if (msg.type === "hurdleJump") {
+        jumpListeners.forEach((l) => l(msg));
       } else if (msg.type === "notFound") {
         if (!create || joined.current) {
           setStatus("notFound");

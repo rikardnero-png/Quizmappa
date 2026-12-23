@@ -21,6 +21,7 @@ import { SportView } from "./rounds/Sport";
 import { BidView } from "./rounds/Budkrig";
 import { ScaleView } from "./rounds/Skalan";
 import { GreedView } from "./rounds/Girig";
+import { HurdleView } from "./rounds/Hinderbana";
 import { FilmView } from "./rounds/Film";
 import { PushView } from "./rounds/Knuffrummen";
 import { Boosters } from "./Boosters";
@@ -48,6 +49,8 @@ export interface Ctx {
   /** Namn på spelare nr i (0-baserat) i ett lag som delar telefon. */
   slotName: (teamId: string, i: number) => string;
   amCaptainOf: (teamId: string) => boolean;
+  /** Serverns klocka minus mobilens, i millisekunder. */
+  clockOffset: number;
 }
 
 export function GameScreen(props: Props) {
@@ -93,6 +96,7 @@ export function GameScreen(props: Props) {
       view.players.filter((p) => p.teamId === teamId)[i]?.name ||
       `Spelare ${i + 1}`,
     amCaptainOf: (teamId) => view.me?.teamId === teamId && !!view.me?.isCaptain,
+    clockOffset: game.clockOffset,
   };
 
   return (
@@ -163,6 +167,8 @@ function Phase({ ctx }: { ctx: Ctx }) {
           return <ScaleView ctx={ctx} r={r} />;
         case "girig":
           return <GreedView ctx={ctx} r={r} />;
+        case "hinderbana":
+          return <HurdleView ctx={ctx} r={r} />;
         case "film":
           return <FilmView ctx={ctx} r={r} />;
         case "knuffrummen":

@@ -234,6 +234,15 @@ export function categoryRules(category: CategoryId, { teams, soloTeam, unevenTea
         points: places([4, 2, 1, 0], teams, "Störst pott efter fem rundor"),
         note: "Talen i potten avgör bara placeringen. Tom pott ger 0 poäng.",
       };
+    case "hinderbana":
+      return {
+        how: [
+          "Alla lag springer samma bana samtidigt. Tryck var som helst för att hoppa, och håll kvar för att hoppa högre.",
+          "Ta de rosa lådorna och tryck på ett lag för att skicka dimma, en badanka eller omvänd styrning.",
+          "Varje lag får två löpningar, och ni byter löpare om ni är flera. Den längsta räknas.",
+        ],
+        points: places([4, 2, 1, 0], teams, "Längst löpning"),
+      };
     case "film":
       return {
         how: [

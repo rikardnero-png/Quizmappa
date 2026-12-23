@@ -1,3 +1,5 @@
+import type { Sabotage } from "./hurdle";
+
 export type CategoryId =
   | "resan"
   | "topp10"
@@ -15,6 +17,7 @@ export type CategoryId =
   | "budkrig"
   | "skalan"
   | "girig"
+  | "hinderbana"
   | "film"
   | "knuffrummen";
 
@@ -35,6 +38,7 @@ export const CATEGORY_IDS: CategoryId[] = [
   "budkrig",
   "skalan",
   "girig",
+  "hinderbana",
   "film",
   "knuffrummen",
 ];
@@ -101,6 +105,10 @@ export const CATEGORY_INFO: Record<CategoryId, { name: string; short: string }> 
   girig: {
     name: "Girig",
     short: "Fem rundor med tre tal. Lagen pratar och bluffar, sedan låser alla i hemlighet. Bara den som är ensam om sitt tal får det i potten. Störst pott 4 poäng, tvåan 2, trean 1.",
+  },
+  hinderbana: {
+    name: "Hinderbanan",
+    short: "Alla lag springer samma bana samtidigt. Tryck för att hoppa, ta lådorna och skicka sabotage på varandra. Längst löpning får 4 poäng, tvåan 2 och trean 1.",
   },
   film: {
     name: "Gissa filmen",
@@ -575,6 +583,7 @@ export type RoundState =
   | BidRound
   | ScaleRound
   | GreedRound
+  | HurdleRound
   | FilmRound
   | PushRound;
 
@@ -611,6 +620,35 @@ export interface GreedRound {
   /** Vad varje lag fick i den senaste rundan. */
   gained: Record<string, number>;
   pots: Record<string, number>;
+}
+
+/** Ett sabotage som skickats i Hinderbanan. */
+export interface HurdleEvent {
+  id: number;
+  s: Sabotage;
+  from: string;
+  to: string;
+}
+
+export interface HurdleRound {
+  kind: "hinderbana";
+  /** "ready": telefonen lämnas till löparen. "run": alla springer samtidigt. */
+  step: "ready" | "run" | "done";
+  heat: number;
+  /** Vem som springer varje löpning, per lag. */
+  lineup: Record<string, string[]>;
+  ready: string[];
+  /** Banans frö: samma frö ger samma bana på alla mobiler. */
+  seed: number;
+  easy: boolean;
+  /** Serverns tid när löpningen börjar. */
+  startAt: number;
+  /** Meter för de lag som åkt ut i den här löpningen. */
+  out: Record<string, number>;
+  usedCrates: Record<string, number[]>;
+  events: HurdleEvent[];
+  /** Meter per löpning. */
+  results: Record<string, number[]>;
 }
 
 export interface ScaleRound {
@@ -782,6 +820,11 @@ export type Action =
   | { type: "setPlayerNames"; teamId: string; names: string[] }
   | { type: "flockAnswer"; option: number }
   | { type: "greedPick"; option: number }
+  | { type: "hurdleReady" }
+  | { type: "hurdleOut"; metres: number }
+  | { type: "hurdleSend"; crate: number; target: string }
+  /** Ett hopp, så att de andra ser figuren hoppa. Skickas vidare direkt och sparas inte. */
+  | { type: "hurdleJump"; at: number; cut: number | null }
   | { type: "filmAnswer"; text: string }
   | { type: "filmNext" }
   | { type: "pushMoves"; room: number; moves: string }
@@ -877,6 +920,7 @@ export type RoundView =
   | BidView
   | ScaleView
   | GreedView
+  | HurdleView
   | FilmView
   | PushView
   | TenView;
@@ -925,6 +969,25 @@ export type GreedView = {
   gained?: Record<string, number>;
   pots: Record<string, number>;
   /** Placeringspoäng när alla fem rundor är spelade. */
+  placement?: Record<string, number>;
+};
+
+export type HurdleView = {
+  kind: "hinderbana";
+  step: HurdleRound["step"];
+  heat: number;
+  heats: number;
+  /** Löparens spelar-id per lag i den här löpningen. */
+  runners: Record<string, string>;
+  /** Lag som delar telefon: vilken spelare i laget (0-baserat) som springer. */
+  shared: Record<string, number>;
+  ready: string[];
+  seed: number;
+  easy: boolean;
+  startAt: number;
+  out: Record<string, number>;
+  events: HurdleEvent[];
+  results: Record<string, number[]>;
   placement?: Record<string, number>;
 };
 
@@ -1237,4 +1300,5 @@ export interface View {
 export type ServerMessage =
   | { type: "state"; view: View }
   | { type: "error"; message: string }
+  | { type: "hurdleJump"; teamId: string; at: number; cut: number | null }
   | { type: "notFound" };

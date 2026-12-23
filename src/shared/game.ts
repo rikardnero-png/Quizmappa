@@ -11,6 +11,7 @@ import { bidCount, bidDeadline, bidPick, bidRaise, bidView, startBid } from "./c
 import { scaleClueGiven, scaleCounter, scaleDeadline, scaleGuess, scaleView, startScale } from "./categories/skalan";
 import { sportAnswer, sportDeadline, sportNext, sportView, startSport } from "./categories/sport";
 import { greedDeadline, greedPick, greedView, startGreed } from "./categories/girig";
+import { hurdleDeadline, hurdleOut, hurdleReady, hurdleSend, hurdleView, startHurdle } from "./categories/hinderbana";
 import { filmAnswer, filmDeadline, filmNext, filmView, startFilm } from "./categories/film";
 import { pushDeadline, pushMoves, pushView, startPush } from "./categories/knuffrummen";
 import { pingAnswer, pingDeadline, pingJudge, pingView, startPing } from "./categories/pingpong";
@@ -91,6 +92,9 @@ export const SECONDS = {
   /** Girig: 30 sekunders prat och bluff före varje låsning. */
   greedTalk: 30,
   greedLock: 45,
+  /** Hinderbanan: nedräkning, och längsta tid för en löpning (de flesta tar slut inom 45 s). */
+  hurdleCountdown: 4,
+  hurdleRun: 60,
   /** Gissa filmen: 20 sekunder per steg som ritas. */
   filmStep: 20,
   /** Knuffrummen: ett minispel med egen, längre tid. När första laget är ute får de andra 30 sekunder till. */
@@ -364,6 +368,14 @@ function handle(s: GameState, playerId: string, a: Action, ctx: Ctx): void {
       return flockAnswer(s, playerId, a.option, ctx);
     case "greedPick":
       return greedPick(s, playerId, a.option, ctx);
+    case "hurdleReady":
+      return hurdleReady(s, playerId, ctx);
+    case "hurdleOut":
+      return hurdleOut(s, playerId, a.metres, ctx);
+    case "hurdleSend":
+      return hurdleSend(s, playerId, a.crate, a.target, ctx);
+    case "hurdleJump":
+      return; // Servern skickar bara vidare hoppen, de ändrar inget i spelet.
     case "tenAnswer":
       return tenAnswer(s, playerId, a.item, a.option, ctx);
     case "tenStop":
@@ -520,6 +532,7 @@ function startRound(s: GameState, category: CategoryId, ctx: Ctx): void {
   if (category === "budkrig") return startBid(s, ctx);
   if (category === "skalan") return startScale(s, ctx);
   if (category === "girig") return startGreed(s, ctx);
+  if (category === "hinderbana") return startHurdle(s);
   if (category === "film") return startFilm(s, ctx);
   if (category === "knuffrummen") return startPush(s, ctx);
   if (category === "resan") {
@@ -1100,6 +1113,8 @@ export function isSkippable(s: GameState): boolean {
       return r.step === "result" || r.step === "done";
     case "girig":
       return r.step === "talk" || r.step === "result" || r.step === "done";
+    case "hinderbana":
+      return r.step === "ready" || r.step === "done";
     default:
       return r.step === "done";
   }
@@ -1157,6 +1172,8 @@ function onDeadline(s: GameState, ctx: Ctx): void {
           return scaleDeadline(s, r, ctx);
         case "girig":
           return greedDeadline(s, r, ctx);
+        case "hinderbana":
+          return hurdleDeadline(s, r, ctx);
         case "film":
           return filmDeadline(s, r, ctx);
         case "knuffrummen":
@@ -1266,6 +1283,8 @@ function roundView(
       return scaleView(s, r, playerId, bank);
     case "girig":
       return greedView(s, r, myTeam);
+    case "hinderbana":
+      return hurdleView(s, r);
     case "film":
       return filmView(r, myTeam, bank);
     case "knuffrummen":

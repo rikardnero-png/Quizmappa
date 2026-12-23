@@ -3,6 +3,7 @@ import { BID_FAIL, BID_SUCCESS } from "../shared/categories/budkrig";
 import { DUEL_POINTS } from "../shared/categories/duellen";
 import { FILM_POINTS } from "../shared/categories/film";
 import { GREED_PLACE_POINTS } from "../shared/categories/girig";
+import { HURDLE_PLACE_POINTS } from "../shared/categories/hinderbana";
 import { BRAIN_FAST_SECONDS } from "../shared/categories/hjarnslappet";
 import { trustPoints } from "../shared/categories/litar";
 import { PUSH_PLACE_POINTS } from "../shared/categories/knuffrummen";
@@ -70,6 +71,7 @@ describe("introt före varje kategori", () => {
     expect(points("pingpong")).toEqual(placement(PING_PLACE_POINTS));
     expect(points("pingpong", 2)).toEqual(placement(PING_PLACE_POINTS.slice(0, 2)));
     expect(points("girig")).toEqual(placement(GREED_PLACE_POINTS));
+    expect(points("hinderbana")).toEqual(placement(HURDLE_PLACE_POINTS));
     expect(points("knuffrummen")).toEqual(placement(PUSH_PLACE_POINTS));
     expect(points("narmast")).toEqual([...placement(NEAR_PLACE_POINTS), "+1"]);
     expect(points("sport")).toEqual([ATHLETE_POINTS.join(", "), `+${SPORT_POINTS.player}`, `+${SPORT_POINTS.record}`]);

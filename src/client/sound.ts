@@ -76,6 +76,30 @@ export const sound = {
     tone(185, 0.16, 0.35, 0.18, "triangle");
     vibrate([120, 60, 120]);
   },
+  /** Hinderbanan: hopp, låda, skickat sabotage, träffad av sabotage och utslagen. */
+  jump() {
+    if (!muted) tone(440, 0, 0.09, 0.07, "triangle");
+  },
+  crate() {
+    if (muted) return;
+    tone(880, 0, 0.08, 0.12, "triangle");
+    tone(1320, 0.07, 0.14, 0.12, "triangle");
+  },
+  send() {
+    if (muted) return;
+    tone(620, 0, 0.08, 0.1, "square");
+    tone(310, 0.07, 0.12, 0.1, "square");
+  },
+  sabotaged() {
+    if (muted) return;
+    tone(190, 0, 0.3, 0.14, "sawtooth");
+    vibrate([60, 40, 60]);
+  },
+  crash() {
+    if (muted) return;
+    tone(150, 0, 0.35, 0.18, "sawtooth");
+    vibrate(150);
+  },
   /** Knuffrummen: en väska knuffas, eventuellt in på en platta. */
   push(placed: boolean) {
     if (muted) return;
@@ -158,6 +182,8 @@ export function turnKey(view: View): string | null {
       return r.teamId === team && (r.step === "clue" || r.step === "guess") ? `${base}-${r.index}-${r.step}` : null;
     case "girig":
       return r.step === "lock" && !r.locked[team] && view.teams.find((t) => t.id === team)?.captainId === me.id ? `${base}-${r.index}` : null;
+    case "hinderbana":
+      return r.step === "ready" && r.runners[team] === me.id && !r.ready.includes(team) ? `${base}-${r.heat}` : null;
     case "duellen":
       return r.step === "ready" && r.duelists[team] === me.id && !r.ready.includes(team) ? `${base}-${r.duel}` : null;
     case "budkrig":
