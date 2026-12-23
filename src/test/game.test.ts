@@ -203,6 +203,12 @@ describe("Tidslinjen", () => {
     r = h.s.round as TimelineRound;
     expect(r.step).toBe("done");
     expect(r.teams.t2.status).toBe("busted");
+    // Laget får se sitt fel och var kortet hörde hemma, även när omgången är slut.
+    const own = (viewFor(h.s, "b1", bank, h.now).round as any).teams;
+    expect(own.t2.result).toMatchObject({ correct: false, placement: target, card: { year: evYear } });
+    expect(own.t2.result.timeline.map((c: any) => c.year)).toEqual(years);
+    expect(isCorrectPlacement(years, own.t2.result.rightPlacement, evYear)).toBe(true);
+    expect(own.t1.result).toBeNull();
     h.next();
     expect(h.s.teams.find((t) => t.id === "t1")!.score).toBe(1);
     expect(h.s.teams.find((t) => t.id === "t2")!.score).toBe(0);

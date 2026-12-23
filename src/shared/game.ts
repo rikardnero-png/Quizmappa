@@ -26,6 +26,9 @@ import {
   type ResanRound,
   type RoundView,
   type Team,
+  type CardView,
+  type TimelineResult,
+  type TimelineResultView,
   type TimelineRound,
   type Topp10Round,
   type View,
@@ -537,7 +540,7 @@ function startRound(s: GameState, category: CategoryId, ctx: Ctx): void {
     }
     const teams: TimelineRound["teams"] = {};
     for (const id of teamIds(s)) {
-      teams[id] = { timeline: [startEvent.id], roundCards: [], status: "active", placement: null, last: null, decided: false };
+      teams[id] = { timeline: [startEvent.id], roundCards: [], status: "active", placement: null, result: null, decided: false };
     }
     s.round = { kind: "tidslinjen", startId: startEvent.id, events, index: 0, step: "place", teams };
     s.deadline = ctx.now + ms(SECONDS.timelinePlace);
@@ -871,15 +874,22 @@ function evaluateTimeline(s: GameState, r: TimelineRound, ctx: Ctx): void {
   for (const id of activeTeams(r)) {
     const t = r.teams[id];
     const years = t.timeline.map((e) => yearOf(ctx, e));
-    if (t.placement !== null && isCorrectPlacement(years, t.placement, year)) {
-      t.timeline.splice(t.placement, 0, eventId);
+    const correct = t.placement !== null && isCorrectPlacement(years, t.placement, year);
+    t.result = {
+      index: r.index,
+      eventId,
+      correct,
+      placement: t.placement,
+      timeline: [...t.timeline],
+      roundCards: [...t.roundCards],
+    };
+    if (correct) {
+      t.timeline.splice(t.placement!, 0, eventId);
       t.roundCards.push(eventId);
-      t.last = "correct";
     } else {
       t.timeline = t.timeline.filter((e) => !t.roundCards.includes(e));
       t.roundCards = [];
       t.status = "busted";
-      t.last = "wrong";
     }
     t.decided = false;
   }
@@ -1283,16 +1293,25 @@ function roundView(
   const current = byId(bank.events, r.events[r.index]);
   const placing = r.step === "place";
   const teams: Extract<RoundView, { kind: "tidslinjen" }>["teams"] = {};
+  const card = (e: string, roundCards: string[]): CardView => {
+    const ev = byId(bank.events, e);
+    return { id: ev.id, text: ev.text, year: ev.year, isNew: roundCards.includes(e) };
+  };
+  const resultView = (res: TimelineResult): TimelineResultView => {
+    const timeline = res.timeline.map((e) => card(e, res.roundCards));
+    const answer = card(res.eventId, []);
+    const years = timeline.map((c) => c.year);
+    let rightPlacement = 0;
+    while (!isCorrectPlacement(years, rightPlacement, answer.year)) rightPlacement++;
+    return { index: res.index, correct: res.correct, card: answer, placement: res.placement, rightPlacement, timeline };
+  };
   for (const [id, t] of Object.entries(r.teams)) {
     teams[id] = {
-      timeline: t.timeline.map((e) => {
-        const ev = byId(bank.events, e);
-        return { id: ev.id, text: ev.text, year: ev.year, isNew: t.roundCards.includes(e) };
-      }),
+      timeline: t.timeline.map((e) => card(e, t.roundCards)),
       status: t.status,
       placed: t.placement !== null,
       placement: !placing || id === myTeam ? t.placement : null,
-      last: t.last,
+      result: id === myTeam && t.result ? resultView(t.result) : null,
       decided: t.decided,
       roundCards: t.roundCards.length,
     };
