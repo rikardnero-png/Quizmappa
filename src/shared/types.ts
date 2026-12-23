@@ -1334,7 +1334,7 @@ export interface View {
 }
 
 export type ServerMessage =
-  | { type: "state"; view: View }
+  | { type: "state"; build: string; view: View }
   | { type: "error"; message: string }
   | { type: "hurdleJump"; teamId: string; at: number; cut: number | null }
   /** Rummet i Datten, 20 gånger i sekunden. */
