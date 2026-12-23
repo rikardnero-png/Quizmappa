@@ -72,7 +72,8 @@ export class TagEngine {
     const at = (i: number) => this.predictor.shown(i);
     const mine = "id" in e && e.id === o.me;
     if (e.k === "it") {
-      paint.burst(at(e.id), "#e978c8", 14);
+      // Gnistorna visar var de faktiskt möttes, även om nätet är långsamt.
+      paint.burst(e.x === undefined ? at(e.id) : { x: e.x, y: e.y!, z: e.z! }, "#e978c8", 18);
       sound.tagged(mine);
       if (mine) paint.rumble(0.25);
     }

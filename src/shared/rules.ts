@@ -257,7 +257,7 @@ export function categoryRules(category: CategoryId, { teams, soloTeam, unevenTea
         how: [
           "En från varje lag springer i samma rum. Dra med tummen var som helst på skärmen för att styra.",
           "Den som har datten är lite snabbare än de andra. Spring ikapp någon på samma nivå för att ge bort den.",
-          "Den som har datten när tiden är slut åker ut. Lådor, studsmattor och portaler hjälper er undan.",
+          "Den som har datten när 60 sekunder har gått åker ut. Lådor, studsmattor och portaler hjälper er undan.",
           `Sist kvar vinner rundan. ${teams === 2 ? "Bäst av tre rundor" : "Ni spelar två rundor"}, och är ni flera i laget byter ni löpare.`,
         ],
         points:

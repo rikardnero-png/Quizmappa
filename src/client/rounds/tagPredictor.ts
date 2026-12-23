@@ -1,8 +1,11 @@
 import { DT, moveRunner, unpackRunner, type Input, type Room, type Runner, type Snapshot, type Spot } from "../../shared/tag";
 
 const HISTORY = 128;
-/** Så många steg (0,4 s) räknar mobilen som mest fram i förväg. */
-const MAX_AHEAD = 24;
+/**
+ * Så många steg (0,15 s) räknar mobilen som mest fram i förväg. Är nätet långsammare än så visas
+ * rörelsen hellre lite sent, annars ser man ut att ha kommit undan när servern redan låtit någon datta en.
+ */
+const MAX_AHEAD = 9;
 /** Längre hopp än så är en portal eller ett platsbyte, och ska synas direkt. */
 const JUMP = 1.3;
 
@@ -18,6 +21,8 @@ export class TagPredictor {
   private history: Input[] = [];
   private errors: Spot[] = [];
   private rest = 0;
+  /** Så många steg efter tummen som den egna figuren visas, på ett långsamt nät. */
+  private late = 0;
 
   constructor(private readonly me: number) {}
 
@@ -26,8 +31,9 @@ export class TagPredictor {
     const room: Room = { map: snap.map, it: snap.it, phase: snap.phase, event: snap.event, p: snap.p.map(unpackRunner) };
     this.room = room;
     const ack = this.me >= 0 ? snap.ack[this.me] : -1;
-    const from = ack < 0 ? this.n : Math.max(ack, this.n - MAX_AHEAD);
-    for (let n = from + 1; n <= this.n; n++) this.step(this.history[n % HISTORY]);
+    const ahead = ack < 0 ? 0 : Math.max(0, this.n - ack);
+    this.late = Math.min(HISTORY - 1, Math.max(0, ahead - MAX_AHEAD));
+    for (let n = this.n - ahead + 1; n <= this.n - this.late; n++) this.step(this.inputAt(n));
     this.errors = room.p.map((p, i) => {
       const old = before?.[i];
       if (!old || Math.hypot(old.x - p.x, old.y - p.y) > JUMP) return { x: 0, y: 0, z: 0 };
@@ -41,7 +47,7 @@ export class TagPredictor {
       this.rest -= DT;
       this.n++;
       this.history[this.n % HISTORY] = input;
-      this.step(input);
+      this.step(this.inputAt(this.n - this.late));
     }
     const keep = Math.exp(-12 * seconds);
     for (const e of this.errors) {
@@ -56,6 +62,10 @@ export class TagPredictor {
     const p = this.room!.p[i];
     const e = this.errors[i] ?? { x: 0, y: 0, z: 0 };
     return { x: p.x + e.x, y: p.y + e.y, z: p.z + e.z };
+  }
+
+  private inputAt(n: number): Input {
+    return this.history[((n % HISTORY) + HISTORY) % HISTORY] ?? { x: 0, y: 0 };
   }
 
   private step(input: Input): void {
