@@ -316,20 +316,22 @@ describe("Ping-pong", () => {
     h.wait(20);
     h.act(h.captain(first), { type: "pingAnswer", text: topic.answers[0].text });
     expect(left()).toBe(60);
-    expect(clock()).toEqual({ [first]: 40, [second]: 60 });
+    // 60 − 20 + 10 sekunder för rätt svar.
+    expect(clock()).toEqual({ [first]: 50, [second]: 60 });
     h.wait(10);
     // Medan svaret döms går ingens klocka.
     h.act(h.captain(second), { type: "pingAnswer", text: "Något helt påhittat" });
     expect(left()).toBe(SECONDS.pingJudge);
     h.wait(5);
     h.act(h.captain(first), { type: "pingJudge", ok: true });
-    expect(left()).toBe(40);
-    h.wait(39);
-    h.act(h.captain(first), { type: "pingAnswer", text: topic.answers[1].text });
     expect(left()).toBe(50);
+    h.wait(49);
+    h.act(h.captain(first), { type: "pingAnswer", text: topic.answers[1].text });
+    // Även ett svar som nästa lag godkänner ger 10 sekunder.
+    expect(left()).toBe(60);
     h.act(h.captain(second), { type: "pingAnswer", text: topic.answers[2].text });
-    expect(left()).toBe(1);
-    h.wait(1);
+    expect(left()).toBe(11);
+    h.wait(11);
     expect(r().step).toBe("done");
     expect(r().out).toEqual([{ teamId: first, reason: "time" }]);
   });

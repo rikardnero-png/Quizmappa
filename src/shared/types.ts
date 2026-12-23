@@ -68,7 +68,7 @@ export const CATEGORY_INFO: Record<CategoryId, { name: string; short: string }> 
   },
   pingpong: {
     name: "Ping-pong",
-    short: "Lagen turas om att ge svar inom ett ämne. Varje lag har 60 sekunder totalt, och klockan går bara på er tur. Vinnaren får 4 poäng, tvåan 2 och trean 1.",
+    short: "Lagen turas om att ge svar inom ett ämne. Varje lag har 60 sekunder som bara går på er tur, och varje rätt svar ger 10 sekunder till. Vinnaren får 4 poäng, tvåan 2 och trean 1.",
   },
   narmast: {
     name: "Närmast vinner",

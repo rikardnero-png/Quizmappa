@@ -65,6 +65,8 @@ export const SECONDS = {
   duelQuestion: 45,
   /** Ping-pong: lagets hela betänketid för omgången, som en schackklocka. Går bara på lagets egen tur. */
   pingClock: 60,
+  /** Extra tid på lagets klocka för varje godkänt svar. */
+  pingBonus: 10,
   pingJudge: 15,
   nearPlace: 45,
   musicListen: 45,

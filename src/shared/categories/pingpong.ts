@@ -66,6 +66,7 @@ function knockOut(s: GameState, r: PingRound, teamId: string, reason: PingRound[
 
 function accept(s: GameState, r: PingRound, teamId: string, text: string, slot: number | null, ctx: Ctx): void {
   r.said.push({ teamId, text, slot });
+  r.clock = { ...r.clock, [teamId]: timeLeft(r, teamId) + ms(SECONDS.pingBonus) };
   r.pending = null;
   startTurn(s, r, nextTeam(s, r, teamId), ctx);
 }
