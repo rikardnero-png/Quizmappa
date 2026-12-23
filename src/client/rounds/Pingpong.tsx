@@ -15,6 +15,21 @@ export function PingView({ ctx, r }: { ctx: Ctx; r: R }) {
       <p className="question">{r.topic}</p>
       <p className="hint">Inga upprepningar! {r.validCount} svar hittills.</p>
 
+      {r.step !== "done" && (
+        <ul className="ping-clocks">
+          {view.teams.map((t) => {
+            const out = r.out.some((o) => o.teamId === t.id);
+            const running = r.step === "answer" && r.turnTeamId === t.id;
+            return (
+              <li key={t.id} className={out ? "out" : running ? "running" : ""} style={{ borderColor: t.color }}>
+                <span>{t.name}</span>
+                <strong>{out ? "Ute" : running ? "Klockan går" : `${r.clock[t.id]} s kvar`}</strong>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+
       {lastOut && r.step !== "done" && (
         <p className="feed wrong">
           {ctx.teamName(lastOut.teamId)} är ute: {REASON[lastOut.reason]}.

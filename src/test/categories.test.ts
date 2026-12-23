@@ -299,8 +299,39 @@ describe("Ping-pong", () => {
     const h = started();
     h.choose("pingpong");
     const first = (h.s.round as PingRound).turnTeamId;
-    h.wait(SECONDS.pingAnswer);
+    h.wait(SECONDS.pingClock);
     expect((h.s.round as PingRound).out).toEqual([{ teamId: first, reason: "time" }]);
+  });
+
+  it("varje lag har en egen klocka för hela omgången som står still på andras tur", () => {
+    const h = started();
+    h.choose("pingpong");
+    const r = () => h.s.round as PingRound;
+    const topic = bank.topics.find((t) => t.id === r().topicId)!;
+    const first = r().turnTeamId;
+    const second = first === "t1" ? "t2" : "t1";
+    const left = () => (h.s.deadline! - h.now) / 1000;
+    const clock = () => (viewFor(h.s, "b1", bank, h.now).round as any).clock;
+    expect(left()).toBe(60);
+    h.wait(20);
+    h.act(h.captain(first), { type: "pingAnswer", text: topic.answers[0].text });
+    expect(left()).toBe(60);
+    expect(clock()).toEqual({ [first]: 40, [second]: 60 });
+    h.wait(10);
+    // Medan svaret döms går ingens klocka.
+    h.act(h.captain(second), { type: "pingAnswer", text: "Något helt påhittat" });
+    expect(left()).toBe(SECONDS.pingJudge);
+    h.wait(5);
+    h.act(h.captain(first), { type: "pingJudge", ok: true });
+    expect(left()).toBe(40);
+    h.wait(39);
+    h.act(h.captain(first), { type: "pingAnswer", text: topic.answers[1].text });
+    expect(left()).toBe(50);
+    h.act(h.captain(second), { type: "pingAnswer", text: topic.answers[2].text });
+    expect(left()).toBe(1);
+    h.wait(1);
+    expect(r().step).toBe("done");
+    expect(r().out).toEqual([{ teamId: first, reason: "time" }]);
   });
 });
 

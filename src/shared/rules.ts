@@ -126,6 +126,7 @@ export function categoryRules(category: CategoryId, { teams, soloTeam, unevenTea
       return {
         how: [
           "Alla får samma ämne. Lagen turas om att skriva ett svar som passar.",
+          "Varje lag har 60 sekunder för hela omgången. Klockan går bara när det är er tur.",
           "Fel svar, ett svar som redan sagts eller slut på tid: då är ni ute.",
           "Känner appen inte igen svaret får nästa lag döma.",
         ],

@@ -63,8 +63,9 @@ export const SECONDS = {
   brainQuestion: 45,
   trustAnswer: 45,
   duelQuestion: 45,
-  pingAnswer: 45,
-  pingJudge: 45,
+  /** Ping-pong: lagets hela betänketid för omgången, som en schackklocka. Går bara på lagets egen tur. */
+  pingClock: 60,
+  pingJudge: 15,
   nearPlace: 45,
   musicListen: 45,
   musicAnswer: 10,
