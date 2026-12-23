@@ -9,6 +9,7 @@ Regelutkastet finns i projektets SPELREGLER.md. Den här versionen är den förs
 - Lobby med spelkod, QR-kod och 2–4 lag med 1–4 spelare per lag. Värden spelar också.
 - Lagkapten som roterar varje omgång. Alla i laget ser frågan, kaptenen svarar.
 - Kort spel (5 omgångar) eller standard (8 omgångar). Varje kategori kan väljas en gång per spel.
+- Minispel: värden kan i lobbyn välja en enda kategori och spela bara den, utan omgångar, boosters och final. Efteråt visas resultatet, och värden kan spela igen, välja ett annat minispel eller gå till lobbyn. Poängen börjar om varje gång.
 - Åtta kategorier:
   - **Resan**: ledtrådar om en plats på 10, 8, 6, 4 och 2 poäng. Alla lag spelar samtidigt och stoppar tåget när de vet, men bara ett lag per poängnivå: har ett lag stoppat får de andra vänta på nästa ledtråd. Svaren visas för alla på en gång. Är appen osäker på ett svar dömer ett annat lag.
   - **Topp 10**: laget som valde kategorin börjar, sedan svarar lagen varannan gång med var sin pott. Efter varje rätt svar väljer laget att chansa vidare eller stanna. Fel svar tömmer lagets pott och laget är ute. Lag som stannat är klara och de andra kör vidare.

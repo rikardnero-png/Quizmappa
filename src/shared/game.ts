@@ -319,6 +319,8 @@ function handle(s: GameState, playerId: string, a: Action, ctx: Ctx): void {
     }
     case "start":
       return start(s, isHost, ctx);
+    case "playMini":
+      return playMini(s, isHost, a.category, ctx);
     case "chooseCategory":
       return chooseCategory(s, playerId, a.category, ctx);
     case "resanAnswer":
@@ -438,27 +440,31 @@ function handle(s: GameState, playerId: string, a: Action, ctx: Ctx): void {
       if (!isHost) fail(a.type === "abortGame" ? "Bara värden kan avbryta quizet." : "Bara värden kan starta ett nytt spel.");
       if (a.type === "newGame" && s.phase !== "finished") fail("Spelet är inte slut än.");
       if (s.phase === "lobby") fail("Quizet har inte startat.");
-      for (const t of s.teams) t.score = 0;
-      Object.assign(s, {
-        phase: "lobby",
-        roundNo: 0,
-        chooserIndex: 0,
-        categoryUses: emptyUses(),
-        deadline: null,
-        introCategory: null,
-        round: null,
-        lastRoundResult: null,
-        boosters: { used: {}, pending: [] },
-        final: null,
-        tiebreak: null,
-        winners: null,
-        log: [],
-        fastest: null,
-        votes: {},
-      } satisfies Partial<GameState>);
-      return;
+      return backToLobby(s);
     }
   }
+}
+
+function backToLobby(s: GameState): void {
+  for (const t of s.teams) t.score = 0;
+  Object.assign(s, {
+    phase: "lobby",
+    mini: false,
+    roundNo: 0,
+    chooserIndex: 0,
+    categoryUses: emptyUses(),
+    deadline: null,
+    introCategory: null,
+    round: null,
+    lastRoundResult: null,
+    boosters: { used: {}, pending: [] },
+    final: null,
+    tiebreak: null,
+    winners: null,
+    log: [],
+    fastest: null,
+    votes: {},
+  } satisfies Partial<GameState>);
 }
 
 function join(s: GameState, playerId: string, rawName: string, ctx: Ctx): void {
@@ -485,11 +491,8 @@ function join(s: GameState, playerId: string, rawName: string, ctx: Ctx): void {
 function start(s: GameState, isHost: boolean, ctx: Ctx): void {
   if (!isHost) fail("Bara värden kan starta spelet.");
   if (s.phase !== "lobby") fail("Spelet har redan startat.");
-  s.boosters = { used: {}, pending: [] };
-  const filled = s.teams.filter((t) => teamMembers(s, t.id).length > 0);
-  if (filled.length < 2) fail("Det behövs minst två lag med spelare.");
-  for (const p of s.players) if (!p.teamId) p.teamId = filled[0].id;
-  s.teams = filled;
+  lockTeams(s);
+  s.mini = false;
   s.roundNo = 1;
   s.startedAt = ctx.now;
   s.log = [];
@@ -497,6 +500,44 @@ function start(s: GameState, isHost: boolean, ctx: Ctx): void {
   s.votes = {};
   s.chooserIndex = Math.floor(ctx.rand() * s.teams.length);
   beginChoose(s, ctx);
+}
+
+/** Lagen som är med när spelet startar: tomma lag tas bort och spelare utan lag får ett. */
+function lockTeams(s: GameState): void {
+  s.boosters = { used: {}, pending: [] };
+  const filled = filledTeams(s);
+  if (filled.length < 2) fail("Det behövs minst två lag med spelare.");
+  for (const p of s.players) if (!p.teamId) p.teamId = filled[0].id;
+  s.teams = filled;
+}
+
+function filledTeams(s: GameState): Team[] {
+  return s.teams.filter((t) => teamMembers(s, t.id).length > 0);
+}
+
+/**
+ * Minispel: en kategori spelas för sig med regler, omgång och resultat. Poängen börjar om varje gång.
+ * Spelar man flera i rad fortsätter omgångsnumret, så att kaptenen och laget som börjar roterar.
+ */
+function playMini(s: GameState, isHost: boolean, category: CategoryId, ctx: Ctx): void {
+  if (!isHost) fail("Bara värden kan starta ett minispel.");
+  const again = !!s.mini && s.phase === "standings";
+  if (s.phase !== "lobby" && !again) fail("Spelet har redan startat.");
+  if (!CATEGORY_IDS.includes(category)) fail("Okänd kategori.");
+  lockTeams(s);
+  const blocked = blockedReason(s, category);
+  if (blocked) fail(blocked);
+  for (const t of s.teams) t.score = 0;
+  s.mini = true;
+  s.startedAt = ctx.now;
+  s.lastRoundResult = null;
+  s.log = [];
+  s.fastest = null;
+  s.votes = {};
+  s.categoryUses = emptyUses();
+  s.roundNo = again ? s.roundNo + 1 : 1;
+  s.chooserIndex = again ? s.chooserIndex + 1 : Math.floor(ctx.rand() * s.teams.length);
+  beginIntro(s, category);
 }
 
 function beginChoose(s: GameState, ctx: Ctx): void {
@@ -610,6 +651,7 @@ export const BOOSTERS: Record<BoosterType, { name: string; icon: string; text: s
 
 /** Boosters kan aktiveras mellan omgångarna och medan kategorin väljs, inte inför finalen. */
 export function boostersOpen(s: GameState): boolean {
+  if (s.mini) return false;
   if (s.phase === "choose") return true;
   return s.phase === "standings" && s.roundNo < s.settings.rounds;
 }
@@ -1191,6 +1233,7 @@ function onDeadline(s: GameState, ctx: Ctx): void {
       return;
     }
     case "standings":
+      if (s.mini) return backToLobby(s);
       if (s.roundNo >= s.settings.rounds) return startFinal(s, ctx);
       s.roundNo++;
       s.chooserIndex++;
@@ -1218,6 +1261,8 @@ function onDeadline(s: GameState, ctx: Ctx): void {
 export function viewFor(s: GameState, playerId: string | null, bank: Bank, now: number): View {
   const me = playerId ? s.players.find((p) => p.id === playerId) : undefined;
   const myTeam = me?.teamId ?? null;
+  // I lobbyn räknas bara lag med spelare, eftersom tomma lag försvinner vid start.
+  const playing = s.phase === "lobby" ? { ...s, teams: filledTeams(s) } : s;
   return {
     code: s.code,
     phase: s.phase,
@@ -1238,12 +1283,13 @@ export function viewFor(s: GameState, playerId: string | null, bank: Bank, now: 
     settings: s.settings,
     customLyrics: me && s.hostId === me.id ? (s.customLyrics?.length ?? 0) : undefined,
     roundNo: s.roundNo,
+    mini: !!s.mini,
     chooserTeamId: s.phase === "lobby" ? null : chooserTeamId(s),
     categories: CATEGORY_IDS.map((id) => ({
       id,
       ...CATEGORY_INFO[id],
-      usesLeft: MAX_USES_PER_CATEGORY - (s.categoryUses[id] ?? 0),
-      blocked: blockedReason(s, id) ?? undefined,
+      usesLeft: s.mini ? MAX_USES_PER_CATEGORY : MAX_USES_PER_CATEGORY - (s.categoryUses[id] ?? 0),
+      blocked: blockedReason(playing, id) ?? undefined,
     })),
     currentCategory: s.round?.kind ?? s.introCategory ?? null,
     round: s.round ? roundView(s, s.round, myTeam, playerId, bank) : null,
