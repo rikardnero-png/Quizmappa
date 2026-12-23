@@ -77,7 +77,7 @@ function Run({ ctx, r }: { ctx: Ctx; r: R }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const dist = useRef<HTMLElement>(null);
   const engine = useRef<HurdleEngine | null>(null);
-  const [fell, setFell] = useState<{ m: number; why: string | null } | null>(null);
+  const [fell, setFell] = useState<{ m: number; why: string | null; last: boolean } | null>(null);
   // Löparen avgörs när vyn öppnas. Den som redan åkt ut tittar på.
   const [running] = useState(() => !!team && r.runners[team] === me.id && !(team in r.out));
   const countdown = useCountdown(r.startAt, ctx.clockOffset) ?? 0;
@@ -94,9 +94,9 @@ function Run({ ctx, r }: { ctx: Ctx; r: R }) {
       startAt,
       me: running && !late ? team : null,
       teams: view.teams.map((t) => ({ id: t.id, color: t.color })),
-      onOut: (m, why) => {
-        setFell({ m, why });
-        send({ type: "hurdleOut", metres: m });
+      onOut: (m, why, last) => {
+        setFell({ m, why, last });
+        send({ type: "hurdleOut", metres: m, last });
       },
       onMetres: (m) => {
         if (dist.current) dist.current.textContent = String(m);
@@ -140,7 +140,7 @@ function Run({ ctx, r }: { ctx: Ctx; r: R }) {
         <div className="hurdle-watch">
           {fell ? (
             <p className="answer-reveal">
-              {fell.m} meter! <small>{fell.why ? WHY[fell.why] : "Du klarade hela tiden."}</small>
+              {fell.m} meter! <small>{fell.why ? WHY[fell.why] : fell.last ? "Du är sist kvar!" : "Du klarade hela tiden."}</small>
             </p>
           ) : (
             <p className="hint">{team && !outNow ? `${runnerName(ctx, r, team)} springer för ert lag. Heja!` : "Ni tittar på de andra."}</p>
