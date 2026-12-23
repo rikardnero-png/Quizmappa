@@ -415,7 +415,7 @@ export interface DuelRound {
   step: "ready" | "question" | "result" | "done";
   /** Lag vars duellant tryckt Redo. */
   ready?: string[];
-  /** Vilken duell (0-baserat) och hur många det blir: lika många som spelarna i det största laget. */
+  /** Vilken duell (0-baserat) och hur många det blir: lika många som spelarna i det största laget, men tre vid en mot en. */
   duel: number;
   duels: number;
   /** Duellanten per lag och duell. Mindre lag låter någon spela flera gånger. */

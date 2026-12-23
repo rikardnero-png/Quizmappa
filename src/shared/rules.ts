@@ -111,7 +111,9 @@ export function categoryRules(category: CategoryId, { teams, soloTeam, unevenTea
     case "duellen":
       return {
         how: [
-          "En från varje lag möts i taget. Appen visar vem som ska ha telefonen.",
+          teams === 2 && soloTeam && !unevenTeams
+            ? "Ni möts i tre dueller. Tryck Redo före varje duell."
+            : "En från varje lag möts i taget. Appen visar vem som ska ha telefonen.",
           "Varje duell har fem frågor. Snabbast rätt vinner frågan.",
           "Svarar du fel är du utelåst till nästa fråga.",
         ],

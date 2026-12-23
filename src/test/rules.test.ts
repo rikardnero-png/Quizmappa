@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { BID_FAIL, BID_SUCCESS } from "../shared/categories/budkrig";
-import { DUEL_POINTS } from "../shared/categories/duellen";
+import { DUEL_POINTS, DUELS_ONE_ON_ONE } from "../shared/categories/duellen";
 import { GREED_PLACE_POINTS } from "../shared/categories/girig";
 import { BRAIN_FAST_SECONDS } from "../shared/categories/hjarnslappet";
 import { trustPoints } from "../shared/categories/litar";
@@ -50,6 +50,15 @@ describe("introt före varje kategori", () => {
       expect(r.how.length, c).toBeLessThanOrEqual(4);
       expect(r.points.length, c).toBeGreaterThan(1);
     }
+  });
+
+  it("Duellen nämner tre dueller bara vid en mot en", () => {
+    const first = (teams: number, soloTeam: boolean, unevenTeams: boolean) =>
+      categoryRules("duellen", { teams, soloTeam, unevenTeams }).how[0];
+    expect(DUELS_ONE_ON_ONE).toBe(3);
+    expect(first(2, true, false)).toContain("tre dueller");
+    expect(first(2, true, true)).not.toContain("tre dueller");
+    expect(first(3, true, false)).not.toContain("tre dueller");
   });
 
   it("anger samma poäng som spelet räknar med", () => {
