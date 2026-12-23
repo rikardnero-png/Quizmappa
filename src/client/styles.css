@@ -963,3 +963,5 @@ button.link { color: var(--cyan); }
 .ten-feedback.bad { box-shadow: 0 0 0 3px var(--bad); }
 .ten-turn { border-radius: var(--radius-lg); }
 .duel-me { color: var(--ok); }
+.ping-clocks li { border-radius: 14px; }
+.ping-clocks strong { font-family: var(--font-display); color: var(--ink); }
