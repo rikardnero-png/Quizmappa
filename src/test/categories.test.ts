@@ -386,6 +386,12 @@ describe("Närmast vinner", () => {
     expect(after.flagResult.hits).toEqual({ t1: 3, t2: 1 });
     h.next();
     expect(r().step).toBe("done");
+    // Slutskärmen: summan av placeringspoängen, flaggorna och poängen för omgången.
+    const end = viewFor(h.s, "b1", bank, h.now).round as any;
+    expect(end.wins).toEqual({ t1: 3 * 2 + 2 * 1, t2: 3 * 1 + 2 * 2 });
+    expect(end.flagHits).toEqual({ t1: 3, t2: 1 });
+    expect(end.roundPoints).toEqual({ t1: 6 + 3, t2: 3 + 1 });
+    expect(end.roundWinners).toEqual(["t1"]);
     h.next();
     // Slutplacering: lag 1 vann 3 frågor (6 p), lag 2 två (3 p), plus flaggnålarna.
     expect(score(h, "t1")).toBe(6 + 3);
