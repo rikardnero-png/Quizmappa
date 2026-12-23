@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import QRCode from "qrcode";
 import type { Action, CategoryId, View } from "../shared/types";
+import { CATEGORY_INFO } from "../shared/types";
 import { adoptPlayerId, useCountdown, useGame } from "./useGame";
 import { clearSession } from "./session";
 import { useMuted, useTimerSounds, useTurnSound } from "./sound";
@@ -24,7 +25,8 @@ import { FilmView } from "./rounds/Film";
 import { Boosters } from "./Boosters";
 import { IntroView } from "./Intro";
 import { TenView } from "./rounds/Tiokampen";
-import { CATEGORY_ICON, ScoreBox } from "./effects";
+import { ScoreBox } from "./effects";
+import { CategoryIcon, Icon } from "./icons";
 
 export interface Props {
   code: string;
@@ -240,28 +242,45 @@ function Lobby({ ctx, onLeave }: { ctx: Ctx; onLeave: () => void }) {
 
   return (
     <main className="lobby">
-      <div className="lobby-sound">
+      <div className="lobby-top">
+        <button className="icon-btn" onClick={onLeave} aria-label="Lämna spelet">
+          <Icon name="back" size={20} />
+        </button>
+        <span className="eyebrow">Lobby</span>
         <MuteButton />
       </div>
-      <div className="code-box">
-        <span>Spelkod</span>
-        <strong>{view.code}</strong>
+      <div className="code-card">
+        <div className="code-box">
+          <span className="eyebrow">Spelkod</span>
+          <strong>{view.code}</strong>
+          <span className="code-help">Skanna koden eller gå in på {location.host} och skriv koden.</span>
+          {"share" in navigator && (
+            <button className="link share-link" onClick={() => navigator.share({ title: "Quizmappa", url: link }).catch(() => {})}>
+              <Icon name="share" size={16} /> Dela länk
+            </button>
+          )}
+        </div>
+        {qr && <img className="qr" src={qr} alt={`QR-kod för att gå med i spel ${view.code}`} />}
       </div>
-      {qr && <img className="qr" src={qr} alt={`QR-kod för att gå med i spel ${view.code}`} />}
-      {"share" in navigator && (
-        <button className="link" onClick={() => navigator.share({ title: "Quizmappa", url: link }).catch(() => {})}>
-          Dela länk till spelet
-        </button>
-      )}
 
-      <h2>Lagen</h2>
+      <div className="section-head">
+        <h2>Lagen</h2>
+        <span>
+          {view.players.length} {view.players.length === 1 ? "spelare" : "spelare"} anslutna
+        </span>
+      </div>
       <div className="teams">
         {view.teams.map((t) => {
           const members = view.players.filter((p) => p.teamId === t.id);
           const mine = me.teamId === t.id;
           return (
-            <div key={t.id} className={`team-card ${mine ? "mine" : ""}`} style={{ borderColor: t.color }}>
-              <div className="team-head" style={{ background: t.color }}>
+            <div
+              key={t.id}
+              className={`team-card ${mine ? "mine" : ""}`}
+              style={mine ? { borderColor: t.color, boxShadow: `0 0 0 4px ${t.color}26` } : undefined}
+            >
+              <div className="team-head">
+                <i className="team-dot" style={{ background: t.color }} />
                 {mine && editing ? (
                   <form
                     onSubmit={(e) => {
@@ -290,6 +309,9 @@ function Lobby({ ctx, onLeave }: { ctx: Ctx; onLeave: () => void }) {
               <ul>
                 {members.map((p) => (
                   <li key={p.id} className={p.connected ? "" : "offline"}>
+                    <span className="avatar" style={{ background: t.color }}>
+                      {p.name.slice(0, 2).toUpperCase()}
+                    </span>
                     {p.name}
                     {p.id === view.hostId && <span className="tag">värd</span>}
                     {p.id === me.id && <span className="tag">du</span>}
@@ -325,7 +347,7 @@ function Lobby({ ctx, onLeave }: { ctx: Ctx; onLeave: () => void }) {
               )}
               {!mine && members.length < 4 && (
                 <button className="secondary small" onClick={() => send({ type: "setTeam", teamId: t.id })}>
-                  Byt till det här laget
+                  Byt hit
                 </button>
               )}
             </div>
@@ -336,26 +358,26 @@ function Lobby({ ctx, onLeave }: { ctx: Ctx; onLeave: () => void }) {
       {me.isHost ? (
         <div className="host-panel">
           {view.teams.length < 4 && (
-            <button className="secondary" onClick={() => send({ type: "addTeam" })}>
-              Lägg till ett lag
+            <button className="add-team" onClick={() => send({ type: "addTeam" })}>
+              <Icon name="plus" size={18} /> Lägg till ett lag
             </button>
           )}
           <div className="segmented">
-            <span>Längd</span>
+            <span>Längd (omgångar)</span>
             {[5, 8].map((n) => (
               <button
                 key={n}
                 className={view.settings.rounds === n ? "active" : ""}
                 onClick={() => send({ type: "setRounds", rounds: n })}
               >
-                {n === 5 ? "Kort (5 omgångar)" : `Standard (${n} omgångar)`}
+                {n === 5 ? "Kort · 5" : `Standard · ${n}`}
               </button>
             ))}
           </div>
           <label className="kids-toggle">
             <input type="checkbox" checked={!!view.settings.kids} onChange={(e) => send({ type: "setKids", kids: e.target.checked })} />
             <span>
-              <strong>🧸 Barnläge</strong>
+              <strong>Barnläge</strong>
               <small>Lättare frågor. Resan, Topp 10, Musik och Sport är avstängda.</small>
             </span>
           </label>
@@ -367,7 +389,7 @@ function Lobby({ ctx, onLeave }: { ctx: Ctx; onLeave: () => void }) {
         </div>
       ) : (
         <>
-          {view.settings.kids && <p className="kids-on">🧸 Barnläge: lättare frågor</p>}
+          {view.settings.kids && <p className="kids-on">Barnläge: lättare frågor</p>}
           <p className="waiting">Väntar på att värden startar spelet…</p>
         </>
       )}
@@ -393,19 +415,23 @@ function TopBar({ ctx, onLeave }: { ctx: Ctx; onLeave: () => void }) {
         : `Omgång ${view.roundNo} av ${view.settings.rounds}`;
   return (
     <header className="topbar">
-      <button className="back-btn" onClick={() => setMenu(true)} aria-label="Tillbaka">
-        ‹ Tillbaka
+      <button className="icon-btn" onClick={() => setMenu(true)} aria-label="Meny: avbryt eller lämna">
+        <Icon name="back" size={20} />
       </button>
       <span className="round-label">
-        {label}
-        <MuteButton />
+        <small>{label}</small>
+        <strong>{roundTitle(view)}</strong>
       </span>
-      {me.teamId && (
-        <span className="me" style={{ background: ctx.teamColor(me.teamId) }}>
-          {me.name}
-          {me.isCaptain && " · kapten"}
-        </span>
-      )}
+      <span className="topbar-right">
+        <MuteButton />
+        {me.teamId && (
+          <span className="me" style={{ color: ctx.teamColor(me.teamId), background: `${ctx.teamColor(me.teamId)}26` }}>
+            <i style={{ background: ctx.teamColor(me.teamId) }} />
+            {me.name}
+            {me.isCaptain && <em>kapten</em>}
+          </span>
+        )}
+      </span>
       {menu && (
         <div className="modal-backdrop" onClick={() => setMenu(false)}>
           <div className="modal" onClick={(e) => e.stopPropagation()}>
@@ -439,11 +465,33 @@ function TopBar({ ctx, onLeave }: { ctx: Ctx; onLeave: () => void }) {
   );
 }
 
+/** Andra raden i toppfältet: kategorin som spelas, eller vad som händer. */
+function roundTitle(view: View): string {
+  switch (view.phase) {
+    case "choose":
+      return "Kategorival";
+    case "intro":
+      return view.currentCategory ? CATEGORY_INFO[view.currentCategory].name : "Regler";
+    case "round":
+      return view.round ? CATEGORY_INFO[view.round.kind].name : "Omgång";
+    case "standings":
+      return "Ställning";
+    case "final":
+      return "Allt eller inget";
+    case "tiebreak":
+      return "Utslagsfråga";
+    case "finished":
+      return "Resultat";
+    default:
+      return "Quizmappa";
+  }
+}
+
 function MuteButton() {
   const [muted, toggle] = useMuted();
   return (
     <button className="mute-btn" onClick={toggle} aria-label={muted ? "Slå på ljud" : "Stäng av ljud"}>
-      {muted ? "🔇" : "🔊"}
+      <Icon name={muted ? "soundOff" : "soundOn"} size={20} />
     </button>
   );
 }
@@ -459,7 +507,9 @@ function Timer({ deadline, clockOffset }: { deadline: number | null; clockOffset
   const pct = Math.min(100, (left / total.current.seconds) * 100);
   return (
     <div className={`timer ${left < 6 ? "urgent" : ""}`}>
-      <div className="bar" style={{ width: `${pct}%` }} />
+      <div className="track">
+        <div className="bar" style={{ width: `${pct}%` }} />
+      </div>
       <span>{Math.ceil(left)}</span>
     </div>
   );
@@ -485,10 +535,16 @@ function Choose({ ctx }: { ctx: Ctx }) {
   const picked = view.categories.find((c) => c.id === open);
   return (
     <section>
-      <h2 className="title">
-        {mine ? "Välj kategori" : <>{ctx.teamName(chooser)} väljer kategori</>}
-      </h2>
-      {!mine && view.me!.teamId === chooser && <p className="hint">Prata ihop er. {ctx.captainName(chooser)} väljer.</p>}
+      <div className="choose-head">
+        <h2>{mine ? "Välj kategori" : <>{ctx.teamName(chooser)} väljer kategori</>}</h2>
+        <p>
+          {mine
+            ? "Ni väljer. Prata ihop er!"
+            : view.me!.teamId === chooser
+              ? `Prata ihop er. ${ctx.captainName(chooser)} väljer.`
+              : "Snart börjar nästa omgång."}
+        </p>
+      </div>
       <div className="cat-grid">
         {view.categories.map((c, i) => (
           <button
@@ -497,7 +553,7 @@ function Choose({ ctx }: { ctx: Ctx }) {
             style={{ animationDelay: `${i * 45}ms` }}
             onClick={() => setOpen(open === c.id ? null : c.id)}
           >
-            <span className="cat-card-icon">{CATEGORY_ICON[c.id]}</span>
+            <CategoryIcon id={c.id} size={40} className="cat-card-icon" />
             <span className="cat-card-name">{c.name}</span>
             {c.usesLeft <= 0 ? <span className="cat-card-used">Spelad</span> : c.blocked && <span className="cat-card-used">Ospelbar</span>}
           </button>
@@ -506,7 +562,9 @@ function Choose({ ctx }: { ctx: Ctx }) {
       {picked && (
         <div className="modal-backdrop" onClick={() => setOpen(null)}>
           <div className="modal cat-detail" onClick={(e) => e.stopPropagation()}>
-            <div className="cat-detail-icon">{CATEGORY_ICON[picked.id]}</div>
+            <div className="cat-detail-icon">
+              <CategoryIcon id={picked.id} size={72} />
+            </div>
             <h3>{picked.name}</h3>
             <p>{picked.short}</p>
             {picked.blocked ? (

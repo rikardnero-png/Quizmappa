@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { CATEGORY_ICON, Confetti } from "../effects";
+import { Confetti } from "../effects";
+import { CategoryIcon } from "../icons";
 import { CATEGORY_INFO, type CategoryId, type RoundLog, type View } from "../../shared/types";
 import { HostSkip, type Ctx } from "../GameScreen";
 import { TeamDot } from "./common";
@@ -339,7 +340,7 @@ function RoundTable({ ctx }: { ctx: Ctx }) {
           {log.map((l, i) => (
             <tr key={i}>
               <td>
-                {l.category === "final" ? "🏁" : CATEGORY_ICON[l.category]} {l.category === "final" ? "Finalen" : CATEGORY_INFO[l.category].name}
+                <CategoryIcon id={l.category} size={20} className="inline" /> {l.category === "final" ? "Finalen" : CATEGORY_INFO[l.category].name}
               </td>
               {view.teams.map((t) => (
                 <td key={t.id} className={(l.deltas[t.id] ?? 0) < 0 ? "neg" : ""}>
@@ -373,7 +374,7 @@ function Votes({ ctx }: { ctx: Ctx }) {
         {played.map((c) => (
           <li key={c}>
             <span className="vote-name">
-              {CATEGORY_ICON[c]} {CATEGORY_INFO[c].name}
+              <CategoryIcon id={c} size={20} className="inline" /> {CATEGORY_INFO[c].name}
             </span>
             <button className={`vote ${mine[c] === 1 ? "on up" : ""}`} onClick={() => send({ type: "voteCategory", category: c, vote: mine[c] === 1 ? 0 : 1 })} aria-label="Tumme upp">
               👍
@@ -392,7 +393,7 @@ function Votes({ ctx }: { ctx: Ctx }) {
           {ranked.map(({ c, up, down }) => (
             <li key={c}>
               <span>
-                {CATEGORY_ICON[c]} {CATEGORY_INFO[c].name}
+                <CategoryIcon id={c} size={20} className="inline" /> {CATEGORY_INFO[c].name}
               </span>
               <span>
                 👍 {up} · 👎 {down}

@@ -95,10 +95,10 @@ export const SECONDS = {
 };
 
 const TEAM_PRESETS = [
-  { name: "Röda laget", color: "#e5484d" },
-  { name: "Blå laget", color: "#3e7bfa" },
-  { name: "Gröna laget", color: "#2fb171" },
-  { name: "Gula laget", color: "#f2b705" },
+  { name: "Röda laget", color: "#ff5a5f" },
+  { name: "Blå laget", color: "#6fd3ff" },
+  { name: "Gröna laget", color: "#2fd9a0" },
+  { name: "Gula laget", color: "#ffd23f" },
 ];
 
 export interface Ctx {

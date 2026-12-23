@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { GameScreen } from "./GameScreen";
+import { Icon } from "./icons";
 import { newCode } from "./useGame";
 import { clearSession, saveSession, SESSION_KEY, SESSION_MAX_AGE_MS } from "./session";
 
@@ -67,9 +68,11 @@ function Home({ onStart }: { onStart: (s: Session) => void }) {
 
   return (
     <main className="home">
-      <div className="logo">?</div>
-      <h1>Quizmappa</h1>
-      <p className="lead">Quiz för hela sällskapet. Alla spelar på sin egen mobil.</p>
+      <div className="home-hero">
+        <span className="home-tagline">Insert coin · 2–4 lag</span>
+        <h1>Quizmappa</h1>
+        <p className="lead">Frågesport för hela sällskapet. Alla spelar på sin egen mobil.</p>
+      </div>
 
       <label className="field">
         <span>Ditt namn</span>
@@ -83,7 +86,7 @@ function Home({ onStart }: { onStart: (s: Session) => void }) {
         />
       </label>
 
-      <section className="card">
+      <section className="card join-card">
         <h2>Gå med i ett spel</h2>
         <div className="row">
           <input
@@ -91,6 +94,7 @@ function Home({ onStart }: { onStart: (s: Session) => void }) {
             value={code}
             maxLength={4}
             placeholder="KOD"
+            aria-label="Spelkod"
             autoCapitalize="characters"
             onChange={(e) => setCode(e.target.value.toUpperCase().replace(/[^A-Z]/g, ""))}
           />
@@ -102,10 +106,11 @@ function Home({ onStart }: { onStart: (s: Session) => void }) {
 
       <div className="or">eller</div>
 
-      <button className="secondary big" disabled={!cleanName} onClick={() => go(true)}>
-        Skapa ett nytt spel
+      <button className="secondary big create-btn" disabled={!cleanName} onClick={() => go(true)}>
+        <Icon name="plus" size={20} strokeWidth={2.4} /> Skapa ett nytt spel
       </button>
       {!cleanName && <p className="hint">Skriv ditt namn först.</p>}
+      <p className="home-foot">2–4 lag · 5 eller 8 omgångar · cirka 30–45 minuter</p>
     </main>
   );
 }

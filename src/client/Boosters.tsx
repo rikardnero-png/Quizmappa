@@ -1,11 +1,12 @@
 import { useState } from "react";
 import type { BoosterType } from "../shared/types";
 import type { Ctx } from "./GameScreen";
+import { Icon } from "./icons";
 
-const INFO: Record<BoosterType, { name: string; icon: string; text: string; target: boolean }> = {
-  joker: { name: "Joker", icon: "🃏", text: "Era poäng i nästa kategori dubblas (minus också!).", target: false },
-  sabotage: { name: "Sabotage", icon: "💣", text: "Ett lag ni väljer får bara hälften av sina poäng i nästa kategori.", target: true },
-  stold: { name: "Stöldrundan", icon: "🦹", text: "Ni snor hälften av poängen som ett lag ni väljer tar i nästa kategori.", target: true },
+const INFO: Record<BoosterType, { name: string; text: string; target: boolean }> = {
+  joker: { name: "Joker", text: "Era poäng i nästa kategori dubblas (minus också!).", target: false },
+  sabotage: { name: "Sabotage", text: "Ett lag ni väljer får bara hälften av sina poäng i nästa kategori.", target: true },
+  stold: { name: "Stöldrundan", text: "Ni snor hälften av poängen som ett lag ni väljer tar i nästa kategori.", target: true },
 };
 const TYPES: BoosterType[] = ["joker", "sabotage", "stold"];
 
@@ -13,7 +14,7 @@ const TYPES: BoosterType[] = ["joker", "sabotage", "stold"];
 export function BoosterNotes({ ctx }: { ctx: Ctx }) {
   return (ctx.view.boosters?.pending ?? []).map((p, i) => (
     <p key={i} className="booster-note">
-      {INFO[p.type].icon} {ctx.teamName(p.teamId)} spelar {INFO[p.type].name}
+      <Icon name={p.type} size={16} /> {ctx.teamName(p.teamId)} spelar {INFO[p.type].name}
       {p.target ? ` mot ${ctx.teamName(p.target)}` : ""} i {ctx.view.phase === "intro" ? "den här kategorin" : "nästa kategori"}!
     </p>
   ));
@@ -43,7 +44,7 @@ export function Boosters({ ctx }: { ctx: Ctx }) {
               onClick={() => setOpen(t)}
               title={INFO[t].name}
             >
-              <span>{INFO[t].icon}</span>
+              <Icon name={t} size={20} />
               {INFO[t].name}
             </button>
           ))}
@@ -52,7 +53,9 @@ export function Boosters({ ctx }: { ctx: Ctx }) {
       {info && open && (
         <div className="modal-backdrop" onClick={() => setOpen(null)}>
           <div className="modal cat-detail" onClick={(e) => e.stopPropagation()}>
-            <div className="cat-detail-icon">{info.icon}</div>
+            <div className="cat-detail-icon booster-icon">
+              <Icon name={open} size={40} />
+            </div>
             <h3>{info.name}</h3>
             <p>{info.text}</p>
             <p className="hint">Varje lag kan använda den en gång per spel.</p>

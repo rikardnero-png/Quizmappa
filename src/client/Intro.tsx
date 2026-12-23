@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { CATEGORY_INFO, type CategoryId } from "../shared/types";
 import { categoryRules } from "../shared/rules";
 import { BoosterNotes } from "./Boosters";
-import { CATEGORY_ICON } from "./effects";
+import { CategoryIcon } from "./icons";
 import { HostSkip, type Ctx } from "./GameScreen";
 
 /** Visas när kategorin är vald: så spelar ni och så räknas poängen. Klockan startar först när värden trycker. */
@@ -21,9 +21,7 @@ export function IntroView({ ctx, category }: { ctx: Ctx; category: CategoryId })
   return (
     <section className="intro">
       <div className="intro-head">
-        <span className="intro-icon" aria-hidden>
-          {CATEGORY_ICON[category]}
-        </span>
+        <CategoryIcon id={category} size={52} className="intro-icon" />
         <h2 className="title">{CATEGORY_INFO[category].name}</h2>
       </div>
       <div className="intro-card">

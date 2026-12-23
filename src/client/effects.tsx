@@ -1,26 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import type { CategoryId } from "../shared/types";
-
-/** En symbol per kategori, används i kategorivalet och i introt. */
-export const CATEGORY_ICON: Record<CategoryId, string> = {
-  resan: "🚂",
-  topp10: "🔟",
-  tidslinjen: "⏳",
-  procenten: "🧮",
-  hjarnslappet: "🧠",
-  litar: "🤝",
-  duellen: "⚔️",
-  pingpong: "🏓",
-  narmast: "🌍",
-  musik: "🎵",
-  flocken: "🐑",
-  tiokampen: "🎯",
-  sport: "⚽",
-  budkrig: "💰",
-  skalan: "🎚️",
-  girig: "🤑",
-  film: "🎬",
-};
 
 /** Konfetti i ren CSS, några dussin bitar. */
 export function Confetti({ count = 60 }: { count?: number }) {
@@ -29,7 +7,7 @@ export function Confetti({ count = 60 }: { count?: number }) {
       left: Math.random() * 100,
       delay: Math.random() * 1.2,
       duration: 2.2 + Math.random() * 1.8,
-      color: ["#e5484d", "#3e7bfa", "#2fb171", "#f2b705", "#a78bfa", "#ff8fab"][i % 6],
+      color: ["#e978c8", "#6fd6e4", "#b9e07a", "#eeaa6c", "#8a7cff", "#ffffff"][i % 6],
       rotate: Math.random() * 360,
       size: 6 + Math.random() * 6,
     })),
@@ -67,7 +45,8 @@ export function ScoreBox({ name, score, color }: { name: string; score: number; 
     }
   }, [score]);
   return (
-    <div className={`score ${delta ? "bump" : ""}`} key={delta?.key} style={{ background: color }}>
+    <div className={`score ${delta ? "bump" : ""}`} key={delta?.key} style={{ background: `${color}1f` }}>
+      <i className="score-dot" style={{ background: color }} />
       <span>{name}</span>
       <strong>{score}</strong>
       {delta && <em className={`score-delta ${delta.n < 0 ? "neg" : ""}`}>{delta.n > 0 ? `+${delta.n}` : delta.n}</em>}
