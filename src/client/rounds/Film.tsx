@@ -1,6 +1,6 @@
 import type { FilmView as R } from "../../shared/types";
 import { HostSkip, type Ctx } from "../GameScreen";
-import { AnswerForm, TeamDot } from "./common";
+import { AnswerBox, AnswerForm, TeamDot } from "./common";
 
 /** Den egna affischen. Varje nytt steg tonas in ovanpå det som redan är ritat. */
 function Poster({ r }: { r: R }) {
@@ -69,7 +69,9 @@ export function FilmView({ ctx, r }: { ctx: Ctx; r: R }) {
                   {r.currentPoints > 1 ? "Ni kan svara när mer ritas." : "Det var sista chansen på den här filmen."}
                 </p>
               ) : (
-                <AnswerForm key={r.index} button="Svara" placeholder="Vilken film är det?" onSubmit={(text) => send({ type: "filmAnswer", text })} />
+                <AnswerBox label="Svara här när ni vet">
+                  <AnswerForm key={r.index} button="Svara" placeholder="Vilken film är det?" onSubmit={(text) => send({ type: "filmAnswer", text })} />
+                </AnswerBox>
               )}
               <button className="secondary big film-next" disabled={voted} onClick={() => send({ type: "filmNext" })}>
                 {voted ? "Väntar på de andra lagen…" : r.currentPoints > 1 ? `Rita mer (${r.currentPoints - 1} p)` : "Visa svaret"}

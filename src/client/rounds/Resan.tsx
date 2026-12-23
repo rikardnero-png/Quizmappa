@@ -1,6 +1,6 @@
 import type { RoundView } from "../../shared/types";
 import { HostSkip, type Ctx } from "../GameScreen";
-import { AnswerForm, TeamDot } from "./common";
+import { AnswerBox, AnswerForm, TeamDot } from "./common";
 
 type R = Extract<RoundView, { kind: "resan" }>;
 
@@ -53,7 +53,9 @@ export function ResanView({ ctx, r }: { ctx: Ctx; r: R }) {
           ) : (
             <>
               {ctx.amCaptainOf(myTeam) ? (
-                <AnswerForm button="Stoppa tåget!" placeholder="Vart är vi på väg?" onSubmit={(text) => send({ type: "resanAnswer", text })} />
+                <AnswerBox label="Svara här när ni vet">
+                  <AnswerForm button="Stoppa tåget!" placeholder="Vilken plats?" onSubmit={(text) => send({ type: "resanAnswer", text })} />
+                </AnswerBox>
               ) : (
                 <p className="hint">Viska till {ctx.captainName(myTeam)}, som stoppar tåget när ni vet.</p>
               )}

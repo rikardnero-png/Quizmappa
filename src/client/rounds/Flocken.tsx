@@ -1,6 +1,6 @@
 import type { FlockView as R } from "../../shared/types";
 import { HostSkip, type Ctx } from "../GameScreen";
-import { TeamDot } from "./common";
+import { AnswerBox, TeamDot } from "./common";
 
 export function FlockView({ ctx, r }: { ctx: Ctx; r: R }) {
   const { view, send } = ctx;
@@ -55,13 +55,15 @@ export function FlockView({ ctx, r }: { ctx: Ctx; r: R }) {
           {r.iAnswered ? (
             <p className="locked">Klart! Väntar på de andra…</p>
           ) : (
-            <div className="options five">
-              {r.options.map((o, i) => (
-                <button key={i} className="option" onClick={() => send({ type: "flockAnswer", option: i })}>
-                  {o}
-                </button>
-              ))}
-            </div>
+            <AnswerBox key={sharing ? `${r.index}-${prog!.given}` : r.index} label={sharing ? `${ctx.slotName(myTeam, prog!.given)}, svara nu!` : "Svara nu!"}>
+              <div className="options five">
+                {r.options.map((o, i) => (
+                  <button key={i} className="option" onClick={() => send({ type: "flockAnswer", option: i })}>
+                    {o}
+                  </button>
+                ))}
+              </div>
+            </AnswerBox>
           )}
           {sharing && !r.iAnswered && prog!.given > 0 && (
             <p className="hint">Svaret är sparat. Skicka telefonen vidare till nästa i laget.</p>

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import type { BidView as R } from "../../shared/types";
 import { HostSkip, type Ctx } from "../GameScreen";
-import { TeamDot } from "./common";
+import { AnswerBox, TeamDot } from "./common";
 
 export function BidView({ ctx, r }: { ctx: Ctx; r: R }) {
   const { view, send } = ctx;
@@ -61,22 +61,24 @@ export function BidView({ ctx, r }: { ctx: Ctx; r: R }) {
           <p className="question big-q">Vem i laget ska svara?</p>
           <p className="hint">Ämnet visas när alla lag har valt. Sedan bjuder någon annan i laget på hur många hen klarar.</p>
           {myTeam && !r.picked.includes(myTeam) && (
-            <div className="options">
-              {phones >= 2
-                ? view.players
-                    .filter((p) => p.teamId === myTeam)
-                    .map((p) => (
-                      <button key={p.id} className="option" onClick={() => send({ type: "bidPick", playerId: p.id })}>
-                        {p.name}
-                        {p.id === me.id ? " (jag)" : ""}
+            <AnswerBox label="Välj vem som svarar">
+              <div className="options">
+                {phones >= 2
+                  ? view.players
+                      .filter((p) => p.teamId === myTeam)
+                      .map((p) => (
+                        <button key={p.id} className="option" onClick={() => send({ type: "bidPick", playerId: p.id })}>
+                          {p.name}
+                          {p.id === me.id ? " (jag)" : ""}
+                        </button>
+                      ))
+                  : Array.from({ length: myTeamObj?.size ?? 1 }, (_, i) => (
+                      <button key={i} className="option" onClick={() => send({ type: "bidPick", num: i + 1 })}>
+                        {ctx.slotName(myTeam, i)}
                       </button>
-                    ))
-                : Array.from({ length: myTeamObj?.size ?? 1 }, (_, i) => (
-                    <button key={i} className="option" onClick={() => send({ type: "bidPick", num: i + 1 })}>
-                      {ctx.slotName(myTeam, i)}
-                    </button>
-                  ))}
-            </div>
+                    ))}
+              </div>
+            </AnswerBox>
           )}
           {myTeam && r.picked.includes(myTeam) && (
             <p className="locked">
@@ -112,7 +114,7 @@ export function BidView({ ctx, r }: { ctx: Ctx; r: R }) {
             <p className="pass-phone">🎤 Du ska svara! Din lagkamrat bjuder på hur många du klarar.</p>
           )}
           {inBidding && r.myBid === undefined && !iAnswer && (
-            <div className="bid-box">
+            <AnswerBox label="Lägg ert bud">
               <p className="hint">
                 {sharedPhone
                   ? `Någon annan än ${answererName(myTeam!) ?? "den som svarar"} bjuder: hur många klarar hen på 30 sekunder? Visa inte de andra lagen!`
@@ -130,7 +132,7 @@ export function BidView({ ctx, r }: { ctx: Ctx; r: R }) {
               <button className="primary big" onClick={() => send({ type: "bidRaise", bid })}>
                 {r.tieBid && bid === r.tieBid ? `Stå kvar på ${bid}` : `Bjud ${bid} i hemlighet`}
               </button>
-            </div>
+            </AnswerBox>
           )}
           <ul className="status-list">
             {(r.tied ?? r.order).map((id) => (
@@ -159,14 +161,16 @@ export function BidView({ ctx, r }: { ctx: Ctx; r: R }) {
             <strong>{r.count}</strong> / {r.high.bid}
           </div>
           {myTeam && myTeam !== bidder && (!r.judge || r.judge === myTeam) ? (
-            <div className="options two">
-              <button className="primary big" onClick={() => send({ type: "bidCount", delta: 1 })}>
-                ✓ Godkänt svar
-              </button>
-              <button onClick={() => send({ type: "bidCount", delta: -1 })} disabled={r.count === 0}>
-                Ångra
-              </button>
-            </div>
+            <AnswerBox label="Räkna svaren">
+              <div className="options two">
+                <button className="primary big" onClick={() => send({ type: "bidCount", delta: 1 })}>
+                  ✓ Godkänt svar
+                </button>
+                <button onClick={() => send({ type: "bidCount", delta: -1 })} disabled={r.count === 0}>
+                  Ångra
+                </button>
+              </div>
+            </AnswerBox>
           ) : (
             <p className="hint">{r.judge ? `${ctx.teamName(r.judge)} räknar godkända svar.` : ""}</p>
           )}

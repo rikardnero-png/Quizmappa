@@ -1,6 +1,6 @@
 import type { PingView as R } from "../../shared/types";
 import { HostSkip, type Ctx } from "../GameScreen";
-import { AnswerForm, TeamDot } from "./common";
+import { AnswerBox, AnswerForm, TeamDot } from "./common";
 
 const REASON = { time: "tiden tog slut", repeat: "svaret var redan sagt", wrong: "svaret underkändes" };
 
@@ -42,7 +42,9 @@ export function PingView({ ctx, r }: { ctx: Ctx; r: R }) {
             <TeamDot color={ctx.teamColor(r.turnTeamId)} /> <strong>{ctx.teamName(r.turnTeamId)}</strong> svarar
           </div>
           {ctx.amCaptainOf(r.turnTeamId) ? (
-            <AnswerForm button="Svara" onSubmit={(text) => send({ type: "pingAnswer", text })} />
+            <AnswerBox label="Er tur! Skriv ert svar">
+              <AnswerForm button="Svara" onSubmit={(text) => send({ type: "pingAnswer", text })} />
+            </AnswerBox>
           ) : myTeam === r.turnTeamId ? (
             <p className="hint">Er tur! {ctx.captainName(r.turnTeamId)} skriver in svaret.</p>
           ) : null}
@@ -55,14 +57,16 @@ export function PingView({ ctx, r }: { ctx: Ctx; r: R }) {
             {ctx.teamName(r.pending.teamId)} svarade <strong>"{r.pending.text}"</strong>. Appen känner inte igen det.
           </p>
           {ctx.amCaptainOf(r.pending.judgeTeamId) ? (
-            <div className="choice">
-              <button className="ok" onClick={() => send({ type: "pingJudge", ok: true })}>
-                Godkänn
-              </button>
-              <button className="bad" onClick={() => send({ type: "pingJudge", ok: false })}>
-                Underkänn
-              </button>
-            </div>
+            <AnswerBox label="Er tur att döma">
+              <div className="choice">
+                <button className="ok" onClick={() => send({ type: "pingJudge", ok: true })}>
+                  Godkänn
+                </button>
+                <button className="bad" onClick={() => send({ type: "pingJudge", ok: false })}>
+                  Underkänn
+                </button>
+              </div>
+            </AnswerBox>
           ) : (
             <p className="hint">{ctx.teamName(r.pending.judgeTeamId)} dömer. Odömt svar godkänns.</p>
           )}
