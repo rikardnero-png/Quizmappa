@@ -16,8 +16,26 @@ function chooser(s: GameState): string {
 
 export function startPing(s: GameState, ctx: Ctx): void {
   const topic = pick(ctx.bank.topics, s, ctx);
-  s.round = { kind: "pingpong", topicId: topic.id, turnTeamId: chooser(s), step: "answer", said: [], pending: null, out: [] };
-  s.deadline = ctx.now + ms(SECONDS.pingAnswer);
+  const r: PingRound = { kind: "pingpong", topicId: topic.id, turnTeamId: chooser(s), step: "answer", said: [], pending: null, out: [], clock: {} };
+  s.round = r;
+  startTurn(s, r, r.turnTeamId, ctx);
+}
+
+/** Lagets kvarvarande tid i millisekunder. */
+function timeLeft(r: PingRound, teamId: string): number {
+  return r.clock?.[teamId] ?? ms(SECONDS.pingClock);
+}
+
+/** Startar lagets klocka där den stannade förra gången. */
+function startTurn(s: GameState, r: PingRound, teamId: string, ctx: Ctx): void {
+  r.turnTeamId = teamId;
+  r.step = "answer";
+  s.deadline = ctx.now + timeLeft(r, teamId);
+}
+
+/** Stannar klockan när laget har svarat. */
+function stopClock(s: GameState, r: PingRound, ctx: Ctx): void {
+  r.clock = { ...r.clock, [r.turnTeamId]: Math.max(0, (s.deadline ?? ctx.now) - ctx.now) };
 }
 
 function inGame(s: GameState, r: PingRound): string[] {
@@ -43,17 +61,13 @@ function knockOut(s: GameState, r: PingRound, teamId: string, reason: PingRound[
     s.deadline = null;
     return;
   }
-  r.turnTeamId = next;
-  r.step = "answer";
-  s.deadline = ctx.now + ms(SECONDS.pingAnswer);
+  startTurn(s, r, next, ctx);
 }
 
 function accept(s: GameState, r: PingRound, teamId: string, text: string, slot: number | null, ctx: Ctx): void {
   r.said.push({ teamId, text, slot });
   r.pending = null;
-  r.turnTeamId = nextTeam(s, r, teamId);
-  r.step = "answer";
-  s.deadline = ctx.now + ms(SECONDS.pingAnswer);
+  startTurn(s, r, nextTeam(s, r, teamId), ctx);
 }
 
 export function pingAnswer(s: GameState, playerId: string, text: string, ctx: Ctx): void {
@@ -63,6 +77,7 @@ export function pingAnswer(s: GameState, playerId: string, text: string, ctx: Ct
   if (teamId !== r.turnTeamId) fail("Det är inte ert lags tur.");
   const clean = text.trim().slice(0, 60);
   if (!clean) fail("Skriv ett svar först.");
+  stopClock(s, r, ctx);
   const topic = byId(ctx.bank.topics, r.topicId);
   const slot = bestMatch(clean, topic.answers.map((a) => [a.text, ...(a.accept ?? [])]));
 
@@ -117,6 +132,7 @@ export function pingView(s: GameState, r: PingRound, bank: Bank): PingView {
     pending: r.pending,
     out: r.out,
     validCount: r.said.length,
+    clock: Object.fromEntries(teamIds(s).map((id) => [id, Math.ceil(timeLeft(r, id) / 1000)])),
     winner: res?.winner,
     points: res?.points,
   };

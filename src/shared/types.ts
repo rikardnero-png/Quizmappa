@@ -68,7 +68,7 @@ export const CATEGORY_INFO: Record<CategoryId, { name: string; short: string }> 
   },
   pingpong: {
     name: "Ping-pong",
-    short: "Lagen turas om att ge svar inom ett ämne tills någon tar slut. Vinnaren får 4 poäng, tvåan 2 och trean 1.",
+    short: "Lagen turas om att ge svar inom ett ämne. Varje lag har 60 sekunder totalt, och klockan går bara på er tur. Vinnaren får 4 poäng, tvåan 2 och trean 1.",
   },
   narmast: {
     name: "Närmast vinner",
@@ -473,6 +473,8 @@ export interface PingRound {
   said: { teamId: string; text: string; slot: number | null }[];
   pending: { teamId: string; text: string; judgeTeamId: string } | null;
   out: { teamId: string; reason: "time" | "repeat" | "wrong" }[];
+  /** Millisekunder kvar för lag som har svarat minst en gång. */
+  clock?: Record<string, number>;
 }
 
 export interface MapPin {
@@ -1138,6 +1140,8 @@ export type PingView = {
   pending: PingRound["pending"];
   out: PingRound["out"];
   validCount: number;
+  /** Sekunder kvar per lag, som de stod när turen började. */
+  clock: Record<string, number>;
   winner?: string;
   points?: Record<string, number>;
 };
