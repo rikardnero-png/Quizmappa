@@ -256,5 +256,16 @@ export function categoryRules(category: CategoryId, { teams, soloTeam, unevenTea
           ["Fel svar", "0"],
         ],
       };
+    case "knuffrummen":
+      return {
+        how: [
+          "Knuffa väskorna till plattorna, så öppnas dörren ut. Ni kan bara knuffa, aldrig dra.",
+          "Kaptenen styr genom att dra med fingret eller trycka på en ruta. Resten av laget ser rummet och hjälper till.",
+          "Alla lag löser samma tre rum samtidigt, från lätt till svårt. Kör ni fast kan ni ångra eller börja om.",
+          "Ni har 4 minuter. När första laget är ute ur alla rum har de andra 30 sekunder kvar.",
+        ],
+        points: places([4, 2, 1, 0], teams, "Först ut ur alla tre rummen"),
+        note: "Hinner ingen ut räknas flest klarade rum, sedan vem som var snabbast. Inget klarat rum ger 0 poäng.",
+      };
   }
 }

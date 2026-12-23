@@ -21,6 +21,7 @@ const PATHS = {
   girig: "M12 4c3.9 0 7 1.3 7 3s-3.1 3-7 3-7-1.3-7-3 3.1-3 7-3zM5 7v5c0 1.7 3.1 3 7 3s7-1.3 7-3V7M5 12v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5",
   hinderbana: "M3 21h18M12 21v-7M9 21v-4h6v4M12 14c-3-3-4-4.5-4-6.5a4 4 0 0 1 8 0c0 2-1 3.5-4 6.5z",
   film: "M4 5h16v14H4zM4 9h16M8 5l2 4M13 5l2 4M18 5l2 4M10 12.5v4l3.5-2z",
+  knuffrummen: "M4 9h12a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zM7.5 9V6.5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1V9M7 9v11M13 9v11M21 5v15",
   final: "M5 21V4M5 4h11l-2 4 2 4H5",
   // Boosters
   joker: "M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM12 8l1.5 3 3 .5-2.2 2 .6 3-2.9-1.5-2.9 1.5.6-3-2.2-2 3-.5z",
@@ -77,6 +78,7 @@ export const CATEGORY_COLOR: Record<CategoryId | "final", string> = {
   girig: "#6fd6c8",
   hinderbana: "#e978c8",
   film: "#ee8a8f",
+  knuffrummen: "#e978c8",
   final: "#e8c46a",
 };
 

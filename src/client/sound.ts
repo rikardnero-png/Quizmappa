@@ -100,6 +100,16 @@ export const sound = {
     tone(150, 0, 0.35, 0.18, "sawtooth");
     vibrate(150);
   },
+  /** Knuffrummen: en väska knuffas, eventuellt in på en platta. */
+  push(placed: boolean) {
+    if (muted) return;
+    tone(placed ? 620 : 160, 0, placed ? 0.14 : 0.08, 0.14, "triangle");
+  },
+  /** Knuffrummen: det tog stopp. */
+  bump() {
+    if (muted) return;
+    tone(105, 0, 0.08, 0.12, "square");
+  },
   /** Er tur! */
   yourTurn() {
     if (muted) return;

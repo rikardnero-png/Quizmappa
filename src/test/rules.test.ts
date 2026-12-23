@@ -6,6 +6,7 @@ import { GREED_PLACE_POINTS } from "../shared/categories/girig";
 import { HURDLE_PLACE_POINTS } from "../shared/categories/hinderbana";
 import { BRAIN_FAST_SECONDS } from "../shared/categories/hjarnslappet";
 import { trustPoints } from "../shared/categories/litar";
+import { PUSH_PLACE_POINTS } from "../shared/categories/knuffrummen";
 import { NEAR_PLACE_POINTS } from "../shared/categories/narmast";
 import { PING_PLACE_POINTS } from "../shared/categories/pingpong";
 import { PERCENT_FIRST_BONUS, PERCENT_POINTS } from "../shared/categories/procenten";
@@ -71,6 +72,7 @@ describe("introt före varje kategori", () => {
     expect(points("pingpong", 2)).toEqual(placement(PING_PLACE_POINTS.slice(0, 2)));
     expect(points("girig")).toEqual(placement(GREED_PLACE_POINTS));
     expect(points("hinderbana")).toEqual(placement(HURDLE_PLACE_POINTS));
+    expect(points("knuffrummen")).toEqual(placement(PUSH_PLACE_POINTS));
     expect(points("narmast")).toEqual([...placement(NEAR_PLACE_POINTS), "+1"]);
     expect(points("sport")).toEqual([ATHLETE_POINTS.join(", "), `+${SPORT_POINTS.player}`, `+${SPORT_POINTS.record}`]);
     expect(points("film")).toEqual([`+${FILM_POINTS[0]}`, FILM_POINTS.slice(1).join(", "), "0"]);

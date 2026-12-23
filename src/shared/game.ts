@@ -13,6 +13,7 @@ import { sportAnswer, sportDeadline, sportNext, sportView, startSport } from "./
 import { greedDeadline, greedPick, greedView, startGreed } from "./categories/girig";
 import { hurdleDeadline, hurdleOut, hurdleReady, hurdleSend, hurdleView, startHurdle } from "./categories/hinderbana";
 import { filmAnswer, filmDeadline, filmNext, filmView, startFilm } from "./categories/film";
+import { pushDeadline, pushMoves, pushView, startPush } from "./categories/knuffrummen";
 import { pingAnswer, pingDeadline, pingJudge, pingView, startPing } from "./categories/pingpong";
 import {
   type BrainRound,
@@ -96,6 +97,10 @@ export const SECONDS = {
   hurdleRun: 60,
   /** Gissa filmen: 20 sekunder per steg som ritas. */
   filmStep: 20,
+  /** Knuffrummen: ett minispel med egen, längre tid. När första laget är ute får de andra 30 sekunder till. */
+  pushCount: 3,
+  pushPlay: 240,
+  pushLast: 30,
 };
 
 const TEAM_PRESETS = [
@@ -393,6 +398,8 @@ function handle(s: GameState, playerId: string, a: Action, ctx: Ctx): void {
       return filmAnswer(s, playerId, a.text, ctx);
     case "filmNext":
       return filmNext(s, playerId, ctx);
+    case "pushMoves":
+      return pushMoves(s, playerId, a.room, a.moves, ctx);
     case "sportNext":
       return sportNext(s, playerId, ctx);
     case "sportAnswer":
@@ -527,6 +534,7 @@ function startRound(s: GameState, category: CategoryId, ctx: Ctx): void {
   if (category === "girig") return startGreed(s, ctx);
   if (category === "hinderbana") return startHurdle(s);
   if (category === "film") return startFilm(s, ctx);
+  if (category === "knuffrummen") return startPush(s, ctx);
   if (category === "resan") {
     const trip = pick(ctx.bank.trips, s, ctx);
     s.round = { kind: "resan", tripId: trip.id, clueIndex: 0, step: "clues", answers: {} };
@@ -1168,6 +1176,8 @@ function onDeadline(s: GameState, ctx: Ctx): void {
           return hurdleDeadline(s, r, ctx);
         case "film":
           return filmDeadline(s, r, ctx);
+        case "knuffrummen":
+          return pushDeadline(s, r, ctx);
       }
       return;
     }
@@ -1277,6 +1287,8 @@ function roundView(
       return hurdleView(s, r);
     case "film":
       return filmView(r, myTeam, bank);
+    case "knuffrummen":
+      return pushView(r, myTeam, bank);
   }
   if (r.kind === "resan") {
     const trip = byId(bank.trips, r.tripId);
