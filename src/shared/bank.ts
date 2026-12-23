@@ -16,6 +16,7 @@ import sport from "../content/sport.json";
 import bids from "../content/budkrig.json";
 import scales from "../content/skalan.json";
 import films from "../content/film.json";
+import rooms from "../content/knuffrummen.json";
 import kids from "../content/barn.json";
 
 /** Frågebanken. Importeras bara av servern, så att svaren aldrig skickas till mobilerna. */
@@ -36,6 +37,7 @@ export const bank: Bank = {
   bids,
   scales,
   films,
+  rooms: rooms.filter((r) => !("kids" in r)),
   sport: { athletes: sport.athletes, lineups: sport.lineups as SportLineup[], records: sport.records as SportRecord[] },
 };
 
@@ -53,6 +55,7 @@ export const kidsBank: Bank = {
   puzzles: kids.puzzles as PercentPuzzle[],
   places: bank.places.filter((p) => p.kids),
   films: bank.films.filter((f) => f.kids),
+  rooms: rooms.filter((r) => "kids" in r),
 };
 
 export function bankFor(s: GameState | null): Bank {
