@@ -1,6 +1,6 @@
 import type { RoundView } from "../../shared/types";
 import { HostSkip, type Ctx } from "../GameScreen";
-import { AnswerForm, TeamDot } from "./common";
+import { AnswerBox, AnswerForm, TeamDot } from "./common";
 
 type R = Extract<RoundView, { kind: "topp10" }>;
 
@@ -51,10 +51,12 @@ export function Topp10View({ ctx, r }: { ctx: Ctx; r: R }) {
 
       {r.step === "answer" &&
         (captain ? (
-          <AnswerForm
-            button="Svara"
-            onSubmit={(text) => send({ type: "topp10Answer", text })}
-          />
+          <AnswerBox label="Er tur! Skriv ert svar">
+            <AnswerForm
+              button="Svara"
+              onSubmit={(text) => send({ type: "topp10Answer", text })}
+            />
+          </AnswerBox>
         ) : myTurn ? (
           <p className="hint">
             Er tur! Prata ihop er. {ctx.captainName(turn)} skriver in svaret.
@@ -65,9 +67,9 @@ export function Topp10View({ ctx, r }: { ctx: Ctx; r: R }) {
 
       {r.step === "decide" &&
         (captain ? (
-          <>
+          <AnswerBox label="Er tur! Välj">
             <p className="lead">
-              Er tur! Ni har {turnPot} p i potten. Vågar ni gissa ett svar till?
+              Ni har {turnPot} p i potten. Vågar ni gissa ett svar till?
               Fel svar tömmer potten.
             </p>
             <div className="choice">
@@ -84,7 +86,7 @@ export function Topp10View({ ctx, r }: { ctx: Ctx; r: R }) {
                 Stanna och ta {turnPot} p
               </button>
             </div>
-          </>
+          </AnswerBox>
         ) : (
           <p className="hint">
             {ctx.teamName(turn)} väljer: chansa vidare eller stanna?

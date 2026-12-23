@@ -1,5 +1,6 @@
 import type { DuelView as R } from "../../shared/types";
 import { HostSkip, type Ctx } from "../GameScreen";
+import { AnswerBox } from "./common";
 
 export function DuelView({ ctx, r }: { ctx: Ctx; r: R }) {
   const { view, send } = ctx;
@@ -96,18 +97,20 @@ export function DuelView({ ctx, r }: { ctx: Ctx; r: R }) {
             </p>
           )}
           <p className="question">{r.question}</p>
-          <div className="options">
-            {r.options.map((o, i) => (
-              <button
-                key={i}
-                className={`option ${r.correct === i ? "correct" : ""}`}
-                disabled={!iDuel || lockedOut || r.step !== "question"}
-                onClick={() => send({ type: "duelAnswer", option: i })}
-              >
-                {o}
-              </button>
-            ))}
-          </div>
+          <AnswerBox key={r.index} active={iDuel && !lockedOut && r.step === "question"} label="Svara nu!">
+            <div className="options">
+              {r.options.map((o, i) => (
+                <button
+                  key={i}
+                  className={`option ${r.correct === i ? "correct" : ""}`}
+                  disabled={!iDuel || lockedOut || r.step !== "question"}
+                  onClick={() => send({ type: "duelAnswer", option: i })}
+                >
+                  {o}
+                </button>
+              ))}
+            </div>
+          </AnswerBox>
           {r.step === "question" && lockedOut && <p className="feed wrong">Fel! Du får inte svara igen på den här frågan.</p>}
           {r.step === "result" && <HostSkip ctx={ctx} label={duelOver ? "Nästa duell" : "Nästa fråga"} />}
         </>

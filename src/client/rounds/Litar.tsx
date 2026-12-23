@@ -1,7 +1,7 @@
 import { useState } from "react";
 import type { TrustView as R } from "../../shared/types";
 import { HostSkip, type Ctx } from "../GameScreen";
-import { TeamDot } from "./common";
+import { AnswerBox, TeamDot } from "./common";
 
 export function TrustView({ ctx, r }: { ctx: Ctx; r: R }) {
   const { view, send } = ctx;
@@ -74,13 +74,15 @@ export function TrustView({ ctx, r }: { ctx: Ctx; r: R }) {
           <>
             <p className="lead">Svara i hemlighet. Bluffa gärna med minen!</p>
             <p className="question">{t.question}</p>
-            <div className="options">
-              {t.options!.map((o, i) => (
-                <button key={i} className="option" onClick={() => send({ type: "trustAnswer", option: i })}>
-                  {o}
-                </button>
-              ))}
-            </div>
+            <AnswerBox label="Svara nu!">
+              <div className="options">
+                {t.options!.map((o, i) => (
+                  <button key={i} className="option" onClick={() => send({ type: "trustAnswer", option: i })}>
+                    {o}
+                  </button>
+                ))}
+              </div>
+            </AnswerBox>
           </>
         )}
         {t.hasAnswered && (
@@ -100,14 +102,16 @@ export function TrustView({ ctx, r }: { ctx: Ctx; r: R }) {
               {t.hasGuessed ? (
                 <p className="locked">Ni tror att svaret är {t.guess === "right" ? "rätt" : "fel"}.</p>
               ) : (
-                <div className="choice">
-                  <button className="ok" onClick={() => send({ type: "trustGuess", guess: "right" })}>
-                    Vi litar på det: rätt
-                  </button>
-                  <button className="bad" onClick={() => send({ type: "trustGuess", guess: "wrong" })}>
-                    Det blir fel
-                  </button>
-                </div>
+                <AnswerBox label="Gissa nu!">
+                  <div className="choice">
+                    <button className="ok" onClick={() => send({ type: "trustGuess", guess: "right" })}>
+                      Vi litar på det: rätt
+                    </button>
+                    <button className="bad" onClick={() => send({ type: "trustGuess", guess: "wrong" })}>
+                      Det blir fel
+                    </button>
+                  </div>
+                </AnswerBox>
               )}
             </div>
           </>
@@ -138,40 +142,44 @@ export function TrustView({ ctx, r }: { ctx: Ctx; r: R }) {
             )}
           </p>
           <p className="question">{t.question}</p>
-          <div className="options">
-            {t.options!.map((o, i) => (
-              <button
-                key={i}
-                className={`option ${iAnswer && t.answer === i ? "picked" : ""}`}
-                disabled={!iAnswer || t.hasAnswered}
-                onClick={() => send({ type: "trustAnswer", option: i })}
-              >
-                {o}
-              </button>
-            ))}
-          </div>
+          <AnswerBox active={iAnswer && !t.hasAnswered} label="Svara nu!">
+            <div className="options">
+              {t.options!.map((o, i) => (
+                <button
+                  key={i}
+                  className={`option ${iAnswer && t.answer === i ? "picked" : ""}`}
+                  disabled={!iAnswer || t.hasAnswered}
+                  onClick={() => send({ type: "trustAnswer", option: i })}
+                >
+                  {o}
+                </button>
+              ))}
+            </div>
+          </AnswerBox>
           {iAnswer && t.hasAnswered && <p className="locked">Svarat. Håll pokerfejset!</p>}
           {!t.solo && !iAnswer && (
             <div className="trust-guess">
-              <p className="hint">
-                Rätt gissning ger 2 poäng. Svarar {ctx.playerName(t.answererId)} rätt och ni litade på det: 1 bonuspoäng.
-              </p>
               {iGuess ? (
                 t.hasGuessed ? (
                   <p className="locked">Ni tror att svaret är {t.guess === "right" ? "rätt" : "fel"}.</p>
                 ) : (
-                  <div className="choice">
-                    <button className="ok" onClick={() => send({ type: "trustGuess", guess: "right" })}>
-                      Vi litar på det: rätt
-                    </button>
-                    <button className="bad" onClick={() => send({ type: "trustGuess", guess: "wrong" })}>
-                      Det blir fel
-                    </button>
-                  </div>
+                  <AnswerBox label="Gissa nu!">
+                    <div className="choice">
+                      <button className="ok" onClick={() => send({ type: "trustGuess", guess: "right" })}>
+                        Vi litar på det: rätt
+                      </button>
+                      <button className="bad" onClick={() => send({ type: "trustGuess", guess: "wrong" })}>
+                        Det blir fel
+                      </button>
+                    </div>
+                  </AnswerBox>
                 )
               ) : (
                 <p className="hint">{ctx.captainName(myTeam!)} skickar in lagets gissning.</p>
               )}
+              <p className="hint">
+                Rätt gissning ger 2 poäng. Svarar {ctx.playerName(t.answererId)} rätt och ni litade på det: 1 bonuspoäng.
+              </p>
             </div>
           )}
         </>

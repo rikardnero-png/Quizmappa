@@ -2,6 +2,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import type { MapPin, NearView as R, TripImage } from "../../shared/types";
 import { HostSkip, type Ctx } from "../GameScreen";
 import { km, WorldMap, type MapMarker } from "./WorldMap";
+import { AnswerCue } from "./common";
 
 export function NearView({ ctx, r }: { ctx: Ctx; r: R }) {
   const { view, send } = ctx;
@@ -93,6 +94,7 @@ export function NearView({ ctx, r }: { ctx: Ctx; r: R }) {
           {r.place.hint && <small> ({r.place.hint})</small>}
         </p>
       )}
+      {r.step === "place" && iAmCaptain && !locked && <AnswerCue key={r.index} label="Sätt ut nålen!" />}
       <WorldMap
         markers={markers}
         fitTo={fitTo}
@@ -242,6 +244,7 @@ function FlagStep({ ctx, r, winsRow }: { ctx: Ctx; r: R; winsRow: ReactNode }) {
           );
         })}
       </div>
+      {r.step === "place" && iAmCaptain && !locked && <AnswerCue label="Sätt ut nålarna!" />}
       <WorldMap markers={markers} fitTo={fitTo} onTap={r.step === "place" && iAmCaptain && !locked ? place : undefined} />
       {r.step === "place" && (
         <>

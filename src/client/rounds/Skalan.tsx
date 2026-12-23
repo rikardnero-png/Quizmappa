@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import type { ScaleView as R } from "../../shared/types";
 import { HostSkip, type Ctx } from "../GameScreen";
-import { TeamDot } from "./common";
+import { AnswerBox, TeamDot } from "./common";
 
 /** Poängzonerna runt talet: ±3 ger 4, ±8 ger 3, ±14 ger 2. */
 const BANDS: [number, number][] = [
@@ -149,13 +149,15 @@ export function ScaleView({ ctx, r }: { ctx: Ctx; r: R }) {
             </>
           )}
           {myTurn && !iGive && (!shared || handed) && (
-            <div className="scale-guess">
-              <p className="hint">Dra reglaget dit ni tror att talet ligger, utifrån ledtråden.</p>
-              <input type="range" min={1} max={100} value={value} onChange={(e) => setValue(Number(e.target.value))} />
-              <button className="primary big" onClick={() => send({ type: "scaleGuess", value })}>
-                Lås gissningen på {value}
-              </button>
-            </div>
+            <AnswerBox label="Er tur! Gissa talet">
+              <div className="scale-guess">
+                <p className="hint">Dra reglaget dit ni tror att talet ligger, utifrån ledtråden.</p>
+                <input type="range" min={1} max={100} value={value} onChange={(e) => setValue(Number(e.target.value))} />
+                <button className="primary big" onClick={() => send({ type: "scaleGuess", value })}>
+                  Lås gissningen på {value}
+                </button>
+              </div>
+            </AnswerBox>
           )}
           {iGive && <p className="locked">Ditt lag gissar nu. Inga fler ledtrådar!</p>}
           {!myTurn && <p className="locked">{ctx.teamName(r.teamId)} gissar…</p>}
@@ -170,14 +172,16 @@ export function ScaleView({ ctx, r }: { ctx: Ctx; r: R }) {
           {!myTurn && myTeam && !r.counter[myTeam] && (
             <>
               <p className="hint">Ligger det hemliga talet lägre eller högre?</p>
-              <div className="options two">
-                <button className="primary big" onClick={() => send({ type: "scaleCounter", dir: "lower" })}>
-                  ⬅ Lägre
-                </button>
-                <button className="primary big" onClick={() => send({ type: "scaleCounter", dir: "higher" })}>
-                  Högre ➡
-                </button>
-              </div>
+              <AnswerBox label="Er tur! Högre eller lägre?">
+                <div className="options two">
+                  <button className="primary big" onClick={() => send({ type: "scaleCounter", dir: "lower" })}>
+                    ⬅ Lägre
+                  </button>
+                  <button className="primary big" onClick={() => send({ type: "scaleCounter", dir: "higher" })}>
+                    Högre ➡
+                  </button>
+                </div>
+              </AnswerBox>
             </>
           )}
           {!myTurn && myTeam && r.counter[myTeam] && <p className="locked">Ni sa {r.counter[myTeam] === "higher" ? "högre" : "lägre"}. Väntar…</p>}

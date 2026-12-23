@@ -1,0 +1,57 @@
+/* Ramen och skylten som visar att det är dags att svara. */
+.answer-area { display: flex; flex-direction: column; gap: 0.7rem; }
+.answer-box {
+  position: relative;
+  margin-top: 0.9rem;
+  padding: 1.4rem 0.7rem 1rem;
+  border: 3px solid var(--cyan);
+  border-radius: var(--radius-lg);
+  background: rgba(111, 214, 228, 0.09);
+  animation: answer-in 0.4s cubic-bezier(.2,1.5,.4,1) backwards, answer-pulse 1.1s ease-in-out 0.4s 3;
+}
+.answer-cue {
+  align-self: center;
+  margin: 0;
+  padding: 0.25rem 1rem;
+  border-radius: 999px;
+  background: var(--cyan);
+  color: var(--bg);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.15rem;
+  line-height: 1.3;
+  text-align: center;
+}
+/* I ramen sitter skylten mitt på överkanten. */
+.answer-box > .answer-cue { position: absolute; top: 0; left: 50%; transform: translate(-50%, -55%); max-width: calc(100% - 1.5rem); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.stage section > .answer-cue { animation: answer-in 0.4s cubic-bezier(.2,1.5,.4,1) backwards, answer-pulse 1.1s ease-in-out 0.4s 3; }
+.answer-box p:not(.answer-cue) { margin: 0; text-align: center; }
+
+/* Textfältet var nästan samma färg som bakgrunden. */
+.answer-form input { background: var(--card); border-color: var(--cyan); color: #fff; font-size: 1.15rem; min-height: 60px; }
+.answer-form input::placeholder { color: var(--muted); }
+.answer-form input:focus { border-color: #fff; box-shadow: 0 0 0 4px rgba(111, 214, 228, 0.35); }
+.answer-form button { min-height: 60px; }
+/* Får knappen inte plats bredvid fältet hamnar den på en egen rad. */
+.answer-box .answer-form { flex-wrap: wrap; }
+.answer-box .answer-form input { flex: 999 1 10.5rem; }
+.answer-box .sport-names input { flex: 1 1 45%; }
+.answer-box .answer-form button { flex: 1 0 auto; }
+
+/* Svarsknapparna ska rymmas i ramen även med långa ord. */
+.answer-box .options:not(.five) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.answer-box .options:not(.two) .option { padding-inline: 0.4rem; overflow-wrap: anywhere; font-size: clamp(0.95rem, 4.6vw, 1.25rem); }
+.answer-box .options.five { gap: 0.6rem; }
+.locked .answer-box { margin-top: 1.4rem; }
+
+/* Platserna i tidslinjen som går att trycka på. */
+.timeline .slot:not(:disabled):not(.chosen) { border-color: var(--cyan); color: var(--cyan); }
+
+/* Mindre luft mellan raderna, så att svarsrutan syns utan att man scrollar. */
+.stage section > .hint, .stage section > .lead, .stage section > .answer-reveal, .trust-guess > p { margin-block: 0; }
+.answer-area:has(+ .trust-guess) .option { min-height: 3.2rem; }
+.film-poster:not(.small) { height: min(40dvh, 440px); }
+
+@keyframes answer-in { from { opacity: 0; scale: 0.92; } }
+@keyframes answer-pulse { 50% { box-shadow: 0 0 0 7px rgba(111, 214, 228, 0.35); } }
+@media (prefers-reduced-motion: reduce) { .answer-box, .stage section > .answer-cue { animation: none; } }

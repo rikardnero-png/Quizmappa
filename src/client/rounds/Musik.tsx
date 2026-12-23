@@ -1,6 +1,6 @@
 import type { MusicView as R } from "../../shared/types";
 import { HostSkip, type Ctx } from "../GameScreen";
-import { TeamDot } from "./common";
+import { AnswerBox, TeamDot } from "./common";
 
 export function MusicView({ ctx, r }: { ctx: Ctx; r: R }) {
   const { view, send } = ctx;
@@ -60,9 +60,11 @@ export function MusicView({ ctx, r }: { ctx: Ctx; r: R }) {
         {r.step === "listen" && (
           <>
             {myTeam ? (
-              <button className="buzzer" onClick={() => send({ type: "musicBuzz" })}>
-                Jag vet!
-              </button>
+              <AnswerBox key={`${r.part}-${r.index}`} label="Tryck när ni vet">
+                <button className="buzzer" onClick={() => send({ type: "musicBuzz" })}>
+                  Jag vet!
+                </button>
+              </AnswerBox>
             ) : null}
             <p className="hint">Den som trycker först har 10 sekunder på sig att säga låt och artist högt. De andra lagen dömer.</p>
           </>
@@ -86,14 +88,16 @@ export function MusicView({ ctx, r }: { ctx: Ctx; r: R }) {
           (iJudge ? (
             <>
               <p className="lead">Sa {ctx.teamName(buzzTeam!)} rätt låt?</p>
-              <div className="choice">
-                <button className="ok" onClick={() => send({ type: "musicJudge", ok: true })}>
-                  Rätt
-                </button>
-                <button className="bad" onClick={() => send({ type: "musicJudge", ok: false })}>
-                  Fel
-                </button>
-              </div>
+              <AnswerBox label="Er tur att döma">
+                <div className="choice">
+                  <button className="ok" onClick={() => send({ type: "musicJudge", ok: true })}>
+                    Rätt
+                  </button>
+                  <button className="bad" onClick={() => send({ type: "musicJudge", ok: false })}>
+                    Fel
+                  </button>
+                </div>
+              </AnswerBox>
             </>
           ) : (
             <p className="hint">

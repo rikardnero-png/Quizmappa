@@ -1,6 +1,6 @@
 import type { PercentLevel, PercentView } from "../../shared/types";
 import { HostSkip, type Ctx } from "../GameScreen";
-import { AnswerForm, TeamDot } from "./common";
+import { AnswerBox, AnswerForm, TeamDot } from "./common";
 
 const LEVELS: { level: PercentLevel; points: number }[] = [
   { level: 90, points: 1 },
@@ -30,15 +30,17 @@ export function ProcentenView({ ctx, r }: { ctx: Ctx; r: PercentView }) {
             <>
               <p className="lead">Ni väljer svårighet. Alla lag får samma fråga! Andelen visar hur många som brukar klara den.</p>
               <p className="hint">⚡ Svarar flera lag rätt får det snabbaste 1 bonuspoäng.</p>
-              <div className="options">
-                {LEVELS.map((l) => (
-                  <button key={l.level} className="option" onClick={() => send({ type: "percentLevel", level: l.level })}>
-                    <strong>{l.level} %</strong>
-                    <br />
-                    {l.points} poäng
-                  </button>
-                ))}
-              </div>
+              <AnswerBox label="Er tur! Välj svårighet">
+                <div className="options">
+                  {LEVELS.map((l) => (
+                    <button key={l.level} className="option" onClick={() => send({ type: "percentLevel", level: l.level })}>
+                      <strong>{l.level} %</strong>
+                      <br />
+                      {l.points} poäng
+                    </button>
+                  ))}
+                </div>
+              </AnswerBox>
             </>
           );
         return (
@@ -60,7 +62,9 @@ export function ProcentenView({ ctx, r }: { ctx: Ctx; r: PercentView }) {
           {mine.hasAnswered ? (
             <p className="locked">Ert svar: {mine.answer}</p>
           ) : captain ? (
-            <AnswerForm button="Svara" placeholder="Ert svar" onSubmit={(text) => send({ type: "percentAnswer", text })} />
+            <AnswerBox label="Skriv ert svar">
+              <AnswerForm button="Svara" placeholder="Ert svar" onSubmit={(text) => send({ type: "percentAnswer", text })} />
+            </AnswerBox>
           ) : (
             <p className="hint">Klura tillsammans. {ctx.captainName(myTeam!)} skriver in svaret.</p>
           )}

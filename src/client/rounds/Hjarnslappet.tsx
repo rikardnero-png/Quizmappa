@@ -1,6 +1,6 @@
 import type { BrainView as R } from "../../shared/types";
 import { HostSkip, type Ctx } from "../GameScreen";
-import { TeamDot } from "./common";
+import { AnswerBox, TeamDot } from "./common";
 
 export function BrainView({ ctx, r }: { ctx: Ctx; r: R }) {
   const { view, send } = ctx;
@@ -67,18 +67,20 @@ export function BrainView({ ctx, r }: { ctx: Ctx; r: R }) {
         </div>
       )}
       <p className="question big-q">{r.current!.question}</p>
-      <div className="options two">
-        {r.current!.options.map((o, i) => (
-          <button
-            key={i}
-            className={`option ${r.myAnswer === i ? "picked" : ""}`}
-            disabled={!captain || answered}
-            onClick={() => send({ type: "brainAnswer", option: i })}
-          >
-            {o}
-          </button>
-        ))}
-      </div>
+      <AnswerBox key={r.index} active={captain && !answered} label="Svara nu!">
+        <div className="options two">
+          {r.current!.options.map((o, i) => (
+            <button
+              key={i}
+              className={`option ${r.myAnswer === i ? "picked" : ""}`}
+              disabled={!captain || answered}
+              onClick={() => send({ type: "brainAnswer", option: i })}
+            >
+              {o}
+            </button>
+          ))}
+        </div>
+      </AnswerBox>
       {!captain && !answered && <p className="hint">Ropa svaret! {myTeam && ctx.captainName(myTeam)} trycker.</p>}
       {answered && <p className="hint">Svarat. Nästa fråga kommer när alla svarat…</p>}
       <ul className="status-list">

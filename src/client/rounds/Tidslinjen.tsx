@@ -1,7 +1,7 @@
 import { Fragment, useEffect, useState } from "react";
 import type { RoundView, TimelineResultView } from "../../shared/types";
 import { formatYear, HostSkip, type Ctx } from "../GameScreen";
-import { TeamDot } from "./common";
+import { AnswerBox, AnswerCue, TeamDot } from "./common";
 
 type R = Extract<RoundView, { kind: "tidslinjen" }>;
 
@@ -40,14 +40,16 @@ export function TidslinjenView({ ctx, r }: { ctx: Ctx; r: R }) {
 
       {t && r.step === "decide" && t.status === "active" && !t.decided && (
         captain ? (
-          <div className="choice">
-            <button className="primary" onClick={() => send({ type: "timelineDecide", cont: true })}>
-              Ta ett kort till
-            </button>
-            <button className="secondary" onClick={() => send({ type: "timelineDecide", cont: false })}>
-              Stanna med {t.roundCards} p
-            </button>
-          </div>
+          <AnswerBox label="Er tur! Välj">
+            <div className="choice">
+              <button className="primary" onClick={() => send({ type: "timelineDecide", cont: true })}>
+                Ta ett kort till
+              </button>
+              <button className="secondary" onClick={() => send({ type: "timelineDecide", cont: false })}>
+                Stanna med {t.roundCards} p
+              </button>
+            </div>
+          </AnswerBox>
         ) : (
           <p className="hint">{ctx.captainName(myTeam!)} väljer: ett kort till eller stanna?</p>
         )
@@ -58,6 +60,7 @@ export function TidslinjenView({ ctx, r }: { ctx: Ctx; r: R }) {
       {r.step === "place" && t?.status === "active" && t.placed && <p className="hint">Placering låst. Väntar på de andra lagen…</p>}
       {canPlace && !captain && <p className="hint">Diskutera var den hör hemma. {ctx.captainName(myTeam!)} placerar.</p>}
 
+      {canPlace && captain && <AnswerCue key={r.index} label="Er tur! Välj en plats" />}
       {t && missed && <MissedTimeline res={missed} />}
       {t && !missed && (
         <div className="timeline">
