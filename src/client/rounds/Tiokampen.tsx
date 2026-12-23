@@ -58,6 +58,7 @@ export function TenView({ ctx, r }: { ctx: Ctx; r: R }) {
       {view.teams.map((t) => (
         <span key={t.id} style={{ background: t.color }}>
           {t.name}: {r.points[t.id] ?? 0}
+          {r.placement && ` → +${r.placement[t.id] ?? 0} p`}
         </span>
       ))}
     </div>
@@ -67,7 +68,8 @@ export function TenView({ ctx, r }: { ctx: Ctx; r: R }) {
     return (
       <section>
         <h2 className="title">Tiokampen</h2>
-        <p className="answer-reveal">Tiokampen är slut! Säkrade poäng:</p>
+        <p className="answer-reveal">Tiokampen är slut! Så många svar säkrade ni:</p>
+        <p className="hint">Flest säkrade svar får 4 poäng, tvåan 2 och trean 1. Lika många delar den högre placeringen, inga säkrade ger 0.</p>
         {pointsRow}
         <HostSkip ctx={ctx} />
       </section>
@@ -157,7 +159,7 @@ export function TenView({ ctx, r }: { ctx: Ctx; r: R }) {
                   Välj nästa
                 </button>
                 <button className="ok big" onClick={() => send({ type: "tenStop" })}>
-                  Stanna och säkra {myPot} p
+                  Stanna och säkra {myPot} rätt
                 </button>
               </>
             ) : (
@@ -190,7 +192,7 @@ export function TenView({ ctx, r }: { ctx: Ctx; r: R }) {
             </div>
             {myPot > 0 && (
               <button className="ok big" disabled={waiting} onClick={() => send({ type: "tenStop" })}>
-                Stanna och säkra {myPot} p
+                Stanna och säkra {myPot} rätt
               </button>
             )}
             <button className="link" disabled={waiting} onClick={() => setSel(null)}>
@@ -212,6 +214,7 @@ export function TenView({ ctx, r }: { ctx: Ctx; r: R }) {
 
       {reveal && (
         <>
+          <p className="hint">Säkrade svar hittills:</p>
           {pointsRow}
           <HostSkip ctx={ctx} label={r.index + 1 < r.total ? "Nästa fråga" : "Fortsätt"} />
         </>
