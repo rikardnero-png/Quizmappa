@@ -570,7 +570,8 @@ button.vote.on.down { border-color: var(--bad); background: rgba(255,92,108,.25)
 .greed-result li.ok span { color: var(--ok-text); font-weight: 700; }
 .greed-result li.bad span { color: var(--bad-text); font-weight: 700; }
 
-/* ==============================================================   Kvällsneon: nytt utseende (2026-12). Mörk grund, lekfulla färgade
+/* =====================================================================
+   Kvällsneon: nytt utseende (2026-12). Mörk grund, lekfulla färgade
    knappar och neonlogga på startsidan. Ligger sist så att det vinner
    över äldre regler ovan. Kort har ljus text (--ink).
    ===================================================================== */
@@ -897,7 +898,6 @@ button.link { color: var(--cyan); }
 .intro-card dd { font-family: var(--font-display); color: var(--lime); font-size: 1.05rem; }
 .intro-note { color: var(--muted); }
 .intro-head .title { font-family: var(--font-logo); font-weight: 400; font-size: 1.7rem; color: var(--magenta); text-shadow: 0 0 4px rgba(233, 120, 200, 0.5), 0 0 18px rgba(233, 120, 200, 0.3), 2px 2px 0 #3f8f9c; text-align: center; }
-=======
 .greed-result li.ok span { color: #7be3ad; font-weight: 700; }
 .greed-result li.bad span { color: #ff9ca0; font-weight: 700; }
 
