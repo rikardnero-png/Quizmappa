@@ -641,7 +641,8 @@ export interface SportRound {
 }
 
 export interface FinalState {
-  step: "bet" | "question" | "reveal";
+  /** "answers": alla ser vad lagen svarat, men inte vad som är rätt. */
+  step: "bet" | "question" | "answers" | "reveal";
   questionId: string;
   bets: Record<string, number>;
   answers: Record<string, number>;
@@ -649,7 +650,7 @@ export interface FinalState {
 }
 
 export interface TiebreakState {
-  step: "question" | "reveal";
+  step: "question" | "answers" | "reveal";
   questionId: string;
   teamIds: string[];
   answers: Record<string, number>;
