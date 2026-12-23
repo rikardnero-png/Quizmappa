@@ -248,6 +248,17 @@ describe("hela spelet", () => {
     const q = bank.finals.find((f) => f.id === h.s.final!.questionId)!;
     h.act(h.captain(h.s.teams[0].id), { type: "finalAnswer", option: (q.correct + 1) % 4 });
     h.act(h.captain(h.s.teams[1].id), { type: "finalAnswer", option: q.correct });
+    // Alla ser svaren och satsningarna, men varken facit eller poäng.
+    expect(h.s.final!.step).toBe("answers");
+    expect(h.s.deadline).toBeNull();
+    const shown = viewFor(h.s, "a2", bank, h.now).final!;
+    expect(shown.teams[h.s.teams[1].id]).toMatchObject({ answer: q.correct, bet: 6 });
+    expect(shown.correct).toBeUndefined();
+    expect(shown.teams[h.s.teams[1].id].delta).toBeUndefined();
+    expect(h.s.teams.map((t) => t.score)).toEqual([10, 6]);
+    expect(() => h.act("b1", { type: "skip" })).toThrow();
+    h.next();
+    expect(h.s.final!.step).toBe("reveal");
     expect(h.s.teams[0].score).toBe(6);
     expect(h.s.teams[1].score).toBe(12);
     h.next();
@@ -263,10 +274,16 @@ describe("hela spelet", () => {
     h.wait(SECONDS.finalBet);
     h.wait(SECONDS.finalQuestion);
     h.next();
+    h.next();
     expect(h.s.phase).toBe("tiebreak");
     const q = bank.tiebreaks.find((t) => t.id === h.s.tiebreak!.questionId)!;
     h.act(h.captain(h.s.teams[0].id), { type: "tiebreakAnswer", value: q.answer + 10 });
     h.act(h.captain(h.s.teams[1].id), { type: "tiebreakAnswer", value: q.answer - 1 });
+    const shown = viewFor(h.s, "a2", bank, h.now).tiebreak!;
+    expect(shown.answers[h.s.teams[1].id].value).toBe(q.answer - 1);
+    expect(shown.answer).toBeUndefined();
+    expect(h.s.winners).toBeFalsy();
+    h.next();
     expect(h.s.winners).toEqual([h.s.teams[1].id]);
     h.next();
     expect(h.s.phase).toBe("finished");

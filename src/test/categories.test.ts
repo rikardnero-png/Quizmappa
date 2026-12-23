@@ -231,6 +231,33 @@ describe("Duellen", () => {
     expect(score(h, "t2")).toBe(2);
   });
 
+  it("en mot en ger tre dueller", () => {
+    const h = new Harness();
+    h.act("a1", { type: "join", name: "Anna", create: true });
+    h.act("b1", { type: "join", name: "Bertil" });
+    h.act("a1", { type: "start" });
+    h.choose("duellen");
+    const r = () => h.s.round as DuelRound;
+    const q = () => bank.trivia.find((x) => x.id === r().questions[r().index])!;
+    expect(r().duels).toBe(3);
+    expect(new Set(r().questions).size).toBe(15);
+    // Anna vinner duell 1 och 3, Bertil duell 2.
+    for (const winner of ["a1", "b1", "a1"]) {
+      expect(r().step).toBe("ready");
+      h.act("a1", { type: "duelReady" });
+      h.act("b1", { type: "duelReady" });
+      for (let i = 0; i < 5; i++) {
+        h.act(winner, { type: "duelAnswer", option: q().correct });
+        h.next();
+      }
+    }
+    expect(r().step).toBe("done");
+    h.next();
+    const team = (id: string) => h.s.players.find((p) => p.id === id)!.teamId!;
+    expect(score(h, team("a1"))).toBe(4);
+    expect(score(h, team("b1"))).toBe(2);
+  });
+
   it("delad telefon räknas som flera spelare", () => {
     const h = new Harness();
     h.act("a1", { type: "join", name: "Anna", create: true });

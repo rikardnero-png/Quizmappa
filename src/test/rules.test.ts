@@ -53,6 +53,14 @@ describe("introt före varje kategori", () => {
     }
   });
 
+  it("Duellen nämner tre dueller bara vid en mot en", () => {
+    const first = (teams: number, soloTeam: boolean, unevenTeams: boolean) =>
+      categoryRules("duellen", { teams, soloTeam, unevenTeams }).how[0];
+    expect(first(2, true, false)).toContain("tre dueller");
+    expect(first(2, true, true)).not.toContain("tre dueller");
+    expect(first(3, true, false)).not.toContain("tre dueller");
+  });
+
   it("anger samma poäng som spelet räknar med", () => {
     expect(points("resan").slice(0, 2)).toEqual([`+${RESAN_POINTS[0]}`, RESAN_POINTS.slice(1).join(", ")]);
     expect(points("procenten").slice(0, 5)).toEqual([...([90, 50, 10, 1] as const).map((l) => `+${PERCENT_POINTS[l]}`), `+${PERCENT_FIRST_BONUS} extra`]);

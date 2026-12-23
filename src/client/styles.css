@@ -216,6 +216,11 @@ input[type="range"] { padding: 0; accent-color: var(--accent2); }
 .option { background: var(--bg2); border: 2px solid var(--line); min-height: 3.6rem; }
 .option.picked { border-color: var(--accent); background: var(--card); opacity: 1; }
 .option.correct { border-color: var(--ok); background: rgba(47, 177, 113, 0.25); opacity: 1; }
+/* Allas svar visas före facit: inget alternativ tonas ner. */
+.option.shown { opacity: 1; }
+.answer-teams { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.3rem; }
+.answer-teams:not(:empty) { margin-top: 0.4rem; }
+.answer-teams span { border-radius: 999px; padding: 0.1rem 0.6rem; font-size: 0.8rem; font-weight: 800; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.45); animation: pop-in 0.45s backwards cubic-bezier(.2,1.8,.4,1); }
 .finished { text-align: center; }
 .trophy { font-size: 4rem; text-align: center; }
 
