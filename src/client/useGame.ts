@@ -1,6 +1,7 @@
 import PartySocket from "partysocket";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Action, ServerMessage, View } from "../shared/types";
+import { noteBuild } from "./update";
 
 const ID_KEY = "quizmappa-spelare";
 const CODE_LETTERS = "ABCDEFGHJKLMNPQRSTUVWXYZ";
@@ -65,6 +66,7 @@ export function useGame(code: string, name: string, create: boolean, onCodeTaken
     socket.addEventListener("message", (e: MessageEvent) => {
       const msg = JSON.parse(e.data as string) as ServerMessage;
       if (msg.type === "state") {
+        if (noteBuild(msg.build, msg.view.phase)) return;
         joined.current = true;
         setStatus("open");
         setView(msg.view);
