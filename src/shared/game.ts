@@ -14,6 +14,7 @@ import { greedDeadline, greedPick, greedView, startGreed } from "./categories/gi
 import { hurdleDeadline, hurdleOut, hurdleReady, hurdleSend, hurdleView, startHurdle } from "./categories/hinderbana";
 import { filmAnswer, filmDeadline, filmNext, filmView, startFilm } from "./categories/film";
 import { pushDeadline, pushMoves, pushView, startPush } from "./categories/knuffrummen";
+import { startTag, tagDeadline, tagReady, tagView } from "./categories/datten";
 import { pingAnswer, pingDeadline, pingJudge, pingView, startPing } from "./categories/pingpong";
 import {
   type BrainRound,
@@ -101,6 +102,8 @@ export const SECONDS = {
   pushCount: 3,
   pushPlay: 240,
   pushLast: 30,
+  /** Datten: servern avslutar rundan själv (högst ungefär 80 s). Det här är bara ett skydd. */
+  tagRun: 150,
 };
 
 const TEAM_PRESETS = [
@@ -394,6 +397,10 @@ function handle(s: GameState, playerId: string, a: Action, ctx: Ctx): void {
       return bidCount(s, playerId, a.delta, ctx);
     case "useBooster":
       return useBooster(s, playerId, a.booster, a.target);
+    case "tagReady":
+      return tagReady(s, playerId, ctx);
+    case "tagInput":
+      return; // Går direkt till rummet på servern och ändrar inget i spelets tillstånd.
     case "filmAnswer":
       return filmAnswer(s, playerId, a.text, ctx);
     case "filmNext":
@@ -535,6 +542,7 @@ function startRound(s: GameState, category: CategoryId, ctx: Ctx): void {
   if (category === "hinderbana") return startHurdle(s);
   if (category === "film") return startFilm(s, ctx);
   if (category === "knuffrummen") return startPush(s, ctx);
+  if (category === "datten") return startTag(s, ctx);
   if (category === "resan") {
     const trip = pick(ctx.bank.trips, s, ctx);
     s.round = { kind: "resan", tripId: trip.id, clueIndex: 0, step: "clues", answers: {} };
@@ -1114,6 +1122,7 @@ export function isSkippable(s: GameState): boolean {
     case "girig":
       return r.step === "talk" || r.step === "result" || r.step === "done";
     case "hinderbana":
+    case "datten":
       return r.step === "ready" || r.step === "done";
     default:
       return r.step === "done";
@@ -1178,6 +1187,8 @@ function onDeadline(s: GameState, ctx: Ctx): void {
           return filmDeadline(s, r, ctx);
         case "knuffrummen":
           return pushDeadline(s, r, ctx);
+        case "datten":
+          return tagDeadline(s, r, ctx);
       }
       return;
     }
@@ -1289,6 +1300,8 @@ function roundView(
       return filmView(r, myTeam, bank);
     case "knuffrummen":
       return pushView(r, myTeam, bank);
+    case "datten":
+      return tagView(s, r);
   }
   if (r.kind === "resan") {
     const trip = byId(bank.trips, r.tripId);
