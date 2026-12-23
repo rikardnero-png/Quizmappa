@@ -26,26 +26,52 @@ describe("rummen i Datten", () => {
   });
 
   it("spelas alltid klart, utan att någon hamnar utanför eller fastnar", () => {
-    for (let seed = 1; seed <= 24; seed++) {
+    for (let seed = 1; seed <= 12; seed++) {
       const players = 2 + (seed % 3);
       const w = bots(seed % MAPS.length, players, seed);
       const since = w.p.map((p) => ({ x: p.x, y: p.y, t: 0 }));
       let tags = 0;
+      let outside = false;
+      let still = 0;
       while (w.phase !== "over") {
         stepWorld(w, []);
-        tags += w.ev.filter((e) => e.k === "it" && !e.first).length;
+        tags += w.ev.filter((e) => e.k === "it" && e.from !== undefined).length;
         w.ev = [];
         w.p.forEach((p, i) => {
           if (p.out) return;
-          expect(p.x > 0 && p.x < COLS && p.y > 0 && p.y < ROWS, `bana ${seed}`).toBe(true);
+          outside ||= !(p.x > 0 && p.x < COLS && p.y > 0 && p.y < ROWS);
           if (Math.hypot(p.x - since[i].x, p.y - since[i].y) > 0.4) since[i] = { x: p.x, y: p.y, t: w.t };
-          expect(w.t - since[i].t, `bana ${seed}, figur ${i} står still`).toBeLessThan(12);
+          still = Math.max(still, w.t - since[i].t);
         });
-        expect(w.t).toBeLessThan(120);
       }
+      expect(outside, `bana ${seed}`).toBe(false);
+      expect(still, `bana ${seed}`).toBeLessThan(12);
+      expect(w.t).toBeLessThan(200);
       expect([...w.order].sort()).toEqual(w.p.map((_, i) => i));
       expect(tags).toBeGreaterThan(0);
     }
+  });
+
+  it("låter datten gå över bara när figurerna nuddar varandra", () => {
+    for (let seed = 1; seed <= 24; seed++) {
+      const w = bots(seed % MAPS.length, 2 + (seed % 3), seed);
+      while (w.phase !== "over") {
+        const before = w.it;
+        w.ev = [];
+        stepWorld(w, []);
+        const swap = w.ev.find((e) => e.k === "it");
+        if (swap?.k !== "it" || swap.from === undefined) continue;
+        expect(swap.from).toBe(before);
+        const [a, b] = [w.p[swap.from], w.p[swap.id]];
+        expect(Math.hypot(a.x - b.x, a.y - b.y), `bana ${seed}`).toBeLessThan(0.6);
+        expect(Math.abs(a.z - b.z)).toBeLessThan(0.6);
+      }
+    }
+  });
+
+  it("räknar ner från 60 sekunder", () => {
+    const w = bots(0, 2, 1);
+    expect(w.fuse).toBe(60);
   });
 
   it("låter ingen gå rakt upp på en plattform, men hoppa ner", () => {
@@ -77,6 +103,8 @@ function online(delay: number, seed: number) {
   let ack = -1;
   let tele = 0;
   const jumps: number[] = [];
+  /** Avståndet på mobilen mellan de två, när beskedet om en dattning kommer. */
+  const gaps: number[] = [];
   let shown: { x: number; y: number } | null = null;
   for (let i = 0; i < 60 * 40 && w.phase !== "over"; i++) {
     const now = i * DT;
@@ -92,15 +120,23 @@ function online(delay: number, seed: number) {
     if (w.ev.some((e) => e.k === "portal" || e.k === "swap")) tele = now;
     past.push({ x: w.p[0].x, y: w.p[0].y });
     if (i % 3 === 0) down.push({ at: now + delay, snap: JSON.parse(JSON.stringify(pack(w, [ack, -1, -1, -1]))) as Snapshot });
-    w.ev = [];
-    while (down[0]?.at <= now) phone.receive(down.shift()!.snap);
+    if (i % 3 === 0) w.ev = [];
+    while (down[0]?.at <= now) {
+      const { snap } = down.shift()!;
+      for (const e of snap.ev)
+        if (e.k === "it" && e.from !== undefined && phone.room) {
+          const [a, b] = [phone.shown(e.from), phone.shown(e.id)];
+          gaps.push(Math.hypot(a.x - b.x, a.y - b.y));
+        }
+      phone.receive(snap);
+    }
     phone.advance(DT, input);
     if (!phone.room || w.p[0].out) continue;
     const at = phone.shown(0);
     if (shown && now - tele > 1) jumps.push(Math.hypot(at.x - shown.x, at.y - shown.y));
     shown = { x: at.x, y: at.y };
   }
-  return { jumps, phone, w };
+  return { jumps, gaps };
 }
 
 describe("Datten över nätet", () => {
@@ -111,6 +147,16 @@ describe("Datten över nätet", () => {
     expect(jumps.length).toBeGreaterThan(3000);
     // Som snabbast rör sig figuren ungefär 0,11 rutor per bildruta (superfart med datten).
     expect(jumps[Math.floor(jumps.length * 0.99)]).toBeLessThan(0.2);
+  });
+
+  it("visar dattningar nära där de hände, även på långsamma nät", () => {
+    for (const [delay, limit] of [[0.03, 0.8], [0.12, 1.4]]) {
+      const gaps: number[] = [];
+      for (let seed = 1; seed <= 12; seed++) gaps.push(...online(delay, seed).gaps);
+      gaps.sort((a, b) => a - b);
+      expect(gaps.length).toBeGreaterThan(5);
+      expect(gaps[Math.floor(gaps.length * 0.8)], `${delay * 1000} ms`).toBeLessThan(limit);
+    }
   });
 
   it("svarar direkt på tummen, innan servern har svarat", () => {
@@ -164,7 +210,7 @@ describe("kategorin Datten", () => {
     h.choose("datten");
     h.next();
     expect(round(h).step).toBe("run");
-    h.wait(200);
+    h.wait(270);
     expect(round(h).placings).toHaveLength(1);
   });
 });

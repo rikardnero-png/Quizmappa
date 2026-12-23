@@ -11,7 +11,6 @@ import { TagEngine } from "./tagEngine";
 
 const BOOSTER: Record<Booster, { name: string; text?: string }> = {
   fart: { name: "Superfart" },
-  arm: { name: "Lång arm", text: "Datten når längre" },
   spoke: { name: "Spöke", text: "Kan inte dattas" },
   byt: { name: "Platsbyte" },
   banan: { name: "Bananskal" },
@@ -22,7 +21,6 @@ const EVENT: Record<RoomEvent, { name: string; text: string }> = {
   morkt: { name: "Lampan slocknar", text: "Du ser bara nära dig" },
   is: { name: "Halt golv", text: "Svårt att stanna" },
   vind: { name: "Fönstret blåser upp", text: "Vinden knuffar alla" },
-  hopp: { name: "Datten hoppar", text: "Den landar på någon annan" },
 };
 
 export function TagView({ ctx, r }: { ctx: Ctx; r: R }) {
@@ -112,7 +110,11 @@ function Run({ ctx, r }: { ctx: Ctx; r: R }) {
     const name = (i: number) => runnerName(ctx, r, r.order[i]);
     const color = (i: number) => ctx.teamColor(r.order[i]);
     const describe = (e: TagEvent): Note | null => {
-      if (e.k === "it") return e.id === me ? { color: color(me), title: "Du har datten!", text: "Jaga!" } : { color: color(e.id), title: `${name(e.id)} har datten` };
+      if (e.k === "it") {
+        const by = e.from === undefined ? null : e.from === me ? "Du" : name(e.from);
+        if (e.id === me) return { color: color(me), title: by ? `${by} dattade dig!` : "Du har datten!", text: "Jaga!" };
+        return { color: color(e.id), title: by ? `${by} dattade ${name(e.id)}` : `${name(e.id)} har datten` };
+      }
       if (e.k === "boom") return { color: color(e.id), title: e.id === me ? "Du åkte ut" : `${name(e.id)} åkte ut` };
       if (e.k === "event") return { color: "#f4f3ff", title: EVENT[e.e].name, text: EVENT[e.e].text };
       if (e.k === "box") return { color: "#b9e07a", title: e.id === me ? BOOSTER[e.b].name : `${name(e.id)}: ${BOOSTER[e.b].name}`, text: BOOSTER[e.b].text };
@@ -134,8 +136,8 @@ function Run({ ctx, r }: { ctx: Ctx; r: R }) {
         if (snap.phase === "play" && left <= 5 && left !== beat) sound.tick(left <= 1);
         beat = left;
         const p = me >= 0 ? snap.p[me].slice(9) : [];
-        // Samma ordning som TIMERS i tag.ts: fart, spöke, arm, snurrig, halka, stilla, skyddad.
-        const active = snap.phase === "play" ? ["Superfart", "Spöke", "Lång arm", "Omvänd styrning", "", "Datten sätter sig", ""].filter((n, i) => n && p[i] > 0) : [];
+        // Samma ordning som TIMERS i tag.ts: fart, spöke, snurrig, halka, stilla, skyddad.
+        const active = snap.phase === "play" ? ["Superfart", "Spöke", "Omvänd styrning", "", "Datten sätter sig", ""].filter((n, i) => n && p[i] > 0) : [];
         status.current!.textContent = stale ? "Tappade anslutningen, försöker igen…" : active.join(" · ");
         const next = { it: snap.it, out: snap.p.map((row) => (row[8] & 4 ? "1" : "0")).join(""), phase: snap.phase, count: snap.phase === "ready" ? Math.ceil(snap.left) : 0 };
         setRoom((old) => (old.it === next.it && old.out === next.out && old.phase === next.phase && old.count === next.count ? old : next));

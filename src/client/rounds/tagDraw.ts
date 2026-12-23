@@ -1,4 +1,4 @@
-import { COLS, heightAt, LONG_REACH, RAMP, REACH, ROWS, tileAt, type Room, type Spot } from "../../shared/tag";
+import { COLS, heightAt, RAMP, REACH, ROWS, tileAt, type Room, type Spot } from "../../shared/tag";
 
 /** Ritar rummet i Datten snett uppifrån. */
 
@@ -387,7 +387,7 @@ export class TagPainter {
     const { g, t } = this;
     const x = this.x(s.at[it].x);
     const y = this.y(s.at[it].y, s.at[it].z);
-    const r = REACH * (s.room.p[it].arm > 0 ? LONG_REACH : 1) * t;
+    const r = REACH * t;
     const pulse = this.calm ? 0.5 : (now / (s.fuse < 5 ? 260 : 520)) % 1;
     g.fillStyle = "#e978c82e";
     g.strokeStyle = "#e978c8";

@@ -10,8 +10,10 @@ const RADIUS = 0.28;
 export const RUN_SPEED = 3.6;
 /** Den som har datten är lite snabbare än de andra. */
 export const TAG_SPEED = 4.4;
-export const REACH = 0.66;
-export const LONG_REACH = 2.2;
+/** Datten går bara över när figurerna tydligt går ihop. Bredden på en figur är ungefär 0,66. */
+export const REACH = 0.55;
+/** Tiden som datten räknar ner från, varje gång någon ny ska åka ut. */
+export const FUSE = 60;
 
 // . golv  # möbel  1 2 plattform  ^v<> ramp upp från golvet  ( ramp från 1 till 2 åt vänster  * studsmatta  A B portaler
 export const MAPS: { name: string; rows: string[] }[] = [
@@ -44,8 +46,8 @@ const DIRS: [number, number][] = [
   [0, -1],
 ];
 
-export type Booster = "fart" | "arm" | "spoke" | "byt" | "banan" | "puls" | "snurr";
-export type RoomEvent = "morkt" | "is" | "vind" | "hopp";
+export type Booster = "fart" | "spoke" | "byt" | "banan" | "puls" | "snurr";
+export type RoomEvent = "morkt" | "is" | "vind";
 export type Phase = "ready" | "play" | "boom" | "over";
 export interface Input {
   x: number;
@@ -53,7 +55,7 @@ export interface Input {
 }
 
 /** Tidsgränser i sekunder som räknar ner till 0. */
-export const TIMERS = ["fast", "ghost", "arm", "dizzy", "slip", "freeze", "immune"] as const;
+export const TIMERS = ["fast", "ghost", "dizzy", "slip", "freeze", "immune"] as const;
 
 export interface Runner extends Record<(typeof TIMERS)[number], number> {
   x: number;
@@ -79,7 +81,7 @@ export interface Runner extends Record<(typeof TIMERS)[number], number> {
 }
 
 export type TagEvent =
-  | { k: "it"; id: number; first?: boolean }
+  | { k: "it"; id: number; /** Vem som dattade, och var. Saknas när datten lottas ut. */ from?: number; x?: number; y?: number; z?: number }
   | { k: "boom"; id: number; x: number; y: number; z: number }
   | { k: "box"; id: number; b: Booster }
   | { k: "event"; e: RoomEvent }
@@ -186,7 +188,7 @@ export function newRunner(x = 0, y = 0): Runner {
   return {
     x, y, z: 0, vx: 0, vy: 0, vz: 0, dx: 0, dy: 0,
     air: false, tp: false, out: false, bot: false,
-    fast: 0, ghost: 0, arm: 0, dizzy: 0, slip: 0, freeze: 0, immune: 0,
+    fast: 0, ghost: 0, dizzy: 0, slip: 0, freeze: 0, immune: 0,
     drop: 0, dropT: 0, think: 0, goal: -1, prey: -1, stuck: 0,
   };
 }
@@ -212,19 +214,14 @@ export function newWorld(map: number, players: number, seed: number): World {
 const alive = (w: World) => w.p.map((_, id) => id).filter((id) => !w.p[id].out);
 const pickFrom = <T>(w: World, list: T[]): T => list[Math.floor(w.rand() * list.length)];
 
-/** Tiden tills datten smäller: längre när många är kvar, och längst när bara två spelar. */
-export function fuseFor(players: number, left: number): number {
-  return players === 2 ? 30 : left >= 4 ? 25 : 20;
-}
-
 function chooseIt(w: World): void {
   const left = alive(w);
   w.it = pickFrom(w, left);
-  w.fuse = fuseFor(w.p.length, left.length);
+  w.fuse = FUSE;
   w.p[w.it].freeze = 1;
   w.nextEvent = 5 + w.rand() * 2;
   w.event = null;
-  w.ev.push({ k: "it", id: w.it, first: true });
+  w.ev.push({ k: "it", id: w.it });
 }
 
 const POINTS: [number, number][] = [
@@ -321,19 +318,19 @@ export function moveRunner(room: Room, id: number, input: Input, ev?: TagEvent[]
 }
 
 function give(w: World, to: number, from: number): void {
+  const [a, b] = [w.p[from], w.p[to]];
   w.it = to;
-  Object.assign(w.p[to], { freeze: 1, ghost: 0, fast: 0, arm: 0 });
-  Object.assign(w.p[from], { immune: 1.5, arm: 0 });
-  w.ev.push({ k: "it", id: to });
+  Object.assign(b, { freeze: 1, ghost: 0, fast: 0 });
+  a.immune = 1.5;
+  w.ev.push({ k: "it", id: to, from, x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, z: b.z });
 }
 
 /** Lådans innehåll avgörs när den tas, och beror på om man jagar eller flyr. */
 function openBox(w: World, id: number): void {
   const p = w.p[id];
   const others = alive(w).filter((o) => o !== id);
-  const b: Booster = pickFrom<Booster>(w, id === w.it ? ["fart", "arm", "snurr", "fart"] : ["fart", "spoke", "byt", "banan", "puls", "snurr"]);
+  const b: Booster = pickFrom<Booster>(w, id === w.it ? ["fart", "snurr"] : ["fart", "spoke", "byt", "banan", "puls", "snurr"]);
   if (b === "fart") p.fast = 3;
-  if (b === "arm") p.arm = 5;
   if (b === "spoke") p.ghost = 3;
   if (b === "banan") {
     p.drop = 4;
@@ -360,16 +357,10 @@ function openBox(w: World, id: number): void {
 }
 
 function startEvent(w: World): void {
-  const all: RoomEvent[] = ["morkt", "is", "vind", "hopp"];
-  // Datten hoppar aldrig precis innan tiden är slut.
-  const k = pickFrom(w, all.filter((e) => e !== w.lastEvent && (e !== "hopp" || (w.fuse > 5 && w.p[w.it].freeze <= 0))));
+  const all: RoomEvent[] = ["morkt", "is", "vind"];
+  const k = pickFrom(w, all.filter((e) => e !== w.lastEvent));
   w.lastEvent = k;
   w.ev.push({ k: "event", e: k });
-  if (k === "hopp") {
-    give(w, pickFrom(w, alive(w).filter((id) => id !== w.it)), w.it);
-    w.nextEvent = 7 + w.rand() * 3;
-    return;
-  }
   const [dx, dy] = pickFrom(w, DIRS);
   w.event = { k, left: k === "morkt" ? 6 : 5, dx, dy };
   w.nextEvent = w.event.left + 4 + w.rand() * 3;
@@ -450,10 +441,9 @@ export function stepWorld(w: World, inputs: (Input | undefined)[]): void {
   if (w.phase !== "play") return;
   const a = w.p[w.it];
   if (a.freeze > 0) return;
-  const reach = REACH * (a.arm > 0 ? LONG_REACH : 1);
   const hit = alive(w).find((id) => {
     const q = w.p[id];
-    return id !== w.it && q.immune <= 0 && q.ghost <= 0 && Math.abs(q.z - a.z) < 0.6 && Math.hypot(q.x - a.x, q.y - a.y) < reach;
+    return id !== w.it && q.immune <= 0 && q.ghost <= 0 && Math.abs(q.z - a.z) < 0.6 && Math.hypot(q.x - a.x, q.y - a.y) < REACH;
   });
   if (hit !== undefined) give(w, hit, w.it);
 }
