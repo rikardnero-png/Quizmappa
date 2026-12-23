@@ -503,6 +503,8 @@ export interface TenRound {
   turn: string | null;
   /** Tagna påståenden: vem som svarade och om det var rätt. */
   taken: Record<number, { teamId: string; option: number; correct: boolean }>;
+  /** Det senast besvarade påståendet i frågan, så att alla ser om det var rätt. */
+  last?: number;
   status: Record<string, "in" | "stopped" | "out">;
   pots: Record<string, number>;
   /** Säkrade poäng i hela omgången. */
@@ -897,6 +899,8 @@ export type TenView = {
   options: string[];
   /** Påståendena; svaret syns när det är taget eller frågan är slut. */
   items: { text: string; taken?: { teamId: string; option: number; correct: boolean }; answer?: number }[];
+  /** Index för det senast besvarade påståendet. */
+  last?: number;
   order: string[];
   turn: string | null;
   status: Record<string, "in" | "stopped" | "out">;

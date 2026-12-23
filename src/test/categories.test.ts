@@ -481,15 +481,22 @@ describe("Tiokampen", () => {
     h.act(h.captain(second), { type: "tenAnswer", item: 1, option: 1 - q().items[1].answer });
     expect(r().status[second]).toBe("out");
     expect(r().turn).toBe(first);
+    expect((viewFor(h.s, "a1", bank, h.now).round as any).last).toBe(1);
     // Första laget: rätt på 2 och stannar med 2 poäng. Ingen kvar: frågan slut.
     h.act(h.captain(first), { type: "tenAnswer", item: 2, option: q().items[2].answer });
     expect(r().turn).toBe(first);
+    // Ensamt kvar: turen byts inte, men alla får veta att svaret var rätt och laget får ny tid.
+    const alone = viewFor(h.s, "b1", bank, h.now);
+    expect((alone.round as any).last).toBe(2);
+    expect((alone.round as any).items[2].taken.correct).toBe(true);
+    expect(alone.deadline).toBe(h.now + SECONDS.tenTurn * 1000);
     h.act(h.captain(first), { type: "tenStop" });
     expect(r().step).toBe("result");
     expect(r().points[first]).toBe(2);
     expect(r().points[second]).toBe(0);
     h.next();
     // Fråga 2 börjar med det andra laget.
+    expect(r().last).toBeUndefined();
     expect(r().index).toBe(1);
     expect(r().turn).toBe(second);
     // Tiden går ut: laget stannar (med tom pott), sedan det andra.
