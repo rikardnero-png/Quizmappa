@@ -191,6 +191,19 @@ input[type="range"] { padding: 0; accent-color: var(--accent2); }
 .slot { width: 100%; padding: 0.35em; margin: 0.3rem 0; border: 1px dashed var(--accent); background: transparent; color: var(--accent); font-size: 0.9rem; }
 .slot.chosen { background: var(--accent); color: #fff; border-style: solid; }
 .slot-gap { height: 0.45rem; }
+.tl-verdict { border-radius: var(--radius); padding: 0.9rem 1rem; text-align: center; display: flex; flex-direction: column; gap: 0.25rem; font-weight: 700; margin-bottom: 0.6rem; }
+.tl-verdict.right { background: #7fe0b0; color: #08261a; animation: pop-in 0.45s cubic-bezier(.2,1.8,.4,1); }
+.tl-verdict.wrong { background: #b4303c; color: #fff; animation: shake 0.45s; }
+.tl-verdict-head { font-size: 1.7rem; line-height: 1.1; }
+.tl-verdict-year { font-size: 1.8rem; line-height: 1.15; font-weight: 800; }
+.tl-verdict-note { font-size: 0.95rem; }
+.timeline.missed { gap: 0.45rem; padding-bottom: 1rem; }
+.timeline .tl-card.right { flex-wrap: wrap; row-gap: 0.15rem; background: #7fe0b0; color: #08261a; border: 0; }
+.timeline .tl-card.right .year { color: #08261a; }
+.timeline .tl-card.right > span:last-child { flex: 1; }
+.tl-tag { flex-basis: 100%; font-size: 0.85rem; font-weight: 800; }
+.tl-mark.wrong { border: 2px dashed #ff8b93; color: #ffc2c7; background: rgba(229, 72, 77, 0.22); border-radius: 10px; padding: 0.5rem 0.7rem; font-weight: 800; }
+.tl-card.lost { opacity: 0.55; text-decoration: line-through; }
 .tl-end { text-align: center; color: var(--muted); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; margin: 0.3rem 0; }
 .slot { line-height: 1.25; }
 .sticky { position: sticky; bottom: 4.6rem; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45); }

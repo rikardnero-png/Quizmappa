@@ -331,12 +331,23 @@ export interface Topp10Round {
   feed: Topp10Feed[];
 }
 
+/** Facit för lagets senaste placering. */
+export interface TimelineResult {
+  index: number; // vilken händelse i omgången
+  eventId: string;
+  correct: boolean;
+  placement: number | null; // null = hann inte placera
+  timeline: string[]; // tidslinjen som den såg ut när laget placerade
+  roundCards: string[]; // omgångens kort innan placeringen (försvinner vid fel)
+}
+
 export interface TimelineTeam {
   timeline: string[];
   roundCards: string[];
   status: "active" | "stopped" | "busted" | "finished";
   placement: number | null;
-  last: "correct" | "wrong" | null;
+  /** Saknas i spel som startade innan fältet fanns. */
+  result?: TimelineResult | null;
   decided: boolean;
 }
 
@@ -727,6 +738,16 @@ export type Action =
 
 // ---------- Det mobilen får se ----------
 
+export interface TimelineResultView {
+  index: number;
+  correct: boolean;
+  card: CardView;
+  placement: number | null;
+  /** Platsen där kortet hör hemma i `timeline`. */
+  rightPlacement: number;
+  timeline: CardView[];
+}
+
 export interface CardView {
   id: string;
   text: string;
@@ -770,7 +791,8 @@ export type RoundView =
           status: TimelineTeam["status"];
           placed: boolean;
           placement: number | null;
-          last: TimelineTeam["last"];
+          /** Bara för det egna laget. */
+          result: TimelineResultView | null;
           decided: boolean;
           roundCards: number;
         }
