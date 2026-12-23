@@ -4,6 +4,8 @@ import type { Bank, DuelRound, DuelView, GameState } from "../types";
 
 /** Varje duell har fem frågor. Flest rätt vinner duellen. */
 export const DUEL_QUESTIONS = 5;
+/** Antal dueller när två ensamma spelare möts. Annars följer antalet det största laget. */
+export const DUELS_ONE_ON_ONE = 3;
 /** Poäng per vunnen duell. */
 export const DUEL_POINTS = 2;
 
@@ -14,11 +16,13 @@ function round(s: GameState): DuelRound {
 
 /**
  * Spelare 1 mot spelare 1, sedan 2 mot 2 och så vidare. Antalet dueller följer det största laget,
- * så i ett mindre lag får någon spela flera gånger. Kaptenen börjar.
+ * så i ett mindre lag får någon spela flera gånger. Kaptenen börjar. Spelar man en mot en blir det
+ * tre dueller, annars vore kategorin slut efter en.
  */
 export function startDuel(s: GameState, ctx: Ctx): void {
   const ids = teamIds(s);
-  const duels = Math.max(1, ...ids.map((id) => teamSize(s, id)));
+  const largest = Math.max(1, ...ids.map((id) => teamSize(s, id)));
+  const duels = ids.length === 2 && largest === 1 ? DUELS_ONE_ON_ONE : largest;
   const lineup: Record<string, string[]> = {};
   const wins: Record<string, number> = {};
   for (const id of ids) {
