@@ -1,25 +1,17 @@
 import { useEffect, useRef, useState } from "react";
-import type { Sabotage } from "../../shared/hurdle";
-import type { HurdleEvent, HurdleView as R } from "../../shared/types";
+import type { HurdleView as R } from "../../shared/types";
 import { HostSkip, type Ctx } from "../GameScreen";
-import { sound } from "../sound";
 import { jumpListeners, useCountdown } from "../useGame";
 import { TeamDot } from "./common";
 import "./hinderbana.css";
-import { HurdleEngine, type HeldCrate } from "./hurdleEngine";
+import { HurdleEngine } from "./hurdleEngine";
 
-const SABOTAGE: Record<Sabotage, { name: string; text: string }> = {
-  dimma: { name: "Dimma", text: "Du ser bara en bit fram" },
-  anka: { name: "Badanka", text: "Ett extra hinder är på väg" },
-  omvand: { name: "Omvänd styrning", text: "Du hoppar när du släpper" },
-};
 const WHY: Record<string, string> = {
   bok: "Du snubblade på bokhögen.",
   penna: "Du sprang rakt in i pennan.",
   klocka: "Du krockade med väckarklockan.",
   hal: "Du ramlade ner i hålet.",
   plan: "Du hoppade in i pappersplanet.",
-  anka: "Du snubblade på en badanka.",
 };
 
 export function HurdleView({ ctx, r }: { ctx: Ctx; r: R }) {
@@ -85,8 +77,6 @@ function Run({ ctx, r }: { ctx: Ctx; r: R }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const dist = useRef<HTMLElement>(null);
   const engine = useRef<HurdleEngine | null>(null);
-  const [bag, setBag] = useState<HeldCrate[]>([]);
-  const [note, setNote] = useState<{ color: string; title: string; text: string } | null>(null);
   const [fell, setFell] = useState<{ m: number; why: string | null } | null>(null);
   // Löparen avgörs när vyn öppnas. Den som redan åkt ut tittar på.
   const [running] = useState(() => !!team && r.runners[team] === me.id && !(team in r.out));
@@ -104,16 +94,13 @@ function Run({ ctx, r }: { ctx: Ctx; r: R }) {
       startAt,
       me: running && !late ? team : null,
       teams: view.teams.map((t) => ({ id: t.id, color: t.color })),
-      onBag: setBag,
-      onHit: (ev) => setNote({ color: ctx.teamColor(ev.from), title: `${SABOTAGE[ev.s].name} från ${ctx.teamName(ev.from)}`, text: SABOTAGE[ev.s].text }),
       onOut: (m, why) => {
         setFell({ m, why });
-        setNote(null);
         send({ type: "hurdleOut", metres: m });
       },
       onMetres: (m) => {
         if (dist.current) dist.current.textContent = String(m);
-        if (m % 5 === 0) sessionStorage.setItem(saved, String(m));
+        sessionStorage.setItem(saved, String(m));
       },
       onJump: (at, cut) => send({ type: "hurdleJump", at, cut }),
     });
@@ -131,23 +118,9 @@ function Run({ ctx, r }: { ctx: Ctx; r: R }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  useEffect(() => engine.current?.sync(r.events, r.out), [r.events, r.out]);
+  useEffect(() => engine.current?.sync(r.out), [r.out]);
 
-  useEffect(() => {
-    if (!note) return;
-    const t = setTimeout(() => setNote(null), 2400);
-    return () => clearTimeout(t);
-  }, [note]);
-
-  const throwAt = (target: string) => {
-    const held = engine.current?.use();
-    if (!held) return;
-    send({ type: "hurdleSend", crate: held.crate, target });
-    sound.send();
-    setNote({ color: ctx.teamColor(target), title: `${SABOTAGE[held.s].name} skickad`, text: `Till ${ctx.teamName(target)}` });
-  };
   const outNow = !!team && team in r.out;
-  const last: HurdleEvent | undefined = r.events.at(-1);
   const active = running && !fell && !outNow;
 
   return (
@@ -160,38 +133,9 @@ function Run({ ctx, r }: { ctx: Ctx; r: R }) {
           </p>
         )}
         {countdown > 0 && <p className="hurdle-count">{Math.ceil(countdown) > 3 ? "Redo?" : Math.ceil(countdown)}</p>}
-        {note && (
-          <p className="hurdle-note" role="status" style={{ background: note.color }}>
-            {note.title}
-            <small>{note.text}</small>
-          </p>
-        )}
       </div>
       {active ? (
-        <div className={`hurdle-tray ${bag.length ? "on" : ""}`}>
-          <p>
-            {bag.length
-              ? `${SABOTAGE[bag[0].s].name}${bag.length > 1 ? " (+1 till)" : ""}: vem ska få den?`
-              : "Tryck för att hoppa. Ta lådorna för sabotage."}
-          </p>
-          <div>
-            {view.teams
-              .filter((t) => t.id !== team)
-              .map((t) => (
-                <button
-                  key={t.id}
-                  className={t.id in r.out ? "out" : undefined}
-                  style={{ background: t.id in r.out ? undefined : t.color }}
-                  disabled={!bag.length || t.id in r.out}
-                  onPointerDown={() => throwAt(t.id)}
-                  onKeyDown={(e) => e.key === "Enter" && throwAt(t.id)}
-                >
-                  {t.name}
-                  <small>{t.id in r.out ? `ute, ${r.out[t.id]} m` : "springer"}</small>
-                </button>
-              ))}
-          </div>
-        </div>
+        <p className="hurdle-help">Tryck var som helst för att hoppa. Håll kvar för att hoppa högre.</p>
       ) : (
         <div className="hurdle-watch">
           {fell ? (
@@ -212,11 +156,6 @@ function Run({ ctx, r }: { ctx: Ctx; r: R }) {
               </li>
             ))}
           </ul>
-          {last && (
-            <p className="hint">
-              {ctx.teamName(last.from)} skickade {SABOTAGE[last.s].name.toLowerCase()} till {ctx.teamName(last.to)}.
-            </p>
-          )}
         </div>
       )}
     </section>

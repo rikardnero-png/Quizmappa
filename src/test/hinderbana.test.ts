@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { hurdlePlacement } from "../shared/categories/hinderbana";
 import { viewFor } from "../shared/game";
-import { addDuck, distanceAt, hitsCrate, makeCrates, makeTrack, metres, newRunner, speed, step, type Runner } from "../shared/hurdle";
+import { distanceAt, makeTrack, metres, newRunner, speed, step, type Runner } from "../shared/hurdle";
 import type { HurdleRound } from "../shared/types";
 import { Harness } from "./harness";
 
@@ -17,13 +17,10 @@ function running(): Harness {
   return h;
 }
 
-/** Letar efter en väg genom banan med korta och långa hopp. Ger längden och vilka lådor som gick att nå. */
-function solve(seed: number, easy: boolean, goal: number, ducks: boolean) {
+/** Letar efter en väg genom banan med korta och långa hopp. Ger längden. */
+function solve(seed: number, easy: boolean, goal: number) {
   const track = makeTrack(seed, easy);
-  const crates = makeCrates(seed, track, easy);
-  if (ducks) for (let x = 600; x < goal; x += speed(x, easy) * 4) addDuck(track, x, easy);
   const seen = new Set<number>();
-  const reached = new Set<number>();
   const stack: Runner[] = [newRunner()];
   let far = 0;
   while (stack.length) {
@@ -39,12 +36,11 @@ function solve(seed: number, easy: boolean, goal: number, ducks: boolean) {
       do {
         step(c, track, hold > 0 && i === 0, i < hold, easy);
         i++;
-        crates.forEach((b, j) => Math.abs(b.x - c.x) < 60 && hitsCrate(c, b) && reached.add(j));
       } while (!c.dead && (hold ? !c.ground : i < 6));
       if (!c.dead) stack.push(c);
     }
   }
-  return { far, missed: crates.filter((c, j) => c.x < goal - 500 && !reached.has(j)).length };
+  return far;
 }
 
 describe("Hinderbanans bana", () => {
@@ -53,16 +49,17 @@ describe("Hinderbanans bana", () => {
     expect(makeTrack(42, false)).not.toEqual(makeTrack(43, false));
   });
 
-  it("går att klara långt, även med badankor, och alla lådor går att nå", () => {
+  it("går att klara långt", () => {
     for (let seed = 1; seed <= 25; seed++) {
       for (const easy of [false, true]) {
         const goal = easy ? 10_000 : 15_000;
-        expect(solve(seed, easy, goal, true).far, `bana ${seed}`).toBeGreaterThanOrEqual(goal);
-        const plain = solve(seed, easy, goal, false);
-        expect(plain.far, `bana ${seed}`).toBeGreaterThanOrEqual(goal);
-        expect(plain.missed, `lådor på bana ${seed}`).toBe(0);
+        expect(solve(seed, easy, goal), `bana ${seed}`).toBeGreaterThanOrEqual(goal);
       }
     }
+  });
+
+  it("går snabbare hela tiden", () => {
+    for (const easy of [false, true]) for (let x = 0; x < 20_000; x += 500) expect(speed(x + 500, easy)).toBeGreaterThan(speed(x, easy));
   });
 
   it("räknar ut samma längd som löpningen ger", () => {
@@ -115,20 +112,6 @@ describe("Hinderbanan", () => {
     h.act("b1", { type: "hurdleOut", metres: 90 });
     h.wait(40);
     expect(round(h)).toMatchObject({ step: "ready", heat: 1, results: { t1: [0], t2: [90] } });
-  });
-
-  it("skickar sabotage bara från lådor man hunnit fram till, en gång per låda", () => {
-    const h = running();
-    const r = round(h);
-    const crates = makeCrates(r.seed, makeTrack(r.seed, false), false);
-    expect(() => h.act("b1", { type: "hurdleSend", crate: 3, target: "t1" })).toThrow();
-    h.wait(20);
-    expect(() => h.act("b1", { type: "hurdleSend", crate: 0, target: "t2" })).toThrow();
-    h.act("b1", { type: "hurdleSend", crate: 0, target: "t1" });
-    expect(round(h).events).toEqual([{ id: 0, s: crates[0].s, from: "t2", to: "t1" }]);
-    expect(() => h.act("b1", { type: "hurdleSend", crate: 0, target: "t1" })).toThrow();
-    h.act(round(h).lineup.t1[0], { type: "hurdleOut", metres: 70 });
-    expect(() => h.act("b1", { type: "hurdleSend", crate: 1, target: "t1" })).toThrow();
   });
 
   it("delar den högre placeringen vid lika och ger 0 till den som inte sprang", () => {

@@ -1,5 +1,5 @@
 import { captainOf, endRound, fail, ms, player, SECONDS, teamIds, teamMembers, type Ctx } from "../game";
-import { distanceAt, makeCrates, makeTrack, metres } from "../hurdle";
+import { distanceAt, metres } from "../hurdle";
 import type { GameState, HurdleRound, HurdleView } from "../types";
 import { teamSize } from "./flocken";
 
@@ -35,8 +35,6 @@ export function startHurdle(s: GameState): void {
     easy: !!s.settings.kids,
     startAt: 0,
     out: {},
-    usedCrates: {},
-    events: [],
     results,
   };
   s.deadline = null;
@@ -74,8 +72,6 @@ function startRun(s: GameState, r: HurdleRound, ctx: Ctx): void {
   r.seed = newSeed(ctx);
   r.startAt = ctx.now + ms(SECONDS.hurdleCountdown);
   r.out = {};
-  r.usedCrates = {};
-  r.events = [];
   s.deadline = r.startAt + ms(SECONDS.hurdleRun);
 }
 
@@ -90,21 +86,6 @@ export function hurdleOut(s: GameState, playerId: string, m: number, ctx: Ctx): 
   if (!Number.isFinite(m)) fail("Ogiltig längd.");
   r.out[teamId] = Math.min(Math.max(0, Math.floor(m)), metres(distanceAt(elapsed(r, ctx), r.easy)));
   if (Object.keys(r.lineup).every((id) => id in r.out)) endHeat(s, r);
-}
-
-/** Skickar sabotaget från en låda på banan till ett annat lag. Varje låda ger ett sabotage per lag. */
-export function hurdleSend(s: GameState, playerId: string, crate: number, target: string, ctx: Ctx): void {
-  const r = round(s);
-  if (r.step !== "run") fail("Löpningen är redan slut.");
-  const teamId = runnerTeam(s, r, playerId);
-  if (teamId in r.out) fail("Ni har redan åkt ut.");
-  if (target === teamId || !(target in r.lineup)) fail("Välj ett annat lag.");
-  if (target in r.out) fail("Det laget har redan åkt ut.");
-  const used = (r.usedCrates[teamId] ??= []);
-  const c = makeCrates(r.seed, makeTrack(r.seed, r.easy), r.easy)[crate];
-  if (!c || used.includes(crate) || c.x > distanceAt(elapsed(r, ctx), r.easy)) fail("Den lådan har ni inte.");
-  used.push(crate);
-  r.events.push({ id: r.events.length, s: c.s, from: teamId, to: target });
 }
 
 function endHeat(s: GameState, r: HurdleRound): void {
@@ -154,7 +135,6 @@ export function hurdleView(s: GameState, r: HurdleRound): HurdleView {
     easy: r.easy,
     startAt: r.startAt,
     out: r.out,
-    events: r.events,
     results: r.results,
     placement: r.step === "done" ? hurdlePlacement(r.results) : undefined,
   };
