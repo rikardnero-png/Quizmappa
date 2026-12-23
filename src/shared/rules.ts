@@ -233,5 +233,18 @@ export function categoryRules(category: CategoryId, { teams, soloTeam, unevenTea
         points: places([4, 2, 1, 0], teams, "Störst pott efter fem rundor"),
         note: "Talen i potten avgör bara placeringen. Tom pott ger 0 poäng.",
       };
+    case "film":
+      return {
+        how: [
+          "Fyra filmer. Varje film är en egen affisch som ritas i tre steg och blir tydligare för varje steg.",
+          "Svara när ni tror att ni vet. Ni har bara ett försök per film.",
+          "Bara ett lag kan svara på varje steg.",
+        ],
+        points: [
+          ["Rätt på första steget", "+3"],
+          ["Rätt på steg 2 eller 3", "2, 1"],
+          ["Fel svar", "0"],
+        ],
+      };
   }
 }

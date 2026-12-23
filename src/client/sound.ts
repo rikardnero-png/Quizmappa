@@ -62,6 +62,20 @@ export const sound = {
     tone(220, 0.2, 0.45, 0.2, "sawtooth");
     vibrate([200, 80, 200]);
   },
+  /** Rätt svar. */
+  right() {
+    if (muted) return;
+    tone(784, 0, 0.12);
+    tone(1175, 0.1, 0.28);
+    vibrate(60);
+  },
+  /** Fel svar. */
+  wrong() {
+    if (muted) return;
+    tone(247, 0, 0.18, 0.18, "triangle");
+    tone(185, 0.16, 0.35, 0.18, "triangle");
+    vibrate([120, 60, 120]);
+  },
   /** Er tur! */
   yourTurn() {
     if (muted) return;
@@ -126,7 +140,10 @@ export function turnKey(view: View): string | null {
     case "pingpong":
       return r.step === "answer" && r.turnTeamId === team ? `${base}-${r.said.length}` : null;
     case "tiokampen":
-      return r.step === "turn" && r.turn === team ? `${base}-${r.index}-${r.items.filter((i) => i.taken).length}` : null;
+      // Egna svar räknas inte: är laget ensamt kvar är det fortfarande samma tur, och då hörs rätt-ljudet i stället.
+      return r.step === "turn" && r.turn === team
+        ? `${base}-${r.index}-${r.items.filter((i) => i.taken && i.taken.teamId !== team).length}`
+        : null;
     case "skalan":
       return r.teamId === team && (r.step === "clue" || r.step === "guess") ? `${base}-${r.index}-${r.step}` : null;
     case "girig":

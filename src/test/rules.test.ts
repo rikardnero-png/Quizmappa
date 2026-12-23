@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { BID_FAIL, BID_SUCCESS } from "../shared/categories/budkrig";
 import { DUEL_POINTS } from "../shared/categories/duellen";
+import { FILM_POINTS } from "../shared/categories/film";
 import { GREED_PLACE_POINTS } from "../shared/categories/girig";
 import { BRAIN_FAST_SECONDS } from "../shared/categories/hjarnslappet";
 import { trustPoints } from "../shared/categories/litar";
@@ -70,6 +71,7 @@ describe("introt före varje kategori", () => {
     expect(points("girig")).toEqual(placement(GREED_PLACE_POINTS));
     expect(points("narmast")).toEqual([...placement(NEAR_PLACE_POINTS), "+1"]);
     expect(points("sport")).toEqual([ATHLETE_POINTS.join(", "), `+${SPORT_POINTS.player}`, `+${SPORT_POINTS.record}`]);
+    expect(points("film")).toEqual([`+${FILM_POINTS[0]}`, FILM_POINTS.slice(1).join(", "), "0"]);
     expect(points("budkrig")).toEqual([`+${BID_SUCCESS}`, `+${BID_FAIL} till alla andra lag`]);
     expect(categoryRules("skalan", { teams: 2, soloTeam: false }).points.slice(0, 3)).toEqual(
       SCALE_BANDS.map(([steps, p]) => [`Högst ${steps} steg från talet`, `+${p}`]),
