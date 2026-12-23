@@ -14,7 +14,8 @@ export type CategoryId =
   | "sport"
   | "budkrig"
   | "skalan"
-  | "girig";
+  | "girig"
+  | "film";
 
 export const CATEGORY_IDS: CategoryId[] = [
   "resan",
@@ -33,6 +34,7 @@ export const CATEGORY_IDS: CategoryId[] = [
   "budkrig",
   "skalan",
   "girig",
+  "film",
 ];
 
 export const CATEGORY_INFO: Record<CategoryId, { name: string; short: string }> = {
@@ -97,6 +99,10 @@ export const CATEGORY_INFO: Record<CategoryId, { name: string; short: string }> 
   girig: {
     name: "Girig",
     short: "Fem rundor med tre tal. Lagen pratar och bluffar, sedan låser alla i hemlighet. Bara den som är ensam om sitt tal får det i potten. Störst pott 4 poäng, tvåan 2, trean 1.",
+  },
+  film: {
+    name: "Gissa filmen",
+    short: "Fyra filmer som egna affischer. Bilden ritas i tre steg och blir tydligare: svara tidigt för 3, 2 eller 1 poäng.",
   },
 };
 
@@ -256,7 +262,21 @@ export interface ScalePair {
   right: string;
 }
 
+/** Gissa filmen: en egen affisch i tre steg, svårast först. */
+export interface Film {
+  id: string;
+  answer: string;
+  accept?: string[];
+  year: number;
+  /** Med i barnläget. */
+  kids?: boolean;
+  bg: string;
+  /** SVG-innehåll (300×400) som läggs ovanpå varandra. Egna ritningar, aldrig efter originalaffischen. */
+  layers: string[];
+}
+
 export interface Bank {
+  films: Film[];
   trips: Trip[];
   lists: TopList[];
   events: TimelineEvent[];
@@ -525,7 +545,21 @@ export type RoundState =
   | SportRound
   | BidRound
   | ScaleRound
-  | GreedRound;
+  | GreedRound
+  | FilmRound;
+
+export interface FilmRound {
+  kind: "film";
+  films: string[];
+  index: number;
+  step: "answer" | "result" | "done";
+  /** Hur många steg utöver det första som är ritade (0–2). */
+  level: number;
+  answers: Record<string, { text: string; points: number; ok: boolean }>;
+  /** Lag som vill se nästa steg direkt. */
+  nextVotes: string[];
+  points: Record<string, number>;
+}
 
 export interface GreedRound {
   kind: "girig";
@@ -707,6 +741,8 @@ export type Action =
   | { type: "setPlayerNames"; teamId: string; names: string[] }
   | { type: "flockAnswer"; option: number }
   | { type: "greedPick"; option: number }
+  | { type: "filmAnswer"; text: string }
+  | { type: "filmNext" }
   | { type: "tenAnswer"; item: number; option: number }
   | { type: "tenStop" }
   | { type: "scaleClueGiven" }
@@ -788,7 +824,25 @@ export type RoundView =
   | BidView
   | ScaleView
   | GreedView
+  | FilmView
   | TenView;
+
+export type FilmView = {
+  kind: "film";
+  step: FilmRound["step"];
+  index: number;
+  total: number;
+  bg: string;
+  /** Bara stegen som hittills ritats. */
+  layers: string[];
+  currentPoints: number;
+  /** Lag som svarat, och på vilken poängnivå. */
+  taken: Record<string, number>;
+  nextVotes: string[];
+  myAnswer?: { text: string; points: number };
+  points: Record<string, number>;
+  result?: { title: string; year: number; answers: FilmRound["answers"] };
+};
 
 export type GreedView = {
   kind: "girig";

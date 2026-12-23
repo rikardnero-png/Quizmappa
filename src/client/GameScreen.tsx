@@ -20,6 +20,7 @@ import { SportView } from "./rounds/Sport";
 import { BidView } from "./rounds/Budkrig";
 import { ScaleView } from "./rounds/Skalan";
 import { GreedView } from "./rounds/Girig";
+import { FilmView } from "./rounds/Film";
 import { Boosters } from "./Boosters";
 import { IntroView } from "./Intro";
 import { TenView } from "./rounds/Tiokampen";
@@ -159,6 +160,8 @@ function Phase({ ctx }: { ctx: Ctx }) {
           return <ScaleView ctx={ctx} r={r} />;
         case "girig":
           return <GreedView ctx={ctx} r={r} />;
+        case "film":
+          return <FilmView ctx={ctx} r={r} />;
       }
       return null;
     }

@@ -11,6 +11,7 @@ import { bidCount, bidDeadline, bidPick, bidRaise, bidView, startBid } from "./c
 import { scaleClueGiven, scaleCounter, scaleDeadline, scaleGuess, scaleView, startScale } from "./categories/skalan";
 import { sportAnswer, sportDeadline, sportNext, sportView, startSport } from "./categories/sport";
 import { greedDeadline, greedPick, greedView, startGreed } from "./categories/girig";
+import { filmAnswer, filmDeadline, filmNext, filmView, startFilm } from "./categories/film";
 import { pingAnswer, pingDeadline, pingJudge, pingView, startPing } from "./categories/pingpong";
 import {
   type BrainRound,
@@ -83,6 +84,8 @@ export const SECONDS = {
   /** Girig: 30 sekunders prat och bluff före varje låsning. */
   greedTalk: 30,
   greedLock: 45,
+  /** Gissa filmen: 20 sekunder per steg som ritas. */
+  filmStep: 20,
 };
 
 const TEAM_PRESETS = [
@@ -368,6 +371,10 @@ function handle(s: GameState, playerId: string, a: Action, ctx: Ctx): void {
       return bidCount(s, playerId, a.delta, ctx);
     case "useBooster":
       return useBooster(s, playerId, a.booster, a.target);
+    case "filmAnswer":
+      return filmAnswer(s, playerId, a.text, ctx);
+    case "filmNext":
+      return filmNext(s, playerId, ctx);
     case "sportNext":
       return sportNext(s, playerId, ctx);
     case "sportAnswer":
@@ -500,6 +507,7 @@ function startRound(s: GameState, category: CategoryId, ctx: Ctx): void {
   if (category === "budkrig") return startBid(s, ctx);
   if (category === "skalan") return startScale(s, ctx);
   if (category === "girig") return startGreed(s, ctx);
+  if (category === "film") return startFilm(s, ctx);
   if (category === "resan") {
     const trip = pick(ctx.bank.trips, s, ctx);
     s.round = { kind: "resan", tripId: trip.id, clueIndex: 0, step: "clues", answers: {} };
@@ -1056,6 +1064,7 @@ export function isSkippable(s: GameState): boolean {
     case "sport":
     case "budkrig":
     case "skalan":
+    case "film":
       return r.step === "result" || r.step === "done";
     case "girig":
       return r.step === "talk" || r.step === "result" || r.step === "done";
@@ -1116,6 +1125,8 @@ function onDeadline(s: GameState, ctx: Ctx): void {
           return scaleDeadline(s, r, ctx);
         case "girig":
           return greedDeadline(s, r, ctx);
+        case "film":
+          return filmDeadline(s, r, ctx);
       }
       return;
     }
@@ -1219,6 +1230,8 @@ function roundView(
       return scaleView(s, r, playerId, bank);
     case "girig":
       return greedView(s, r, myTeam);
+    case "film":
+      return filmView(r, myTeam, bank);
   }
   if (r.kind === "resan") {
     const trip = byId(bank.trips, r.tripId);
