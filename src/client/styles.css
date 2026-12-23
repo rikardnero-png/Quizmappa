@@ -537,3 +537,14 @@ button.vote.on.down { border-color: #e5484d; background: rgba(229,72,77,.25); }
 .greed-result strong { font-size: 1.4rem; }
 .greed-result li.ok span { color: #7be3ad; font-weight: 700; }
 .greed-result li.bad span { color: #ff9ca0; font-weight: 700; }
+
+/* Gissa filmen */
+.film-progress { text-align: center; margin: 0.2rem 0 0.6rem; }
+.film-progress strong { color: var(--accent2); }
+.film-poster { display: block; margin: 0 auto 0.8rem; width: auto; max-width: 100%; height: min(46dvh, 440px); aspect-ratio: 3 / 4; border-radius: var(--radius); color: #fff; }
+/* Mindre bild när svaret visas, så att lagens svar får plats ovanför knappen. */
+.film-poster.small { height: min(28dvh, 260px); }
+.film-layer { animation: film-draw 0.6s ease-out; }
+.film-next { margin-top: 0.6rem; }
+@keyframes film-draw { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .film-layer { animation: none; } }
