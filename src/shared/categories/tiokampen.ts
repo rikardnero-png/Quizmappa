@@ -3,7 +3,7 @@ import type { Bank, GameState, TenRound, TenView } from "../types";
 
 export const TEN_QUESTIONS = 3;
 
-/** Placeringspoäng efter säkrade svar, som i Ping-pong. Ett lag som kan ämnet drar då inte iväg i ställningen. */
+/** Placeringspoäng efter varje fråga, högst 12 på en omgång. Ett lag som kan ämnet drar då inte iväg i ställningen. */
 export const TEN_PLACE_POINTS = [4, 2, 1, 0];
 
 function round(s: GameState): TenRound {
@@ -27,6 +27,7 @@ function beginQuestion(s: GameState, r: TenRound, ctx: Ctx): void {
   r.order = [...ids.slice(shift), ...ids.slice(0, shift)];
   r.taken = {};
   r.last = undefined;
+  r.gained = undefined;
   r.status = {};
   r.pots = {};
   for (const id of ids) {
@@ -54,7 +55,7 @@ function nextTurn(s: GameState, r: TenRound, ctx: Ctx): void {
   finishQuestion(s, r);
 }
 
-/** Flest säkrade svar i omgången ger 4, tvåan 2 och trean 1. Lika många delar den högre placeringen. Inga säkrade ger 0. */
+/** Flest säkrade svar på frågan ger 4, tvåan 2 och trean 1. Lika många delar den högre placeringen. Inga säkrade ger 0. */
 export function tenPlacement(secured: Record<string, number>): Record<string, number> {
   const out: Record<string, number> = {};
   for (const [id, n] of Object.entries(secured)) {
@@ -64,9 +65,11 @@ export function tenPlacement(secured: Record<string, number>): Record<string, nu
   return out;
 }
 
-/** Lag som stannat eller fortfarande är med när frågan tar slut säkrar sin pott. */
+/** Lag som stannat eller fortfarande är med när frågan tar slut säkrar sin pott. Potterna ger placeringspoäng. */
 function finishQuestion(s: GameState, r: TenRound): void {
-  for (const [id, st] of Object.entries(r.status)) if (st !== "out") r.points[id] = (r.points[id] ?? 0) + (r.pots[id] ?? 0);
+  // Lag som svarat fel har redan tom pott.
+  r.gained = tenPlacement(r.pots);
+  for (const [id, n] of Object.entries(r.gained)) r.points[id] = (r.points[id] ?? 0) + n;
   r.turn = null;
   r.step = "result";
   s.deadline = null;
@@ -119,7 +122,7 @@ export function tenDeadline(s: GameState, r: TenRound, ctx: Ctx): void {
       s.deadline = null;
       return;
     case "done":
-      return endRound(s, "tiokampen", tenPlacement(r.points), ctx);
+      return endRound(s, "tiokampen", { ...r.points }, ctx);
   }
 }
 
@@ -144,6 +147,6 @@ export function tenView(r: TenRound, bank: Bank): TenView {
     status: r.status,
     pots: r.pots,
     points: r.points,
-    placement: r.step === "done" ? tenPlacement(r.points) : undefined,
+    gained: r.gained,
   };
 }

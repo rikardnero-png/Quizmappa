@@ -57,8 +57,7 @@ export function TenView({ ctx, r }: { ctx: Ctx; r: R }) {
     <div className="near-wins">
       {view.teams.map((t) => (
         <span key={t.id} style={{ background: t.color }}>
-          {t.name}: {r.points[t.id] ?? 0}
-          {r.placement && ` → +${r.placement[t.id] ?? 0} p`}
+          {t.name}: {r.points[t.id] ?? 0} p
         </span>
       ))}
     </div>
@@ -68,8 +67,7 @@ export function TenView({ ctx, r }: { ctx: Ctx; r: R }) {
     return (
       <section>
         <h2 className="title">Tiokampen</h2>
-        <p className="answer-reveal">Tiokampen är slut! Så många svar säkrade ni:</p>
-        <p className="hint">Flest säkrade svar får 4 poäng, tvåan 2 och trean 1. Lika många delar den högre placeringen, inga säkrade ger 0.</p>
+        <p className="answer-reveal">Tiokampen är slut! Så många poäng fick ni:</p>
         {pointsRow}
         <HostSkip ctx={ctx} />
       </section>
@@ -206,7 +204,7 @@ export function TenView({ ctx, r }: { ctx: Ctx; r: R }) {
           <li key={id} className={`${r.turn === id ? "active" : ""} ${r.status[id]}`} style={{ borderColor: ctx.teamColor(id) }}>
             <TeamDot color={ctx.teamColor(id)} /> {ctx.teamName(id)}
             <span>
-              pott <strong>{r.pots[id] ?? 0}</strong> · {STATUS[r.status[id] ?? "in"]}
+              pott <strong>{r.pots[id] ?? 0}</strong> · {r.gained ? <strong className={r.gained[id] ? "ok" : undefined}>+{r.gained[id] ?? 0} p</strong> : STATUS[r.status[id] ?? "in"]}
             </span>
           </li>
         ))}
@@ -214,7 +212,7 @@ export function TenView({ ctx, r }: { ctx: Ctx; r: R }) {
 
       {reveal && (
         <>
-          <p className="hint">Säkrade svar hittills:</p>
+          <p className="hint">Poäng hittills:</p>
           {pointsRow}
           <HostSkip ctx={ctx} label={r.index + 1 < r.total ? "Nästa fråga" : "Fortsätt"} />
         </>
