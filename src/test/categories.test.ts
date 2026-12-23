@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { tenPlacement } from "../shared/categories/tiokampen";
 import { bank } from "../shared/bank";
 import { SECONDS, viewFor } from "../shared/game";
 import { flockPoints } from "../shared/categories/flocken";
@@ -568,8 +569,15 @@ describe("Tiokampen", () => {
     h.wait(60);
     h.next();
     expect(r().step).toBe("done");
+    expect((viewFor(h.s, "a1", bank, h.now).round as any).placement).toEqual({ [first]: 4, [second]: 0 });
     h.next();
-    expect(score(h, first)).toBe(2);
+    expect(score(h, first)).toBe(4);
+    expect(score(h, second)).toBe(0);
+  });
+
+  it("ett lag som drar iväg får ändå bara placeringspoäng", () => {
+    expect(tenPlacement({ a: 22, b: 3, c: 2, d: 1 })).toEqual({ a: 4, b: 2, c: 1, d: 0 });
+    expect(tenPlacement({ a: 5, b: 5, c: 2, d: 0 })).toEqual({ a: 4, b: 4, c: 1, d: 0 });
   });
 
   it("frågebanken har tio påståenden med giltiga svar", () => {

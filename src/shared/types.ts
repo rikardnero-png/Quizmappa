@@ -93,7 +93,7 @@ export const CATEGORY_INFO: Record<CategoryId, { name: string; short: string }> 
   },
   tiokampen: {
     name: "Tiokampen",
-    short: "En fråga, tio alternativ. Lagen turas om att svara. Rätt ger +1 i potten: stanna och säkra, eller chansa vidare. Fel och potten är borta.",
+    short: "En fråga, tio alternativ. Lagen turas om att svara. Rätt fyller potten: stanna och säkra, eller chansa vidare. Fel tömmer den. Flest säkrade svar 4 poäng, tvåan 2, trean 1.",
   },
   sport: {
     name: "Sport",
@@ -569,7 +569,7 @@ export interface TenRound {
   last?: number;
   status: Record<string, "in" | "stopped" | "out">;
   pots: Record<string, number>;
-  /** Säkrade poäng i hela omgången. */
+  /** Säkrade svar i hela omgången. Avgör placeringen. */
   points: Record<string, number>;
 }
 
@@ -1135,6 +1135,8 @@ export type TenView = {
   status: Record<string, "in" | "stopped" | "out">;
   pots: Record<string, number>;
   points: Record<string, number>;
+  /** Placeringspoäng när alla tre frågor är spelade. */
+  placement?: Record<string, number>;
 };
 
 export type MusicView = {
