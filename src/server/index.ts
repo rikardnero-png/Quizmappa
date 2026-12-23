@@ -1,8 +1,10 @@
 import { DurableObject } from "cloudflare:workers";
 import { routePartykitRequest, Server, type Connection } from "partyserver";
 import { bankFor } from "../shared/bank";
+import { finishTagHeat, liveTag, tagMap, tagTeamOf } from "../shared/categories/datten";
 import { isRunning } from "../shared/categories/hinderbana";
 import { applyAction, createGame, GameError, tick, viewFor, type Ctx } from "../shared/game";
+import { DT, newWorld, pack, stepWorld, type Input, type World } from "../shared/tag";
 import type { Action, GameState, ServerMessage, View } from "../shared/types";
 
 interface Env {
@@ -55,6 +57,21 @@ function tally(votes: Record<string, number>): Record<string, { up: number; down
 /** Hur länge spelrummet återanvänder sin kopia av historiken. */
 const HISTORY_REFRESH_MS = 60 * 1000;
 
+/** Rummet i Datten räknas och skickas så här ofta. */
+const TAG_TICK_MS = 50;
+
+/** En pågående runda i Datten. Finns bara i minnet: skulle servern starta om börjar rundan om. */
+interface LiveTag {
+  startAt: number;
+  teams: string[];
+  world: World;
+  timer: ReturnType<typeof setInterval>;
+  last: number;
+  /** Senaste riktningen från varje löpare, och vilket av mobilens steg rummet har hunnit till. */
+  inputs: (Input | undefined)[];
+  ack: number[];
+}
+
 const STORAGE_KEY = "game";
 /** Spel som inte rörts på ett dygn rensas bort. */
 const IDLE_CLEANUP_MS = 24 * 60 * 60 * 1000;
@@ -64,6 +81,7 @@ export class Game extends Server<Env> {
   state: GameState | null = null;
   private recent: Record<string, number> = {};
   private recentAt = 0;
+  private live: LiveTag | null = null;
   private voteTotals: View["voteTotals"] = undefined;
 
   async onStart() {
@@ -113,6 +131,7 @@ export class Game extends Server<Env> {
   }
 
   private broadcastState() {
+    this.syncTag();
     if (!this.state) return;
     const now = Date.now();
     for (const conn of this.getConnections()) {
@@ -167,6 +186,7 @@ export class Game extends Server<Env> {
     } catch {
       return this.send(conn, { type: "error", message: "Felaktigt meddelande." });
     }
+    if (action.type === "tagInput") return this.tagInput(conn, action.n, action.x, action.y);
     if (action.type === "hurdleJump") return this.relayJump(conn, action.at, action.cut);
     const ctx = this.ctxNow();
 
@@ -194,6 +214,61 @@ export class Game extends Server<Env> {
     await this.syncVotes(action, conn.id);
     await this.save();
     this.broadcastState();
+  }
+
+  /** Startar rummet i Datten när en runda börjar, och stänger det när den är slut eller avbruten. */
+  private syncTag() {
+    const r = liveTag(this.state);
+    if (this.live?.startAt === r?.startAt) return;
+    if (this.live) clearInterval(this.live.timer);
+    this.live = null;
+    if (!r) return;
+    const teams = Object.keys(r.lineup);
+    this.live = {
+      startAt: r.startAt,
+      teams,
+      world: newWorld(tagMap(r), teams.length, r.seed),
+      timer: setInterval(() => void this.tickTag(), TAG_TICK_MS),
+      last: Date.now(),
+      inputs: [],
+      ack: teams.map(() => -1),
+    };
+  }
+
+  private async tickTag() {
+    const live = this.live;
+    const r = liveTag(this.state);
+    if (!live || r?.startAt !== live.startAt) return this.syncTag();
+    const { world, teams } = live;
+    // Den som tappat nätet styrs av datorn tills hen är tillbaka.
+    teams.forEach((id, i) => {
+      world.p[i].bot = !this.state!.players.find((p) => p.id === r.lineup[id][r.heat])?.connected;
+    });
+    const now = Date.now();
+    // Har servern stått still en stund hoppar rummet inte ikapp allt på en gång.
+    const steps = Math.min(15, Math.floor((now - live.last) / 1000 / DT));
+    live.last = steps === 15 ? now : live.last + steps * DT * 1000;
+    for (let i = 0; i < steps; i++) {
+      stepWorld(world, live.inputs);
+      live.ack = live.ack.map((n) => (n < 0 ? n : n + 1));
+    }
+    const message = JSON.stringify({ type: "tag", snap: pack(world, live.ack) } satisfies ServerMessage);
+    world.ev = [];
+    for (const conn of this.getConnections()) conn.send(message);
+    if (world.phase !== "over") return;
+    finishTagHeat(this.state!, world.order.map((i) => teams[i]));
+    this.syncTag();
+    await this.save();
+    this.broadcastState();
+  }
+
+  private tagInput(conn: Connection, n: number, x: number, y: number) {
+    const r = liveTag(this.state);
+    const teamId = r && tagTeamOf(r, conn.id);
+    if (!this.live || !teamId || ![n, x, y].every(Number.isFinite)) return;
+    const i = this.live.teams.indexOf(teamId);
+    this.live.inputs[i] = { x, y };
+    this.live.ack[i] = n;
   }
 
   /** Hinderbanans hopp skickas direkt till de andra mobilerna, utan att spelet sparas. */

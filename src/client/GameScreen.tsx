@@ -24,6 +24,7 @@ import { GreedView } from "./rounds/Girig";
 import { HurdleView } from "./rounds/Hinderbana";
 import { FilmView } from "./rounds/Film";
 import { PushView } from "./rounds/Knuffrummen";
+import { TagView } from "./rounds/Datten";
 import { Boosters } from "./Boosters";
 import { IntroView } from "./Intro";
 import { TenView } from "./rounds/Tiokampen";
@@ -173,6 +174,8 @@ function Phase({ ctx }: { ctx: Ctx }) {
           return <FilmView ctx={ctx} r={r} />;
         case "knuffrummen":
           return <PushView ctx={ctx} r={r} />;
+        case "datten":
+          return <TagView ctx={ctx} r={r} />;
       }
       return null;
     }

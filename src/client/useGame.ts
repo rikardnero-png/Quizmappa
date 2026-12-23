@@ -27,6 +27,10 @@ export function newCode(): string {
 export type JumpMessage = Extract<ServerMessage, { type: "hurdleJump" }>;
 export const jumpListeners = new Set<(m: JumpMessage) => void>();
 
+/** Rummet i Datten, 20 gånger i sekunden. Går förbi React för att inte rita om allt. */
+export type TagSnapshot = Extract<ServerMessage, { type: "tag" }>["snap"];
+export const tagListeners = new Set<(s: TagSnapshot) => void>();
+
 export type Status = "connecting" | "open" | "notFound";
 
 export interface GameConnection {
@@ -67,6 +71,8 @@ export function useGame(code: string, name: string, create: boolean, onCodeTaken
         setClockOffset(msg.view.serverNow - Date.now());
       } else if (msg.type === "hurdleJump") {
         jumpListeners.forEach((l) => l(msg));
+      } else if (msg.type === "tag") {
+        tagListeners.forEach((l) => l(msg.snap));
       } else if (msg.type === "notFound") {
         if (!create || joined.current) {
           setStatus("notFound");

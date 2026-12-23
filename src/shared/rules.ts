@@ -252,6 +252,23 @@ export function categoryRules(category: CategoryId, { teams, soloTeam, unevenTea
           ["Fel svar", "0"],
         ],
       };
+    case "datten":
+      return {
+        how: [
+          "En från varje lag springer i samma rum. Dra med tummen var som helst på skärmen för att styra.",
+          "Den som har datten är lite snabbare än de andra. Spring ikapp någon på samma nivå för att ge bort den.",
+          "Den som har datten när tiden är slut åker ut. Lådor, studsmattor och portaler hjälper er undan.",
+          `Sist kvar vinner rundan. ${teams === 2 ? "Bäst av tre rundor" : "Ni spelar två rundor"}, och är ni flera i laget byter ni löpare.`,
+        ],
+        points:
+          teams === 2
+            ? [
+                ["Vinner två rundor", "+4"],
+                ["Tvåa", "+2"],
+              ]
+            : places([4, 2, 1, 0], teams, "Vinner en runda"),
+        note: teams === 2 ? undefined : "Poängen från båda rundorna räknas ihop.",
+      };
     case "knuffrummen":
       return {
         how: [

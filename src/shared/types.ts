@@ -1,3 +1,5 @@
+import type { Snapshot } from "./tag";
+
 export type CategoryId =
   | "resan"
   | "topp10"
@@ -17,7 +19,8 @@ export type CategoryId =
   | "girig"
   | "hinderbana"
   | "film"
-  | "knuffrummen";
+  | "knuffrummen"
+  | "datten";
 
 export const CATEGORY_IDS: CategoryId[] = [
   "resan",
@@ -39,6 +42,7 @@ export const CATEGORY_IDS: CategoryId[] = [
   "hinderbana",
   "film",
   "knuffrummen",
+  "datten",
 ];
 
 export const CATEGORY_INFO: Record<CategoryId, { name: string; short: string }> = {
@@ -115,6 +119,10 @@ export const CATEGORY_INFO: Record<CategoryId, { name: string; short: string }> 
   knuffrummen: {
     name: "Knuffrummen",
     short: "Knuffa resväskor till rätt plattor så att dörren öppnas. Tre rum, från lätt till svårt, och alla lag löser samma rum samtidigt. Först ut får 4 poäng, tvåan 2 och trean 1.",
+  },
+  datten: {
+    name: "Datten",
+    short: "Kull i ett rum fullt av möbler, ramper och lådor. En från varje lag springer. Den som har datten är snabbast, men den som har den när tiden är slut åker ut.",
   },
 };
 
@@ -583,7 +591,23 @@ export type RoundState =
   | GreedRound
   | HurdleRound
   | FilmRound
-  | PushRound;
+  | PushRound
+  | TagRound;
+
+export interface TagRound {
+  kind: "datten";
+  /** "ready": telefonen lämnas till löparen. "run": alla springer i samma rum. */
+  step: "ready" | "run" | "done";
+  heat: number;
+  /** Vem som springer varje runda, per lag. */
+  lineup: Record<string, string[]>;
+  ready: string[];
+  firstMap: number;
+  seed: number;
+  startAt: number;
+  /** Lagen i varje spelad runda, med vinnaren först. */
+  placings: string[][];
+}
 
 export interface PushRound {
   kind: "knuffrummen";
@@ -812,6 +836,9 @@ export type Action =
   | { type: "hurdleOut"; metres: number }
   /** Ett hopp, så att de andra ser figuren hoppa. Skickas vidare direkt och sparas inte. */
   | { type: "hurdleJump"; at: number; cut: number | null }
+  | { type: "tagReady" }
+  /** Löparens riktning från steg n. Går direkt till rummet på servern och sparas inte. */
+  | { type: "tagInput"; n: number; x: number; y: number }
   | { type: "filmAnswer"; text: string }
   | { type: "filmNext" }
   | { type: "pushMoves"; room: number; moves: string }
@@ -910,7 +937,28 @@ export type RoundView =
   | HurdleView
   | FilmView
   | PushView
+  | TagView
   | TenView;
+
+export type TagView = {
+  kind: "datten";
+  step: TagRound["step"];
+  heat: number;
+  /** Högsta antalet rundor. Med två lag kan det ta slut tidigare. */
+  heats: number;
+  /** Lagen i samma ordning som figurerna i rummet. */
+  order: string[];
+  runners: Record<string, string>;
+  /** Lag som delar en telefon: vilken spelare i laget (0-baserat) som springer. */
+  shared: Record<string, number>;
+  ready: string[];
+  map: number;
+  startAt: number;
+  placings: string[][];
+  /** Två lag: vunna rundor. Fler lag: poäng hittills. */
+  totals: Record<string, number>;
+  points?: Record<string, number>;
+};
 
 export type PushView = {
   kind: "knuffrummen";
@@ -1289,4 +1337,6 @@ export type ServerMessage =
   | { type: "state"; view: View }
   | { type: "error"; message: string }
   | { type: "hurdleJump"; teamId: string; at: number; cut: number | null }
+  /** Rummet i Datten, 20 gånger i sekunden. */
+  | { type: "tag"; snap: Snapshot }
   | { type: "notFound" };

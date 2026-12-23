@@ -85,6 +85,33 @@ export const sound = {
     tone(150, 0, 0.35, 0.18, "sawtooth");
     vibrate(150);
   },
+  /** Datten: jag får datten, någon annan får den, och när tiden är slut för den som har den. */
+  tagged(me: boolean) {
+    if (muted) return;
+    tone(me ? 196 : 523, 0, 0.12, 0.15, "square");
+    tone(me ? 131 : 784, 0.1, 0.2, 0.15, "square");
+    if (me) vibrate(140);
+  },
+  boom() {
+    if (muted) return;
+    tone(110, 0, 0.6, 0.25, "sawtooth");
+    tone(65, 0.05, 0.8, 0.25, "square");
+    vibrate([80, 40, 160]);
+  },
+  slip() {
+    if (!muted) tone(700, 0, 0.25, 0.08, "sine");
+  },
+  /** Datten: någon tar en låda, och något händer i hela rummet. */
+  tagBox() {
+    if (muted) return;
+    tone(880, 0, 0.08, 0.12, "triangle");
+    tone(1320, 0.07, 0.14, 0.12, "triangle");
+  },
+  roomEvent() {
+    if (muted) return;
+    tone(620, 0, 0.08, 0.1, "square");
+    tone(310, 0.07, 0.12, 0.1, "square");
+  },
   /** Knuffrummen: en väska knuffas, eventuellt in på en platta. */
   push(placed: boolean) {
     if (muted) return;
@@ -168,6 +195,7 @@ export function turnKey(view: View): string | null {
     case "girig":
       return r.step === "lock" && !r.locked[team] && view.teams.find((t) => t.id === team)?.captainId === me.id ? `${base}-${r.index}` : null;
     case "hinderbana":
+    case "datten":
       return r.step === "ready" && r.runners[team] === me.id && !r.ready.includes(team) ? `${base}-${r.heat}` : null;
     case "duellen":
       return r.step === "ready" && r.duelists[team] === me.id && !r.ready.includes(team) ? `${base}-${r.duel}` : null;

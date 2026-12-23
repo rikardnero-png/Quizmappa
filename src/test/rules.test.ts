@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { BID_FAIL, BID_SUCCESS } from "../shared/categories/budkrig";
+import { TAG_DUEL_POINTS, TAG_PLACE_POINTS } from "../shared/categories/datten";
 import { DUEL_POINTS } from "../shared/categories/duellen";
 import { FILM_POINTS } from "../shared/categories/film";
 import { GREED_PLACE_POINTS } from "../shared/categories/girig";
@@ -75,6 +76,8 @@ describe("introt före varje kategori", () => {
     expect(points("tiokampen")).toEqual(placement(TEN_PLACE_POINTS));
     expect(points("hinderbana")).toEqual(placement(HURDLE_PLACE_POINTS));
     expect(points("knuffrummen")).toEqual(placement(PUSH_PLACE_POINTS));
+    expect(points("datten")).toEqual(placement(TAG_PLACE_POINTS));
+    expect(points("datten", 2)).toEqual(placement(TAG_DUEL_POINTS));
     expect(points("narmast")).toEqual([...placement(NEAR_PLACE_POINTS), "+1"]);
     expect(points("sport")).toEqual([ATHLETE_POINTS.join(", "), `+${SPORT_POINTS.player}`, `+${SPORT_POINTS.record}`]);
     expect(points("film")).toEqual([`+${FILM_POINTS[0]}`, FILM_POINTS.slice(1).join(", "), "0"]);
