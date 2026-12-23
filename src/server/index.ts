@@ -57,6 +57,9 @@ function tally(votes: Record<string, number>): Record<string, { up: number; down
 /** Hur länge spelrummet återanvänder sin kopia av historiken. */
 const HISTORY_REFRESH_MS = 60 * 1000;
 
+/** Så länge kan en löpares mobil vara tyst innan datorn tar över. Mobilen hör annars av sig fem gånger i sekunden. */
+const TAG_SILENT_MS = 1000;
+
 /** Rummet i Datten räknas och skickas så här ofta. */
 const TAG_TICK_MS = 50;
 
@@ -70,6 +73,8 @@ interface LiveTag {
   /** Senaste riktningen från varje löpare, och vilket av mobilens steg rummet har hunnit till. */
   inputs: (Input | undefined)[];
   ack: number[];
+  /** När servern senast hörde av varje löpare. */
+  heard: number[];
 }
 
 const STORAGE_KEY = "game";
@@ -232,6 +237,7 @@ export class Game extends Server<Env> {
       last: Date.now(),
       inputs: [],
       ack: teams.map(() => -1),
+      heard: teams.map(() => Date.now()),
     };
   }
 
@@ -240,11 +246,12 @@ export class Game extends Server<Env> {
     const r = liveTag(this.state);
     if (!live || r?.startAt !== live.startAt) return this.syncTag();
     const { world, teams } = live;
-    // Den som tappat nätet styrs av datorn tills hen är tillbaka.
-    teams.forEach((id, i) => {
-      world.p[i].bot = !this.state!.players.find((p) => p.id === r.lineup[id][r.heat])?.connected;
-    });
     const now = Date.now();
+    // Den som tappat nätet styrs av datorn tills hen är tillbaka, i stället för att springa vidare åt samma håll.
+    teams.forEach((id, i) => {
+      const connected = this.state!.players.find((p) => p.id === r.lineup[id][r.heat])?.connected;
+      world.p[i].bot = !connected || (world.phase !== "ready" && now - live.heard[i] > TAG_SILENT_MS);
+    });
     // Har servern stått still en stund hoppar rummet inte ikapp allt på en gång.
     const steps = Math.min(15, Math.floor((now - live.last) / 1000 / DT));
     live.last = steps === 15 ? now : live.last + steps * DT * 1000;
@@ -269,6 +276,7 @@ export class Game extends Server<Env> {
     const i = this.live.teams.indexOf(teamId);
     this.live.inputs[i] = { x, y };
     this.live.ack[i] = n;
+    this.live.heard[i] = Date.now();
   }
 
   /** Hinderbanans hopp skickas direkt till de andra mobilerna, utan att spelet sparas. */

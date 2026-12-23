@@ -102,8 +102,8 @@ export const SECONDS = {
   pushCount: 3,
   pushPlay: 240,
   pushLast: 30,
-  /** Datten: servern avslutar rundan själv (högst ungefär 80 s). Det här är bara ett skydd. */
-  tagRun: 150,
+  /** Datten: servern avslutar rundan själv (högst ungefär 3 min 15 s). Det här är bara ett skydd. */
+  tagRun: 260,
 };
 
 const TEAM_PRESETS = [
