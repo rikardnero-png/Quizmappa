@@ -3,6 +3,9 @@ import type { Bank, GameState, TenRound, TenView } from "../types";
 
 export const TEN_QUESTIONS = 3;
 
+/** Placeringspoäng efter säkrade svar, som i Ping-pong. Ett lag som kan ämnet drar då inte iväg i ställningen. */
+export const TEN_PLACE_POINTS = [4, 2, 1, 0];
+
 function round(s: GameState): TenRound {
   if (s.phase !== "round" || s.round?.kind !== "tiokampen") fail("Det är ingen Tiokampen just nu.");
   return s.round;
@@ -49,6 +52,16 @@ function nextTurn(s: GameState, r: TenRound, ctx: Ctx): void {
     }
   }
   finishQuestion(s, r);
+}
+
+/** Flest säkrade svar i omgången ger 4, tvåan 2 och trean 1. Lika många delar den högre placeringen. Inga säkrade ger 0. */
+export function tenPlacement(secured: Record<string, number>): Record<string, number> {
+  const out: Record<string, number> = {};
+  for (const [id, n] of Object.entries(secured)) {
+    const better = Object.values(secured).filter((x) => x > n).length;
+    out[id] = n > 0 ? (TEN_PLACE_POINTS[better] ?? 0) : 0;
+  }
+  return out;
 }
 
 /** Lag som stannat eller fortfarande är med när frågan tar slut säkrar sin pott. */
@@ -106,7 +119,7 @@ export function tenDeadline(s: GameState, r: TenRound, ctx: Ctx): void {
       s.deadline = null;
       return;
     case "done":
-      return endRound(s, "tiokampen", { ...r.points }, ctx);
+      return endRound(s, "tiokampen", tenPlacement(r.points), ctx);
   }
 }
 
@@ -131,5 +144,6 @@ export function tenView(r: TenRound, bank: Bank): TenView {
     status: r.status,
     pots: r.pots,
     points: r.points,
+    placement: r.step === "done" ? tenPlacement(r.points) : undefined,
   };
 }

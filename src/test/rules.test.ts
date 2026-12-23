@@ -12,6 +12,7 @@ import { PING_PLACE_POINTS } from "../shared/categories/pingpong";
 import { PERCENT_FIRST_BONUS, PERCENT_POINTS } from "../shared/categories/procenten";
 import { SCALE_BANDS, SCALE_COUNTER } from "../shared/categories/skalan";
 import { ATHLETE_POINTS, SPORT_POINTS } from "../shared/categories/sport";
+import { TEN_PLACE_POINTS } from "../shared/categories/tiokampen";
 import { RESAN_POINTS, viewFor } from "../shared/game";
 import { categoryRules } from "../shared/rules";
 import { CATEGORY_IDS, type CategoryId } from "../shared/types";
@@ -71,6 +72,7 @@ describe("introt före varje kategori", () => {
     expect(points("pingpong")).toEqual(placement(PING_PLACE_POINTS));
     expect(points("pingpong", 2)).toEqual(placement(PING_PLACE_POINTS.slice(0, 2)));
     expect(points("girig")).toEqual(placement(GREED_PLACE_POINTS));
+    expect(points("tiokampen")).toEqual(placement(TEN_PLACE_POINTS));
     expect(points("hinderbana")).toEqual(placement(HURDLE_PLACE_POINTS));
     expect(points("knuffrummen")).toEqual(placement(PUSH_PLACE_POINTS));
     expect(points("narmast")).toEqual([...placement(NEAR_PLACE_POINTS), "+1"]);

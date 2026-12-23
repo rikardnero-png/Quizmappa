@@ -173,15 +173,11 @@ export function categoryRules(category: CategoryId, { teams, soloTeam, unevenTea
       return {
         how: [
           "Tre frågor med tio alternativ var. Lagen turas om att välja ett och svara.",
-          "När det är er tur kan ni i stället stanna och säkra potten.",
-          "Svarar ni fel är ni ute till nästa fråga.",
+          "Varje rätt svar hamnar i er pott. När det är er tur kan ni i stället stanna och säkra den.",
+          "Svarar ni fel töms potten och ni är ute till nästa fråga.",
         ],
-        points: [
-          ["Rätt svar", "+1 i potten"],
-          ["Stanna", "Potten säkras"],
-          ["Fel svar", "Potten töms"],
-        ],
-        note: "Det ni säkrat på tidigare frågor kan ni inte förlora.",
+        points: places([4, 2, 1, 0], teams, "Flest säkrade svar efter tre frågor"),
+        note: "Det ni säkrat på tidigare frågor kan ni inte förlora. Inga säkrade svar ger 0 poäng.",
       };
     case "sport":
       return {
