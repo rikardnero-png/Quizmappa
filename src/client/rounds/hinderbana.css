@@ -1,0 +1,31 @@
+/* Hinderbanan. Under löpningen är hela skärmen en hoppknapp, så sidan får inte scrolla eller markera text. */
+.hurdle-running, .hurdle-running body { touch-action: none; overscroll-behavior: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.hurdle-running .game * { touch-action: none; }
+
+.hurdle-view { position: relative; margin: 0 -1rem; }
+.hurdle-view canvas { display: block; width: 100%; height: clamp(215px, calc(100dvh - 370px), 400px); }
+.hurdle-view p { position: absolute; margin: 0; pointer-events: none; }
+.hurdle-dist { top: 0.5rem; right: 1rem; font-family: var(--font-display); font-weight: 800; font-size: 1.3rem; line-height: 1; }
+.hurdle-dist strong { font-size: 2.6rem; font-variant-numeric: tabular-nums; }
+.hurdle-count { inset: 18% 0 auto; text-align: center; font-family: Bungee, sans-serif; font-size: 4.5rem; line-height: 1; color: var(--pink); text-shadow: 3px 5px 0 #397f94; }
+.hurdle-view .hurdle-note { top: 3.6rem; left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100% - 2rem); padding: 0.5rem 1.1rem; border-radius: 16px; color: #14122a; text-align: center; font-family: var(--font-display); font-weight: 800; font-size: 1.15rem; line-height: 1.15; }
+.hurdle-note small { display: block; font-family: "Nunito Variable", sans-serif; font-size: 0.88rem; }
+
+.hurdle-tray { display: grid; gap: 0.5rem; }
+.hurdle-tray p { margin: 0; text-align: center; font-weight: 800; min-height: 1.5rem; }
+.hurdle-tray div { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0.6rem; }
+.hurdle-tray button { min-height: 4.6rem; padding: 0.4rem 0.3rem; border: 0; border-radius: 18px; background: var(--surface2); color: #14122a; font-family: var(--font-display); font-weight: 800; font-size: 1.05rem; line-height: 1.15; overflow-wrap: anywhere; box-shadow: 0 5px 0 rgba(0, 0, 0, 0.45); }
+/* Utan sabotage i handen är även knapparna en del av hoppytan. */
+.hurdle-tray button:disabled { pointer-events: none; opacity: 0.4; box-shadow: none; }
+.hurdle-tray button.out { color: var(--ink); opacity: 0.7; }
+.hurdle-tray small { display: block; font-size: 0.82rem; font-family: "Nunito Variable", sans-serif; }
+
+.hurdle-watch { display: grid; gap: 0.6rem; }
+.hurdle-watch p { margin: 0; text-align: center; }
+.hurdle-watch .answer-reveal small { display: block; font-size: 0.95rem; }
+.hurdle-lineup { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+.hurdle-lineup li { display: flex; align-items: center; gap: 0.7rem; padding: 0.6rem 1rem; border-radius: 16px; background: var(--surface); }
+.hurdle-lineup span:not(.dot) { flex: 1; min-width: 0; text-align: left; }
+.hurdle-lineup small { display: block; color: var(--ink-soft); }
+.hurdle-lineup em { font-style: normal; font-weight: 700; color: var(--ink-soft); }
+.hurdle-lineup b { font-family: var(--font-display); font-size: 1.2rem; }

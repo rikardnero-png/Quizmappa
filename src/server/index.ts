@@ -1,6 +1,7 @@
 import { DurableObject } from "cloudflare:workers";
 import { routePartykitRequest, Server, type Connection } from "partyserver";
 import { bankFor } from "../shared/bank";
+import { isRunning } from "../shared/categories/hinderbana";
 import { applyAction, createGame, GameError, tick, viewFor, type Ctx } from "../shared/game";
 import type { Action, GameState, ServerMessage, View } from "../shared/types";
 
@@ -166,6 +167,7 @@ export class Game extends Server<Env> {
     } catch {
       return this.send(conn, { type: "error", message: "Felaktigt meddelande." });
     }
+    if (action.type === "hurdleJump") return this.relayJump(conn, action.at, action.cut);
     const ctx = this.ctxNow();
 
     if (action.type === "join") {
@@ -192,6 +194,13 @@ export class Game extends Server<Env> {
     await this.syncVotes(action, conn.id);
     await this.save();
     this.broadcastState();
+  }
+
+  /** Hinderbanans hopp skickas direkt till de andra mobilerna, utan att spelet sparas. */
+  private relayJump(conn: Connection, at: number, cut: number | null) {
+    const teamId = this.state && isRunning(this.state, conn.id);
+    if (!teamId || !Number.isInteger(at) || (cut !== null && !Number.isInteger(cut))) return;
+    for (const c of this.getConnections()) if (c.id !== conn.id) this.send(c, { type: "hurdleJump", teamId, at, cut });
   }
 
   async onClose(conn: Connection) {
