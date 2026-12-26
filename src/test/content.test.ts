@@ -100,7 +100,7 @@ describe("frågebanken för de nya kategorierna", () => {
 describe("barnfrågorna", () => {
   it("har unika id:n, giltiga svar och räcker till en omgång i varje kategori", () => {
     const k = kidsBank;
-    const ids = [...k.trivia, ...k.brain, ...k.events, ...k.finals, ...k.tiebreaks, ...k.topics, ...k.bids, ...k.ten, ...k.puzzles].map((x) => x.id);
+    const ids = [...k.trivia, ...k.brain, ...k.events, ...k.finals, ...k.tiebreaks, ...k.topics, ...k.ten, ...k.puzzles].map((x) => x.id);
     expect(new Set(ids).size).toBe(ids.length);
     for (const q of [...k.trivia, ...k.brain, ...k.finals]) expect(q.options[q.correct], q.id).toBeDefined();
     for (const t of k.ten) expect(t.items, t.id).toHaveLength(10);

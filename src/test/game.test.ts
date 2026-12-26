@@ -403,14 +403,14 @@ describe("barnläge", () => {
     h.runUntil("finished");
     expect(h.s.used.length).toBeGreaterThan(0);
     const kidsIds = new Set(
-      [...kidsBank.trivia, ...kidsBank.brain, ...kidsBank.events, ...kidsBank.finals, ...kidsBank.tiebreaks, ...kidsBank.topics, ...kidsBank.bids, ...kidsBank.ten, ...kidsBank.puzzles, ...kidsBank.places, ...kidsBank.flock, ...kidsBank.scales, ...kidsBank.films, ...kidsBank.rooms].map((x) => x.id),
+      [...kidsBank.trivia, ...kidsBank.brain, ...kidsBank.events, ...kidsBank.finals, ...kidsBank.tiebreaks, ...kidsBank.topics, ...kidsBank.ten, ...kidsBank.puzzles, ...kidsBank.places, ...kidsBank.flock, ...kidsBank.scales, ...kidsBank.films, ...kidsBank.rooms].map((x) => x.id),
     );
     for (const id of h.s.used) expect(kidsIds.has(id), id).toBe(true);
     for (const c of KIDS_BLOCKED) expect(h.s.categoryUses[c] ?? 0).toBe(0);
   });
 
   it("varje barnkategori går att spela igenom", () => {
-    for (const c of ["tidslinjen", "procenten", "hjarnslappet", "duellen", "pingpong", "narmast", "tiokampen", "budkrig"] as const) {
+    for (const c of ["tidslinjen", "procenten", "hjarnslappet", "duellen", "pingpong", "narmast", "tiokampen"] as const) {
       const h = new Harness();
       h.act("a1", { type: "join", name: "Anna", create: true });
       h.act("b1", { type: "join", name: "Bertil" });
