@@ -7,7 +7,6 @@ import { flockAnswer, flockDeadline, flockView, startFlock, teamSize } from "./c
 import { startTen, tenAnswer, tenDeadline, tenStop, tenView } from "./categories/tiokampen";
 import { musicBuzz, musicDeadline, musicJudge, musicView, parseCustomLyrics, startMusic } from "./categories/musik";
 import { nearDeadline, nearFlagPins, nearPin, nearView, startNear } from "./categories/narmast";
-import { bidCount, bidDeadline, bidPick, bidRaise, bidView, startBid } from "./categories/budkrig";
 import { scaleClueGiven, scaleCounter, scaleDeadline, scaleGuess, scaleView, startScale } from "./categories/skalan";
 import { sportAnswer, sportDeadline, sportNext, sportView, startSport } from "./categories/sport";
 import { greedDeadline, greedPick, greedView, startGreed } from "./categories/girig";
@@ -20,6 +19,7 @@ import {
   type BrainRound,
   CATEGORY_IDS,
   CATEGORY_INFO,
+  OPTIONAL_CATEGORIES,
   type Action,
   type BoosterType,
   type Bank,
@@ -81,10 +81,6 @@ export const SECONDS = {
   sportLineup: 45,
   /** Gissa idrottaren: 30 sekunder per ledtråd, som Resan. */
   sportClue: 30,
-  bidTurn: 45,
-  bidPick: 45,
-  /** Leveransen i Budkrig är 30 sekunder, enligt reglerna. */
-  bidDeliver: 30,
   /** Skalan: ledtråden sägs högt och laget diskuterar. */
   scaleClue: 45,
   // Skalan: 1 minut för de som svarar (Rikards beslut, undantag från 45 s-taket).
@@ -228,8 +224,13 @@ function chooserTeamId(s: GameState): string | null {
   return s.teams[s.chooserIndex % s.teams.length].id;
 }
 
+/** Har värden stängt av minispelet i lobbyn? */
+function isOff(s: GameState, c: CategoryId): boolean {
+  return s.settings.off?.includes(c) ?? false;
+}
+
 function availableCategories(s: GameState): CategoryId[] {
-  return CATEGORY_IDS.filter((c) => (s.categoryUses[c] ?? 0) < MAX_USES_PER_CATEGORY && !blockedReason(s, c));
+  return CATEGORY_IDS.filter((c) => !isOff(s, c) && (s.categoryUses[c] ?? 0) < MAX_USES_PER_CATEGORY && !blockedReason(s, c));
 }
 
 /** Kategorier som inte går att spela med just det här sällskapet. */
@@ -251,6 +252,21 @@ export function blockedReason(s: GameState, c: CategoryId): string | null {
     return "Skalan kräver minst två spelare i varje lag: en ger ledtråden och resten gissar.";
   }
   return null;
+}
+
+/**
+ * Ett sparat spel kan ha en kategori som har tagits bort ur appen sedan dess.
+ * Pågick den får laget välja en ny, och den försvinner ur sammanställningen.
+ */
+export function dropRemovedCategories(s: GameState, now: number): GameState {
+  const known = (c: string) => (CATEGORY_IDS as string[]).includes(c);
+  const current = s.round?.kind ?? s.introCategory;
+  if (current && !known(current)) {
+    s.introCategory = null;
+    beginChoose(s, now);
+  }
+  if (s.log) s.log = s.log.filter((l) => l.category === "final" || known(l.category));
+  return s;
 }
 
 // ---------- Åtgärder från spelarna ----------
@@ -279,6 +295,14 @@ function handle(s: GameState, playerId: string, a: Action, ctx: Ctx): void {
       if (!isHost) fail("Bara värden kan ändra det.");
       if (s.phase !== "lobby") fail("Spelet har redan startat.");
       s.settings.kids = !!a.kids;
+      return;
+    }
+    case "setCategoryOn": {
+      if (!isHost) fail("Bara värden kan ändra det.");
+      if (s.phase !== "lobby") fail("Spelet har redan startat.");
+      if (!OPTIONAL_CATEGORIES.includes(a.category)) fail("Den kategorin går inte att stänga av.");
+      const off = (s.settings.off ?? []).filter((c) => c !== a.category);
+      s.settings.off = a.on ? off : [...off, a.category];
       return;
     }
     case "voteCategory": {
@@ -391,12 +415,6 @@ function handle(s: GameState, playerId: string, a: Action, ctx: Ctx): void {
       return scaleGuess(s, playerId, a.value, ctx);
     case "scaleCounter":
       return scaleCounter(s, playerId, a.dir, ctx);
-    case "bidPick":
-      return bidPick(s, playerId, a, ctx);
-    case "bidRaise":
-      return bidRaise(s, playerId, a.bid, ctx);
-    case "bidCount":
-      return bidCount(s, playerId, a.delta, ctx);
     case "useBooster":
       return useBooster(s, playerId, a.booster, a.target);
     case "tagReady":
@@ -501,7 +519,7 @@ function start(s: GameState, isHost: boolean, ctx: Ctx): void {
   s.fastest = null;
   s.votes = {};
   s.chooserIndex = Math.floor(ctx.rand() * s.teams.length);
-  beginChoose(s, ctx);
+  beginChoose(s, ctx.now);
 }
 
 /** Lagen som är med när spelet startar: tomma lag tas bort och spelare utan lag får ett. */
@@ -542,10 +560,10 @@ function playMini(s: GameState, isHost: boolean, category: CategoryId, ctx: Ctx)
   beginIntro(s, category);
 }
 
-function beginChoose(s: GameState, ctx: Ctx): void {
+function beginChoose(s: GameState, now: number): void {
   s.phase = "choose";
   s.round = null;
-  s.deadline = ctx.now + ms(SECONDS.choose);
+  s.deadline = now + ms(SECONDS.choose);
 }
 
 function chooseCategory(s: GameState, playerId: string, category: CategoryId, ctx: Ctx): void {
@@ -577,7 +595,6 @@ function startRound(s: GameState, category: CategoryId, ctx: Ctx): void {
   if (category === "flocken") return startFlock(s, ctx);
   if (category === "tiokampen") return startTen(s, ctx);
   if (category === "sport") return startSport(s, ctx);
-  if (category === "budkrig") return startBid(s, ctx);
   if (category === "skalan") return startScale(s, ctx);
   if (category === "girig") return startGreed(s, ctx);
   if (category === "hinderbana") return startHurdle(s);
@@ -1157,7 +1174,6 @@ export function isSkippable(s: GameState): boolean {
       return r.step === "result" || r.step === "done";
     case "tiokampen":
     case "sport":
-    case "budkrig":
     case "skalan":
     case "film":
       return r.step === "result" || r.step === "done";
@@ -1217,8 +1233,6 @@ function onDeadline(s: GameState, ctx: Ctx): void {
           return tenDeadline(s, r, ctx);
         case "sport":
           return sportDeadline(s, r, ctx);
-        case "budkrig":
-          return bidDeadline(s, r, ctx);
         case "skalan":
           return scaleDeadline(s, r, ctx);
         case "girig":
@@ -1239,7 +1253,7 @@ function onDeadline(s: GameState, ctx: Ctx): void {
       if (s.roundNo >= s.settings.rounds) return startFinal(s, ctx);
       s.roundNo++;
       s.chooserIndex++;
-      return beginChoose(s, ctx);
+      return beginChoose(s, ctx.now);
     case "final": {
       const f = s.final!;
       if (f.step === "bet") return finalQuestion(s, ctx);
@@ -1287,7 +1301,8 @@ export function viewFor(s: GameState, playerId: string | null, bank: Bank, now: 
     roundNo: s.roundNo,
     mini: !!s.mini,
     chooserTeamId: s.phase === "lobby" ? null : chooserTeamId(s),
-    categories: CATEGORY_IDS.map((id) => ({
+    // Avstängda kategorier gäller bara det vanliga quizet. Som minispel går alla att spela.
+    categories: CATEGORY_IDS.filter((id) => s.phase === "lobby" || s.mini || !isOff(s, id)).map((id) => ({
       id,
       ...CATEGORY_INFO[id],
       usesLeft: s.mini ? MAX_USES_PER_CATEGORY : MAX_USES_PER_CATEGORY - (s.categoryUses[id] ?? 0),
@@ -1334,8 +1349,6 @@ function roundView(
       return tenView(r, bank);
     case "sport":
       return sportView(s, r, myTeam, bank);
-    case "budkrig":
-      return bidView(r, myTeam, bank);
     case "skalan":
       return scaleView(s, r, playerId, bank);
     case "girig":

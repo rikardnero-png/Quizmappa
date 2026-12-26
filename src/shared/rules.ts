@@ -193,19 +193,6 @@ export function categoryRules(category: CategoryId, { teams, soloTeam, unevenTea
           ["Närmast världsrekordet", "+2"],
         ],
       };
-    case "budkrig":
-      return {
-        how: [
-          "Välj vem i laget som ska svara. Sedan visas ämnet.",
-          "Alla lag bjuder i hemlighet: hur många svar klarar ni?",
-          "Högsta budet ska säga så många svar högt på 30 sekunder. Ett annat lag räknar.",
-          "Ni spelar tre ämnen.",
-        ],
-        points: [
-          ["Laget klarar sitt bud", "+3"],
-          ["Laget missar sitt bud", teams > 2 ? "+2 till alla andra lag" : "+2 till det andra laget"],
-        ],
-      };
     case "skalan":
       return {
         how: [

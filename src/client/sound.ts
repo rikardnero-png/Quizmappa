@@ -199,8 +199,6 @@ export function turnKey(view: View): string | null {
       return r.step === "ready" && r.runners[team] === me.id && !r.ready.includes(team) ? `${base}-${r.heat}` : null;
     case "duellen":
       return r.step === "ready" && r.duelists[team] === me.id && !r.ready.includes(team) ? `${base}-${r.duel}` : null;
-    case "budkrig":
-      return r.step === "deliver" && r.high?.teamId === team ? `${base}-${r.index}` : null;
     default:
       return null;
   }

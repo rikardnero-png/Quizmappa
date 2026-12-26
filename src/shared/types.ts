@@ -14,7 +14,6 @@ export type CategoryId =
   | "flocken"
   | "tiokampen"
   | "sport"
-  | "budkrig"
   | "skalan"
   | "girig"
   | "hinderbana"
@@ -36,7 +35,6 @@ export const CATEGORY_IDS: CategoryId[] = [
   "flocken",
   "tiokampen",
   "sport",
-  "budkrig",
   "skalan",
   "girig",
   "hinderbana",
@@ -44,6 +42,9 @@ export const CATEGORY_IDS: CategoryId[] = [
   "knuffrummen",
   "datten",
 ];
+
+/** Minispelen som värden kan stänga av i lobbyn. */
+export const OPTIONAL_CATEGORIES: CategoryId[] = ["hinderbana", "knuffrummen", "datten"];
 
 export const CATEGORY_INFO: Record<CategoryId, { name: string; short: string }> = {
   resan: {
@@ -97,10 +98,8 @@ export const CATEGORY_INFO: Record<CategoryId, { name: string; short: string }> 
   sport: {
     name: "Sport",
     short: "Gissa idrottaren på tre ledtrådar (3, 2 eller 1 poäng), startelvor där två spelare saknas och världsrekord där närmast vinner.",
-  },  budkrig: {
-    name: "Budkrig",
-    short: "Alla lag bjuder samtidigt i hemlighet: hur många svar i ämnet klarar ni? Högsta budet har 30 sekunder att leverera högt. Klarat +3, annars får de andra lagen +2.",
-  },  skalan: {
+  },
+  skalan: {
     name: "Skalan",
     short: "En i laget ser ett hemligt tal 1–100 på en skala, t.ex. kallt–varmt, och ger en ledtråd. Laget gissar var på skalan, och motståndarna säger högre eller lägre. Kräver minst två i varje lag.",
   },
@@ -271,11 +270,6 @@ export interface SportRecord {
   holder: string;
 }
 
-export interface BidTopic {
-  id: string;
-  topic: string;
-}
-
 export interface ScalePair {
   id: string;
   left: string;
@@ -318,7 +312,6 @@ export interface Bank {
   music: { lines: MusicLine[]; about: MusicClue[] };
   flock: FlockQuestion[];
   ten: TenQuestion[];
-  bids: BidTopic[];
   scales: ScalePair[];
   sport: { athletes: SportAthlete[]; lineups: SportLineup[]; records: SportRecord[] };
 }
@@ -588,7 +581,6 @@ export type RoundState =
   | FlockRound
   | TenRound
   | SportRound
-  | BidRound
   | ScaleRound
   | GreedRound
   | HurdleRound
@@ -679,34 +671,6 @@ export interface ScaleRound {
   points: Record<string, number>;
 }
 
-export interface BidRound {
-  kind: "budkrig";
-  topics: string[];
-  index: number;
-  /** "pick": varje lag väljer vem som ska svara (ämnet är dolt). "bid": alla lag bjuder samtidigt i hemlighet. "deliver": högsta budet säger svaren högt. */
-  step: "pick" | "bid" | "deliver" | "result" | "done";
-  /** Lag som valt vem som svarar. */
-  picked?: string[];
-  /** Lag som delar telefon: vilken spelare (1-baserat) som svarar. */
-  answererNum?: Record<string, number>;
-  order: string[];
-  /** Dolda bud. */
-  bids: Record<string, { bid: number; at: number }>;
-  /** Lika högsta bud: de lagen bjuder igen (höjer eller står kvar) tills ett lag ensamt har högst. */
-  tied?: string[];
-  tieBid?: number;
-  /** När varje lag lämnade sitt första bud (avgör om ingen vill höja). */
-  firstAt?: Record<string, number>;
-  high: { teamId: string; bid: number } | null;
-  /** Vem i varje lag som ska svara (bjuder gör någon annan i laget). */
-  answerer: Record<string, string | null>;
-  /** Laget som räknar godkända svar. */
-  judge: string | null;
-  count: number;
-  success: boolean | null;
-  points: Record<string, number>;
-}
-
 export type SportQuestionType = "athlete" | "lineup" | "record";
 
 export interface SportAnswer {
@@ -755,12 +719,19 @@ export interface Boosters {
   pending: { teamId: string; type: BoosterType; target?: string }[];
 }
 
+export interface Settings {
+  rounds: number;
+  kids?: boolean;
+  /** Minispel som värden har stängt av. */
+  off?: CategoryId[];
+}
+
 export interface GameState {
   code: string;
   hostId: string | null;
   players: Player[];
   teams: Team[];
-  settings: { rounds: number; kids?: boolean };
+  settings: Settings;
   phase: Phase;
   roundNo: number;
   chooserIndex: number;
@@ -803,6 +774,8 @@ export type Action =
   /** En spelare utan lag lämnar spelet (t.ex. för att ta över en annan plats). */
   | { type: "leaveGame" }
   | { type: "setKids"; kids: boolean }
+  /** Värden väljer om ett minispel (OPTIONAL_CATEGORIES) ska vara med. */
+  | { type: "setCategoryOn"; category: CategoryId; on: boolean }
   /** Tumme upp (1), ner (−1) eller ta bort (0) för en spelad kategori. */
   | { type: "voteCategory"; category: CategoryId; vote: 1 | -1 | 0 }
   | { type: "setTeam"; teamId: string }
@@ -854,9 +827,6 @@ export type Action =
   | { type: "scaleClueGiven" }
   | { type: "scaleGuess"; value: number }
   | { type: "scaleCounter"; dir: "higher" | "lower" }
-  | { type: "bidPick"; playerId?: string; num?: number }
-  | { type: "bidRaise"; bid: number }
-  | { type: "bidCount"; delta: 1 | -1 }
   | { type: "useBooster"; booster: BoosterType; target?: string }
   | { type: "sportNext" }
   | { type: "sportAnswer"; text?: string; names?: string[]; value?: number }
@@ -938,7 +908,6 @@ export type RoundView =
   | MusicView
   | FlockView
   | SportView
-  | BidView
   | ScaleView
   | GreedView
   | HurdleView
@@ -1047,29 +1016,6 @@ export type ScaleView = {
   guess: number | null;
   counter: Record<string, "higher" | "lower">;
   gained?: Record<string, number>;
-  points: Record<string, number>;
-};
-
-export type BidView = {
-  kind: "budkrig";
-  step: BidRound["step"];
-  index: number;
-  total: number;
-  topic: string;
-  order: string[];
-  /** Vilka lag som bjudit. Buden syns först när budgivningen är klar. */
-  bidded: string[];
-  bids?: Record<string, number>;
-  tied?: string[];
-  tieBid?: number;
-  myBid?: number;
-  high: BidRound["high"];
-  answerer: Record<string, string | null>;
-  answererNum: Record<string, number>;
-  picked: string[];
-  judge: string | null;
-  count: number;
-  success: boolean | null;
   points: Record<string, number>;
 };
 
@@ -1301,7 +1247,7 @@ export interface View {
   hostId: string | null;
   players: { id: string; name: string; teamId: string | null; connected: boolean }[];
   teams: (Team & { captainId: string | null })[];
-  settings: { rounds: number; kids?: boolean };
+  settings: Settings;
   /** Bara för värden: hur många egna textrader som är sparade till Musik. */
   customLyrics?: number;
   roundNo: number;

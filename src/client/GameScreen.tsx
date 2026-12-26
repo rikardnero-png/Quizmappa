@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import QRCode from "qrcode";
 import type { Action, View } from "../shared/types";
-import { CATEGORY_INFO } from "../shared/types";
+import { CATEGORY_INFO, OPTIONAL_CATEGORIES } from "../shared/types";
 import { adoptPlayerId, useCountdown, useGame } from "./useGame";
 import { clearSession } from "./session";
 import { useMuted, useTimerSounds, useTurnSound } from "./sound";
@@ -18,7 +18,6 @@ import { NearView } from "./rounds/Narmast";
 import { MusicView } from "./rounds/Musik";
 import { FlockView } from "./rounds/Flocken";
 import { SportView } from "./rounds/Sport";
-import { BidView } from "./rounds/Budkrig";
 import { ScaleView } from "./rounds/Skalan";
 import { GreedView } from "./rounds/Girig";
 import { HurdleView } from "./rounds/Hinderbana";
@@ -31,7 +30,7 @@ import { TenView } from "./rounds/Tiokampen";
 import { ScoreBox } from "./effects";
 import { CategoryGrid } from "./CategoryGrid";
 import { MiniPicker, MiniResult } from "./Mini";
-import { Icon } from "./icons";
+import { CategoryIcon, Icon } from "./icons";
 
 export interface Props {
   code: string;
@@ -164,8 +163,6 @@ function Phase({ ctx }: { ctx: Ctx }) {
           return <TenView ctx={ctx} r={r} />;
         case "sport":
           return <SportView ctx={ctx} r={r} />;
-        case "budkrig":
-          return <BidView ctx={ctx} r={r} />;
         case "skalan":
           return <ScaleView ctx={ctx} r={r} />;
         case "girig":
@@ -253,6 +250,7 @@ function Lobby({ ctx, onLeave }: { ctx: Ctx; onLeave: () => void }) {
     QRCode.toDataURL(link, { margin: 1, width: 240 }).then(setQr);
   }, [link]);
 
+  const off = view.settings.off ?? [];
   const filledTeams = view.teams.filter((t) => view.players.some((p) => p.teamId === t.id)).length;
 
   if (picking && me.isHost && filledTeams >= 2) return <MiniPicker ctx={ctx} onBack={() => setPicking(false)} />;
@@ -398,6 +396,16 @@ function Lobby({ ctx, onLeave }: { ctx: Ctx; onLeave: () => void }) {
               <small>Lättare frågor. Resan, Topp 10, Musik och Sport är avstängda.</small>
             </span>
           </label>
+          <div className="mini-toggles">
+            <span className="eyebrow">Minispel som är med i quizet</span>
+            {OPTIONAL_CATEGORIES.map((c) => (
+              <label key={c} className="kids-toggle">
+                <input type="checkbox" checked={!off.includes(c)} onChange={(e) => send({ type: "setCategoryOn", category: c, on: e.target.checked })} />
+                <strong>{CATEGORY_INFO[c].name}</strong>
+                <CategoryIcon id={c} size={32} />
+              </label>
+            ))}
+          </div>
           <CustomLyrics count={view.customLyrics ?? 0} onSave={(text) => send({ type: "setCustomLyrics", text })} />
           <button className="primary big" disabled={filledTeams < 2} onClick={() => send({ type: "start" })}>
             Starta spelet
@@ -411,6 +419,7 @@ function Lobby({ ctx, onLeave }: { ctx: Ctx; onLeave: () => void }) {
       ) : (
         <>
           {view.settings.kids && <p className="kids-on">Barnläge: lättare frågor</p>}
+          {off.length > 0 && <p className="kids-on">Utan {off.map((c) => CATEGORY_INFO[c].name).join(", ")}</p>}
           <p className="waiting">Väntar på att värden startar spelet…</p>
         </>
       )}

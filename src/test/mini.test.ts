@@ -73,6 +73,22 @@ describe("minispel", () => {
     expect(blockedReason(h.s, "girig")).toBeNull();
   });
 
+  it("en kategori som är avstängd i quizet går ändå att spela som minispel", () => {
+    const h = lobby();
+    h.act("p1", { type: "setCategoryOn", category: "datten", on: false });
+    const shown = () => viewFor(h.s, "p1", bankFor(h.s), h.now).categories.map((c) => c.id);
+    expect(shown()).toEqual(CATEGORY_IDS);
+    h.act("p1", { type: "playMini", category: "datten" });
+    h.next();
+    expect(h.s.round?.kind).toBe("datten");
+    h.runUntil("standings");
+    expect(shown()).toEqual(CATEGORY_IDS);
+    h.next();
+    expect(h.s.settings.off).toEqual(["datten"]);
+    h.act("p1", { type: "start" });
+    expect(shown()).not.toContain("datten");
+  });
+
   it("inga boosters, och en vanlig omgång efteråt börjar från början", () => {
     const h = lobby();
     h.act("p1", { type: "playMini", category: "resan" });
