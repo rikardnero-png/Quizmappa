@@ -106,6 +106,23 @@ describe("Hinderbanan", () => {
     expect(round(h).out.t2).toBeLessThanOrEqual(metres(distanceAt(6, false)));
   });
 
+  it("avslutar löpningen direkt när en är ensam kvar", () => {
+    const h = running();
+    const a = round(h).lineup.t1[0];
+    h.wait(20);
+    h.act("b1", { type: "hurdleOut", metres: 90 });
+    h.act(a, { type: "hurdleOut", metres: 90, last: true });
+    expect(round(h)).toMatchObject({ step: "ready", heat: 1, results: { t1: [91], t2: [90] } });
+  });
+
+  it("väntar bara kort på en mobil som är borta när alla andra åkt ut", () => {
+    const h = running();
+    h.wait(20);
+    h.act("b1", { type: "hurdleOut", metres: 90 });
+    h.wait(2);
+    expect(round(h)).toMatchObject({ step: "ready", heat: 1, results: { t1: [0], t2: [90] } });
+  });
+
   it("avslutar löpningen när tiden är slut, även om någon tappat nätet", () => {
     const h = running();
     h.wait(30);

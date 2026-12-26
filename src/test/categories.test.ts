@@ -386,6 +386,12 @@ describe("Närmast vinner", () => {
     expect(after.flagResult.hits).toEqual({ t1: 3, t2: 1 });
     h.next();
     expect(r().step).toBe("done");
+    // Slutskärmen: summan av placeringspoängen, flaggorna och poängen för omgången.
+    const end = viewFor(h.s, "b1", bank, h.now).round as any;
+    expect(end.wins).toEqual({ t1: 3 * 2 + 2 * 1, t2: 3 * 1 + 2 * 2 });
+    expect(end.flagHits).toEqual({ t1: 3, t2: 1 });
+    expect(end.roundPoints).toEqual({ t1: 6 + 3, t2: 3 + 1 });
+    expect(end.roundWinners).toEqual(["t1"]);
     h.next();
     // Slutplacering: lag 1 vann 3 frågor (6 p), lag 2 två (3 p), plus flaggnålarna.
     expect(score(h, "t1")).toBe(6 + 3);
@@ -553,9 +559,10 @@ describe("Tiokampen", () => {
     expect(alone.deadline).toBe(h.now + SECONDS.tenTurn * 1000);
     h.act(h.captain(first), { type: "tenStop" });
     expect(r().step).toBe("result");
-    expect(r().points[first]).toBe(2);
-    expect(r().points[second]).toBe(0);
+    expect((viewFor(h.s, "a1", bank, h.now).round as any).gained).toEqual({ [first]: 4, [second]: 0 });
+    expect(r().points).toEqual({ [first]: 4, [second]: 0 });
     h.next();
+    expect(r().gained).toBeUndefined();
     // Fråga 2 börjar med det andra laget.
     expect(r().last).toBeUndefined();
     expect(r().index).toBe(1);
@@ -569,10 +576,30 @@ describe("Tiokampen", () => {
     h.wait(60);
     h.next();
     expect(r().step).toBe("done");
-    expect((viewFor(h.s, "a1", bank, h.now).round as any).placement).toEqual({ [first]: 4, [second]: 0 });
     h.next();
     expect(score(h, first)).toBe(4);
     expect(score(h, second)).toBe(0);
+  });
+
+  it("poängen delas ut efter varje fråga: tre vinster ger 12–6", () => {
+    const h = Harness.started();
+    h.choose("tiokampen");
+    const r = () => h.s.round as TenRound;
+    for (let i = 0; i < 3; i++) {
+      while (r().step === "turn") {
+        const team = r().turn!;
+        const q = bank.ten.find((x) => x.id === r().questions[r().index])!;
+        const item = q.items.findIndex((_, k) => !r().taken[k]);
+        // t2 stannar efter ett rätt, t1 tar resten.
+        if (team === "t2" && r().pots.t2 > 0) h.act(h.captain(team), { type: "tenStop" });
+        else h.act(h.captain(team), { type: "tenAnswer", item, option: q.items[item].answer });
+      }
+      expect(r().points).toEqual({ t1: 4 * (i + 1), t2: 2 * (i + 1) });
+      h.next();
+    }
+    h.next();
+    expect(score(h, "t1")).toBe(12);
+    expect(score(h, "t2")).toBe(6);
   });
 
   it("ett lag som drar iväg får ändå bara placeringspoäng", () => {

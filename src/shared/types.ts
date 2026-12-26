@@ -92,7 +92,7 @@ export const CATEGORY_INFO: Record<CategoryId, { name: string; short: string }> 
   },
   tiokampen: {
     name: "Tiokampen",
-    short: "En fråga, tio alternativ. Lagen turas om att svara. Rätt fyller potten: stanna och säkra, eller chansa vidare. Fel tömmer den. Flest säkrade svar 4 poäng, tvåan 2, trean 1.",
+    short: "En fråga, tio alternativ. Lagen turas om att svara. Rätt fyller potten: stanna och säkra, eller chansa vidare. Fel tömmer den. Flest säkrade svar på varje fråga 4 poäng, tvåan 2, trean 1.",
   },
   sport: {
     name: "Sport",
@@ -568,7 +568,9 @@ export interface TenRound {
   last?: number;
   status: Record<string, "in" | "stopped" | "out">;
   pots: Record<string, number>;
-  /** Säkrade svar i hela omgången. Avgör placeringen. */
+  /** Placeringspoäng för den senaste frågan, när den är slut. */
+  gained?: Record<string, number>;
+  /** Placeringspoäng i hela omgången. */
   points: Record<string, number>;
 }
 
@@ -837,7 +839,8 @@ export type Action =
   | { type: "flockAnswer"; option: number }
   | { type: "greedPick"; option: number }
   | { type: "hurdleReady" }
-  | { type: "hurdleOut"; metres: number }
+  /** last: laget var ensamt kvar och stoppades, det krockade inte. */
+  | { type: "hurdleOut"; metres: number; last?: boolean }
   /** Ett hopp, så att de andra ser figuren hoppa. Skickas vidare direkt och sparas inte. */
   | { type: "hurdleJump"; at: number; cut: number | null }
   | { type: "tagReady" }
@@ -1126,8 +1129,8 @@ export type TenView = {
   status: Record<string, "in" | "stopped" | "out">;
   pots: Record<string, number>;
   points: Record<string, number>;
-  /** Placeringspoäng när alla tre frågor är spelade. */
-  placement?: Record<string, number>;
+  /** Placeringspoäng för frågan när den är slut. */
+  gained?: Record<string, number>;
 };
 
 export type MusicView = {
@@ -1340,7 +1343,7 @@ export interface View {
 }
 
 export type ServerMessage =
-  | { type: "state"; view: View }
+  | { type: "state"; build: string; view: View }
   | { type: "error"; message: string }
   | { type: "hurdleJump"; teamId: string; at: number; cut: number | null }
   /** Rummet i Datten, 20 gånger i sekunden. */

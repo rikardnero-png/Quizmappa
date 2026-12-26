@@ -2,7 +2,7 @@ import { useState } from "react";
 import type { SportView as R } from "../../shared/types";
 import { formatRecord, parseRecord } from "../../shared/sportFormat";
 import { HostSkip, type Ctx } from "../GameScreen";
-import { AnswerForm, TeamDot } from "./common";
+import { AnswerBox, AnswerForm, TeamDot } from "./common";
 
 const TYPE_LABEL = {
   athlete: "Gissa idrottaren",
@@ -58,11 +58,13 @@ export function SportView({ ctx, r }: { ctx: Ctx; r: R }) {
               {Object.values(r.athlete.taken).includes(r.athlete.points) ? (
                 <p className="locked">Ett annat lag har svarat på {r.athlete.points} poäng. Vänta på nästa ledtråd.</p>
               ) : (
-                <AnswerForm
-                  button={`Svara (${r.athlete.points} p)`}
-                  placeholder="Idrottarens namn"
-                  onSubmit={(text) => send({ type: "sportAnswer", text })}
-                />
+                <AnswerBox key={r.index} label="Svara här när ni vet">
+                  <AnswerForm
+                    button={`Svara (${r.athlete.points} p)`}
+                    placeholder="Idrottarens namn"
+                    onSubmit={(text) => send({ type: "sportAnswer", text })}
+                  />
+                </AnswerBox>
               )}
               {r.athlete.points > 1 && (
                 <button
@@ -98,9 +100,11 @@ export function SportView({ ctx, r }: { ctx: Ctx; r: R }) {
             ))}
           </div>
           {answering && (
-            <LineupForm
-              onSubmit={(names) => send({ type: "sportAnswer", names })}
-            />
+            <AnswerBox key={r.index} label="Skriv ert svar">
+              <LineupForm
+                onSubmit={(names) => send({ type: "sportAnswer", names })}
+              />
+            </AnswerBox>
           )}
         </>
       )}
@@ -112,10 +116,12 @@ export function SportView({ ctx, r }: { ctx: Ctx; r: R }) {
             🏅 {r.record.event}
           </p>
           {answering && (
-            <RecordForm
-              unit={r.record.unit}
-              onSubmit={(value) => send({ type: "sportAnswer", value })}
-            />
+            <AnswerBox key={r.index} label="Skriv ert svar">
+              <RecordForm
+                unit={r.record.unit}
+                onSubmit={(value) => send({ type: "sportAnswer", value })}
+              />
+            </AnswerBox>
           )}
         </>
       )}

@@ -88,9 +88,19 @@ export class Game extends Server<Env> {
   private recentAt = 0;
   private live: LiveTag | null = null;
   private voteTotals: View["voteTotals"] = undefined;
+  /**
+   * Alla anslutningar. PartyServers egen lista har en plats per spelare: när en mobil
+   * återansluter och den gamla anslutningen dör först efteråt försvinner den nya ur listan,
+   * och spelaren får inga fler uppdateringar.
+   */
+  private conns = new Set<Connection>();
 
   async onStart() {
     this.state = (await this.ctx.storage.get<GameState>(STORAGE_KEY)) ?? null;
+  }
+
+  private openConnections(): Connection[] {
+    return [...this.conns].filter((c) => c.readyState === WebSocket.OPEN);
   }
 
   private history() {
@@ -139,8 +149,8 @@ export class Game extends Server<Env> {
     this.syncTag();
     if (!this.state) return;
     const now = Date.now();
-    for (const conn of this.getConnections()) {
-      this.send(conn, { type: "state", view: this.viewFor(conn.id, now) });
+    for (const conn of this.openConnections()) {
+      this.send(conn, { type: "state", build: __BUILD__, view: this.viewFor(conn.id, now) });
     }
   }
 
@@ -174,13 +184,14 @@ export class Game extends Server<Env> {
   }
 
   async onConnect(conn: Connection) {
+    this.conns.add(conn);
     if (!this.state) return this.send(conn, { type: "notFound" });
     if (this.setConnected(conn.id, true)) {
       await this.save();
       this.broadcastState();
     } else {
       await this.syncVotes(null, conn.id);
-      this.send(conn, { type: "state", view: this.viewFor(conn.id, Date.now()) });
+      this.send(conn, { type: "state", build: __BUILD__, view: this.viewFor(conn.id, Date.now()) });
     }
   }
 
@@ -261,7 +272,7 @@ export class Game extends Server<Env> {
     }
     const message = JSON.stringify({ type: "tag", snap: pack(world, live.ack) } satisfies ServerMessage);
     world.ev = [];
-    for (const conn of this.getConnections()) conn.send(message);
+    for (const conn of this.openConnections()) conn.send(message);
     if (world.phase !== "over") return;
     finishTagHeat(this.state!, world.order.map((i) => teams[i]));
     this.syncTag();
@@ -283,11 +294,12 @@ export class Game extends Server<Env> {
   private relayJump(conn: Connection, at: number, cut: number | null) {
     const teamId = this.state && isRunning(this.state, conn.id);
     if (!teamId || !Number.isInteger(at) || (cut !== null && !Number.isInteger(cut))) return;
-    for (const c of this.getConnections()) if (c.id !== conn.id) this.send(c, { type: "hurdleJump", teamId, at, cut });
+    for (const c of this.openConnections()) if (c.id !== conn.id) this.send(c, { type: "hurdleJump", teamId, at, cut });
   }
 
   async onClose(conn: Connection) {
-    const stillHere = [...this.getConnections()].some((c) => c.id === conn.id && c !== conn);
+    this.conns.delete(conn);
+    const stillHere = this.openConnections().some((c) => c.id === conn.id);
     if (!stillHere && this.setConnected(conn.id, false)) {
       await this.save();
       this.broadcastState();

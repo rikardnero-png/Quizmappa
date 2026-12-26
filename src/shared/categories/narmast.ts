@@ -239,7 +239,8 @@ export function nearView(r: NearRound, myTeam: string | null, bank: Bank): NearV
     },
     placed,
     myPin: myTeam ? (r.pins[myTeam]?.[r.index] ?? null) : null,
-    result: shown ? { target: { lat: place.lat, lon: place.lon }, pins, winners: placeWinners(r, r.index, bank), points: placePoints(r, r.index, bank) } : undefined,
+    // På slutskärmen är omgången förbi sista platsen, så där finns inget enskilt svar att visa.
+    result: shown && r.step !== "done" ? { target: { lat: place.lat, lon: place.lon }, pins, winners: placeWinners(r, r.index, bank), points: placePoints(r, r.index, bank) } : undefined,
     wins: nearWins(r, bank, shown ? r.index + 1 : r.index),
     roundWinners: r.step === "done" ? nearRoundWinners(r, bank) : undefined,
     flagHits: r.step === "done" ? flagHits(r, bank) : undefined,

@@ -176,8 +176,8 @@ export function categoryRules(category: CategoryId, { teams, soloTeam, unevenTea
           "Varje rätt svar hamnar i er pott. När det är er tur kan ni i stället stanna och säkra den.",
           "Svarar ni fel töms potten och ni är ute till nästa fråga.",
         ],
-        points: places([4, 2, 1, 0], teams, "Flest säkrade svar efter tre frågor"),
-        note: "Det ni säkrat på tidigare frågor kan ni inte förlora. Inga säkrade svar ger 0 poäng.",
+        points: places([4, 2, 1, 0], teams, "Flest säkrade svar på en fråga"),
+        note: "Poängen delas ut efter varje fråga, så ni kan få högst 12. Inga säkrade svar ger 0 poäng.",
       };
     case "sport":
       return {
@@ -234,7 +234,7 @@ export function categoryRules(category: CategoryId, { teams, soloTeam, unevenTea
       return {
         how: [
           "Alla lag springer samma bana samtidigt. Tryck var som helst för att hoppa, och håll kvar för att hoppa högre.",
-          "Farten ökar hela tiden. Krockar ni eller ramlar ner i ett hål är löpningen slut.",
+          "Farten ökar hela tiden. Krockar ni eller ramlar ner i ett hål är ni ute, och löpningen är slut när bara ett lag är kvar.",
           "Varje lag får två löpningar, och ni byter löpare om ni är flera. Den längsta räknas.",
         ],
         points: places([4, 2, 1, 0], teams, "Längst löpning"),

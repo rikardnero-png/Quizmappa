@@ -1,5 +1,5 @@
 import { bankFor } from "../shared/bank";
-import { applyAction, captainOf, createGame, isSkippable, tick, type Ctx } from "../shared/game";
+import { applyAction, captainOf, createGame, isSkippable, tick, viewFor, type Ctx } from "../shared/game";
 import type { Action, CategoryId, GameState } from "../shared/types";
 
 export function seeded(seed = 1) {
@@ -18,10 +18,16 @@ export class Harness {
   }
   act(playerId: string, action: Action) {
     this.s = applyAction(this.s, playerId, action, this.ctx());
+    this.render();
   }
   wait(seconds: number) {
     this.now += seconds * 1000;
     this.s = tick(structuredClone(this.s), this.ctx());
+    this.render();
+  }
+  /** Bygger allas skärmar efter varje steg, precis som servern gör. Kraschar en skärm faller testet. */
+  private render() {
+    for (const p of this.s.players) viewFor(this.s, p.id, bankFor(this.s), this.now);
   }
   /** Värden trycker Fortsätt. */
   next() {

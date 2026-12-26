@@ -96,6 +96,8 @@ export const SECONDS = {
   /** Hinderbanan: nedräkning, och längsta tid för en löpning (de flesta tar slut inom 45 s). */
   hurdleCountdown: 4,
   hurdleRun: 60,
+  /** Så länge väntar servern på den sista löparens längd när alla andra åkt ut. */
+  hurdleLast: 2,
   /** Gissa filmen: 20 sekunder per steg som ritas. */
   filmStep: 20,
   /** Knuffrummen: ett minispel med egen, längre tid. När första laget är ute får de andra 30 sekunder till. */
@@ -376,7 +378,7 @@ function handle(s: GameState, playerId: string, a: Action, ctx: Ctx): void {
     case "hurdleReady":
       return hurdleReady(s, playerId, ctx);
     case "hurdleOut":
-      return hurdleOut(s, playerId, a.metres, ctx);
+      return hurdleOut(s, playerId, a.metres, !!a.last, ctx);
     case "hurdleJump":
       return; // Servern skickar bara vidare hoppen, de ändrar inget i spelet.
     case "tenAnswer":

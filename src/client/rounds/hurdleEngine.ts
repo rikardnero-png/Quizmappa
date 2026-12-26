@@ -27,7 +27,7 @@ export interface EngineOptions {
   /** Laget jag springer för, eller null om jag bara tittar. */
   me: string | null;
   teams: { id: string; color: string }[];
-  onOut(m: number, why: string | null): void;
+  onOut(m: number, why: string | null, last: boolean): void;
   onMetres(m: number): void;
   onJump(at: number, cut: number | null): void;
 }
@@ -78,6 +78,8 @@ export class HurdleEngine {
   /** Senaste läget från servern. */
   sync(out: Record<string, number>): void {
     this.out = out;
+    // Ensam kvar: löpningen är avgjord och slutar direkt.
+    if (!this.over && this.o.teams.every((t) => t.id === this.o.me || t.id in out)) this.finish(null, true);
   }
 
   otherJump(m: JumpMessage): void {
@@ -121,11 +123,11 @@ export class HurdleEngine {
     }
   }
 
-  private finish(why: string | null): void {
+  private finish(why: string | null, last = false): void {
     this.over = true;
     this.overAt = Date.now();
     if (why) sound.crash();
-    this.o.onOut(metres(this.run.x), why);
+    this.o.onOut(metres(this.run.x), why, last);
   }
 
   private loop = () => {

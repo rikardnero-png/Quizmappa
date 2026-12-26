@@ -1,6 +1,6 @@
 import type { GreedView as R } from "../../shared/types";
 import { HostSkip, type Ctx } from "../GameScreen";
-import { TeamDot } from "./common";
+import { AnswerBox, TeamDot } from "./common";
 
 export function GreedView({ ctx, r }: { ctx: Ctx; r: R }) {
   const { view, send } = ctx;
@@ -55,13 +55,15 @@ export function GreedView({ ctx, r }: { ctx: Ctx; r: R }) {
           ) : captain ? (
             <>
               <p className="hint">Välj ert tal. Ingen annan ser det förrän alla har låst.</p>
-              <div className="greed-numbers pick">
-                {r.numbers.map((n, i) => (
-                  <button key={n} onClick={() => send({ type: "greedPick", option: i })}>
-                    {n}
-                  </button>
-                ))}
-              </div>
+              <AnswerBox label="Lås ert tal">
+                <div className="greed-numbers pick">
+                  {r.numbers.map((n, i) => (
+                    <button key={n} onClick={() => send({ type: "greedPick", option: i })}>
+                      {n}
+                    </button>
+                  ))}
+                </div>
+              </AnswerBox>
             </>
           ) : (
             myTeam && <p className="locked">{ctx.captainName(myTeam)} låser lagets tal. Säg till vilket!</p>

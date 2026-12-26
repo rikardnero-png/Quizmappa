@@ -3,7 +3,7 @@ import { Confetti } from "../effects";
 import { CategoryIcon } from "../icons";
 import { CATEGORY_INFO, type CategoryId, type RoundLog, type View } from "../../shared/types";
 import { HostSkip, type Ctx } from "../GameScreen";
-import { TeamDot } from "./common";
+import { AnswerBox, TeamDot } from "./common";
 
 export function FinalView({ ctx }: { ctx: Ctx }) {
   const { view, send } = ctx;
@@ -27,24 +27,26 @@ export function FinalView({ ctx }: { ctx: Ctx }) {
           {mine?.hasBet ? (
             <p className="locked">Ni satsar {mine.bet} poäng.</p>
           ) : captain ? (
-            <div className="bet">
-              <strong>{bet} p</strong>
-              <input type="range" min={0} max={myScore} value={bet} onChange={(e) => setBet(Number(e.target.value))} />
-              <div className="row">
-                <button className="secondary small" onClick={() => setBet(0)}>
-                  0
-                </button>
-                <button className="secondary small" onClick={() => setBet(Math.floor(myScore / 2))}>
-                  Hälften
-                </button>
-                <button className="secondary small" onClick={() => setBet(myScore)}>
-                  Allt
+            <AnswerBox label="Lägg er satsning">
+              <div className="bet">
+                <strong>{bet} p</strong>
+                <input type="range" min={0} max={myScore} value={bet} onChange={(e) => setBet(Number(e.target.value))} />
+                <div className="row">
+                  <button className="secondary small" onClick={() => setBet(0)}>
+                    0
+                  </button>
+                  <button className="secondary small" onClick={() => setBet(Math.floor(myScore / 2))}>
+                    Hälften
+                  </button>
+                  <button className="secondary small" onClick={() => setBet(myScore)}>
+                    Allt
+                  </button>
+                </div>
+                <button className="primary big" onClick={() => send({ type: "finalBet", amount: Math.min(bet, myScore) })}>
+                  Lås satsningen
                 </button>
               </div>
-              <button className="primary big" onClick={() => send({ type: "finalBet", amount: Math.min(bet, myScore) })}>
-                Lås satsningen
-              </button>
-            </div>
+            </AnswerBox>
           ) : (
             <p className="hint">{myTeam && ctx.captainName(myTeam)} satsar för laget.</p>
           )}
@@ -55,34 +57,36 @@ export function FinalView({ ctx }: { ctx: Ctx }) {
         <>
           <p className="question">{f.question}</p>
           {f.step === "answers" && <p className="lead">Så här svarade lagen. Vem har rätt?</p>}
-          <div className="options">
-            {f.options!.map((o, i) => {
-              // När allas svar visas markeras inget alternativ, så att det inte ser ut som facit.
-              const picked = f.step !== "answers" && mine?.answer === i;
-              const correct = f.correct === i;
-              return (
-                <button
-                  key={i}
-                  className={`option ${picked ? "picked" : ""} ${f.step === "answers" ? "shown" : ""} ${f.step === "reveal" && correct ? "correct" : ""}`}
-                  disabled={f.step !== "question" || !captain || mine?.hasAnswered}
-                  onClick={() => send({ type: "finalAnswer", option: i })}
-                >
-                  {o}
-                  {open && (
-                    <span className="answer-teams">
-                      {view.teams
-                        .filter((t) => f.teams[t.id].answer === i)
-                        .map((t) => (
-                          <span key={t.id} style={{ background: t.color }}>
-                            {t.name}
-                          </span>
-                        ))}
-                    </span>
-                  )}
-                </button>
-              );
-            })}
-          </div>
+          <AnswerBox active={f.step === "question" && captain && !mine?.hasAnswered} label="Svara nu!">
+            <div className="options">
+              {f.options!.map((o, i) => {
+                // När allas svar visas markeras inget alternativ, så att det inte ser ut som facit.
+                const picked = f.step !== "answers" && mine?.answer === i;
+                const correct = f.correct === i;
+                return (
+                  <button
+                    key={i}
+                    className={`option ${picked ? "picked" : ""} ${f.step === "answers" ? "shown" : ""} ${f.step === "reveal" && correct ? "correct" : ""}`}
+                    disabled={f.step !== "question" || !captain || mine?.hasAnswered}
+                    onClick={() => send({ type: "finalAnswer", option: i })}
+                  >
+                    {o}
+                    {open && (
+                      <span className="answer-teams">
+                        {view.teams
+                          .filter((t) => f.teams[t.id].answer === i)
+                          .map((t) => (
+                            <span key={t.id} style={{ background: t.color }}>
+                              {t.name}
+                            </span>
+                          ))}
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+          </AnswerBox>
           {f.step === "question" && !captain && !mine?.hasAnswered && (
             <p className="hint">{myTeam && ctx.captainName(myTeam)} svarar för laget.</p>
           )}
@@ -136,17 +140,19 @@ export function TiebreakView({ ctx }: { ctx: Ctx }) {
             Ert svar: {mine.value} {tb.unit}
           </p>
         ) : captain ? (
-          <form
-            className="answer-form"
-            onSubmit={(e) => {
-              e.preventDefault();
-              const n = Number(value.replace(",", ".").replace(/\s/g, ""));
-              if (value.trim() && Number.isFinite(n)) send({ type: "tiebreakAnswer", value: n });
-            }}
-          >
-            <input inputMode="decimal" value={value} placeholder={tb.unit ?? "Tal"} onChange={(e) => setValue(e.target.value)} />
-            <button className="primary">Svara</button>
-          </form>
+          <AnswerBox label="Skriv ert svar">
+            <form
+              className="answer-form"
+              onSubmit={(e) => {
+                e.preventDefault();
+                const n = Number(value.replace(",", ".").replace(/\s/g, ""));
+                if (value.trim() && Number.isFinite(n)) send({ type: "tiebreakAnswer", value: n });
+              }}
+            >
+              <input inputMode="decimal" value={value} placeholder={tb.unit ?? "Tal"} onChange={(e) => setValue(e.target.value)} />
+              <button className="primary">Svara</button>
+            </form>
+          </AnswerBox>
         ) : (
           <p className="hint">{inIt ? `${ctx.captainName(myTeam!)} svarar för laget.` : "De lag som delar ledningen svarar."}</p>
         ))}
