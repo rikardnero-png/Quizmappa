@@ -3,7 +3,7 @@ import { routePartykitRequest, Server, type Connection } from "partyserver";
 import { bankFor } from "../shared/bank";
 import { finishTagHeat, liveTag, tagMap, tagTeamOf } from "../shared/categories/datten";
 import { isRunning } from "../shared/categories/hinderbana";
-import { applyAction, createGame, GameError, tick, viewFor, type Ctx } from "../shared/game";
+import { applyAction, createGame, dropRemovedCategories, GameError, tick, viewFor, type Ctx } from "../shared/game";
 import { DT, newWorld, pack, stepWorld, type Input, type World } from "../shared/tag";
 import type { Action, GameState, ServerMessage, View } from "../shared/types";
 
@@ -96,7 +96,8 @@ export class Game extends Server<Env> {
   private conns = new Set<Connection>();
 
   async onStart() {
-    this.state = (await this.ctx.storage.get<GameState>(STORAGE_KEY)) ?? null;
+    const saved = await this.ctx.storage.get<GameState>(STORAGE_KEY);
+    this.state = saved ? dropRemovedCategories(saved, Date.now()) : null;
   }
 
   private openConnections(): Connection[] {

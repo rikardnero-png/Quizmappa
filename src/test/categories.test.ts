@@ -4,7 +4,7 @@ import { bank } from "../shared/bank";
 import { SECONDS, viewFor } from "../shared/game";
 import { flockPoints } from "../shared/categories/flocken";
 import { isPercentCorrect } from "../shared/categories/procenten";
-import type { BidRound, BidView, ScaleRound, ScaleView, SportRound, SportView, TenRound, FlockRound, MusicRound, BrainRound, DuelRound, NearRound, PercentRound, PingRound, TrustRound } from "../shared/types";
+import type { ScaleRound, ScaleView, SportRound, SportView, TenRound, FlockRound, MusicRound, BrainRound, DuelRound, NearRound, PercentRound, PingRound, TrustRound } from "../shared/types";
 import { distanceKm } from "../shared/categories/narmast";
 import { Harness } from "./harness";
 import { formatRecord, parseRecord } from "../shared/sportFormat";
@@ -679,73 +679,6 @@ describe("Sport", () => {
     expect(formatRecord(7170, "s")).toBe("1:59:30");
     expect(formatRecord(100.91, "s")).toBe("1:40,91");
     expect(formatRecord(8.95, "m")).toBe("8,95 m");
-  });
-});
-
-describe("Budkrig", () => {
-  it("alla bjuder samtidigt och dolt, den som svarar får inte bjuda, och högsta budet levererar", () => {
-    const h = Harness.started();
-    h.choose("budkrig");
-    const r = () => h.s.round as BidRound;
-    // Först väljer laget vem som svarar; ämnet är dolt. Lag t2 är ensamt och behöver inte välja.
-    expect(r().step).toBe("pick");
-    expect((viewFor(h.s, "b1", bank, h.now).round as BidView).topic).toBe("");
-    expect(r().picked).toEqual(["t2"]);
-    expect(() => h.act("b1", { type: "bidPick", num: 1 })).toThrow();
-    h.act("a1", { type: "bidPick", playerId: "a2" });
-    expect(r().step).toBe("bid");
-    expect(r().answerer.t1).toBe("a2");
-    // I lag t1 (två telefoner) svarar en spelare och den andra bjuder.
-    const t1Answerer = r().answerer.t1!;
-    expect(t1Answerer).toBeTruthy();
-    expect(r().answerer.t2).toBeNull();
-    const t1Bidder = t1Answerer === "a1" ? "a2" : "a1";
-    expect(() => h.act(t1Answerer, { type: "bidRaise", bid: 3 })).toThrow();
-    h.act(t1Bidder, { type: "bidRaise", bid: 5 });
-    expect(() => h.act(t1Bidder, { type: "bidRaise", bid: 6 })).toThrow();
-    // Budet syns inte för det andra laget.
-    const v = viewFor(h.s, "b1", bank, h.now).round as BidView;
-    expect(v.bids).toBeUndefined();
-    expect(v.bidded).toEqual(["t1"]);
-    expect(JSON.stringify(v)).not.toContain('"bid":5');
-    h.now += 1000;
-    h.act("b1", { type: "bidRaise", bid: 5 });
-    // Lika bud: båda bjuder igen. t2 höjer till 6, t1 står kvar.
-    expect(r().step).toBe("bid");
-    expect(r().tied).toEqual(["t1", "t2"]);
-    expect(() => h.act("b1", { type: "bidRaise", bid: 4 })).toThrow();
-    h.act("b1", { type: "bidRaise", bid: 6 });
-    h.act(t1Bidder, { type: "bidRaise", bid: 7 });
-    expect(r().high).toEqual({ teamId: "t1", bid: 7 });
-    expect(r().step).toBe("deliver");
-    expect(r().judge).toBe("t2");
-    // Budlaget får inte räkna själv.
-    expect(() => h.act("a1", { type: "bidCount", delta: 1 })).toThrow();
-    for (let i = 0; i < 6; i++) h.act("b1", { type: "bidCount", delta: 1 });
-    h.wait(SECONDS.bidDeliver);
-    expect(r().success).toBe(false);
-    expect(r().points).toEqual({ t1: 0, t2: 2 });
-    h.next();
-    // Nästa ämne: bara t2 bjuder innan tiden går ut, och klarar sitt bud.
-    expect(r().index).toBe(1);
-    h.wait(SECONDS.bidPick); // ingen väljer: förvalet gäller
-    expect(r().step).toBe("bid");
-    h.act("b1", { type: "bidRaise", bid: 1 });
-    h.wait(SECONDS.bidTurn);
-    expect(r().step).toBe("deliver");
-    expect(r().high).toEqual({ teamId: "t2", bid: 1 });
-    h.act("a1", { type: "bidCount", delta: 1 });
-    expect(r().success).toBe(true);
-    expect(r().points).toEqual({ t1: 0, t2: 5 });
-    h.next();
-    h.wait(SECONDS.bidPick);
-    // Lika igen och ingen höjer (tiden går ut): den som bjöd först vinner.
-    h.act("b1", { type: "bidRaise", bid: 3 });
-    h.now += 1000;
-    h.act(r().answerer.t1 === "a1" ? "a2" : "a1", { type: "bidRaise", bid: 3 });
-    expect(r().tied).toHaveLength(2);
-    h.wait(SECONDS.bidTurn);
-    expect(r().high).toEqual({ teamId: "t2", bid: 3 });
   });
 });
 

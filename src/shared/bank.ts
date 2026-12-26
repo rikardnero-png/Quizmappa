@@ -13,7 +13,6 @@ import music from "../content/musik.json";
 import flock from "../content/flocken.json";
 import ten from "../content/tiokampen.json";
 import sport from "../content/sport.json";
-import bids from "../content/budkrig.json";
 import scales from "../content/skalan.json";
 import films from "../content/film.json";
 import rooms from "../content/knuffrummen.json";
@@ -34,7 +33,6 @@ export const bank: Bank = {
   music,
   flock,
   ten: ten as TenQuestion[],
-  bids,
   scales,
   films,
   rooms: rooms.filter((r) => !("kids" in r)),
@@ -50,7 +48,6 @@ export const kidsBank: Bank = {
   finals: kids.finals,
   tiebreaks: kids.tiebreaks,
   topics: kids.topics,
-  bids: kids.bids,
   ten: kids.ten as TenQuestion[],
   puzzles: kids.puzzles as PercentPuzzle[],
   places: bank.places.filter((p) => p.kids),
