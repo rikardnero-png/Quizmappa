@@ -738,6 +738,8 @@ export interface GameState {
   categoryUses: Record<CategoryId, number>;
   used: string[];
   deadline: number | null;
+  /** Minispel: en enda kategori spelas för sig, utan omgångar, boosters och final. */
+  mini?: boolean;
   /** Vald kategori som förklaras innan omgången börjar (fasen intro). */
   introCategory?: CategoryId | null;
   round: RoundState | null;
@@ -781,6 +783,8 @@ export type Action =
   | { type: "renameTeam"; teamId: string; name: string }
   | { type: "setRounds"; rounds: number }
   | { type: "start" }
+  /** Värden spelar en valfri kategori för sig, från lobbyn eller efter förra minispelet. */
+  | { type: "playMini"; category: CategoryId }
   | { type: "chooseCategory"; category: CategoryId }
   | { type: "resanAnswer"; text: string }
   | { type: "resanNext" }
@@ -1247,6 +1251,8 @@ export interface View {
   /** Bara för värden: hur många egna textrader som är sparade till Musik. */
   customLyrics?: number;
   roundNo: number;
+  /** Minispel pågår: bara en kategori, ingen final. */
+  mini: boolean;
   chooserTeamId: string | null;
   categories: { id: CategoryId; name: string; short: string; usesLeft: number; blocked?: string }[];
   /** Kategorin som spelas, eller som förklaras i introt. */

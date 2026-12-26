@@ -19,8 +19,8 @@ describe("minispel av och på", () => {
     h.act("a1", { type: "setCategoryOn", category: "datten", on: false });
     h.act("a1", { type: "setCategoryOn", category: "hinderbana", on: false });
     h.act("a1", { type: "setCategoryOn", category: "hinderbana", on: true });
-    expect(shown(h)).toEqual(CATEGORY_IDS.filter((c) => c !== "datten"));
     h.act("a1", { type: "start" });
+    expect(shown(h)).toEqual(CATEGORY_IDS.filter((c) => c !== "datten"));
     expect(() => h.choose("datten")).toThrow();
     h.choose("hinderbana");
     expect(h.s.round?.kind).toBe("hinderbana");

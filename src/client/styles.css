@@ -678,6 +678,7 @@ input::placeholder { color: #8d99c4; }
 .lobby-top { display: flex; justify-content: space-between; align-items: center; }
 .lobby-top .eyebrow { color: #fff; }
 .lobby-top .mute-btn { width: 44px; height: 44px; border-radius: 50%; background: rgba(255, 255, 255, 0.2); }
+.icon-btn-space { width: 44px; }
 .code-card { display: flex; gap: 1rem; align-items: center; padding: 1rem 1.1rem; }
 .code-card .eyebrow { color: var(--ink-soft); }
 .code-box { flex: 1; min-width: 0; gap: 0.2rem; }
@@ -962,3 +963,6 @@ button.link { color: var(--cyan); }
 .duel-me { color: var(--ok); }
 .ping-clocks li { border-radius: 14px; }
 .ping-clocks strong { font-family: var(--font-display); color: var(--ink); }
+
+/* ---------- Minispel ---------- */
+.mini-actions { display: flex; flex-direction: column; gap: 0.8rem; margin-top: 1rem; }

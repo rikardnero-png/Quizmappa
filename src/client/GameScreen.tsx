@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import QRCode from "qrcode";
-import type { Action, CategoryId, View } from "../shared/types";
+import type { Action, View } from "../shared/types";
 import { CATEGORY_INFO, OPTIONAL_CATEGORIES } from "../shared/types";
 import { adoptPlayerId, useCountdown, useGame } from "./useGame";
 import { clearSession } from "./session";
@@ -28,6 +28,8 @@ import { Boosters } from "./Boosters";
 import { IntroView } from "./Intro";
 import { TenView } from "./rounds/Tiokampen";
 import { ScoreBox } from "./effects";
+import { CategoryGrid } from "./CategoryGrid";
+import { MiniPicker, MiniResult } from "./Mini";
 import { CategoryIcon, Icon } from "./icons";
 
 export interface Props {
@@ -177,7 +179,7 @@ function Phase({ ctx }: { ctx: Ctx }) {
       return null;
     }
     case "standings":
-      return <Standings ctx={ctx} />;
+      return view.mini ? <MiniResult ctx={ctx} /> : <Standings ctx={ctx} />;
     case "final":
       return <FinalView ctx={ctx} />;
     case "tiebreak":
@@ -242,6 +244,7 @@ function Lobby({ ctx, onLeave }: { ctx: Ctx; onLeave: () => void }) {
   const [qr, setQr] = useState("");
   const [editing, setEditing] = useState(false);
   const [teamName, setTeamName] = useState("");
+  const [picking, setPicking] = useState(false);
 
   useEffect(() => {
     QRCode.toDataURL(link, { margin: 1, width: 240 }).then(setQr);
@@ -249,6 +252,8 @@ function Lobby({ ctx, onLeave }: { ctx: Ctx; onLeave: () => void }) {
 
   const off = view.settings.off ?? [];
   const filledTeams = view.teams.filter((t) => view.players.some((p) => p.teamId === t.id)).length;
+
+  if (picking && me.isHost && filledTeams >= 2) return <MiniPicker ctx={ctx} onBack={() => setPicking(false)} />;
 
   return (
     <main className="lobby">
@@ -392,7 +397,7 @@ function Lobby({ ctx, onLeave }: { ctx: Ctx; onLeave: () => void }) {
             </span>
           </label>
           <div className="mini-toggles">
-            <span className="eyebrow">Minispel som är med</span>
+            <span className="eyebrow">Minispel som är med i quizet</span>
             {OPTIONAL_CATEGORIES.map((c) => (
               <label key={c} className="kids-toggle">
                 <input type="checkbox" checked={!off.includes(c)} onChange={(e) => send({ type: "setCategoryOn", category: c, on: e.target.checked })} />
@@ -405,6 +410,10 @@ function Lobby({ ctx, onLeave }: { ctx: Ctx; onLeave: () => void }) {
           <button className="primary big" disabled={filledTeams < 2} onClick={() => send({ type: "start" })}>
             Starta spelet
           </button>
+          <button className="secondary big" disabled={filledTeams < 2} onClick={() => setPicking(true)}>
+            Spela ett minispel
+          </button>
+          <p className="hint small">Minispel: välj en enda kategori och spela bara den, utan omgångar och final.</p>
           {filledTeams < 2 && <p className="hint">Det behövs minst två lag med spelare.</p>}
         </div>
       ) : (
@@ -433,7 +442,9 @@ function TopBar({ ctx, onLeave }: { ctx: Ctx; onLeave: () => void }) {
       ? "Final"
       : view.phase === "finished"
         ? "Slut"
-        : `Omgång ${view.roundNo} av ${view.settings.rounds}`;
+        : view.mini
+          ? "Minispel"
+          : `Omgång ${view.roundNo} av ${view.settings.rounds}`;
   return (
     <header className="topbar">
       <button className="icon-btn" onClick={() => setMenu(true)} aria-label="Meny: avbryt eller lämna">
@@ -459,7 +470,7 @@ function TopBar({ ctx, onLeave }: { ctx: Ctx; onLeave: () => void }) {
             <h3>Vill ni avbryta?</h3>
             {me.isHost ? (
               <>
-                <p className="hint">Quizet avbryts för alla och ni kommer tillbaka till lobbyn. Poängen nollställs.</p>
+                <p className="hint">{view.mini ? "Minispelet" : "Quizet"} avbryts för alla och ni kommer tillbaka till lobbyn. Poängen nollställs.</p>
                 <button
                   className="danger big"
                   onClick={() => {
@@ -467,11 +478,11 @@ function TopBar({ ctx, onLeave }: { ctx: Ctx; onLeave: () => void }) {
                     ctx.send({ type: "abortGame" });
                   }}
                 >
-                  Avbryt quizet för alla
+                  Avbryt {view.mini ? "minispelet" : "quizet"} för alla
                 </button>
               </>
             ) : (
-              <p className="hint">Bara värden kan avbryta quizet för alla. Du kan lämna själv och gå med igen med samma kod.</p>
+              <p className="hint">Bara värden kan avbryta för alla. Du kan lämna själv och gå med igen med samma kod.</p>
             )}
             <button className="big" onClick={onLeave}>
               Lämna spelet (bara jag)
@@ -496,7 +507,7 @@ function roundTitle(view: View): string {
     case "round":
       return view.round ? CATEGORY_INFO[view.round.kind].name : "Omgång";
     case "standings":
-      return "Ställning";
+      return view.mini && view.lastRoundResult ? CATEGORY_INFO[view.lastRoundResult.category].name : "Ställning";
     case "final":
       return "Allt eller inget";
     case "tiebreak":
@@ -557,8 +568,6 @@ function Choose({ ctx }: { ctx: Ctx }) {
   const { view, send } = ctx;
   const chooser = view.chooserTeamId!;
   const mine = ctx.amCaptainOf(chooser);
-  const [open, setOpen] = useState<CategoryId | null>(null);
-  const picked = view.categories.find((c) => c.id === open);
   return (
     <section>
       <div className="choose-head">
@@ -571,45 +580,12 @@ function Choose({ ctx }: { ctx: Ctx }) {
               : "Snart börjar nästa omgång."}
         </p>
       </div>
-      <div className="cat-grid">
-        {view.categories.map((c, i) => (
-          <button
-            key={c.id}
-            className={`cat-card ${c.usesLeft <= 0 || c.blocked ? "used" : ""} ${open === c.id ? "active" : ""}`}
-            style={{ animationDelay: `${i * 45}ms` }}
-            onClick={() => setOpen(open === c.id ? null : c.id)}
-          >
-            <CategoryIcon id={c.id} size={40} className="cat-card-icon" />
-            <span className="cat-card-name">{c.name}</span>
-            {c.usesLeft <= 0 ? <span className="cat-card-used">Spelad</span> : c.blocked && <span className="cat-card-used">Ospelbar</span>}
-          </button>
-        ))}
-      </div>
-      {picked && (
-        <div className="modal-backdrop" onClick={() => setOpen(null)}>
-          <div className="modal cat-detail" onClick={(e) => e.stopPropagation()}>
-            <div className="cat-detail-icon">
-              <CategoryIcon id={picked.id} size={72} />
-            </div>
-            <h3>{picked.name}</h3>
-            <p>{picked.short}</p>
-            {picked.blocked ? (
-              <p className="hint">{picked.blocked}</p>
-            ) : picked.usesLeft <= 0 ? (
-              <p className="hint">Den här kategorin är redan spelad.</p>
-            ) : mine ? (
-              <button className="primary big" onClick={() => send({ type: "chooseCategory", category: picked.id })}>
-                Välj {picked.name}
-              </button>
-            ) : (
-              <p className="hint">{ctx.teamName(chooser)} väljer kategori.</p>
-            )}
-            <button className="big" onClick={() => setOpen(null)}>
-              Stäng
-            </button>
-          </div>
-        </div>
-      )}
+      <CategoryGrid
+        ctx={ctx}
+        verb="Välj"
+        onPick={mine ? (category) => send({ type: "chooseCategory", category }) : undefined}
+        waiting={`${ctx.teamName(chooser)} väljer kategori.`}
+      />
       <Boosters ctx={ctx} />
     </section>
   );

@@ -9,6 +9,7 @@ Regelutkastet finns i projektets SPELREGLER.md. Den här versionen är den förs
 - Lobby med spelkod, QR-kod och 2–4 lag med 1–4 spelare per lag. Värden spelar också.
 - Lagkapten som roterar varje omgång. Alla i laget ser frågan, kaptenen svarar.
 - Kort spel (5 omgångar) eller standard (8 omgångar). Varje kategori kan väljas en gång per spel.
+- Minispel: värden kan i lobbyn välja en enda kategori och spela bara den, utan omgångar, boosters och final. Efteråt visas resultatet, och värden kan spela igen, välja ett annat minispel eller gå till lobbyn. Poängen börjar om varje gång.
 - Kategorier:
   - **Resan**: ledtrådar om en plats på 10, 8, 6, 4 och 2 poäng. Alla lag spelar samtidigt och stoppar tåget när de vet, men bara ett lag per poängnivå: har ett lag stoppat får de andra vänta på nästa ledtråd. Svaren visas för alla på en gång. Är appen osäker på ett svar dömer ett annat lag.
   - **Topp 10**: laget som valde kategorin börjar, sedan svarar lagen varannan gång med var sin pott. Efter varje rätt svar väljer laget att chansa vidare eller stanna. Fel svar tömmer lagets pott och laget är ute. Lag som stannat är klara och de andra kör vidare.
@@ -37,7 +38,7 @@ Regelutkastet finns i projektets SPELREGLER.md. Den här versionen är den förs
 - Återanslutning: tappar en mobil nätet kommer spelaren tillbaka till sin plats automatiskt. Laddas sidan om (t.ex. efter skärmlås) går man direkt tillbaka in i spelet (sparas i 12 timmar). Kommer någon in mitt i spelet utan lag kan hen välja "Jag är …" bland frånkopplade spelare och ta över den platsen (byte av telefon), eller gå med i ett lag. Poängen ligger alltid kvar hos laget.
 - Ljud och vibration: tick de sista fem sekunderna, en signal när tiden är slut och en signal när det blir ens tur (kategorival, Topp 10, Ping-pong, Tiokampen, Skalan, Duellen). Ljudknapp 🔊/🔇 i lobbyn och överst. Vibration fungerar på Android men inte på iPhone.
 - Barnläge (värden slår på i lobbyn): lättare frågor från `src/content/barn.json` och bara kända platser, sevärdheter och flaggor i Närmast vinner (`"kids": true` i `narmast.json`). Resan, Topp 10, Musik och Sport är avstängda i barnläget.
-- Minispel av eller på: värden kan i lobbyn stänga av Hinderbanan, Knuffrummen och Datten. Då syns de inte bland kategorierna och slumpas inte fram.
+- Minispel av eller på: värden kan i lobbyn stänga av Hinderbanan, Knuffrummen och Datten. Då syns de inte bland kategorierna i quizet och slumpas inte fram. De går fortfarande att spela med Spela ett minispel.
 - Slutskärm med höjdpunkter: största poängrycket, tuffaste stunden, snabbaste rätta svaret i Hjärnsläppet, comeback, ledarbyten, jämnaste omgången och varje lags bästa kategori, plus poäng omgång för omgång.
 - Röster: efter spelet ger varje spelare tumme upp eller ner för kategorierna som spelades. Rösterna sparas för alla spel (i Durable Object `History`) och "Visa alla röster hittills" listar kategorierna från mest till minst omtyckt.
 
